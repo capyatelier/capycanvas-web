@@ -88,19 +88,17 @@ export const additionalContent = {
       "meta": "Cómo instalar la beta de {appName} en su iPad con TestFlight."
     },
     "androidBeta": {
-      "title": "Beta para tabletas Android",
-      "intro": "Pruebe las nuevas versiones de {appName} en su tableta Android antes de su lanzamiento.",
-      "note": "Inicie sesión con la cuenta de Google que usa en su tableta.",
+      "title": "Beta para Android",
+      "intro": "Pruebe las nuevas versiones de {appName} en su teléfono o tableta Android antes de su lanzamiento.",
+      "note": "Inicie sesión con la cuenta de Google que usa en su teléfono o tableta.",
       "steps": [
-        "Únase al {group}.",
-        "Abra la {test} y acepte la invitación.",
-        "Instale {appName} desde Google Play en su tableta."
+        "Abra la {test} y únase a la prueba.",
+        "Instale {appName} desde Google Play."
       ],
       "links": {
-        "group": "grupo de la beta de {appName}",
         "test": "página de la beta en Google Play"
       },
-      "meta": "Cómo instalar la beta de {appName} en su tableta Android desde Google Play."
+      "meta": "Cómo instalar la beta de {appName} en su teléfono o tableta Android desde Google Play."
     },
     "documentation": {
       "title": "Documentación",
@@ -204,19 +202,17 @@ export const additionalContent = {
       "meta": "Como instalar a versão beta do {appName} no iPad com o TestFlight."
     },
     "androidBeta": {
-      "title": "Beta para tablets Android",
-      "intro": "Experimente as novas versões do {appName} no tablet Android antes do lançamento.",
-      "note": "Entre com a conta do Google que você usa no tablet.",
+      "title": "Beta para Android",
+      "intro": "Experimente as novas versões do {appName} no celular ou tablet Android antes do lançamento.",
+      "note": "Entre com a conta do Google que você usa no celular ou tablet.",
       "steps": [
-        "Participe do {group}.",
-        "Abra a {test} e aceite o convite.",
-        "Instale o {appName} pelo Google Play no tablet."
+        "Abra a {test} e participe do teste.",
+        "Instale o {appName} pelo Google Play."
       ],
       "links": {
-        "group": "grupo do beta do {appName}",
         "test": "página do beta no Google Play"
       },
-      "meta": "Como instalar a versão beta do {appName} no tablet Android pelo Google Play."
+      "meta": "Como instalar a versão beta do {appName} no celular ou tablet Android pelo Google Play."
     },
     "documentation": {
       "title": "Documentação",
@@ -320,19 +316,17 @@ export const additionalContent = {
       "meta": "Cara menginstal versi beta {appName} di iPad dengan TestFlight."
     },
     "androidBeta": {
-      "title": "Beta tablet Android",
-      "intro": "Coba versi baru {appName} di tablet Android sebelum dirilis.",
-      "note": "Masuk dengan akun Google yang Anda gunakan di tablet.",
+      "title": "Beta Android",
+      "intro": "Coba versi baru {appName} di ponsel atau tablet Android sebelum dirilis.",
+      "note": "Masuk dengan akun Google yang Anda gunakan di ponsel atau tablet.",
       "steps": [
-        "Bergabunglah dengan {group}.",
-        "Buka {test} dan terima undangannya.",
-        "Instal {appName} dari Google Play di tablet Anda."
+        "Buka {test} lalu ikuti pengujiannya.",
+        "Instal {appName} dari Google Play."
       ],
       "links": {
-        "group": "grup beta {appName}",
         "test": "halaman beta di Google Play"
       },
-      "meta": "Cara menginstal versi beta {appName} di tablet Android dari Google Play."
+      "meta": "Cara menginstal versi beta {appName} di ponsel atau tablet Android dari Google Play."
     },
     "documentation": {
       "title": "Dokumentasi",
@@ -436,19 +430,17 @@ export const additionalContent = {
       "meta": "Comment installer la bêta de {appName} sur votre iPad avec TestFlight."
     },
     "androidBeta": {
-      "title": "Bêta pour tablettes Android",
-      "intro": "Essayez les nouvelles versions de {appName} sur votre tablette Android avant leur sortie.",
-      "note": "Connectez-vous avec le compte Google que vous utilisez sur votre tablette.",
+      "title": "Bêta pour Android",
+      "intro": "Essayez les nouvelles versions de {appName} sur votre téléphone ou votre tablette Android avant leur sortie.",
+      "note": "Connectez-vous avec le compte Google que vous utilisez sur votre téléphone ou votre tablette.",
       "steps": [
-        "Rejoignez le {group}.",
-        "Ouvrez la {test} et acceptez l'invitation.",
-        "Installez {appName} depuis Google Play sur votre tablette."
+        "Ouvrez la {test} et rejoignez le test.",
+        "Installez {appName} depuis Google Play."
       ],
       "links": {
-        "group": "groupe de la bêta {appName}",
         "test": "page de la bêta sur Google Play"
       },
-      "meta": "Comment installer la bêta de {appName} sur votre tablette Android depuis Google Play."
+      "meta": "Comment installer la bêta de {appName} sur votre téléphone ou votre tablette Android depuis Google Play."
     },
     "documentation": {
       "title": "Documentation",
@@ -552,19 +544,17 @@ export const additionalContent = {
       "meta": "So installieren Sie die Beta von {appName} mit TestFlight auf Ihrem iPad."
     },
     "androidBeta": {
-      "title": "Beta für Android-Tablets",
-      "intro": "Testen Sie neue Versionen von {appName} auf Ihrem Android-Tablet vor der Veröffentlichung.",
-      "note": "Melden Sie sich mit dem Google-Konto an, das Sie auf Ihrem Tablet verwenden.",
+      "title": "Beta für Android",
+      "intro": "Testen Sie neue Versionen von {appName} auf Ihrem Android-Smartphone oder -Tablet vor der Veröffentlichung.",
+      "note": "Melden Sie sich mit dem Google-Konto an, das Sie auf Ihrem Smartphone oder Tablet verwenden.",
       "steps": [
-        "Treten Sie der {group} bei.",
-        "Öffnen Sie die {test} und nehmen Sie die Einladung an.",
-        "Installieren Sie {appName} über Google Play auf Ihrem Tablet."
+        "Öffnen Sie die {test} und nehmen Sie am Test teil.",
+        "Installieren Sie {appName} über Google Play."
       ],
       "links": {
-        "group": "Gruppe für die Beta von {appName}",
         "test": "Beta-Seite bei Google Play"
       },
-      "meta": "So installieren Sie die Beta von {appName} aus Google Play auf Ihrem Android-Tablet."
+      "meta": "So installieren Sie die Beta von {appName} aus Google Play auf Ihrem Android-Smartphone oder -Tablet."
     },
     "documentation": {
       "title": "Dokumentation",
@@ -668,19 +658,17 @@ export const additionalContent = {
       "meta": "Как установить бета-версию {appName} на iPad через TestFlight."
     },
     "androidBeta": {
-      "title": "Бета-версия для планшетов Android",
-      "intro": "Попробуйте новые версии {appName} на планшете Android до их выхода.",
-      "note": "Войдите в тот же аккаунт Google, что и на планшете.",
+      "title": "Бета-версия для Android",
+      "intro": "Попробуйте новые версии {appName} на телефоне или планшете Android до их выхода.",
+      "note": "Войдите в тот же аккаунт Google, что и на телефоне или планшете.",
       "steps": [
-        "Вступите в {group}.",
-        "Откройте {test} и примите приглашение.",
-        "Установите {appName} из Google Play на планшете."
+        "Откройте {test} и присоединитесь к тестированию.",
+        "Установите {appName} из Google Play."
       ],
       "links": {
-        "group": "группу бета-тестирования {appName}",
         "test": "страницу бета-теста в Google Play"
       },
-      "meta": "Как установить бета-версию {appName} на планшет Android из Google Play."
+      "meta": "Как установить бета-версию {appName} на телефон или планшет Android из Google Play."
     },
     "documentation": {
       "title": "Документация",
@@ -784,19 +772,17 @@ export const additionalContent = {
       "meta": "วิธีติดตั้ง {appName} เวอร์ชันเบต้าบน iPad ด้วย TestFlight"
     },
     "androidBeta": {
-      "title": "เบต้าสำหรับแท็บเล็ต Android",
-      "intro": "ลองใช้ {appName} เวอร์ชันใหม่บนแท็บเล็ต Android ก่อนเปิดตัว",
-      "note": "ลงชื่อเข้าใช้ด้วยบัญชี Google เดียวกับที่ใช้บนแท็บเล็ต",
+      "title": "เบต้าสำหรับ Android",
+      "intro": "ลองใช้ {appName} เวอร์ชันใหม่บนโทรศัพท์หรือแท็บเล็ต Android ก่อนเปิดตัว",
+      "note": "ลงชื่อเข้าใช้ด้วยบัญชี Google เดียวกับที่ใช้บนโทรศัพท์หรือแท็บเล็ต",
       "steps": [
-        "เข้าร่วม{group}",
-        "เปิด{test} แล้วยอมรับคำเชิญ",
-        "ติดตั้ง {appName} จาก Google Play บนแท็บเล็ต"
+        "เปิด{test} แล้วเข้าร่วมการทดสอบ",
+        "ติดตั้ง {appName} จาก Google Play"
       ],
       "links": {
-        "group": "กลุ่มเบต้า {appName}",
         "test": "หน้าเบต้าบน Google Play"
       },
-      "meta": "วิธีติดตั้ง {appName} เวอร์ชันเบต้าบนแท็บเล็ต Android จาก Google Play"
+      "meta": "วิธีติดตั้ง {appName} เวอร์ชันเบต้าบนโทรศัพท์หรือแท็บเล็ต Android จาก Google Play"
     },
     "documentation": {
       "title": "เอกสารประกอบ",
@@ -900,19 +886,17 @@ export const additionalContent = {
       "meta": "Cách cài đặt bản beta của {appName} trên iPad bằng TestFlight."
     },
     "androidBeta": {
-      "title": "Bản beta cho máy tính bảng Android",
-      "intro": "Dùng thử các phiên bản mới của {appName} trên máy tính bảng Android trước khi phát hành.",
-      "note": "Đăng nhập bằng tài khoản Google bạn dùng trên máy tính bảng.",
+      "title": "Bản beta cho Android",
+      "intro": "Dùng thử các phiên bản mới của {appName} trên điện thoại hoặc máy tính bảng Android trước khi phát hành.",
+      "note": "Đăng nhập bằng tài khoản Google bạn dùng trên điện thoại hoặc máy tính bảng.",
       "steps": [
-        "Tham gia {group}.",
-        "Mở {test} và chấp nhận lời mời.",
-        "Cài đặt {appName} từ Google Play trên máy tính bảng."
+        "Mở {test} và tham gia thử nghiệm.",
+        "Cài đặt {appName} từ Google Play."
       ],
       "links": {
-        "group": "nhóm beta {appName}",
         "test": "trang beta trên Google Play"
       },
-      "meta": "Cách cài đặt bản beta của {appName} trên máy tính bảng Android từ Google Play."
+      "meta": "Cách cài đặt bản beta của {appName} trên điện thoại hoặc máy tính bảng Android từ Google Play."
     },
     "documentation": {
       "title": "Tài liệu",
@@ -1016,19 +1000,17 @@ export const additionalContent = {
       "meta": "{appName} beta sürümünü TestFlight ile iPad'inize yükleme."
     },
     "androidBeta": {
-      "title": "Android tablet beta sürümü",
-      "intro": "{appName} uygulamasının yeni sürümlerini yayımlanmadan önce Android tabletinizde deneyin.",
-      "note": "Tabletinizde kullandığınız Google hesabıyla oturum açın.",
+      "title": "Android beta sürümü",
+      "intro": "{appName} uygulamasının yeni sürümlerini yayımlanmadan önce Android telefonunuzda veya tabletinizde deneyin.",
+      "note": "Telefonunuzda veya tabletinizde kullandığınız Google hesabıyla oturum açın.",
       "steps": [
-        "{group} katılın.",
-        "{test} açın ve daveti kabul edin.",
-        "{appName} uygulamasını tabletinizde Google Play'den yükleyin."
+        "{test} açın ve teste katılın.",
+        "{appName} uygulamasını Google Play'den yükleyin."
       ],
       "links": {
-        "group": "{appName} beta grubuna",
         "test": "Google Play beta sayfasını"
       },
-      "meta": "{appName} beta sürümünü Google Play'den Android tabletinize yükleme."
+      "meta": "{appName} beta sürümünü Google Play'den Android telefonunuza veya tabletinize yükleme."
     },
     "documentation": {
       "title": "Dokümantasyon",
@@ -1132,19 +1114,17 @@ export const additionalContent = {
       "meta": "Come installare la beta di {appName} su iPad con TestFlight."
     },
     "androidBeta": {
-      "title": "Beta per tablet Android",
-      "intro": "Prova le nuove versioni di {appName} sul tuo tablet Android prima dell'uscita.",
-      "note": "Accedi con l'account Google che usi sul tablet.",
+      "title": "Beta per Android",
+      "intro": "Prova le nuove versioni di {appName} sul tuo telefono o tablet Android prima dell'uscita.",
+      "note": "Accedi con l'account Google che usi sul telefono o sul tablet.",
       "steps": [
-        "Unisciti al {group}.",
-        "Apri la {test} e accetta l'invito.",
-        "Installa {appName} da Google Play sul tablet."
+        "Apri la {test} e partecipa al test.",
+        "Installa {appName} da Google Play."
       ],
       "links": {
-        "group": "gruppo della beta di {appName}",
         "test": "pagina della beta su Google Play"
       },
-      "meta": "Come installare la beta di {appName} sul tuo tablet Android da Google Play."
+      "meta": "Come installare la beta di {appName} sul tuo telefono o tablet Android da Google Play."
     },
     "documentation": {
       "title": "Documentazione",

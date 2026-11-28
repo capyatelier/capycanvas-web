@@ -49,12 +49,12 @@ export const content = brandTranslations({
       meta: 'How to install the {appName} beta on your iPad with TestFlight.'
     },
     androidBeta: {
-      title: 'Android tablet beta',
-      intro: 'Try new versions of {appName} on your Android tablet before they are released.',
-      note: 'Sign in with the Google account you use on your tablet.',
-      steps: ['Join the {group}.', 'Open the {test} and accept the invitation.', 'Install {appName} from Google Play on your tablet.'],
-      links: { group: '{appName} beta group', test: 'beta page on Google Play' },
-      meta: 'How to install the {appName} beta on your Android tablet from Google Play.'
+      title: 'Android beta',
+      intro: 'Try new versions of {appName} on your Android phone or tablet before they are released.',
+      note: 'Sign in with the Google account you use on your phone or tablet.',
+      steps: ['Open the {test} and select Become a tester.', 'Install {appName} from Google Play.'],
+      links: { test: 'beta page on Google Play' },
+      meta: 'How to install the {appName} beta on your Android phone or tablet from Google Play.'
     },
     documentation: {
       title: 'Documentation',
@@ -103,12 +103,12 @@ export const content = brandTranslations({
       meta: 'TestFlight を使って iPad に {appName} のベータ版をインストールする方法。'
     },
     androidBeta: {
-      title: 'Android タブレット ベータ版',
-      intro: '一般公開される前の新しい {appName} を Android タブレットで試せます。',
-      note: 'タブレットで使っている Google アカウントでログインしてください。',
-      steps: ['{group}に参加します。', '{test}を開き、招待を承諾します。', 'タブレットの Google Play から {appName} をインストールします。'],
-      links: { group: '{appName} ベータ版グループ', test: 'Google Play のベータ版ページ' },
-      meta: 'Google Play から Android タブレットに {appName} のベータ版をインストールする方法。'
+      title: 'Android ベータ版',
+      intro: '一般公開される前の新しい {appName} を Android のスマートフォンやタブレットで試せます。',
+      note: 'スマートフォンやタブレットで使っている Google アカウントでログインしてください。',
+      steps: ['{test}を開き、テストに参加します。', 'Google Play から {appName} をインストールします。'],
+      links: { test: 'Google Play のベータ版ページ' },
+      meta: 'Google Play から Android のスマートフォンやタブレットに {appName} のベータ版をインストールする方法。'
     },
     documentation: {
       title: 'ドキュメント',
@@ -157,12 +157,12 @@ export const content = brandTranslations({
       meta: '如何通过 TestFlight 在 iPad 上安装 {appName} 测试版。'
     },
     androidBeta: {
-      title: 'Android 平板测试版',
-      intro: '在新版本正式发布之前，先在 Android 平板上试用 {appName}。',
-      note: '请登录你在平板上使用的 Google 账号。',
-      steps: ['加入{group}。', '打开{test}并接受邀请。', '在平板上从 Google Play 安装 {appName}。'],
-      links: { group: '{appName} 测试版群组', test: 'Google Play 测试版页面' },
-      meta: '如何从 Google Play 在 Android 平板上安装 {appName} 测试版。'
+      title: 'Android 测试版',
+      intro: '在新版本正式发布之前，先在 Android 手机或平板上试用 {appName}。',
+      note: '请登录你在手机或平板上使用的 Google 账号。',
+      steps: ['打开{test}，加入测试。', '从 Google Play 安装 {appName}。'],
+      links: { test: 'Google Play 测试版页面' },
+      meta: '如何从 Google Play 在 Android 手机或平板上安装 {appName} 测试版。'
     },
     documentation: {
       title: '文档',
@@ -211,12 +211,12 @@ export const content = brandTranslations({
       meta: '如何透過 TestFlight 在 iPad 上安裝 {appName} 測試版。'
     },
     androidBeta: {
-      title: 'Android 平板測試版',
-      intro: '在新版本正式釋出之前，先在 Android 平板上試用 {appName}。',
-      note: '請登入你在平板上使用的 Google 帳號。',
-      steps: ['加入{group}。', '開啟{test}並接受邀請。', '在平板上從 Google Play 安裝 {appName}。'],
-      links: { group: '{appName} 測試版群組', test: 'Google Play 測試版頁面' },
-      meta: '如何從 Google Play 在 Android 平板上安裝 {appName} 測試版。'
+      title: 'Android 測試版',
+      intro: '在新版本正式釋出之前，先在 Android 手機或平板上試用 {appName}。',
+      note: '請登入你在手機或平板上使用的 Google 帳號。',
+      steps: ['開啟{test}，加入測試。', '從 Google Play 安裝 {appName}。'],
+      links: { test: 'Google Play 測試版頁面' },
+      meta: '如何從 Google Play 在 Android 手機或平板上安裝 {appName} 測試版。'
     },
     documentation: {
       title: '文件',
@@ -265,12 +265,12 @@ export const content = brandTranslations({
       meta: 'TestFlight로 iPad에 {appName} 베타를 설치하는 방법.'
     },
     androidBeta: {
-      title: 'Android 태블릿 베타',
-      intro: '정식 출시 전에 새 버전의 {appName}를 Android 태블릿에서 사용해 보세요.',
-      note: '태블릿에서 사용하는 Google 계정으로 로그인하세요.',
-      steps: ['{group}에 가입합니다.', '{test}를 열고 초대를 수락합니다.', '태블릿의 Google Play에서 {appName}를 설치합니다.'],
-      links: { group: '{appName} 베타 그룹', test: 'Google Play 베타 페이지' },
-      meta: 'Google Play에서 Android 태블릿에 {appName} 베타를 설치하는 방법.'
+      title: 'Android 베타',
+      intro: '정식 출시 전에 새 버전의 {appName}를 Android 휴대폰이나 태블릿에서 사용해 보세요.',
+      note: '휴대폰이나 태블릿에서 사용하는 Google 계정으로 로그인하세요.',
+      steps: ['{test}를 열고 테스트에 참여합니다.', 'Google Play에서 {appName}를 설치합니다.'],
+      links: { test: 'Google Play 베타 페이지' },
+      meta: 'Google Play에서 Android 휴대폰이나 태블릿에 {appName} 베타를 설치하는 방법.'
     },
     documentation: {
       title: '문서',
