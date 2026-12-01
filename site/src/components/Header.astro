@@ -22,7 +22,7 @@ const section = page === 'versions' || page === 'beta' ? 'download' : page;
       <a class="brand" href={route(locale)} aria-label={`${name} · ${t.nav.home}`}><Fragment set:html={brandSvg} /><span>{name}</span></a>
       <nav class="nav-links" aria-label={t.nav.main}>
         {navPages.map(p => <a href={route(locale, p)} aria-current={p === section ? 'page' : undefined}>{t.nav[p]}</a>)}
-        <a data-hide-on-mobile href={appUrl}>{t.nav.webDemo}<Icon name="external" /></a>
+        <a href={appUrl}>{t.nav.webDemo}<Icon name="external" /></a>
       </nav>
       <div class="nav-tools">
         <a class="language-suggestion" data-language-suggestion hidden></a>

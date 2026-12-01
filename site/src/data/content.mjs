@@ -24,7 +24,7 @@ export const content = brandTranslations({
       meta: '{appName} is a free app for sketching, illustration, and photography, with a powerful GPU-accelerated painting engine.'
     },
     download: {
-      title: 'Download', intro: "{feedback}.", feedback: 'Share your feedback on GitHub',
+      title: 'Download', intro: "{appName} is free on every platform. If something doesn't work or could be better, {feedback}.", feedback: "let us know on GitHub",
       platforms: ["iPhone and iPad", 'Android', 'Linux', 'Windows', 'macOS'], otherPlatforms: 'Other platforms', downloadFor: 'Download {version} · {platform}', openWebApp: 'Open the web app',
       variants: { apk: 'APK', flatpak: 'Flatpak', x64: 'x64', arm64: 'ARM64', appleSilicon: 'Apple silicon' },
       copy: 'Copy', copied: 'Copied',
@@ -78,7 +78,7 @@ export const content = brandTranslations({
       meta: '{appName} は、強力な GPU 加速ペイントエンジンを備えた、スケッチ、イラスト、写真のための無料アプリです。'
     },
     download: {
-      title: 'ダウンロード', intro: "{feedback}。", feedback: 'GitHub でご意見をお寄せください',
+      title: 'ダウンロード', intro: "{appName} はすべてのプラットフォームで無料です。うまく動かないところや改善してほしいところがあれば、{feedback}。", feedback: "GitHub でお知らせください",
       platforms: ["iPhone と iPad", 'Android', 'Linux', 'Windows', 'macOS'], otherPlatforms: 'その他のプラットフォーム', downloadFor: '{version} をダウンロード · {platform}', openWebApp: 'ウェブアプリを開く',
       variants: { apk: 'APK', flatpak: 'Flatpak', x64: 'x64', arm64: 'ARM64', appleSilicon: 'Appleシリコン' },
       copy: 'コピー', copied: 'コピーしました',
@@ -132,7 +132,7 @@ export const content = brandTranslations({
       meta: '{appName} 是一款免费应用，配备强大的 GPU 加速绘画引擎，适用于速写、插画和摄影。'
     },
     download: {
-      title: '下载', intro: "{feedback}。", feedback: '在 GitHub 上反馈意见',
+      title: '下载', intro: "{appName} 在所有平台上都免费。如果遇到问题或有改进建议，欢迎{feedback}。", feedback: "在 GitHub 上告诉我们",
       platforms: ["iPhone 和 iPad", 'Android', 'Linux', 'Windows', 'macOS'], otherPlatforms: '其他平台', downloadFor: '下载 {version} · {platform}', openWebApp: '打开网页应用',
       variants: { apk: 'APK', flatpak: 'Flatpak', x64: 'x64', arm64: 'ARM64', appleSilicon: 'Apple 芯片' },
       copy: '复制', copied: '已复制',
@@ -186,7 +186,7 @@ export const content = brandTranslations({
       meta: '{appName}是一款免費應用程式，配備強大的 GPU 加速繪畫引擎，適用於速寫、插畫和攝影。'
     },
     download: {
-      title: '下載', intro: "{feedback}。", feedback: '在 GitHub 上回饋意見',
+      title: '下載', intro: "{appName} 在所有平台上都免費。如果遇到問題或有改進建議，歡迎{feedback}。", feedback: "在 GitHub 上告訴我們",
       platforms: ["iPhone 和 iPad", 'Android', 'Linux', 'Windows', 'macOS'], otherPlatforms: '其他平台', downloadFor: '下載 {version} · {platform}', openWebApp: '開啟網頁應用程式',
       variants: { apk: 'APK', flatpak: 'Flatpak', x64: 'x64', arm64: 'ARM64', appleSilicon: 'Apple 晶片' },
       copy: '複製', copied: '已複製',
@@ -240,7 +240,7 @@ export const content = brandTranslations({
       meta: '{appName}는 강력한 GPU 가속 페인팅 엔진을 갖춘, 스케치와 일러스트, 사진을 위한 무료 앱입니다.'
     },
     download: {
-      title: '다운로드', intro: "{feedback}.", feedback: 'GitHub에서 의견을 보내 주세요',
+      title: '다운로드', intro: "{appName}는 모든 플랫폼에서 무료입니다. 제대로 작동하지 않거나 개선할 점이 있으면 {feedback}.", feedback: "GitHub에서 알려 주세요",
       platforms: ["iPhone 및 iPad", 'Android', 'Linux', 'Windows', 'macOS'], otherPlatforms: '다른 플랫폼', downloadFor: '{version} 다운로드 · {platform}', openWebApp: '웹 앱 열기',
       variants: { apk: 'APK', flatpak: 'Flatpak', x64: 'x64', arm64: 'ARM64', appleSilicon: 'Apple 실리콘' },
       copy: '복사', copied: '복사됨',

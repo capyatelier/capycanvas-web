@@ -111,9 +111,7 @@ for (const locale of Object.keys(languages)) {
       ['windows', `${download}/v1.0.2/capycanvas-1.0.2-windows-arm64-setup.exe`, variants.arm64],
       ['mac', `${download}/v1.0.2/capycanvas-1.0.2-macos-arm64.dmg`, escapeText(variants.appleSilicon)],
     ]);
-    const versionLines = [...page.matchAll(/<h3 id="platform-(\w+)"[^>]*>[^<]*<\/h3><p[^>]*>([^<]+)<\/p>/g)].map(([, platform, line]) => [platform, line]);
-    const version = escapeText(t.versions.version.replace('{version}', '1.0.2'));
-    assert.deepEqual(versionLines, ['android', 'linux', 'windows', 'mac'].map(platform => [platform, version]));
+    assert.ok(!page.slice(page.indexOf('<ul class="platform-list"')).replace(/<[^>]*>/g, '').includes('1.0.2'));
     const picks = [...page.matchAll(/<div data-platform="(\w+)" hidden[^>]*><a [^>]*href="([^"]+)"/g)].map(([, platform, url]) => [platform, url]);
     assert.deepEqual(picks, [
       ['ipad', 'https://apps.apple.com/app/id6819141246'],

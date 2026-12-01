@@ -31,8 +31,8 @@ export const additionalContent = {
     },
     "download": {
       "title": "Descargar",
-      "intro": "{feedback}.",
-      "feedback": "Cuéntenos su opinión en GitHub",
+      "intro": "{appName} es gratis en todas las plataformas. Si algo no funciona o se puede mejorar, {feedback}.",
+      "feedback": "cuéntenoslo en GitHub",
 
       "platforms": [
         "iPhone y iPad",
@@ -146,8 +146,8 @@ export const additionalContent = {
     },
     "download": {
       "title": "Baixar",
-      "intro": "{feedback}.",
-      "feedback": "Envie sua opinião pelo GitHub",
+      "intro": "O {appName} é gratuito em todas as plataformas. Se algo não funcionar ou puder melhorar, {feedback}.",
+      "feedback": "conte para nós no GitHub",
 
       "platforms": [
         "iPhone e iPad",
@@ -261,8 +261,8 @@ export const additionalContent = {
     },
     "download": {
       "title": "Unduh",
-      "intro": "{feedback}.",
-      "feedback": "Sampaikan masukan Anda di GitHub",
+      "intro": "{appName} gratis di semua platform. Jika ada yang tidak berfungsi atau bisa lebih baik, {feedback}.",
+      "feedback": "beri tahu kami di GitHub",
 
       "platforms": [
         "iPhone dan iPad",
@@ -376,8 +376,8 @@ export const additionalContent = {
     },
     "download": {
       "title": "Télécharger",
-      "intro": "{feedback}.",
-      "feedback": "Faites-nous part de vos remarques sur GitHub",
+      "intro": "{appName} est gratuit sur toutes les plateformes. Si quelque chose ne fonctionne pas ou pourrait être amélioré, {feedback}.",
+      "feedback": "dites-le-nous sur GitHub",
 
       "platforms": [
         "iPhone et iPad",
@@ -491,8 +491,8 @@ export const additionalContent = {
     },
     "download": {
       "title": "Herunterladen",
-      "intro": "{feedback}.",
-      "feedback": "Teilen Sie uns Ihr Feedback auf GitHub mit",
+      "intro": "{appName} ist auf allen Plattformen kostenlos. Wenn etwas nicht funktioniert oder besser sein könnte, {feedback}.",
+      "feedback": "sagen Sie es uns auf GitHub",
 
       "platforms": [
         "iPhone und iPad",
@@ -606,8 +606,8 @@ export const additionalContent = {
     },
     "download": {
       "title": "Скачать",
-      "intro": "{feedback}.",
-      "feedback": "Делитесь отзывами на GitHub",
+      "intro": "{appName} можно использовать бесплатно на всех платформах. Если что-то не работает или может быть лучше, {feedback}.",
+      "feedback": "сообщите нам на GitHub",
 
       "platforms": [
         "iPhone и iPad",
@@ -721,8 +721,8 @@ export const additionalContent = {
     },
     "download": {
       "title": "ดาวน์โหลด",
-      "intro": "{feedback}",
-      "feedback": "แสดงความคิดเห็นได้ที่ GitHub",
+      "intro": "{appName} ใช้ได้ฟรีทุกแพลตฟอร์ม หากมีอะไรใช้งานไม่ได้หรือควรปรับปรุง {feedback}",
+      "feedback": "บอกเราได้ที่ GitHub",
 
       "platforms": [
         "iPhone และ iPad",
@@ -836,8 +836,8 @@ export const additionalContent = {
     },
     "download": {
       "title": "Tải xuống",
-      "intro": "{feedback}.",
-      "feedback": "Hãy góp ý cho chúng tôi trên GitHub",
+      "intro": "{appName} miễn phí trên mọi nền tảng. Nếu có gì không hoạt động hoặc có thể tốt hơn, {feedback}.",
+      "feedback": "hãy cho chúng tôi biết trên GitHub",
 
       "platforms": [
         "iPhone và iPad",
@@ -951,8 +951,8 @@ export const additionalContent = {
     },
     "download": {
       "title": "İndir",
-      "intro": "{feedback}.",
-      "feedback": "Görüşlerinizi GitHub'da paylaşın",
+      "intro": "{appName} tüm platformlarda ücretsiz. Bir şey çalışmıyorsa veya daha iyi olabilirse {feedback}.",
+      "feedback": "GitHub'da bize bildirin",
 
       "platforms": [
         "iPhone ve iPad",
@@ -1066,8 +1066,8 @@ export const additionalContent = {
     },
     "download": {
       "title": "Scarica",
-      "intro": "{feedback}.",
-      "feedback": "Condividi la tua opinione su GitHub",
+      "intro": "{appName} è gratuito su tutte le piattaforme. Se qualcosa non funziona o potrebbe essere migliore, {feedback}.",
+      "feedback": "faccelo sapere su GitHub",
 
       "platforms": [
         "iPhone e iPad",
