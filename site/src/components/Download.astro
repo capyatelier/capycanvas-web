@@ -17,7 +17,7 @@ const name = (platform: Platform) => t.platforms[platforms.indexOf(platform)];
 const href = (file: PlatformFile) => file.install?.url ?? file.url;
 const pickLabel = (platform: Platform, file: PlatformFile & { version: string }) => t.downloadFor.replace('{version}', displayVersion(file.version)).replace('{platform}', `${name(platform)} ${t.variants[file.variant]}`);
 ---
-<main id="main" class="page download-page">
+<main id="main" class="page">
   <h1>{t.title}</h1>
   <p class="lead"><Phrase text={t.intro} links={{ feedback: { href: feedbackUrl, text: t.feedback } }} /></p>
   <div class="pick" data-pick hidden>
@@ -38,15 +38,22 @@ const pickLabel = (platform: Platform, file: PlatformFile & { version: string })
   </div>
   <section class="other-platforms" aria-labelledby="other-platforms">
     <h2 id="other-platforms">{t.otherPlatforms}</h2>
-    <ul class="platforms">
-      {platforms.map((platform, i) => <li class="platform">
-        <Icon name={platform} />
-        <h3 id={`platform-${platform}`}>{t.platforms[i]}</h3>
-        <div class="platform-links">
-          {stores[platform] && <StoreBadge locale={locale} platform={platform} describedBy={`platform-${platform}`} />}
-          {(files[platform] ?? []).map(file => <a class="button" href={href(file)} aria-describedby={`platform-${platform}`}><Icon name="download" />{t.variants[file.variant]} · {displayVersion(file.version)}</a>)}
-        </div>
-      </li>)}
+    <ul class="platform-list">
+      {platforms.map((platform, i) => {
+        const available = files[platform] ?? [];
+        const versions = [...new Set(available.map(file => displayVersion(file.version)))];
+        return <li class="platform">
+          <Icon name={platform} />
+          <div class="platform-name">
+            <h3 id={`platform-${platform}`}>{t.platforms[i]}</h3>
+            {versions.length > 0 && <p>{versions.map(version => content[locale].versions.version.replace('{version}', version)).join(' · ')}</p>}
+          </div>
+          <div class="platform-actions">
+            {stores[platform] && <StoreBadge locale={locale} platform={platform} describedBy={`platform-${platform}`} />}
+            {available.map(file => <a class="button" href={href(file)} aria-describedby={`platform-${platform}`}><Icon name="download" />{t.variants[file.variant]}</a>)}
+          </div>
+        </li>;
+      })}
     </ul>
     <p class="release-detail release-links">
       <a href={route(locale, 'versions')}>{t.pastVersions}</a>
@@ -79,7 +86,7 @@ const pickLabel = (platform: Platform, file: PlatformFile & { version: string })
 
 <style>
   .lead :global(a) { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-  .pick { margin: 0 0 40px; }
+  .pick { margin: 0; }
   .pick .button { --button-padding-inline: 24px; min-height: 44px; padding: 10px var(--button-padding-inline); font-size: 16px; }
   .pick .button, .platform .button:has(> svg) { padding-inline-start: calc(var(--button-padding-inline) - 8px); }
   .pick .button :global(svg) { width: 18px; height: 18px; }
@@ -93,20 +100,26 @@ const pickLabel = (platform: Platform, file: PlatformFile & { version: string })
   .command button :global(svg) { width: 16px; height: 16px; }
   .command button:not(.copied) :global(svg + svg), .command button.copied :global(svg:first-child) { display: none; }
   .pick [hidden], .pick[hidden] { display: none; }
-  .download-page { max-width: 960px; }
-  .other-platforms h2 { font-size: 16px; font-weight: 650; margin-bottom: 4px; }
-  .platforms { max-width: none; }
-  .platform-links { align-items: center; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--gap); margin-left: auto; }
-  .platform-links > :global(.store-badge:not(:last-child)) { margin-inline-end: 11px; }
-  .platform .button { white-space: nowrap; }
-  .platform h3 { flex-shrink: 0; }
-  .platform > :global(svg) { flex: none; }
-  @media (max-width: 540px) {
-    .platform { flex-wrap: wrap; gap: 8px; }
-    .platform-links { width: 100%; margin-left: 0; justify-content: flex-start; }
-  }
-  .release-detail { max-width: 600px; margin: 16px 0 0; font-size: 13px; color: var(--muted); }
-  .release-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .pick :global(.store-badge img) { height: 44px; }
+  .other-platforms { margin-top: 56px; }
+  .other-platforms h2 { font-size: 20px; font-weight: 700; letter-spacing: -.3px; margin-bottom: 16px; }
+  .platform-list { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .platform { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; column-gap: 14px; min-height: 72px; padding: 14px 16px; border-radius: var(--surface-radius); background: var(--raised); }
+  .platform > :global(svg) { width: 24px; height: 24px; }
+  .platform-name h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 22px; }
+  .platform-name p { margin: 2px 0 0; font-size: 13px; line-height: 18px; color: var(--muted); }
+  .platform-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; }
+  .platform-actions :global(.store-badge img) { height: 40px; }
+  .platform-actions .button { min-height: 40px; white-space: nowrap; background: var(--hover); }
+  .platform-actions .button:hover { background: var(--pressed); }
+  .platform-actions .button:active { background: color-mix(in srgb, var(--ink) 24%, transparent); }
+  .release-detail { margin: 24px 0 0; font-size: 14px; color: var(--muted); }
+  .release-links { display: flex; flex-wrap: wrap; gap: 6px 24px; }
   .release-detail a { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
   .release-detail :global(svg) { width: 12px; height: 12px; }
+  @media (max-width: 540px) {
+    .other-platforms { margin-top: 44px; }
+    .platform { grid-template-columns: 24px minmax(0, 1fr); row-gap: 12px; padding: 14px; }
+    .platform-actions { grid-column: 1 / -1; justify-content: flex-start; }
+  }
 </style>

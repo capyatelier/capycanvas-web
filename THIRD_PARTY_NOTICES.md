@@ -42,9 +42,13 @@ endorsement, and they are excluded from this project's MIT/Apache and branding
 grants. See <https://developer.apple.com/app-store/marketing/guidelines/>.
 
 The Google Play and Microsoft Store badges in the same directory are also official,
-localized artwork, downloaded unmodified from <https://play.google.com/intl/en_us/badges/>
-and <https://get.microsoft.com/>. Their respective owners retain their rights;
-these badges are excluded from the project's MIT/Apache and branding grants.
+localized artwork from <https://play.google.com/intl/en_us/badges/> and
+<https://get.microsoft.com/>. The Google Play badges have their transparent margins
+trimmed. The Microsoft Store dark badges have a black background and gray border to
+match the other badges; Microsoft serves its light badge for Portuguese (Brazil), so
+that dark badge applies Microsoft's own light-to-dark color changes. Their respective
+owners retain their rights; these badges are excluded from the project's MIT/Apache
+and branding grants.
 
 Other interface symbols are original geometric SVGs under MIT OR Apache-2.0.
 Platform names identify planned compatibility; their owners retain their rights.

@@ -105,12 +105,15 @@ for (const locale of Object.keys(languages)) {
     const variants = t.download.variants;
     const buttons = [...page.matchAll(/<a class="button" href="([^"]+)" aria-describedby="platform-(\w+)"[^>]*>(?:<svg[\s\S]*?<\/svg>)?([^<]+)<\/a>/g)].map(([, url, platform, label]) => [platform, url, label]);
     assert.deepEqual(buttons, [
-      ['android', `${download}/v1.0.2/capycanvas-1.0.2-android.apk`, `${variants.apk} · 1.0.2`],
-      ['linux', flatpakRef, `${variants.flatpak} · 1.0.2`],
-      ['windows', `${download}/v1.0.2/capycanvas-1.0.2-windows-x64-setup.exe`, `${variants.x64} · 1.0.2`],
-      ['windows', `${download}/v1.0.2/capycanvas-1.0.2-windows-arm64-setup.exe`, `${variants.arm64} · 1.0.2`],
-      ['mac', `${download}/v1.0.2/capycanvas-1.0.2-macos-arm64.dmg`, `${escapeText(variants.appleSilicon)} · 1.0.2`],
+      ['android', `${download}/v1.0.2/capycanvas-1.0.2-android.apk`, variants.apk],
+      ['linux', flatpakRef, variants.flatpak],
+      ['windows', `${download}/v1.0.2/capycanvas-1.0.2-windows-x64-setup.exe`, variants.x64],
+      ['windows', `${download}/v1.0.2/capycanvas-1.0.2-windows-arm64-setup.exe`, variants.arm64],
+      ['mac', `${download}/v1.0.2/capycanvas-1.0.2-macos-arm64.dmg`, escapeText(variants.appleSilicon)],
     ]);
+    const versionLines = [...page.matchAll(/<h3 id="platform-(\w+)"[^>]*>[^<]*<\/h3><p[^>]*>([^<]+)<\/p>/g)].map(([, platform, line]) => [platform, line]);
+    const version = escapeText(t.versions.version.replace('{version}', '1.0.2'));
+    assert.deepEqual(versionLines, ['android', 'linux', 'windows', 'mac'].map(platform => [platform, version]));
     const picks = [...page.matchAll(/<div data-platform="(\w+)" hidden[^>]*><a [^>]*href="([^"]+)"/g)].map(([, platform, url]) => [platform, url]);
     assert.deepEqual(picks, [
       ['ipad', 'https://apps.apple.com/app/id6819141246'],
