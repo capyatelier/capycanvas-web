@@ -57,6 +57,18 @@ export function publishedReleases(releases) {
     });
 }
 
+export function newestPlatformFiles(releases) {
+  return Object.fromEntries(Object.entries(platformFiles).map(([platform, variants]) => [platform,
+    Object.keys(variants).flatMap(variant => {
+      for (const release of releases) {
+        const file = release.files[platform]?.find(item => item.variant === variant);
+        if (file) return [{ ...file, version: release.version, date: release.date }];
+      }
+      return [];
+    }),
+  ]));
+}
+
 export function upcomingReleases(releases, entries, { base }) {
   const publishedVersions = new Set(releases.map(release => release.version));
   return entries

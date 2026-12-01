@@ -13,11 +13,11 @@ import { capture } from '../site/src/lib/captures.mjs';
 
 const root=resolve(process.env.SITE_OUTPUT || 'docs');
 const read=path=>readFile(join(root,path),'utf8');
-const pages=['home','download','versions','ipadBeta','androidBeta','documentation','privacy'];
+const pages=['home','download','versions','beta','documentation','privacy'];
 const escape=text=>text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const escapeText=text=>escape(text).replaceAll("'",'&#39;');
 const lead=t=>escapeText(t.intro).replace('{feedback}',`<a href="https://github.com/capyatelier/capycanvas/issues">${escapeText(t.feedback)}</a>`);
-const segments={documentation:'docs',versions:'download/past-versions',ipadBeta:'download/ipad-beta',androidBeta:'download/android-beta'};
+const segments={documentation:'docs',versions:'download/past-versions',beta:'download/beta'};
 const route=(l,p)=>`${l==='en'?'':l+'/'}${p==='home'?'':(segments[p]??p)+'/'}`;
 const releaseFile=/^https:\/\/downloads\.capycanvas\.art\/v([^/]+)\/capycanvas-\1-(?:android\.apk|linux-x86_64\.flatpak|windows-(?:x64|arm64)-setup\.exe|macos-arm64\.dmg)$/;
 function shape(value) { return Array.isArray(value)?value.map(shape):value && typeof value==='object'?Object.fromEntries(Object.entries(value).map(([k,v])=>[k,shape(v)])):typeof value; }
@@ -74,7 +74,7 @@ for(const locale of Object.keys(languages)) {
       assert.equal(website.url, 'https://capycanvas.art/');
       assert.doesNotMatch(html,/<figcaption|class="brand"|class="eyebrow"/);
       assert.equal((html.match(/class="button(?: primary)?"/g)||[]).length,3);
-      assert.ok(html.includes(`<a class="button primary" href="/${route(locale,'download')}"`), 'Download is the primary home action');
+      assert.ok(html.includes(`<a class="button primary" data-hide-on-store href="/${route(locale,'download')}"`), 'Download is the primary home action');
       for(const slide of ['sketch','paint','photo']) {
         const [light,dark]=['light','dark'].map(theme=>capture(`showcase/${slide}`,locale,theme).file);
         assert.match(light,new RegExp(`^showcase/(${locale}|shared)/${slide}-light\\.webp$`),`Slide ${slide} shows the editor in the page language`);
@@ -112,49 +112,42 @@ for(const locale of Object.keys(languages)) {
       assert.ok(html.includes(`href="${releasesUrl}"`));
       assert.ok(html.includes(escapeText(html.includes('<article class="release"')?content[locale].versions.intro:content[locale].versions.empty)));
     }
-    if(page==='ipadBeta'||page==='androidBeta') {
-      const t=content[locale][page];
-      const links={ipadBeta:{invitation:'https://testflight.apple.com/join/VBcE4Z8r'},androidBeta:{group:'https://groups.google.com/g/capycanvas-beta',test:'https://play.google.com/apps/testing/art.capycanvas.editor'}}[page];
-      const steps=[...html.matchAll(/<li(?: [^>]*)?>([\s\S]*?)<\/li>/g)].map(([,step])=>step.trim());
-      if(page==='ipadBeta') {
-        assert.match(steps[0],new RegExp(`<a class="store" href="https://apps\\.apple\\.com/app/testflight/id899247664"[^>]*><img src="/assets/badges/app-store-${locale}\\.svg" alt="App Store" height="40"[^>]*></a>$`));
-        steps[0]=steps[0].replace(/\s*<a class="store"[\s\S]*$/,'');
+    if(page==='beta') {
+      const t=content[locale].beta;
+      assert.ok(html.includes(escapeText(t.intro)));
+      assert.ok(html.includes(escapeText(t.feedback).replace('{github}', `<a href="https://github.com/capyatelier/capycanvas/issues">${escapeText(t.github)}</a>`)));
+      for (const platform of ['ipad','android']) {
+        const section=html.split(`id="${platform}"`)[1]?.split('</section>')[0];
+        assert.ok(section, platform);
+        const steps=[...section.matchAll(/<li(?: [^>]*)?>([\s\S]*?)<\/li>/g)].map(([,step])=>step.trim());
+        const links={invitation:'https://testflight.apple.com/join/VBcE4Z8r',test:'https://play.google.com/apps/testing/art.capycanvas.editor'};
+        if(platform==='ipad') {
+          assert.ok(steps[0].includes('https://apps.apple.com/app/testflight/id899247664') && steps[0].includes(`/assets/badges/app-store-${locale}.svg`));
+          steps[0]=steps[0].replace(/\s*<div(?: [^>]*)?>[\s\S]*$/,'').trim();
+        }
+        assert.deepEqual(steps.map(step=>step.replace(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g,(_,href)=>`{${Object.keys(links).find(key=>links[key]===href)}}`)),t[platform].steps.map(escapeText));
       }
-      assert.deepEqual(steps.map(step=>step.replace(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g,(_,href,text)=>`{${Object.keys(links).find(key=>links[key]===href&&t.links[key]===text.replaceAll('&#39;',"'"))}}`)),t.steps.map(escapeText));
-      assert.equal(html.includes(escapeText(t.note??'\0')),'note' in t);
+      for (const platform of ['ipad','android']) {
+        const redirect=await read(`${locale==='en'?'':locale+'/'}download/${platform}-beta/index.html`);
+        assert.ok(redirect.includes(`http-equiv="refresh" content="0;url=/${route(locale,'beta')}#${platform}"`));
+        assert.ok(redirect.includes('name="robots" content="noindex"'));
+        assert.ok(redirect.includes(`href="https://capycanvas.art/${route(locale,'beta')}#${platform}"`));
+      }
     }
     if(page==='download') {
       const t=content[locale].download;
-      for(const platform of ['iPadOS','Android','Linux','Windows','macOS']) assert.match(html,new RegExp(`<h3 id="platform-[a-z]+"[^>]*>${platform}</h3>`));
-      for(const [platform,beta] of [['ipad','ipadBeta'],['android','androidBeta']]) assert.match(html,new RegExp(`<a class="button" href="/${route(locale,beta)}" aria-describedby="platform-${platform}"[^>]*>${escapeText(t.joinBeta)}</a>`));
+      for (const platform of t.platforms) assert.ok(html.includes(`>${escapeText(platform)}</h3>`));
+      for (const [platform, url] of [['ipad','https://apps.apple.com/app/id6819141246'],['android','https://play.google.com/store/apps/details?id=art.capycanvas.editor'],['windows','https://apps.microsoft.com/detail/9N1DDPKRFXHK']]) {
+        assert.ok(html.includes(`data-store="${platform}" href="${url}"`));
+        assert.ok(html.includes(`href="${url}" aria-describedby="platform-${platform}"`));
+      }
       assert.match(html,/<div class="pick" data-pick hidden[^>]*>/);
-      assert.match(html,new RegExp(`<div data-platform="other" hidden[^>]*><a class="button primary" href="https://editor\\.capycanvas\\.art/"[^>]*>.*?${escapeText(t.openWebApp)}</a>`));
       assert.ok(modules.some(code=>code.includes('[data-pick]')), 'Platform detection is bundled with the download page');
       assert.match(html,new RegExp(`<h1[^>]*>${escapeText(t.title)}</h1><p class="lead"[^>]*>${lead(t)}</p><div class="pick"`));
       assert.ok(html.indexOf('class="pick"')<html.indexOf(`>${escapeText(t.otherPlatforms)}</h2>`));
-      assert.ok(html.indexOf(`>${escapeText(t.otherPlatforms)}</h2>`)<html.indexOf(`href="${releasesUrl}"`));
-      assert.ok(html.indexOf(`href="${releasesUrl}"`)<html.indexOf('class="pwa"'));
-      if(html.includes(`href="/${route(locale,'versions')}"`)) assert.ok(html.includes(`<meta name="description" content="${escape(t.metaReleased)}">`));
-      else assert.equal(html.split(`>${escapeText(t.status)}</p>`).length,4);
-      const pwa=t.pwa;
-      assert.ok(html.indexOf('class="pwa"')>html.indexOf('>macOS</h3>'));
-      assert.ok(html.includes(escapeText(pwa.intro)));
-      assert.equal(html.split(escapeText(pwa.intro)).length,2,'The web app note appears only in its own section');
-      assert.doesNotMatch(html,/Open the installed app once online before using it offline\./);
-      assert.ok(modules.some(code=>code.includes('[data-pwa-guide]')), 'PWA behavior is bundled with the download component');
-      assert.match(html,/<div data-pwa-guide="generic"><ol>/);
-      assert.match(html,/<div class="pwa-browser" hidden><details id="pwa-os"/);
-      assert.match(html,/<details id="pwa-browser" class="menu-field"[^>]*><summary aria-haspopup="listbox" aria-labelledby="pwa-browser-label pwa-browser-current"/);
-      assert.doesNotMatch(html,/<select/);
-      assert.doesNotMatch(html,/<label for="pwa-/);
-      for(const os of Object.keys(pwa.systems)) assert.match(html,new RegExp(`data-value="${os}"[^>]*><svg`));
-      for(const [id,guide] of Object.entries(pwa.guides)) {
-        assert.ok(html.includes(`data-pwa-guide="${id}"`));
-        assert.ok(html.includes(escapeText(guide.step)));
-      }
-    } else {
-      assert.doesNotMatch(html,/class="pwa"/);
-      assert.ok(modules.every(code=>!code.includes('[data-pwa-guide]')), 'Other pages do not load PWA behavior');
+      assert.ok(html.includes(`href="/${route(locale,'versions')}"`)&&html.includes(`href="/${route(locale,'beta')}"`)&&html.includes(`href="${releasesUrl}"`));
+      assert.ok(html.includes(`<meta name="description" content="${escape(t.meta)}">`));
+      assert.doesNotMatch(html,/class="pwa"|data-pwa-guide/);
     }
     if(page==='documentation') {
       assert.ok(html.includes(escapeText(docsUI[locale].intro)));

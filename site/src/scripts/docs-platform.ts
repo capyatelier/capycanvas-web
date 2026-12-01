@@ -1,13 +1,12 @@
 import { initMenuField, setMenuValue } from './menu-field.js';
 
-export function detectPlatform(platform: string, userAgent: string, touchPoints: number) {
-  if (/iPad|iPhone|iPod/.test(userAgent) || (/Mac/.test(platform) && touchPoints > 1)) return 'ipad';
-  if (/Android/.test(userAgent)) return 'android';
-  if (/CrOS/.test(userAgent)) return 'all';
-  if (/Win/.test(platform)) return 'windows';
-  if (/Mac/.test(platform)) return 'mac';
-  if (/Linux/.test(platform)) return 'linux';
-  return 'all';
+import { detectPlatform } from './platform.mjs';
+
+export function currentPlatform() {
+  const agent = (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData;
+  return detectPlatform(navigator.platform, navigator.userAgent, navigator.maxTouchPoints, {
+    clientPlatform: agent?.platform, coarse: matchMedia('(pointer: coarse)').matches, noHover: matchMedia('(hover: none)').matches,
+  });
 }
 
 export function initPlatformNotes() {
@@ -22,7 +21,7 @@ export function initPlatformNotes() {
       section.hidden = value !== 'all' && value !== section.dataset.docPlatform;
     });
   };
-  update(saved && valid.includes(saved) ? saved : detectPlatform(navigator.platform, navigator.userAgent, navigator.maxTouchPoints));
+  update(saved && valid.includes(saved) ? saved : currentPlatform());
   picker.hidden = false;
   initMenuField(picker, (value: string) => {
     update(value);

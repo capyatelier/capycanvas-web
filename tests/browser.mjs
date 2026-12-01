@@ -2,14 +2,13 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { browser } from '../site/scripts/browser.mjs';
 import { serve } from '../site/scripts/serve.mjs';
-import { checkPwaInstructions } from './pwa-browser.mjs';
 import { checkDocumentation } from './docs-browser.mjs';
 import { languages } from '../site/src/data/content.mjs';
 import { appName } from '../site/src/data/branding.mjs';
 import { buildReleaseSite } from './release-sites.mjs';
 
 const locales = Object.keys(languages);
-const segments = { documentation: 'docs', versions: 'download/past-versions', ipadBeta: 'download/ipad-beta', androidBeta: 'download/android-beta' };
+const segments = { documentation: 'docs', versions: 'download/past-versions', beta: 'download/beta' };
 
 await mkdir('artifacts/review',{recursive:true});
 const host=await serve();
@@ -66,7 +65,7 @@ try {
     if((width===1440&&locale==='en')||(width===390&&(locale==='en'||theme==='dark'))) await b.screenshot(`artifacts/review/${name.replace('/','-')}${width}-${theme}-${locale}-${page}.png`,true);
     report.push(label);
   }};
-  await layouts(host,['home','download','versions','ipadBeta','androidBeta','documentation','privacy']);
+  await layouts(host,['home','download','versions','beta','documentation','privacy']);
   const releaseHost=await serve(0,await buildReleaseSite('releases'));
   try {
     await layouts(releaseHost,['download','versions'],'releases/');
@@ -74,22 +73,23 @@ try {
     await b.navigate(releaseHost.url+'/download/?lang=en');
     check(await b.evaluate("(()=>{const shown=[...document.querySelectorAll('[data-pick], [data-pick] [data-platform]')].filter(e=>!e.hidden);return shown.length===2&&shown[1].dataset.platform==='linux'&&shown[1].querySelector('a').href==='https://flatpak.capycanvas.art/capycanvas.flatpakref'&&document.querySelectorAll('.platform').length===5&&[...document.querySelectorAll('.platform')].every(e=>e.getClientRects().length)})()"),'The detected platform gets the big download button and every platform stays listed');
     check(await b.evaluate("(()=>{const field=document.querySelector('[data-platform=\"linux\"] .command code');return field?.textContent==='flatpak install --from https://flatpak.capycanvas.art/capycanvas.flatpakref'&&field.tabIndex<0&&field.scrollWidth<=field.clientWidth&&getComputedStyle(field.parentElement,'::before').content.startsWith('\"$\"')&&field.closest('[data-platform]').querySelector('a').nextElementSibling===field.parentElement})()"),'Linux shows the whole install command below the big button');
-    const {identifier}=await b.call('Page.addScriptToEvaluateOnNewDocument',{source:"Object.defineProperty(navigator,'platform',{get:()=>'MacIntel',configurable:true});Object.defineProperty(navigator,'maxTouchPoints',{get:()=>5,configurable:true})"});
-    await b.navigate(releaseHost.url+'/download/?lang=en');
-    check(await b.evaluate("document.querySelector('[data-pick] [data-platform]:not([hidden]) a')?.getAttribute('href')==='/download/ipad-beta/'"),'An iPad is sent to the TestFlight beta');
-    await b.call('Page.removeScriptToEvaluateOnNewDocument',{identifier});
-    for(const [architecture,file,label] of [['arm','-windows-arm64-setup.exe','An Arm PC gets the Arm64 installer'],['','-windows-x64-setup.exe','Without architecture hints, Windows gets the x64 installer']]) {
-      const hints=architecture?`{get:()=>({getHighEntropyValues:async()=>({architecture:'${architecture}'})}),configurable:true}`:'{get:()=>undefined,configurable:true}';
-      const {identifier}=await b.call('Page.addScriptToEvaluateOnNewDocument',{source:`Object.defineProperty(navigator,'platform',{get:()=>'Win32',configurable:true});Object.defineProperty(navigator,'userAgentData',${hints})`});
+    for (const [platform, userAgent, touchPoints, expected] of [
+      ['MacIntel','Macintosh',5,'https://apps.apple.com/app/id6819141246'],
+      ['Linux armv8l','Linux; Android 15',5,'https://play.google.com/store/apps/details?id=art.capycanvas.editor'],
+      ['Win32','Windows NT 10.0',0,'https://apps.microsoft.com/detail/9N1DDPKRFXHK'],
+    ]) {
+      const {identifier}=await b.call('Page.addScriptToEvaluateOnNewDocument',{source:`for(const [key,value] of Object.entries(${JSON.stringify({platform,userAgent,maxTouchPoints:touchPoints})})) Object.defineProperty(navigator,key,{get:()=>value,configurable:true});`});
       await b.navigate(releaseHost.url+'/download/?lang=en');
       await b.until("!document.querySelector('[data-pick]').hidden");
-      check(await b.evaluate(`[...document.querySelectorAll('[data-pick] [data-platform]')].filter(e=>!e.hidden).map(e=>e.querySelector('a').href).join()===document.querySelector('a[aria-describedby="platform-windows"][href$="${file}"]')?.href`),label);
+      check(await b.evaluate(`[...document.querySelectorAll('[data-pick] [data-platform]:not([hidden]) a')].map(a=>a.href).join()===${JSON.stringify(expected)}`),'Preferred installation method is the store');
+      await b.navigate(releaseHost.url+'/?lang=en');
+      await b.until("document.querySelector('.store-badge:not([hidden])')");
+      check(await b.evaluate(`document.querySelector('.store-badge:not([hidden])').href===${JSON.stringify(expected)}&&!document.querySelector('[data-hide-on-store]:not([hidden])')`),'Home prefers the store');
       await b.call('Page.removeScriptToEvaluateOnNewDocument',{identifier});
     }
   } finally { await releaseHost.close(); }
   await b.navigate(host.url+'/download/?lang=en');
   check(await b.evaluate("(()=>{const shown=document.querySelector('[data-pick] [data-platform]:not([hidden])');const released=!!document.querySelector('a[aria-describedby=\"platform-linux\"]');return !document.querySelector('[data-pick]').hidden&&shown.dataset.platform===(released?'linux':'other')})()"),'Without a Linux release, the big button opens the web app');
-  await checkPwaInstructions(b,host,check);
   const guideLayouts = await checkDocumentation(b,host,check);
   // Live OS appearance changes swap both the site palette and the actual screenshot.
   await b.navigate(host.url+'/?lang=en'); await b.theme('light'); await b.settle();
@@ -177,8 +177,14 @@ try {
   await b.call('Emulation.setScriptExecutionDisabled',{value:true});
   await b.navigate(host.url+'/ja/download/');
   check(await b.evaluate("document.documentElement.lang==='ja'&&document.querySelectorAll('.platform').length===5"),'No-JS page content');
-  check(await b.evaluate("document.querySelector('[data-pwa-guide=generic]').hidden===false&&document.querySelector('.pwa-browser').hidden&&document.querySelectorAll('[data-pwa-guide]:not([hidden])').length===1"),'No-JS installation instructions remain readable');
+  check(await b.evaluate("document.querySelectorAll('.platform .store-badge').length===3&&document.querySelector('[data-pick]').hidden&&!document.querySelector('.pwa')"),'No-JS store and direct download list remains available');
   await b.screenshot('artifacts/review/no-js-japanese.png',true);
+  await b.navigate(host.url+'/de/download/ipad-beta/');
+  await b.until("location.pathname === '/de/download/beta/' && location.hash === '#ipad'");
+  check(await b.evaluate("!!document.getElementById('ipad')"),'Legacy localized beta URL redirects without JavaScript');
+  await b.navigate(host.url+'/ja/download/android-beta/');
+  await b.until("location.pathname === '/ja/download/beta/' && location.hash === '#android'");
+  check(await b.evaluate("!!document.getElementById('android')"),'Legacy Android beta URL redirects to its section');
   await b.navigate(host.url+'/ko/');
   await b.evaluate("[...document.querySelectorAll('.showcase-switcher label')].find(label=>label.textContent.trim()==='Photo').click()");
   await b.until("getComputedStyle(document.querySelector('.showcase-frame[data-slide=\"photo\"]')).opacity==='1'&&getComputedStyle(document.querySelector('.showcase-frame[data-slide=\"paint\"]')).opacity==='0'"); checks++;

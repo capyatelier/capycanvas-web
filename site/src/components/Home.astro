@@ -1,6 +1,8 @@
 ---
 import { content } from '../data/content.mjs';
-import { appUrl, route, type Locale } from '../lib/site';
+import { appUrl, platforms, route, type Locale } from '../lib/site';
+import { stores } from '../lib/stores';
+import StoreBadge from './StoreBadge.astro';
 import { capturePair } from '../lib/captures.mjs';
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -47,10 +49,12 @@ const clips: Record<string, Record<string, { file: string; hero: number }>> = Ob
   </div>
   <p class="home-description">{t.home.description}</p>
   <div class="actions">
-    <a class="button" href={appUrl}>{t.nav.webDemo}</a>
-    <a class="button primary" href={route(locale, 'download')}>{t.nav.download}</a>
+    {platforms.filter(platform => stores[platform]).map(platform => <StoreBadge locale={locale} platform={platform} home hidden />)}
+    <a class="button" data-hide-on-mobile href={appUrl}>{t.nav.webDemo}</a>
+    <a class="button primary" data-hide-on-store href={route(locale, 'download')}>{t.nav.download}</a>
     <a class="button" href={route(locale, 'documentation')}>{t.nav.documentation}</a>
   </div>
+  <a class="other-downloads" data-show-on-windows hidden href={route(locale, 'download')}>{t.download.otherDownloads}</a>
 </main>
 <script>
   const showcase = document.querySelector<HTMLElement>('[data-showcase]');

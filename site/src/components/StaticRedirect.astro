@@ -1,10 +1,9 @@
 ---
 import { content } from '../data/content.mjs';
 import { appName } from '../data/branding.mjs';
-import { origin, route, type Locale } from '../lib/site';
-interface Props { locale: Locale; slug: string }
-const { locale, slug } = Astro.props;
-const target = route(locale, 'documentation', slug);
+import { origin, type Locale } from '../lib/site';
+interface Props { locale: Locale; target: string; label: string }
+const { locale, target, label } = Astro.props;
 const t = content[locale];
 ---
 <!doctype html>
@@ -15,17 +14,18 @@ const t = content[locale];
     <meta name="robots" content="noindex" />
     <meta name="color-scheme" content="light dark" />
     <meta name="darkreader-lock" />
-    <title>{t.nav.documentation} — {appName(locale)}</title>
+    <title>{label} — {appName(locale)}</title>
     <link rel="canonical" href={origin + target} />
     <link rel="icon" type="image/png" sizes="32x32" href={`/assets/favicon.png?v=${import.meta.env.FAVICON_VERSION}`} />
     <link rel="stylesheet" href={`/assets/style.css?v=${import.meta.env.STYLE_VERSION}`} />
     <!-- Preserve explicit language choices and section links on the static host. -->
     <script is:inline define:vars={{ target }}>
-      location.replace(target + location.search + location.hash);
+      const [path, fragment] = target.split('#');
+      location.replace(path + location.search + (fragment ? '#' + fragment : location.hash));
     </script>
     <meta http-equiv="refresh" content={`0;url=${target}`} />
   </head>
   <body>
-    <main class="error-page"><a href={target}>{t.nav.documentation}</a></main>
+    <main class="error-page"><a href={target}>{label}</a></main>
   </body>
 </html>

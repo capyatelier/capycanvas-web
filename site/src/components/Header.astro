@@ -12,7 +12,7 @@ const t = content[locale];
 const name = appName(locale);
 const brandSvg = capybara.replace('<svg ', '<svg aria-hidden="true" ');
 const navPages = ['download', 'documentation'] as const;
-const section = page === 'versions' || page === 'ipadBeta' || page === 'androidBeta' ? 'download' : page;
+const section = page === 'versions' || page === 'beta' ? 'download' : page;
 ---
 {page === 'home' ? (
   <div class="home-top"><LanguageMenu locale={locale} page={page} slug={slug} /></div>
@@ -22,7 +22,7 @@ const section = page === 'versions' || page === 'ipadBeta' || page === 'androidB
       <a class="brand" href={route(locale)} aria-label={`${name} · ${t.nav.home}`}><Fragment set:html={brandSvg} /><span>{name}</span></a>
       <nav class="nav-links" aria-label={t.nav.main}>
         {navPages.map(p => <a href={route(locale, p)} aria-current={p === section ? 'page' : undefined}>{t.nav[p]}</a>)}
-        <a href={appUrl}>{t.nav.webDemo}<Icon name="external" /></a>
+        <a data-hide-on-mobile href={appUrl}>{t.nav.webDemo}<Icon name="external" /></a>
       </nav>
       <div class="nav-tools">
         <a class="language-suggestion" data-language-suggestion hidden></a>

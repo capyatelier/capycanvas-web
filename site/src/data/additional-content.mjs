@@ -1,5 +1,4 @@
 // Static translations; no translation service is used at build time or in the browser.
-import { pwaContent } from './pwa-content.mjs';
 export const additionalContent = {
   "es": {
     "footer": {
@@ -21,33 +20,32 @@ export const additionalContent = {
     },
     "home": {
       "title": "{appName}",
-      "description": "{appName} es una aplicación multiplataforma para bocetos, ilustración y fotografía, con un potente motor de pintura acelerado por GPU.",
+      "description": "{appName} es una aplicación gratuita para bocetos, ilustración y fotografía, con un potente motor de pintura acelerado por GPU.",
       "workspaces": "Espacio de trabajo",
       "slides": {
         "sketch": "Un dibujo a tinta de un tren debajo de un gran árbol en el espacio de trabajo Sketch, donde el dibujo llena la pantalla y algunas herramientas se ubican en los bordes.",
         "paint": "Una pintura al óleo de una casa junto al mar al atardecer en el espacio de trabajo Paint, con pinceles, colores y capas al lado del lienzo.",
         "photo": "Una fotografía de un pequeño terrario en el espacio de trabajo Photo, con el motivo guardado como capa de selección sobre la foto."
       },
-      "meta": "{appName} es una aplicación multiplataforma para bocetos, ilustración y fotografía, con un potente motor de pintura acelerado por GPU."
+      "meta": "{appName} es una aplicación gratuita para bocetos, ilustración y fotografía, con un potente motor de pintura acelerado por GPU."
     },
     "download": {
       "title": "Descargar",
-      "intro": "{appName} está en fase beta. Puede tener algunos fallos. {feedback}.",
+      "intro": "{feedback}.",
       "feedback": "Cuéntenos su opinión en GitHub",
-      "status": "Próximamente",
+
       "platforms": [
-        "iPadOS",
+        "iPhone y iPad",
         "Android",
         "Linux",
         "Windows",
         "macOS"
       ],
       "otherPlatforms": "Otras plataformas",
-      "joinBeta": "Unirse a la beta",
+
       "downloadFor": "Descargar {version} · {platform}",
       "openWebApp": "Abrir la aplicación web",
-      "meta": "Instale {appName} como una aplicación web para uso sin conexión. Las descargas nativas llegarán pronto.",
-      "pwa": pwaContent["es"],
+
       "variants": {
         "apk": "APK",
         "flatpak": "Flatpak",
@@ -60,7 +58,8 @@ export const additionalContent = {
       "pastVersions": "Versiones anteriores",
       "allReleases": "Versiones en GitHub",
       "notesLanguage": "Las notas de la versión están en inglés.",
-      "metaReleased": "Descargue {appName} o instálelo como aplicación web para usarlo sin conexión."
+      "meta": "Descargue {appName}.",
+      "otherDownloads": "Otras descargas"
     },
     "versions": {
       "title": "Versiones anteriores",
@@ -74,31 +73,32 @@ export const additionalContent = {
       "github": "Más descargas en GitHub",
       "meta": "Todas las versiones publicadas de {appName}, con notas de la versión y enlaces de descarga."
     },
-    "ipadBeta": {
-      "title": "Beta para iPad",
-      "intro": "Pruebe las nuevas versiones de {appName} en su iPad antes de que lleguen al App Store.",
-      "steps": [
-        "Instale la app TestFlight de Apple desde el App Store.",
-        "En su iPad, abra la {invitation}.",
-        "Acepte la invitación e instale {appName}."
-      ],
-      "links": {
-        "invitation": "invitación a la beta de {appName}"
+    "beta": {
+      "title": "Programa beta",
+      "intro": "Pruebe la próxima versión de {appName} antes de su lanzamiento.",
+      "feedback": "Cuéntenos sus problemas e ideas {github} y ayúdenos a mejorar {appName}.",
+      "github": "en GitHub",
+      "meta": "Cómo instalar las versiones beta de {appName} en iPhone, iPad y Android.",
+      "ipad": {
+        "steps": [
+          "Instale la app TestFlight de Apple desde el App Store.",
+          "En su iPhone o iPad, abra la {invitation}.",
+          "Acepte la invitación e instale {appName}."
+        ],
+        "links": {
+          "invitation": "invitación a la beta de {appName}"
+        }
       },
-      "meta": "Cómo instalar la beta de {appName} en su iPad con TestFlight."
-    },
-    "androidBeta": {
-      "title": "Beta para Android",
-      "intro": "Pruebe las nuevas versiones de {appName} en su teléfono o tableta Android antes de su lanzamiento.",
-      "note": "Inicie sesión con la cuenta de Google que usa en su teléfono o tableta.",
-      "steps": [
-        "Abra la {test} y únase a la prueba.",
-        "Instale {appName} desde Google Play."
-      ],
-      "links": {
-        "test": "página de la beta en Google Play"
-      },
-      "meta": "Cómo instalar la beta de {appName} en su teléfono o tableta Android desde Google Play."
+      "android": {
+        "note": "Inicie sesión con la cuenta de Google que usa en su teléfono o tableta.",
+        "steps": [
+          "Abra la {test} y únase a la prueba.",
+          "Instale {appName} desde Google Play."
+        ],
+        "links": {
+          "test": "página de la beta en Google Play"
+        }
+      }
     },
     "documentation": {
       "title": "Documentación",
@@ -135,33 +135,32 @@ export const additionalContent = {
     },
     "home": {
       "title": "{appName}",
-      "description": "{appName} é um aplicativo multiplataforma para esboços, ilustração e fotografia, com um poderoso motor de pintura acelerado por GPU.",
+      "description": "{appName} é um aplicativo gratuito para esboços, ilustração e fotografia, com um poderoso motor de pintura acelerado por GPU.",
       "workspaces": "Espaço de trabalho",
       "slides": {
         "sketch": "Um desenho a tinta de um trem sob uma grande árvore na área de trabalho Sketch, onde o desenho preenche a tela e algumas ferramentas ficam nas bordas.",
         "paint": "Pintura a óleo de uma casa à beira-mar ao pôr do sol na área de trabalho Paint, com pincéis, cores e camadas ao lado da tela.",
         "photo": "Uma fotografia de um pequeno terrário na área de trabalho Photo, com o tema salvo como camada de seleção acima da foto."
       },
-      "meta": "{appName} é um aplicativo multiplataforma para esboços, ilustração e fotografia, com um poderoso motor de pintura acelerado por GPU."
+      "meta": "{appName} é um aplicativo gratuito para esboços, ilustração e fotografia, com um poderoso motor de pintura acelerado por GPU."
     },
     "download": {
       "title": "Baixar",
-      "intro": "O {appName} está em fase beta. Pode haver alguns problemas. {feedback}.",
+      "intro": "{feedback}.",
       "feedback": "Envie sua opinião pelo GitHub",
-      "status": "Em breve",
+
       "platforms": [
-        "iPadOS",
+        "iPhone e iPad",
         "Android",
         "Linux",
         "Windows",
         "macOS"
       ],
       "otherPlatforms": "Outras plataformas",
-      "joinBeta": "Participar do beta",
+
       "downloadFor": "Baixar {version} · {platform}",
       "openWebApp": "Abrir o aplicativo da web",
-      "meta": "Instale {appName} como um aplicativo da web para uso offline. Os downloads nativos estarão disponíveis em breve.",
-      "pwa": pwaContent["pt-BR"],
+
       "variants": {
         "apk": "APK",
         "flatpak": "Flatpak",
@@ -174,7 +173,8 @@ export const additionalContent = {
       "pastVersions": "Versões anteriores",
       "allReleases": "Versões no GitHub",
       "notesLanguage": "As notas da versão estão em inglês.",
-      "metaReleased": "Baixe o {appName} ou instale-o como aplicativo da web para uso offline."
+      "meta": "Baixe o {appName}.",
+      "otherDownloads": "Outros downloads"
     },
     "versions": {
       "title": "Versões anteriores",
@@ -188,31 +188,32 @@ export const additionalContent = {
       "github": "Mais downloads no GitHub",
       "meta": "Todas as versões lançadas do {appName}, com notas da versão e links para download."
     },
-    "ipadBeta": {
-      "title": "Beta para iPad",
-      "intro": "Experimente as novas versões do {appName} no iPad antes de chegarem à App Store.",
-      "steps": [
-        "Instale o app TestFlight, da Apple, pela App Store.",
-        "No iPad, abra o {invitation}.",
-        "Aceite o convite e instale o {appName}."
-      ],
-      "links": {
-        "invitation": "convite para o beta do {appName}"
+    "beta": {
+      "title": "Programa beta",
+      "intro": "Experimente a próxima versão do {appName} antes do lançamento.",
+      "feedback": "Conte-nos sobre problemas e ideias {github} e ajude a melhorar o {appName}.",
+      "github": "no GitHub",
+      "meta": "Como instalar versões beta do {appName} no iPhone, iPad e Android.",
+      "ipad": {
+        "steps": [
+          "Instale o app TestFlight, da Apple, pela App Store.",
+          "No iPhone ou iPad, abra o {invitation}.",
+          "Aceite o convite e instale o {appName}."
+        ],
+        "links": {
+          "invitation": "convite para o beta do {appName}"
+        }
       },
-      "meta": "Como instalar a versão beta do {appName} no iPad com o TestFlight."
-    },
-    "androidBeta": {
-      "title": "Beta para Android",
-      "intro": "Experimente as novas versões do {appName} no celular ou tablet Android antes do lançamento.",
-      "note": "Entre com a conta do Google que você usa no celular ou tablet.",
-      "steps": [
-        "Abra a {test} e participe do teste.",
-        "Instale o {appName} pelo Google Play."
-      ],
-      "links": {
-        "test": "página do beta no Google Play"
-      },
-      "meta": "Como instalar a versão beta do {appName} no celular ou tablet Android pelo Google Play."
+      "android": {
+        "note": "Entre com a conta do Google que você usa no celular ou tablet.",
+        "steps": [
+          "Abra a {test} e participe do teste.",
+          "Instale o {appName} pelo Google Play."
+        ],
+        "links": {
+          "test": "página do beta no Google Play"
+        }
+      }
     },
     "documentation": {
       "title": "Documentação",
@@ -249,33 +250,32 @@ export const additionalContent = {
     },
     "home": {
       "title": "{appName}",
-      "description": "{appName} adalah aplikasi lintas platform untuk sketsa, ilustrasi, dan fotografi, dengan mesin lukis canggih yang dipercepat GPU.",
+      "description": "{appName} adalah aplikasi gratis untuk sketsa, ilustrasi, dan fotografi, dengan mesin lukis canggih yang dipercepat GPU.",
       "workspaces": "Ruang kerja",
       "slides": {
         "sketch": "Gambar tinta kereta api di bawah pohon besar di ruang kerja Sketch, tempat gambar memenuhi layar dan beberapa alat berada di tepinya.",
         "paint": "Lukisan cat minyak sebuah rumah di tepi laut saat matahari terbenam di ruang kerja Paint, dengan kuas, warna, dan lapisan di samping kanvas.",
         "photo": "Foto terarium kecil di ruang kerja Photo, dengan subjek tersimpan sebagai lapisan seleksi di atas foto."
       },
-      "meta": "{appName} adalah aplikasi lintas platform untuk sketsa, ilustrasi, dan fotografi, dengan mesin lukis canggih yang dipercepat GPU."
+      "meta": "{appName} adalah aplikasi gratis untuk sketsa, ilustrasi, dan fotografi, dengan mesin lukis canggih yang dipercepat GPU."
     },
     "download": {
       "title": "Unduh",
-      "intro": "{appName} masih dalam tahap beta. Mungkin masih ada sedikit kendala. {feedback}.",
+      "intro": "{feedback}.",
       "feedback": "Sampaikan masukan Anda di GitHub",
-      "status": "Segera hadir",
+
       "platforms": [
-        "iPadOS",
+        "iPhone dan iPad",
         "Android",
         "Linux",
         "Windows",
         "macOS"
       ],
       "otherPlatforms": "Platform lainnya",
-      "joinBeta": "Ikuti beta",
+
       "downloadFor": "Unduh {version} · {platform}",
       "openWebApp": "Buka aplikasi web",
-      "meta": "Instal {appName} sebagai aplikasi web untuk penggunaan offline. Unduhan asli akan segera hadir.",
-      "pwa": pwaContent["id"],
+
       "variants": {
         "apk": "APK",
         "flatpak": "Flatpak",
@@ -288,7 +288,8 @@ export const additionalContent = {
       "pastVersions": "Versi sebelumnya",
       "allReleases": "Rilis di GitHub",
       "notesLanguage": "Catatan rilis tersedia dalam bahasa Inggris.",
-      "metaReleased": "Unduh {appName}, atau instal sebagai aplikasi web untuk penggunaan offline."
+      "meta": "Unduh {appName}.",
+      "otherDownloads": "Unduhan lainnya"
     },
     "versions": {
       "title": "Versi sebelumnya",
@@ -302,31 +303,32 @@ export const additionalContent = {
       "github": "Unduhan lainnya di GitHub",
       "meta": "Semua versi {appName} yang telah dirilis, beserta catatan rilis dan tautan unduhan."
     },
-    "ipadBeta": {
-      "title": "Beta iPad",
-      "intro": "Coba versi baru {appName} di iPad sebelum tersedia di App Store.",
-      "steps": [
-        "Instal aplikasi TestFlight dari Apple melalui App Store.",
-        "Di iPad, buka {invitation}.",
-        "Terima undangan, lalu instal {appName}."
-      ],
-      "links": {
-        "invitation": "undangan beta {appName}"
+    "beta": {
+      "title": "Program beta",
+      "intro": "Coba versi berikutnya dari {appName} sebelum dirilis.",
+      "feedback": "Sampaikan masalah dan ide Anda {github} untuk membantu meningkatkan {appName}.",
+      "github": "di GitHub",
+      "meta": "Cara memasang versi beta {appName} di iPhone, iPad, dan Android.",
+      "ipad": {
+        "steps": [
+          "Instal aplikasi TestFlight dari Apple melalui App Store.",
+          "Di iPhone atau iPad, buka {invitation}.",
+          "Terima undangan, lalu instal {appName}."
+        ],
+        "links": {
+          "invitation": "undangan beta {appName}"
+        }
       },
-      "meta": "Cara menginstal versi beta {appName} di iPad dengan TestFlight."
-    },
-    "androidBeta": {
-      "title": "Beta Android",
-      "intro": "Coba versi baru {appName} di ponsel atau tablet Android sebelum dirilis.",
-      "note": "Masuk dengan akun Google yang Anda gunakan di ponsel atau tablet.",
-      "steps": [
-        "Buka {test} lalu ikuti pengujiannya.",
-        "Instal {appName} dari Google Play."
-      ],
-      "links": {
-        "test": "halaman beta di Google Play"
-      },
-      "meta": "Cara menginstal versi beta {appName} di ponsel atau tablet Android dari Google Play."
+      "android": {
+        "note": "Masuk dengan akun Google yang Anda gunakan di ponsel atau tablet.",
+        "steps": [
+          "Buka {test} lalu ikuti pengujiannya.",
+          "Instal {appName} dari Google Play."
+        ],
+        "links": {
+          "test": "halaman beta di Google Play"
+        }
+      }
     },
     "documentation": {
       "title": "Dokumentasi",
@@ -363,33 +365,32 @@ export const additionalContent = {
     },
     "home": {
       "title": "{appName}",
-      "description": "{appName} est une application multiplateforme pour le dessin, l'illustration et la photographie, dotée d'un puissant moteur de peinture accéléré par GPU.",
+      "description": "{appName} est une application gratuite pour le dessin, l'illustration et la photographie, dotée d'un puissant moteur de peinture accéléré par GPU.",
       "workspaces": "Espace de travail",
       "slides": {
         "sketch": "Un dessin à l'encre d'un train sous un grand arbre dans l'espace de travail Sketch, où le dessin remplit l'écran et quelques outils se trouvent sur les bords.",
         "paint": "Une peinture à l'huile d'une maison au bord de la mer au coucher du soleil dans l'espace de travail Paint, avec des pinceaux, des couleurs et des calques à côté de la toile.",
         "photo": "Une photographie d'un petit terrarium dans l'espace de travail Photo, avec le sujet enregistré comme calque de sélection au-dessus de la photo."
       },
-      "meta": "{appName} est une application multiplateforme pour le dessin, l'illustration et la photographie, dotée d'un puissant moteur de peinture accéléré par GPU."
+      "meta": "{appName} est une application gratuite pour le dessin, l'illustration et la photographie, dotée d'un puissant moteur de peinture accéléré par GPU."
     },
     "download": {
       "title": "Télécharger",
-      "intro": "{appName} est en version bêta. Quelques imperfections sont possibles. {feedback}.",
+      "intro": "{feedback}.",
       "feedback": "Faites-nous part de vos remarques sur GitHub",
-      "status": "Bientôt disponible",
+
       "platforms": [
-        "iPadOS",
+        "iPhone et iPad",
         "Android",
         "Linux",
         "Windows",
         "macOS"
       ],
       "otherPlatforms": "Autres plateformes",
-      "joinBeta": "Rejoindre la bêta",
+
       "downloadFor": "Télécharger {version} · {platform}",
       "openWebApp": "Ouvrir l'application Web",
-      "meta": "Installez {appName} en tant qu'application Web pour une utilisation hors ligne. Les téléchargements natifs arrivent bientôt.",
-      "pwa": pwaContent["fr"],
+
       "variants": {
         "apk": "APK",
         "flatpak": "Flatpak",
@@ -402,7 +403,8 @@ export const additionalContent = {
       "pastVersions": "Versions précédentes",
       "allReleases": "Versions sur GitHub",
       "notesLanguage": "Les notes de version sont en anglais.",
-      "metaReleased": "Téléchargez {appName} ou installez-le en tant qu'application Web pour une utilisation hors ligne."
+      "meta": "Téléchargez {appName}.",
+      "otherDownloads": "Autres téléchargements"
     },
     "versions": {
       "title": "Versions précédentes",
@@ -416,31 +418,32 @@ export const additionalContent = {
       "github": "Autres téléchargements sur GitHub",
       "meta": "Toutes les versions publiées de {appName}, avec leurs notes de version et leurs liens de téléchargement."
     },
-    "ipadBeta": {
-      "title": "Bêta pour iPad",
-      "intro": "Essayez les nouvelles versions de {appName} sur votre iPad avant leur arrivée sur l'App Store.",
-      "steps": [
-        "Installez l'app TestFlight d'Apple depuis l'App Store.",
-        "Sur votre iPad, ouvrez l'{invitation}.",
-        "Acceptez l'invitation, puis installez {appName}."
-      ],
-      "links": {
-        "invitation": "invitation à la bêta de {appName}"
+    "beta": {
+      "title": "Programme bêta",
+      "intro": "Essayez la prochaine version de {appName} avant sa sortie.",
+      "feedback": "Faites-nous part de vos problèmes et idées {github} et aidez-nous à améliorer {appName}.",
+      "github": "sur GitHub",
+      "meta": "Comment installer les versions bêta de {appName} sur iPhone, iPad et Android.",
+      "ipad": {
+        "steps": [
+          "Installez l'app TestFlight d'Apple depuis l'App Store.",
+          "Sur votre iPhone ou iPad, ouvrez l'{invitation}.",
+          "Acceptez l'invitation, puis installez {appName}."
+        ],
+        "links": {
+          "invitation": "invitation à la bêta de {appName}"
+        }
       },
-      "meta": "Comment installer la bêta de {appName} sur votre iPad avec TestFlight."
-    },
-    "androidBeta": {
-      "title": "Bêta pour Android",
-      "intro": "Essayez les nouvelles versions de {appName} sur votre téléphone ou votre tablette Android avant leur sortie.",
-      "note": "Connectez-vous avec le compte Google que vous utilisez sur votre téléphone ou votre tablette.",
-      "steps": [
-        "Ouvrez la {test} et rejoignez le test.",
-        "Installez {appName} depuis Google Play."
-      ],
-      "links": {
-        "test": "page de la bêta sur Google Play"
-      },
-      "meta": "Comment installer la bêta de {appName} sur votre téléphone ou votre tablette Android depuis Google Play."
+      "android": {
+        "note": "Connectez-vous avec le compte Google que vous utilisez sur votre téléphone ou votre tablette.",
+        "steps": [
+          "Ouvrez la {test} et rejoignez le test.",
+          "Installez {appName} depuis Google Play."
+        ],
+        "links": {
+          "test": "page de la bêta sur Google Play"
+        }
+      }
     },
     "documentation": {
       "title": "Documentation",
@@ -477,33 +480,32 @@ export const additionalContent = {
     },
     "home": {
       "title": "{appName}",
-      "description": "{appName} ist eine plattformübergreifende App für Skizzen, Illustration und Fotografie mit einer leistungsstarken GPU-beschleunigten Mal-Engine.",
+      "description": "{appName} ist eine kostenlose App für Skizzen, Illustration und Fotografie mit einer leistungsstarken GPU-beschleunigten Mal-Engine.",
       "workspaces": "Arbeitsbereich",
       "slides": {
         "sketch": "Eine Tuschezeichnung eines Zuges unter einem großen Baum im Sketch-Arbeitsbereich, wobei die Zeichnung den Bildschirm ausfüllt und an den Rändern einige Werkzeuge sitzen.",
         "paint": "Ein Ölgemälde eines Hauses am Meer bei Sonnenuntergang im Paint-Arbeitsbereich, mit Pinseln, Farben und Ebenen neben der Leinwand.",
         "photo": "Ein Foto eines kleinen Terrariums im Photo-Arbeitsbereich, mit dem Motiv als Auswahlebene über dem Foto gespeichert."
       },
-      "meta": "{appName} ist eine plattformübergreifende App für Skizzen, Illustration und Fotografie mit einer leistungsstarken GPU-beschleunigten Mal-Engine."
+      "meta": "{appName} ist eine kostenlose App für Skizzen, Illustration und Fotografie mit einer leistungsstarken GPU-beschleunigten Mal-Engine."
     },
     "download": {
       "title": "Herunterladen",
-      "intro": "{appName} befindet sich in der Betaphase. Es kann noch kleine Fehler geben. {feedback}.",
+      "intro": "{feedback}.",
       "feedback": "Teilen Sie uns Ihr Feedback auf GitHub mit",
-      "status": "Kommt bald",
+
       "platforms": [
-        "iPadOS",
+        "iPhone und iPad",
         "Android",
         "Linux",
         "Windows",
         "macOS"
       ],
       "otherPlatforms": "Weitere Plattformen",
-      "joinBeta": "Beta beitreten",
+
       "downloadFor": "{version} herunterladen · {platform}",
       "openWebApp": "Web-App öffnen",
-      "meta": "Installieren Sie {appName} als Web-App für die Offline-Nutzung. Native Downloads folgen bald.",
-      "pwa": pwaContent["de"],
+
       "variants": {
         "apk": "APK",
         "flatpak": "Flatpak",
@@ -516,7 +518,8 @@ export const additionalContent = {
       "pastVersions": "Frühere Versionen",
       "allReleases": "Versionen auf GitHub",
       "notesLanguage": "Die Versionshinweise sind auf Englisch.",
-      "metaReleased": "Laden Sie {appName} herunter oder installieren Sie es als Web-App für die Offline-Nutzung."
+      "meta": "Laden Sie {appName} herunter.",
+      "otherDownloads": "Weitere Downloads"
     },
     "versions": {
       "title": "Frühere Versionen",
@@ -530,31 +533,32 @@ export const additionalContent = {
       "github": "Weitere Downloads auf GitHub",
       "meta": "Alle veröffentlichten Versionen von {appName} mit Versionshinweisen und Download-Links."
     },
-    "ipadBeta": {
-      "title": "Beta für iPad",
-      "intro": "Testen Sie neue Versionen von {appName} auf Ihrem iPad, bevor sie im App Store erscheinen.",
-      "steps": [
-        "Installieren Sie die App TestFlight von Apple aus dem App Store.",
-        "Öffnen Sie auf Ihrem iPad die {invitation}.",
-        "Nehmen Sie die Einladung an und installieren Sie {appName}."
-      ],
-      "links": {
-        "invitation": "Einladung zur Beta von {appName}"
+    "beta": {
+      "title": "Betaprogramm",
+      "intro": "Testen Sie die nächste Version von {appName} schon vor der Veröffentlichung.",
+      "feedback": "Melden Sie uns Probleme und Ideen {github} und helfen Sie, {appName} zu verbessern.",
+      "github": "auf GitHub",
+      "meta": "So installieren Sie Betaversionen von {appName} auf iPhone, iPad und Android.",
+      "ipad": {
+        "steps": [
+          "Installieren Sie die App TestFlight von Apple aus dem App Store.",
+          "Öffnen Sie auf Ihrem iPhone oder iPad die {invitation}.",
+          "Nehmen Sie die Einladung an und installieren Sie {appName}."
+        ],
+        "links": {
+          "invitation": "Einladung zur Beta von {appName}"
+        }
       },
-      "meta": "So installieren Sie die Beta von {appName} mit TestFlight auf Ihrem iPad."
-    },
-    "androidBeta": {
-      "title": "Beta für Android",
-      "intro": "Testen Sie neue Versionen von {appName} auf Ihrem Android-Smartphone oder -Tablet vor der Veröffentlichung.",
-      "note": "Melden Sie sich mit dem Google-Konto an, das Sie auf Ihrem Smartphone oder Tablet verwenden.",
-      "steps": [
-        "Öffnen Sie die {test} und nehmen Sie am Test teil.",
-        "Installieren Sie {appName} über Google Play."
-      ],
-      "links": {
-        "test": "Beta-Seite bei Google Play"
-      },
-      "meta": "So installieren Sie die Beta von {appName} aus Google Play auf Ihrem Android-Smartphone oder -Tablet."
+      "android": {
+        "note": "Melden Sie sich mit dem Google-Konto an, das Sie auf Ihrem Smartphone oder Tablet verwenden.",
+        "steps": [
+          "Öffnen Sie die {test} und nehmen Sie am Test teil.",
+          "Installieren Sie {appName} über Google Play."
+        ],
+        "links": {
+          "test": "Beta-Seite bei Google Play"
+        }
+      }
     },
     "documentation": {
       "title": "Dokumentation",
@@ -591,33 +595,32 @@ export const additionalContent = {
     },
     "home": {
       "title": "{appName}",
-      "description": "{appName} — это кроссплатформенное приложение для создания эскизов, иллюстраций и фотографий с мощным механизмом рисования с ускорением GPU.",
+      "description": "{appName} — это бесплатное приложение для создания эскизов, иллюстраций и фотографий с мощным механизмом рисования с ускорением GPU.",
       "workspaces": "Рабочая область",
       "slides": {
         "sketch": "Чернильный рисунок поезда под большим деревом в рабочем пространстве Sketch, где рисунок заполняет экран, а по краям расположено несколько инструментов.",
         "paint": "Картина маслом дома у моря на закате в рабочем пространстве Paint, с кистями, цветами и слоями рядом с холстом.",
         "photo": "Фотография небольшого террариума в рабочей области Photo; объект сохранён как слой выделения над фотографией."
       },
-      "meta": "{appName} — это кроссплатформенное приложение для создания эскизов, иллюстраций и фотографий с мощным механизмом рисования с ускорением GPU."
+      "meta": "{appName} — это бесплатное приложение для создания эскизов, иллюстраций и фотографий с мощным механизмом рисования с ускорением GPU."
     },
     "download": {
       "title": "Скачать",
-      "intro": "{appName} сейчас в бета-версии. Возможны небольшие ошибки. {feedback}.",
+      "intro": "{feedback}.",
       "feedback": "Делитесь отзывами на GitHub",
-      "status": "Скоро",
+
       "platforms": [
-        "iPadOS",
+        "iPhone и iPad",
         "Android",
         "Linux",
         "Windows",
         "macOS"
       ],
       "otherPlatforms": "Другие платформы",
-      "joinBeta": "Стать тестером",
+
       "downloadFor": "Скачать {version} · {platform}",
       "openWebApp": "Открыть веб-приложение",
-      "meta": "Установите {appName} как веб-приложение для автономного использования. Скоро появятся нативные загрузки.",
-      "pwa": pwaContent["ru"],
+
       "variants": {
         "apk": "APK",
         "flatpak": "Flatpak",
@@ -630,7 +633,8 @@ export const additionalContent = {
       "pastVersions": "Предыдущие версии",
       "allReleases": "Выпуски на GitHub",
       "notesLanguage": "Примечания к выпуску на английском языке.",
-      "metaReleased": "Скачайте {appName} или установите его как веб-приложение для автономного использования."
+      "meta": "Скачайте {appName}.",
+      "otherDownloads": "Другие загрузки"
     },
     "versions": {
       "title": "Предыдущие версии",
@@ -644,31 +648,32 @@ export const additionalContent = {
       "github": "Другие загрузки на GitHub",
       "meta": "Все выпущенные версии {appName} с примечаниями к выпуску и ссылками для скачивания."
     },
-    "ipadBeta": {
-      "title": "Бета-версия для iPad",
-      "intro": "Попробуйте новые версии {appName} на iPad до их появления в App Store.",
-      "steps": [
-        "Установите приложение Apple TestFlight из App Store.",
-        "Откройте на iPad {invitation}.",
-        "Примите приглашение и установите {appName}."
-      ],
-      "links": {
-        "invitation": "приглашение в бета-тест {appName}"
+    "beta": {
+      "title": "Бета-программа",
+      "intro": "Попробуйте следующую версию {appName} до её выхода.",
+      "feedback": "Расскажите нам о проблемах и идеях {github} и помогите улучшить {appName}.",
+      "github": "на GitHub",
+      "meta": "Как установить бета-версии {appName} на iPhone, iPad и Android.",
+      "ipad": {
+        "steps": [
+          "Установите приложение Apple TestFlight из App Store.",
+          "Откройте на iPhone или iPad {invitation}.",
+          "Примите приглашение и установите {appName}."
+        ],
+        "links": {
+          "invitation": "приглашение в бета-тест {appName}"
+        }
       },
-      "meta": "Как установить бета-версию {appName} на iPad через TestFlight."
-    },
-    "androidBeta": {
-      "title": "Бета-версия для Android",
-      "intro": "Попробуйте новые версии {appName} на телефоне или планшете Android до их выхода.",
-      "note": "Войдите в тот же аккаунт Google, что и на телефоне или планшете.",
-      "steps": [
-        "Откройте {test} и присоединитесь к тестированию.",
-        "Установите {appName} из Google Play."
-      ],
-      "links": {
-        "test": "страницу бета-теста в Google Play"
-      },
-      "meta": "Как установить бета-версию {appName} на телефон или планшет Android из Google Play."
+      "android": {
+        "note": "Войдите в тот же аккаунт Google, что и на телефоне или планшете.",
+        "steps": [
+          "Откройте {test} и присоединитесь к тестированию.",
+          "Установите {appName} из Google Play."
+        ],
+        "links": {
+          "test": "страницу бета-теста в Google Play"
+        }
+      }
     },
     "documentation": {
       "title": "Документация",
@@ -705,33 +710,32 @@ export const additionalContent = {
     },
     "home": {
       "title": "{appName}",
-      "description": "{appName} เป็นแอปข้ามแพลตฟอร์มสำหรับการสเก็ตช์ภาพ ภาพประกอบ และการถ่ายภาพ พร้อมด้วยกลไกการลงสีที่เร่งประสิทธิภาพ GPU อันทรงพลัง",
+      "description": "{appName} เป็นแอปฟรีสำหรับการสเก็ตช์ภาพ ภาพประกอบ และการถ่ายภาพ พร้อมด้วยกลไกการลงสีที่เร่งประสิทธิภาพ GPU อันทรงพลัง",
       "workspaces": "พื้นที่ทำงาน",
       "slides": {
         "sketch": "ภาพวาดหมึกของรถไฟใต้ต้นไม้ใหญ่ในพื้นที่ทำงาน Sketch โดยที่ภาพวาดนั้นเต็มหน้าจอและมีเครื่องมือสองสามชิ้นอยู่ที่ขอบ",
         "paint": "ภาพวาดสีน้ำมันของบ้านริมทะเลยามพระอาทิตย์ตกดินในพื้นที่ทำงาน Paint พร้อมด้วยพู่กัน สี และเลเยอร์ข้างผ้าใบ",
         "photo": "รูปถ่ายของตู้กระจกขนาดเล็กในพื้นที่ทำงาน Photo โดยบันทึกวัตถุหลักเป็นเลเยอร์พื้นที่เลือกไว้เหนือภาพถ่าย"
       },
-      "meta": "{appName} เป็นแอปข้ามแพลตฟอร์มสำหรับการสเก็ตช์ภาพ ภาพประกอบ และการถ่ายภาพ พร้อมด้วยกลไกการลงสีที่เร่งประสิทธิภาพ GPU อันทรงพลัง"
+      "meta": "{appName} เป็นแอปฟรีสำหรับการสเก็ตช์ภาพ ภาพประกอบ และการถ่ายภาพ พร้อมด้วยกลไกการลงสีที่เร่งประสิทธิภาพ GPU อันทรงพลัง"
     },
     "download": {
       "title": "ดาวน์โหลด",
-      "intro": "{appName} อยู่ในช่วงเบต้า อาจมีข้อบกพร่องบ้าง {feedback}",
+      "intro": "{feedback}",
       "feedback": "แสดงความคิดเห็นได้ที่ GitHub",
-      "status": "เร็วๆ นี้",
+
       "platforms": [
-        "iPadOS",
+        "iPhone และ iPad",
         "Android",
         "Linux",
         "Windows",
         "macOS"
       ],
       "otherPlatforms": "แพลตฟอร์มอื่นๆ",
-      "joinBeta": "เข้าร่วมเบต้า",
+
       "downloadFor": "ดาวน์โหลด {version} · {platform}",
       "openWebApp": "เปิดเว็บแอป",
-      "meta": "ติดตั้ง {appName} เป็นเว็บแอปสำหรับการใช้งานออฟไลน์ การดาวน์โหลดแบบเนทีฟจะมาในเร็วๆ นี้",
-      "pwa": pwaContent["th"],
+
       "variants": {
         "apk": "APK",
         "flatpak": "Flatpak",
@@ -744,7 +748,8 @@ export const additionalContent = {
       "pastVersions": "เวอร์ชันก่อนหน้า",
       "allReleases": "รุ่นที่เผยแพร่บน GitHub",
       "notesLanguage": "บันทึกประจำรุ่นเป็นภาษาอังกฤษ",
-      "metaReleased": "ดาวน์โหลด {appName} หรือติดตั้งเป็นเว็บแอปสำหรับการใช้งานออฟไลน์"
+      "meta": "ดาวน์โหลด {appName}",
+      "otherDownloads": "ดาวน์โหลดอื่น ๆ"
     },
     "versions": {
       "title": "เวอร์ชันก่อนหน้า",
@@ -758,31 +763,32 @@ export const additionalContent = {
       "github": "ดาวน์โหลดเพิ่มเติมบน GitHub",
       "meta": "{appName} ทุกเวอร์ชันที่เผยแพร่แล้ว พร้อมบันทึกประจำรุ่นและลิงก์ดาวน์โหลด"
     },
-    "ipadBeta": {
-      "title": "เบต้าสำหรับ iPad",
-      "intro": "ลองใช้ {appName} เวอร์ชันใหม่บน iPad ก่อนเผยแพร่บน App Store",
-      "steps": [
-        "ติดตั้งแอป TestFlight ของ Apple จาก App Store",
-        "เปิด{invitation}บน iPad",
-        "ยอมรับคำเชิญ แล้วติดตั้ง {appName}"
-      ],
-      "links": {
-        "invitation": "ลิงก์เชิญเข้าร่วมเบต้า {appName}"
+    "beta": {
+      "title": "โปรแกรมเบต้า",
+      "intro": "ลองใช้ {appName} เวอร์ชันถัดไปก่อนเปิดตัว",
+      "feedback": "บอกปัญหาและไอเดียของคุณ{github} เพื่อช่วยปรับปรุง {appName}",
+      "github": "บน GitHub",
+      "meta": "วิธีติดตั้ง {appName} เวอร์ชันเบต้าบน iPhone, iPad และ Android",
+      "ipad": {
+        "steps": [
+          "ติดตั้งแอป TestFlight ของ Apple จาก App Store",
+          "เปิด{invitation}บน iPhone หรือ iPad",
+          "ยอมรับคำเชิญ แล้วติดตั้ง {appName}"
+        ],
+        "links": {
+          "invitation": "ลิงก์เชิญเข้าร่วมเบต้า {appName}"
+        }
       },
-      "meta": "วิธีติดตั้ง {appName} เวอร์ชันเบต้าบน iPad ด้วย TestFlight"
-    },
-    "androidBeta": {
-      "title": "เบต้าสำหรับ Android",
-      "intro": "ลองใช้ {appName} เวอร์ชันใหม่บนโทรศัพท์หรือแท็บเล็ต Android ก่อนเปิดตัว",
-      "note": "ลงชื่อเข้าใช้ด้วยบัญชี Google เดียวกับที่ใช้บนโทรศัพท์หรือแท็บเล็ต",
-      "steps": [
-        "เปิด{test} แล้วเข้าร่วมการทดสอบ",
-        "ติดตั้ง {appName} จาก Google Play"
-      ],
-      "links": {
-        "test": "หน้าเบต้าบน Google Play"
-      },
-      "meta": "วิธีติดตั้ง {appName} เวอร์ชันเบต้าบนโทรศัพท์หรือแท็บเล็ต Android จาก Google Play"
+      "android": {
+        "note": "ลงชื่อเข้าใช้ด้วยบัญชี Google เดียวกับที่ใช้บนโทรศัพท์หรือแท็บเล็ต",
+        "steps": [
+          "เปิด{test} แล้วเข้าร่วมการทดสอบ",
+          "ติดตั้ง {appName} จาก Google Play"
+        ],
+        "links": {
+          "test": "หน้าเบต้าบน Google Play"
+        }
+      }
     },
     "documentation": {
       "title": "เอกสารประกอบ",
@@ -819,33 +825,32 @@ export const additionalContent = {
     },
     "home": {
       "title": "{appName}",
-      "description": "{appName} là một ứng dụng đa nền tảng để phác thảo, minh họa và chụp ảnh, với công cụ vẽ tăng tốc GPU mạnh mẽ.",
+      "description": "{appName} là một ứng dụng miễn phí để phác thảo, minh họa và chụp ảnh, với công cụ vẽ tăng tốc GPU mạnh mẽ.",
       "workspaces": "Không gian làm việc",
       "slides": {
         "sketch": "Bản vẽ bằng mực về một chiếc xe lửa bên dưới một cái cây lớn trong không gian làm việc Sketch, nơi bản vẽ lấp đầy màn hình và một vài công cụ nằm ở các cạnh.",
         "paint": "Bức tranh sơn dầu về một ngôi nhà bên bờ biển lúc hoàng hôn trong không gian làm việc Paint, với bút vẽ, màu sắc và các lớp bên cạnh khung vẽ.",
         "photo": "Ảnh chụp một hồ cạn nhỏ trong không gian làm việc Photo, với chủ thể được lưu thành lớp vùng chọn phía trên ảnh."
       },
-      "meta": "{appName} là một ứng dụng đa nền tảng để phác thảo, minh họa và chụp ảnh, với công cụ vẽ tăng tốc GPU mạnh mẽ."
+      "meta": "{appName} là một ứng dụng miễn phí để phác thảo, minh họa và chụp ảnh, với công cụ vẽ tăng tốc GPU mạnh mẽ."
     },
     "download": {
       "title": "Tải xuống",
-      "intro": "{appName} đang trong giai đoạn beta. Có thể còn vài lỗi nhỏ. {feedback}.",
+      "intro": "{feedback}.",
       "feedback": "Hãy góp ý cho chúng tôi trên GitHub",
-      "status": "Sắp có",
+
       "platforms": [
-        "iPadOS",
+        "iPhone và iPad",
         "Android",
         "Linux",
         "Windows",
         "macOS"
       ],
       "otherPlatforms": "Nền tảng khác",
-      "joinBeta": "Tham gia beta",
+
       "downloadFor": "Tải xuống {version} · {platform}",
       "openWebApp": "Mở ứng dụng web",
-      "meta": "Cài đặt {appName} làm ứng dụng web để sử dụng ngoại tuyến. Bản tải xuống gốc sắp ra mắt.",
-      "pwa": pwaContent["vi"],
+
       "variants": {
         "apk": "APK",
         "flatpak": "Flatpak",
@@ -858,7 +863,8 @@ export const additionalContent = {
       "pastVersions": "Các phiên bản trước",
       "allReleases": "Các bản phát hành trên GitHub",
       "notesLanguage": "Ghi chú phát hành bằng tiếng Anh.",
-      "metaReleased": "Tải {appName} xuống hoặc cài đặt làm ứng dụng web để sử dụng ngoại tuyến."
+      "meta": "Tải xuống {appName}.",
+      "otherDownloads": "Các bản tải xuống khác"
     },
     "versions": {
       "title": "Các phiên bản trước",
@@ -872,31 +878,32 @@ export const additionalContent = {
       "github": "Thêm bản tải xuống trên GitHub",
       "meta": "Mọi phiên bản {appName} đã phát hành, kèm ghi chú phát hành và liên kết tải xuống."
     },
-    "ipadBeta": {
-      "title": "Bản beta cho iPad",
-      "intro": "Dùng thử các phiên bản mới của {appName} trên iPad trước khi có trên App Store.",
-      "steps": [
-        "Cài đặt ứng dụng TestFlight của Apple từ App Store.",
-        "Trên iPad, mở {invitation}.",
-        "Chấp nhận lời mời rồi cài đặt {appName}."
-      ],
-      "links": {
-        "invitation": "lời mời tham gia bản beta {appName}"
+    "beta": {
+      "title": "Chương trình beta",
+      "intro": "Trải nghiệm phiên bản tiếp theo của {appName} trước khi phát hành.",
+      "feedback": "Chia sẻ vấn đề và ý tưởng {github}, giúp cải thiện {appName}.",
+      "github": "trên GitHub",
+      "meta": "Cách cài đặt phiên bản beta của {appName} trên iPhone, iPad và Android.",
+      "ipad": {
+        "steps": [
+          "Cài đặt ứng dụng TestFlight của Apple từ App Store.",
+          "Trên iPhone hoặc iPad, mở {invitation}.",
+          "Chấp nhận lời mời rồi cài đặt {appName}."
+        ],
+        "links": {
+          "invitation": "lời mời tham gia bản beta {appName}"
+        }
       },
-      "meta": "Cách cài đặt bản beta của {appName} trên iPad bằng TestFlight."
-    },
-    "androidBeta": {
-      "title": "Bản beta cho Android",
-      "intro": "Dùng thử các phiên bản mới của {appName} trên điện thoại hoặc máy tính bảng Android trước khi phát hành.",
-      "note": "Đăng nhập bằng tài khoản Google bạn dùng trên điện thoại hoặc máy tính bảng.",
-      "steps": [
-        "Mở {test} và tham gia thử nghiệm.",
-        "Cài đặt {appName} từ Google Play."
-      ],
-      "links": {
-        "test": "trang beta trên Google Play"
-      },
-      "meta": "Cách cài đặt bản beta của {appName} trên điện thoại hoặc máy tính bảng Android từ Google Play."
+      "android": {
+        "note": "Đăng nhập bằng tài khoản Google bạn dùng trên điện thoại hoặc máy tính bảng.",
+        "steps": [
+          "Mở {test} và tham gia thử nghiệm.",
+          "Cài đặt {appName} từ Google Play."
+        ],
+        "links": {
+          "test": "trang beta trên Google Play"
+        }
+      }
     },
     "documentation": {
       "title": "Tài liệu",
@@ -933,33 +940,32 @@ export const additionalContent = {
     },
     "home": {
       "title": "{appName}",
-      "description": "{appName}, güçlü bir GPU hızlandırmalı boyama motoruna sahip, eskiz, illüstrasyon ve fotoğrafçılık için çapraz platformlu bir uygulamadır.",
+      "description": "{appName}, güçlü bir GPU hızlandırmalı boyama motoruna sahip, eskiz, illüstrasyon ve fotoğrafçılık için ücretsiz bir uygulamadır.",
       "workspaces": "Çalışma alanı",
       "slides": {
         "sketch": "Sketch çalışma alanındaki büyük bir ağacın altındaki bir trenin mürekkepli çizimi; burada çizim ekranı dolduruyor ve kenarlarda birkaç araç bulunuyor.",
         "paint": "Paint çalışma alanında, tuvalin yanında fırçalar, renkler ve katmanlar bulunan, gün batımında deniz kenarındaki bir evin yağlıboya tablosu.",
         "photo": "Photo çalışma alanında küçük bir teraryumun fotoğrafı; konu, fotoğrafın üstünde seçim katmanı olarak kaydedilmiş."
       },
-      "meta": "{appName}, güçlü bir GPU hızlandırmalı boyama motoruna sahip, eskiz, illüstrasyon ve fotoğrafçılık için çapraz platformlu bir uygulamadır."
+      "meta": "{appName}, güçlü bir GPU hızlandırmalı boyama motoruna sahip, eskiz, illüstrasyon ve fotoğrafçılık için ücretsiz bir uygulamadır."
     },
     "download": {
       "title": "İndir",
-      "intro": "{appName} şu anda beta aşamasında. Küçük sorunlar olabilir. {feedback}.",
+      "intro": "{feedback}.",
       "feedback": "Görüşlerinizi GitHub'da paylaşın",
-      "status": "Yakında",
+
       "platforms": [
-        "iPadOS",
+        "iPhone ve iPad",
         "Android",
         "Linux",
         "Windows",
         "macOS"
       ],
       "otherPlatforms": "Diğer platformlar",
-      "joinBeta": "Betaya katıl",
+
       "downloadFor": "{version} sürümünü indir · {platform}",
       "openWebApp": "Web uygulamasını aç",
-      "meta": "{appName}'yu çevrimdışı kullanım için bir web uygulaması olarak yükleyin. Yerel indirmeler yakında geliyor.",
-      "pwa": pwaContent["tr"],
+
       "variants": {
         "apk": "APK",
         "flatpak": "Flatpak",
@@ -972,7 +978,8 @@ export const additionalContent = {
       "pastVersions": "Önceki sürümler",
       "allReleases": "GitHub'daki sürümler",
       "notesLanguage": "Sürüm notları İngilizcedir.",
-      "metaReleased": "{appName} uygulamasını indirin veya çevrimdışı kullanım için web uygulaması olarak yükleyin."
+      "meta": "{appName}'i indirin.",
+      "otherDownloads": "Diğer indirmeler"
     },
     "versions": {
       "title": "Önceki sürümler",
@@ -986,31 +993,32 @@ export const additionalContent = {
       "github": "GitHub'daki diğer indirmeler",
       "meta": "{appName} uygulamasının yayımlanan tüm sürümleri, sürüm notları ve indirme bağlantılarıyla."
     },
-    "ipadBeta": {
-      "title": "iPad beta sürümü",
-      "intro": "{appName} uygulamasının yeni sürümlerini App Store'a gelmeden önce iPad'inizde deneyin.",
-      "steps": [
-        "App Store'dan Apple'ın TestFlight uygulamasını yükleyin.",
-        "iPad'inizde {invitation} açın.",
-        "Daveti kabul edin ve {appName} uygulamasını yükleyin."
-      ],
-      "links": {
-        "invitation": "{appName} beta davetini"
+    "beta": {
+      "title": "Beta programı",
+      "intro": "{appName}'in bir sonraki sürümünü yayımlanmadan önce deneyin.",
+      "feedback": "Sorunları ve fikirlerinizi {github} bize iletin, {appName}'i geliştirmemize yardımcı olun.",
+      "github": "GitHub'da",
+      "meta": "{appName}'in beta sürümlerini iPhone, iPad ve Android'e yükleme.",
+      "ipad": {
+        "steps": [
+          "App Store'dan Apple'ın TestFlight uygulamasını yükleyin.",
+          "iPhone veya iPad'inizde {invitation} açın.",
+          "Daveti kabul edin ve {appName} uygulamasını yükleyin."
+        ],
+        "links": {
+          "invitation": "{appName} beta davetini"
+        }
       },
-      "meta": "{appName} beta sürümünü TestFlight ile iPad'inize yükleme."
-    },
-    "androidBeta": {
-      "title": "Android beta sürümü",
-      "intro": "{appName} uygulamasının yeni sürümlerini yayımlanmadan önce Android telefonunuzda veya tabletinizde deneyin.",
-      "note": "Telefonunuzda veya tabletinizde kullandığınız Google hesabıyla oturum açın.",
-      "steps": [
-        "{test} açın ve teste katılın.",
-        "{appName} uygulamasını Google Play'den yükleyin."
-      ],
-      "links": {
-        "test": "Google Play beta sayfasını"
-      },
-      "meta": "{appName} beta sürümünü Google Play'den Android telefonunuza veya tabletinize yükleme."
+      "android": {
+        "note": "Telefonunuzda veya tabletinizde kullandığınız Google hesabıyla oturum açın.",
+        "steps": [
+          "{test} açın ve teste katılın.",
+          "{appName} uygulamasını Google Play'den yükleyin."
+        ],
+        "links": {
+          "test": "Google Play beta sayfasını"
+        }
+      }
     },
     "documentation": {
       "title": "Dokümantasyon",
@@ -1047,33 +1055,32 @@ export const additionalContent = {
     },
     "home": {
       "title": "{appName}",
-      "description": "{appName} è un'app multipiattaforma per schizzi, illustrazioni e fotografie, con un potente motore di pittura accelerato GPU.",
+      "description": "{appName} è un'app gratuita per schizzi, illustrazioni e fotografie, con un potente motore di pittura accelerato GPU.",
       "workspaces": "Spazio di lavoro",
       "slides": {
         "sketch": "Un disegno a inchiostro di un treno sotto un grande albero nell'area di lavoro Sketch, dove il disegno riempie lo schermo e alcuni strumenti si trovano ai bordi.",
         "paint": "Un dipinto a olio di una casa al mare al tramonto nello spazio di lavoro Paint, con pennelli, colori e strati accanto alla tela.",
         "photo": "Una fotografia di un piccolo terrario nell'area di lavoro Photo, con il soggetto salvato come livello di selezione sopra la foto."
       },
-      "meta": "{appName} è un'app multipiattaforma per schizzi, illustrazioni e fotografie, con un potente motore di pittura accelerato GPU."
+      "meta": "{appName} è un'app gratuita per schizzi, illustrazioni e fotografie, con un potente motore di pittura accelerato GPU."
     },
     "download": {
       "title": "Scarica",
-      "intro": "{appName} è in fase beta. Potrebbe esserci qualche imperfezione. {feedback}.",
+      "intro": "{feedback}.",
       "feedback": "Condividi la tua opinione su GitHub",
-      "status": "Prossimamente",
+
       "platforms": [
-        "iPadOS",
+        "iPhone e iPad",
         "Android",
         "Linux",
         "Windows",
         "macOS"
       ],
       "otherPlatforms": "Altre piattaforme",
-      "joinBeta": "Partecipa alla beta",
+
       "downloadFor": "Scarica {version} · {platform}",
       "openWebApp": "Apri l'app Web",
-      "meta": "Installa {appName} come app Web per l'utilizzo offline. I download nativi arriveranno presto.",
-      "pwa": pwaContent["it"],
+
       "variants": {
         "apk": "APK",
         "flatpak": "Flatpak",
@@ -1086,7 +1093,8 @@ export const additionalContent = {
       "pastVersions": "Versioni precedenti",
       "allReleases": "Versioni su GitHub",
       "notesLanguage": "Le note di rilascio sono in inglese.",
-      "metaReleased": "Scarica {appName} o installalo come app Web per l'utilizzo offline."
+      "meta": "Scarica {appName}.",
+      "otherDownloads": "Altri download"
     },
     "versions": {
       "title": "Versioni precedenti",
@@ -1100,31 +1108,32 @@ export const additionalContent = {
       "github": "Altri download su GitHub",
       "meta": "Tutte le versioni pubblicate di {appName}, con note di rilascio e link per il download."
     },
-    "ipadBeta": {
-      "title": "Beta per iPad",
-      "intro": "Prova le nuove versioni di {appName} su iPad prima che arrivino sull'App Store.",
-      "steps": [
-        "Installa l'app TestFlight di Apple dall'App Store.",
-        "Sul tuo iPad, apri l'{invitation}.",
-        "Accetta l'invito e installa {appName}."
-      ],
-      "links": {
-        "invitation": "invito alla beta di {appName}"
+    "beta": {
+      "title": "Programma beta",
+      "intro": "Prova la prossima versione di {appName} prima della pubblicazione.",
+      "feedback": "Segnalaci problemi e idee {github} e aiutaci a migliorare {appName}.",
+      "github": "su GitHub",
+      "meta": "Come installare le versioni beta di {appName} su iPhone, iPad e Android.",
+      "ipad": {
+        "steps": [
+          "Installa l'app TestFlight di Apple dall'App Store.",
+          "Sul tuo iPhone o iPad, apri {invitation}.",
+          "Accetta l'invito e installa {appName}."
+        ],
+        "links": {
+          "invitation": "invito alla beta di {appName}"
+        }
       },
-      "meta": "Come installare la beta di {appName} su iPad con TestFlight."
-    },
-    "androidBeta": {
-      "title": "Beta per Android",
-      "intro": "Prova le nuove versioni di {appName} sul tuo telefono o tablet Android prima dell'uscita.",
-      "note": "Accedi con l'account Google che usi sul telefono o sul tablet.",
-      "steps": [
-        "Apri la {test} e partecipa al test.",
-        "Installa {appName} da Google Play."
-      ],
-      "links": {
-        "test": "pagina della beta su Google Play"
-      },
-      "meta": "Come installare la beta di {appName} sul tuo telefono o tablet Android da Google Play."
+      "android": {
+        "note": "Accedi con l'account Google che usi sul telefono o sul tablet.",
+        "steps": [
+          "Apri la {test} e partecipa al test.",
+          "Installa {appName} da Google Play."
+        ],
+        "links": {
+          "test": "pagina della beta su Google Play"
+        }
+      }
     },
     "documentation": {
       "title": "Documentazione",

@@ -40,7 +40,7 @@ This is a plain Astro static site with the existing Capy Canvas theme.
 - `site/src/pages/`: static page routes, 404, robots.txt, and sitemap.
 - `site/src/layouts/SiteLayout.astro`: shared document, metadata, and header.
 - `site/src/components/`: header, language controls, and page components.
-- `site/src/data/`: translations and installation instructions for all fifteen languages.
+- `site/src/data/`: translations for all fifteen languages.
 - `site/src/content/guides/`: one Markdown manual page per topic and language.
 - `site/src/content/policies/`: the privacy policy in every language with a shared effective date.
 - `site/src/content.config.ts`: typed Astro content collection schema.
@@ -49,12 +49,12 @@ This is a plain Astro static site with the existing Capy Canvas theme.
 - `site/src/lib/site.ts`: typed page/locale definitions and Astro locale URL helpers.
 - `site/src/lib/releases.mjs`: reads Capy Canvas releases from GitHub, picks the offered
   files and renders sanitized release notes; `release-data.ts` loads them once per build.
-- `site/src/scripts/pwa.js`: browser/OS detection and installation picker behavior.
+- `site/src/scripts/platform.mjs`: platform detection for the website and manual.
 - `site/public/assets/`: unchanged global CSS, brand assets, and app screenshots.
 - `site/scripts/`: static preview server and Chrome/capture utilities.
 
 Use shared components and the locale URL helper when adding pages. Astro processes
-the components' browser scripts; the PWA script is only included on download pages.
+the components' browser scripts.
 The language-preference script runs inline in the head and offers a translated
 page after the document loads, preserving the URL the reader requested.
 There is no client router or UI framework runtime. Documentation uses Astro's Markdown
@@ -198,20 +198,14 @@ Both Linux Download buttons use
 installs the newest release, so Past versions links each release's bundle instead.
 AppImages from earlier releases, `SHA256SUMS`, the Microsoft
 Store `.msix`, Google Play `.aab`, the Flatpak repository archive and the `.zip` archives
-are copied to `downloads.capycanvas.art` but not linked. Until a release is published, Linux, Windows and macOS keep their
-"Coming soon" status and the page links to the GitHub releases list.
+are copied to `downloads.capycanvas.art` but not linked. The home and Download pages
+prefer the official App Store, Google Play and Microsoft Store links on those
+platforms. Other platforms lists the newest published file for each direct-download
+variant, even when the latest release lacks that file. The store badges are static,
+localized assets.
 
-The iPad and Android rows offer only **Join the beta**; Android APK downloads remain
-available on Past versions. The button opens a short sign-up page:
-`/download/ipad-beta/` (install TestFlight from its App Store button, open the
-invitation, install) and
-`/download/android-beta/` (join the Google Group, accept the Google Play test, install,
-all with the tablet's Google account). The TestFlight, Google Group and Google Play test links are `betaLinks`
-in `site/src/lib/site.ts`. Play Console's closed testing track (`alpha`) must list
-`capycanvas-beta@googlegroups.com` under Google Groups and have a rolled-out release.
-The website uses that closed test's package-based opt-in URL; group members must
-accept the test with the same account they use in Google Play. Internal testing
-uses a separate invitation and tester list.
+The Beta program at `/download/beta/` links to TestFlight and the Google Play test.
+The old beta URLs redirect to their corresponding sections in every locale.
 
 Controls follow the editor's style: the 18px surface and 12px control radii become
 squircles where the browser supports `corner-shape`, menus keep round 10px corners,
@@ -235,32 +229,6 @@ response and including a draft, a pre-release and an unfinished upload, and from
 which copies the release to R2 and redeploys, so the Download page picks it up ([DEPLOYMENT.md](DEPLOYMENT.md)).
 The online editor at editor.capycanvas.art is deployed separately from
 [capyatelier/capycanvas-release](https://github.com/capyatelier/capycanvas-release).
-
-## Web app installation instructions
-
-The download page includes brief install instructions in `site/src/data/pwa-content.mjs`.
-`site/src/scripts/pwa.js` uses browser/OS hints to select a guide, including desktop-mode
-iPads and Android client hints. OS and browser pickers sit side by side; the OS
-picker reuses the platform icons and supports keyboard navigation. Browser
-choices update for the selected OS. This is guidance, not a capability check:
-users can change either choice, and unknown combinations get a supported-browser
-recommendation. Without JavaScript, a general guide remains visible. Only the
-editor is installed; the marketing site has no service worker or install prompt.
-
-The editor's package precaches its runtime for offline use and updates itself on
-a normal refresh. It keeps recovery copies of unsaved drawings in browser storage,
-which is not the same as saving a `.capy` file.
-
-Browser instructions were checked against these upstream sources on 2026-09-08:
-
-- Chrome: [computer](https://support.google.com/chrome/answer/9658361?hl=en&co=GENIE.Platform%3DDesktop), [Android](https://support.google.com/chrome/answer/9658361?hl=en&co=GENIE.Platform%3DAndroid), [iPhone/iPad](https://support.google.com/chrome/answer/9658361?hl=en&co=GENIE.Platform%3DiOS).
-- [Microsoft Edge](https://support.microsoft.com/en-us/edge/install-manage-or-uninstall-apps-in-microsoft-edge).
-- Safari: [Mac (macOS 14+)](https://support.apple.com/en-us/104996), [iPhone/iPad](https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios).
-- Firefox: [Windows (143+, or 150+ for Microsoft Store installs)](https://support.mozilla.org/en-US/kb/web-apps-firefox-windows), [Android](https://support.mozilla.org/en-US/kb/use-web-apps-firefox-android). Firefox on Mac/Linux currently receives Chrome instructions.
-
-Unit tests cover browser/OS detection; Chrome browser tests exercise the rendered
-guides using those hints in all supported locales. Those checks validate the website's
-instructions, not native install dialogs on each operating system.
 
 ## Regenerate screenshots
 

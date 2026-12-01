@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { content, languages } from '../site/src/data/content.mjs';
-import { displayVersion, fetchReleases, publishedReleases, upcomingReleases, releasesFeedUrl, releasesUrl, renderNotes } from '../site/src/lib/releases.mjs';
+import { displayVersion, newestPlatformFiles, fetchReleases, publishedReleases, upcomingReleases, releasesFeedUrl, releasesUrl, renderNotes } from '../site/src/lib/releases.mjs';
 import { buildReleaseSite } from './release-sites.mjs';
 
 test('release headings and download buttons drop a zero patch part', () => {
@@ -100,33 +100,30 @@ for (const locale of Object.keys(languages)) {
   test(`${locale}: the Download page offers the latest published release`, async () => {
     const html = await read(published, `${prefix(locale)}download`);
     const page = main(html);
-    assert.ok(html.includes(`<meta name="description" content="${escape(t.download.metaReleased)}">`));
+    assert.ok(html.includes(`<meta name="description" content="${escape(t.download.meta)}">`));
     assert.match(page, new RegExp(`<p class="lead"[^>]*>${lead(t.download)}</p><div class="pick"`));
     const variants = t.download.variants;
     const buttons = [...page.matchAll(/<a class="button" href="([^"]+)" aria-describedby="platform-(\w+)"[^>]*>(?:<svg[\s\S]*?<\/svg>)?([^<]+)<\/a>/g)].map(([, url, platform, label]) => [platform, url, label]);
     assert.deepEqual(buttons, [
-      ['ipad', `/${prefix(locale)}download/ipad-beta/`, escapeText(t.download.joinBeta)],
-      ['android', `/${prefix(locale)}download/android-beta/`, escapeText(t.download.joinBeta)],
-      ['linux', flatpakRef, variants.flatpak],
-      ['windows', `${download}/v1.0.2/capycanvas-1.0.2-windows-x64-setup.exe`, variants.x64],
-      ['windows', `${download}/v1.0.2/capycanvas-1.0.2-windows-arm64-setup.exe`, variants.arm64],
-      ['mac', `${download}/v1.0.2/capycanvas-1.0.2-macos-arm64.dmg`, escapeText(variants.appleSilicon)],
+      ['android', `${download}/v1.0.2/capycanvas-1.0.2-android.apk`, `${variants.apk} · 1.0.2`],
+      ['linux', flatpakRef, `${variants.flatpak} · 1.0.2`],
+      ['windows', `${download}/v1.0.2/capycanvas-1.0.2-windows-x64-setup.exe`, `${variants.x64} · 1.0.2`],
+      ['windows', `${download}/v1.0.2/capycanvas-1.0.2-windows-arm64-setup.exe`, `${variants.arm64} · 1.0.2`],
+      ['mac', `${download}/v1.0.2/capycanvas-1.0.2-macos-arm64.dmg`, `${escapeText(variants.appleSilicon)} · 1.0.2`],
     ]);
-    assert.ok(!page.includes(`>${escapeText(t.download.status)}</p>`));
-    const picks = [...page.matchAll(/<div data-platform="(\w+)"(?: data-arch="(\w+)")? hidden[^>]*><a class="button primary" href="([^"]+)"/g)].map(([, platform, arch = '', url]) => [platform, arch, url]);
+    const picks = [...page.matchAll(/<div data-platform="(\w+)" hidden[^>]*><a [^>]*href="([^"]+)"/g)].map(([, platform, url]) => [platform, url]);
     assert.deepEqual(picks, [
-      ['ipad', '', `/${prefix(locale)}download/ipad-beta/`],
-      ['android', '', `/${prefix(locale)}download/android-beta/`],
-      ['linux', '', flatpakRef],
-      ['windows', 'x86', `${download}/v1.0.2/capycanvas-1.0.2-windows-x64-setup.exe`],
-      ['windows', 'arm', `${download}/v1.0.2/capycanvas-1.0.2-windows-arm64-setup.exe`],
-      ['mac', '', `${download}/v1.0.2/capycanvas-1.0.2-macos-arm64.dmg`],
-      ['other', '', 'https://editor.capycanvas.art/'],
+      ['ipad', 'https://apps.apple.com/app/id6819141246'],
+      ['android', 'https://play.google.com/store/apps/details?id=art.capycanvas.editor'],
+      ['linux', flatpakRef],
+      ['windows', 'https://apps.microsoft.com/detail/9N1DDPKRFXHK'],
+      ['mac', `${download}/v1.0.2/capycanvas-1.0.2-macos-arm64.dmg`],
+      ['other', 'https://editor.capycanvas.art/'],
     ]);
     assert.match(page, /<div data-platform="linux" hidden[^>]*><a [^>]+>[\s\S]*?<\/a><div class="command"/);
     assert.deepEqual([...page.matchAll(/<code[^>]*>([^<]+)<\/code>/g)].map(([, command]) => command), [`flatpak install --from ${flatpakRef}`]);
     assert.ok(page.includes(`data-copy="${escape(t.download.copy)}" data-copied="${escape(t.download.copied)}" title="${escape(t.download.copy)}" aria-label="${escape(t.download.copy)}"`));
-    for (const name of ['Linux Flatpak', 'Windows x64', 'Windows ARM64', `macOS ${variants.appleSilicon}`]) {
+    for (const name of ['Linux Flatpak', `macOS ${variants.appleSilicon}`]) {
       assert.ok(page.includes(`>${escapeText(t.download.downloadFor.replace('{version}', '1.0.2').replace('{platform}', name))}</a>`), name);
     }
     assert.ok(page.includes(escapeText(t.versions.released.replace('{date}', new Intl.DateTimeFormat(t.lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date('2026-10-02T12:00:00Z'))))));
@@ -197,19 +194,19 @@ for (const locale of Object.keys(languages)) {
     assert.doesNotMatch(downloadPage, /1\.1\.0|devices\.webp|speed(?:-dark)?\.webp|taper\.webp|1\.0\.15|vector-layers\.webp|tool-bubbles\.webp|blenders\.webp/);
   });
 
-  test(`${locale}: with no published release, both pages keep the coming-soon state`, async () => {
+  test(`${locale}: with no published release, store links work without a published direct download`, async () => {
     const downloadHtml = await read(empty, `${prefix(locale)}download`);
     const page = main(downloadHtml);
     assert.ok(downloadHtml.includes(`<meta name="description" content="${escape(t.download.meta)}">`));
     assert.match(page, new RegExp(`<p class="lead"[^>]*>${lead(t.download)}</p>`));
-    assert.equal(page.split(`>${escapeText(t.download.status)}</p>`).length, 4);
-    assert.ok(page.includes(`<a class="button" href="/${prefix(locale)}download/ipad-beta/" aria-describedby="platform-ipad"`));
-    assert.ok(page.includes(`<a class="button" href="/${prefix(locale)}download/android-beta/" aria-describedby="platform-android"`));
+    for (const url of ['https://apps.apple.com/app/id6819141246','https://play.google.com/store/apps/details?id=art.capycanvas.editor','https://apps.microsoft.com/detail/9N1DDPKRFXHK']) assert.ok(page.includes(`href="${url}"`));
     assert.ok(page.includes(`href="${releasesUrl}"`));
-    assert.doesNotMatch(page, /releases\/download\/|class="whats-new"|past-versions/);
-    assert.deepEqual([...page.matchAll(/<div data-platform="(\w+)" hidden[^>]*><a class="button primary" href="([^"]+)"/g)].map(([, platform, url]) => [platform, url]), [
-      ['ipad', `/${prefix(locale)}download/ipad-beta/`],
-      ['android', `/${prefix(locale)}download/android-beta/`],
+    assert.ok(page.includes(`href="/${prefix(locale)}download/past-versions/"`));
+    assert.doesNotMatch(page, /releases\/download\/|class="whats-new"|class="pwa"/);
+    assert.deepEqual([...page.matchAll(/<div data-platform="(\w+)" hidden[^>]*><a [^>]*href="([^"]+)"/g)].map(([, platform, url]) => [platform, url]), [
+      ['ipad', 'https://apps.apple.com/app/id6819141246'],
+      ['android', 'https://play.google.com/store/apps/details?id=art.capycanvas.editor'],
+      ['windows', 'https://apps.microsoft.com/detail/9N1DDPKRFXHK'],
       ['other', 'https://editor.capycanvas.art/'],
     ]);
     const versions = main(await read(empty, `${prefix(locale)}download/past-versions`));
@@ -227,4 +224,14 @@ test('drafts, pre-releases and upload-only files appear nowhere in the built sit
     assert.doesNotMatch(html, neverOffered, path);
     assert.doesNotMatch(html, /1\.0\.3|1\.1\.0-beta|\/untagged-/, path);
   }
+});
+
+
+test('each direct file comes from its newest available release, not necessarily the newest release overall', () => {
+  const [latest, previous] = publishedReleases(fixture);
+  const windows = latest.files.windows;
+  const files = newestPlatformFiles([{ version: '1.1.3', date: latest.date, files: { windows } }, { ...previous, version: '1.1.2' }]);
+  assert.deepEqual(files.windows.map(file => file.version), ['1.1.3', '1.1.3']);
+  assert.equal(files.android[0].version, '1.1.2');
+  assert.equal(files.android[0].url, previous.files.android[0].url);
 });

@@ -36,10 +36,15 @@ grants. See <https://github.com/logos> and
 
 The "Download on the App Store" badges in `site/public/assets/badges/` are Apple's
 official artwork, downloaded unmodified in each site language from
-<https://toolbox.marketingtools.apple.com/>. They link to Apple's TestFlight app on
-the iPad beta page. Apple owns the App Store mark and badge; their use does not imply
+<https://toolbox.marketingtools.apple.com/>. They link to Capy Canvas on the App Store, and Apple's TestFlight app on
+the Beta program page. Apple owns the App Store mark and badge; their use does not imply
 endorsement, and they are excluded from this project's MIT/Apache and branding
 grants. See <https://developer.apple.com/app-store/marketing/guidelines/>.
+
+The Google Play and Microsoft Store badges in the same directory are also official,
+localized artwork, downloaded unmodified from <https://play.google.com/intl/en_us/badges/>
+and <https://get.microsoft.com/>. Their respective owners retain their rights;
+these badges are excluded from the project's MIT/Apache and branding grants.
 
 Other interface symbols are original geometric SVGs under MIT OR Apache-2.0.
 Platform names identify planned compatibility; their owners retain their rights.

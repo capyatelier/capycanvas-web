@@ -98,7 +98,7 @@ Worker or R2 can cost money, so the account and zone keep these settings:
 ## Check
 
 - `https://capycanvas.art/`, `/download/`, `/download/past-versions/`,
-  `/download/ipad-beta/`, `/download/android-beta/` and `/docs/` in every
+  `/download/beta/` (old iPad and Android beta URLs redirect to their sections) and `/docs/` in every
   locale, with language selection and both OS themes.
 - `https://www.capycanvas.art/download/` redirects to `https://capycanvas.art/download/`.
 - Download buttons fetch from `downloads.capycanvas.art`, and Linux uses
