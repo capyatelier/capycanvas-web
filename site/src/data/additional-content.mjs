@@ -98,6 +98,16 @@ export const additionalContent = {
         "links": {
           "test": "página de la beta en Google Play"
         }
+      },
+      "web": {
+        "title": "Web",
+        "note": "La beta web empieza vacía. Los dibujos y los ajustes de la aplicación web no aparecen en la beta.",
+        "steps": [
+          "Abra {beta} en un ordenador o una tableta."
+        ],
+        "links": {
+          "beta": "beta.capycanvas.art"
+        }
       }
     },
     "documentation": {
@@ -212,6 +222,16 @@ export const additionalContent = {
         ],
         "links": {
           "test": "página do beta no Google Play"
+        }
+      },
+      "web": {
+        "title": "Web",
+        "note": "O beta para a Web começa vazio. Os desenhos e as configurações do aplicativo da web não aparecem no beta.",
+        "steps": [
+          "Abra {beta} em um computador ou tablet."
+        ],
+        "links": {
+          "beta": "beta.capycanvas.art"
         }
       }
     },
@@ -328,6 +348,16 @@ export const additionalContent = {
         "links": {
           "test": "halaman beta di Google Play"
         }
+      },
+      "web": {
+        "title": "Web",
+        "note": "Beta web dimulai dalam keadaan kosong. Gambar dan pengaturan dari aplikasi web tidak muncul di beta.",
+        "steps": [
+          "Buka {beta} di komputer atau tablet."
+        ],
+        "links": {
+          "beta": "beta.capycanvas.art"
+        }
       }
     },
     "documentation": {
@@ -442,6 +472,16 @@ export const additionalContent = {
         ],
         "links": {
           "test": "page de la bêta sur Google Play"
+        }
+      },
+      "web": {
+        "title": "Web",
+        "note": "La bêta Web démarre vide. Les dessins et les réglages de l'application Web n'apparaissent pas dans la bêta.",
+        "steps": [
+          "Ouvrez {beta} sur un ordinateur ou une tablette."
+        ],
+        "links": {
+          "beta": "beta.capycanvas.art"
         }
       }
     },
@@ -558,6 +598,16 @@ export const additionalContent = {
         "links": {
           "test": "Beta-Seite bei Google Play"
         }
+      },
+      "web": {
+        "title": "Web",
+        "note": "Die Web-Beta startet leer. Zeichnungen und Einstellungen aus der Web-App erscheinen nicht in der Beta.",
+        "steps": [
+          "Öffnen Sie {beta} auf einem Computer oder Tablet."
+        ],
+        "links": {
+          "beta": "beta.capycanvas.art"
+        }
       }
     },
     "documentation": {
@@ -672,6 +722,16 @@ export const additionalContent = {
         ],
         "links": {
           "test": "страницу бета-теста в Google Play"
+        }
+      },
+      "web": {
+        "title": "Веб",
+        "note": "Веб-бета открывается пустой. Рисунки и настройки из веб-приложения не переносятся в бета-версию.",
+        "steps": [
+          "Откройте {beta} на компьютере или планшете."
+        ],
+        "links": {
+          "beta": "beta.capycanvas.art"
         }
       }
     },
@@ -788,6 +848,16 @@ export const additionalContent = {
         "links": {
           "test": "หน้าเบต้าบน Google Play"
         }
+      },
+      "web": {
+        "title": "เว็บ",
+        "note": "เว็บเบต้าจะเริ่มต้นแบบว่างเปล่า ภาพวาดและการตั้งค่าจากเว็บแอปจะไม่ปรากฏในเวอร์ชันเบต้า",
+        "steps": [
+          "เปิด {beta} บนคอมพิวเตอร์หรือแท็บเล็ต"
+        ],
+        "links": {
+          "beta": "beta.capycanvas.art"
+        }
       }
     },
     "documentation": {
@@ -902,6 +972,16 @@ export const additionalContent = {
         ],
         "links": {
           "test": "trang beta trên Google Play"
+        }
+      },
+      "web": {
+        "title": "Web",
+        "note": "Bản beta web khởi đầu trống. Bản vẽ và cài đặt từ ứng dụng web không xuất hiện trong bản beta.",
+        "steps": [
+          "Mở {beta} trên máy tính hoặc máy tính bảng."
+        ],
+        "links": {
+          "beta": "beta.capycanvas.art"
         }
       }
     },
@@ -1018,6 +1098,16 @@ export const additionalContent = {
         "links": {
           "test": "Google Play beta sayfasını"
         }
+      },
+      "web": {
+        "title": "Web",
+        "note": "Web betası boş başlar. Web uygulamasındaki çizimler ve ayarlar betada görünmez.",
+        "steps": [
+          "{beta} adresini bir bilgisayarda veya tablette açın."
+        ],
+        "links": {
+          "beta": "beta.capycanvas.art"
+        }
       }
     },
     "documentation": {
@@ -1132,6 +1222,16 @@ export const additionalContent = {
         ],
         "links": {
           "test": "pagina della beta su Google Play"
+        }
+      },
+      "web": {
+        "title": "Web",
+        "note": "La beta Web si apre vuota. I disegni e le impostazioni dell'app Web non compaiono nella beta.",
+        "steps": [
+          "Apri {beta} su un computer o un tablet."
+        ],
+        "links": {
+          "beta": "beta.capycanvas.art"
         }
       }
     },

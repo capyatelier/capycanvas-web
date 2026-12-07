@@ -53,6 +53,12 @@ export const content = brandTranslations({
         note: 'Sign in with the Google account you use on your phone or tablet.',
         steps: ['Open the {test} and select Become a tester.', 'Install {appName} from Google Play.'],
         links: { test: 'beta page on Google Play' }
+      },
+      web: {
+        title: 'Web',
+        note: "The web beta starts empty. Drawings and settings from the web app don't appear in the beta.",
+        steps: ['Open {beta} on a computer or tablet.'],
+        links: { beta: 'beta.capycanvas.art' }
       }
     },
     documentation: {
@@ -107,6 +113,12 @@ export const content = brandTranslations({
         note: 'スマートフォンやタブレットで使っている Google アカウントでログインしてください。',
         steps: ['{test}を開き、テストに参加します。', 'Google Play から {appName} をインストールします。'],
         links: { test: 'Google Play のベータ版ページ' }
+      },
+      web: {
+        title: 'ウェブ',
+        note: 'ウェブ版のベータは何もない状態から始まります。ウェブアプリの絵や設定はベータには表示されません。',
+        steps: ['パソコンまたはタブレットで{beta}を開きます。'],
+        links: { beta: 'beta.capycanvas.art' }
       }
     },
     documentation: {
@@ -161,6 +173,12 @@ export const content = brandTranslations({
         note: '请登录你在手机或平板上使用的 Google 账号。',
         steps: ['打开{test}，加入测试。', '从 Google Play 安装 {appName}。'],
         links: { test: 'Google Play 测试版页面' }
+      },
+      web: {
+        title: '网页',
+        note: '网页测试版初次打开时是空的。网页应用中的作品和设置不会出现在测试版中。',
+        steps: ['在电脑或平板上打开{beta}。'],
+        links: { beta: 'beta.capycanvas.art' }
       }
     },
     documentation: {
@@ -215,6 +233,12 @@ export const content = brandTranslations({
         note: '請登入你在手機或平板上使用的 Google 帳號。',
         steps: ['開啟{test}，加入測試。', '從 Google Play 安裝 {appName}。'],
         links: { test: 'Google Play 測試版頁面' }
+      },
+      web: {
+        title: '網頁',
+        note: '網頁測試版初次開啟時是空的。網頁應用程式中的作品和設定不會出現在測試版中。',
+        steps: ['在電腦或平板上開啟{beta}。'],
+        links: { beta: 'beta.capycanvas.art' }
       }
     },
     documentation: {
@@ -269,6 +293,12 @@ export const content = brandTranslations({
         note: '휴대폰이나 태블릿에서 사용하는 Google 계정으로 로그인하세요.',
         steps: ['{test}를 열고 테스트에 참여합니다.', 'Google Play에서 {appName}를 설치합니다.'],
         links: { test: 'Google Play 베타 페이지' }
+      },
+      web: {
+        title: '웹',
+        note: '웹 베타는 빈 상태로 시작합니다. 웹 앱의 그림과 설정은 베타에 나타나지 않습니다.',
+        steps: ['컴퓨터나 태블릿에서 {beta}에 접속합니다.'],
+        links: { beta: 'beta.capycanvas.art' }
       }
     },
     documentation: {

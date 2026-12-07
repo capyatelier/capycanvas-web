@@ -7,10 +7,10 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = content[locale].beta;
 const labels = content[locale].download.platforms;
-const sections = (['ipad', 'android'] as const).map((platform, index) => {
+const sections = (['ipad', 'android', 'web'] as const).map((platform, index) => {
   const section = t[platform];
   const links = Object.fromEntries(Object.entries(betaLinks[platform]).map(([key, href]) => [key, { href, text: (section.links as Record<string, string>)[key] }]));
-  return { platform, section, links, label: labels[index] };
+  return { platform, section, links, label: 'title' in section ? section.title : labels[index] };
 });
 ---
 <main id="main" class="page">

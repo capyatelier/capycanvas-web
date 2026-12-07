@@ -13,6 +13,7 @@ export const testFlightAppUrl = 'https://apps.apple.com/app/testflight/id8992476
 export const betaLinks = {
   ipad: { invitation: 'https://testflight.apple.com/join/VBcE4Z8r' },
   android: { test: 'https://play.google.com/apps/testing/art.capycanvas.editor' },
+  web: { beta: 'https://beta.capycanvas.art/' },
 };
 export const origin = 'https://capycanvas.art';
 export const appUrl = 'https://editor.capycanvas.art/';
