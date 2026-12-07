@@ -70,7 +70,6 @@ const faviconVersion = import.meta.env.FAVICON_VERSION;
     for (const item of document.querySelectorAll<HTMLElement>('[data-home-store]')) item.hidden = item.dataset.homeStore !== platform;
     for (const item of document.querySelectorAll<HTMLElement>('[data-hide-on-mobile]')) item.hidden = platform === 'ipad' || platform === 'android';
     for (const item of document.querySelectorAll<HTMLElement>('[data-hide-on-store]')) item.hidden = platform in stores;
-    for (const item of document.querySelectorAll<HTMLElement>('[data-show-on-windows]')) item.hidden = platform !== 'windows';
   </script>
   </body>
 </html>

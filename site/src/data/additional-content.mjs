@@ -58,8 +58,7 @@ export const additionalContent = {
       "pastVersions": "Versiones anteriores",
       "allReleases": "Versiones en GitHub",
       "notesLanguage": "Las notas de la versión están en inglés.",
-      "meta": "Descargue {appName}.",
-      "otherDownloads": "Otras descargas"
+      "meta": "Descargue {appName}."
     },
     "versions": {
       "title": "Versiones anteriores",
@@ -101,9 +100,9 @@ export const additionalContent = {
       },
       "web": {
         "title": "Web",
-        "note": "La beta web empieza vacía. Los dibujos y los ajustes de la aplicación web no aparecen en la beta.",
         "steps": [
-          "Abra {beta} en un ordenador o una tableta."
+          "Abra {beta}.",
+          "Para seguir con un dibujo de la aplicación web, guárdelo allí con Archivo > Guardar como… y luego elija Archivo > Abrir… en la beta."
         ],
         "links": {
           "beta": "beta.capycanvas.art"
@@ -183,8 +182,7 @@ export const additionalContent = {
       "pastVersions": "Versões anteriores",
       "allReleases": "Versões no GitHub",
       "notesLanguage": "As notas da versão estão em inglês.",
-      "meta": "Baixe o {appName}.",
-      "otherDownloads": "Outros downloads"
+      "meta": "Baixe o {appName}."
     },
     "versions": {
       "title": "Versões anteriores",
@@ -226,9 +224,9 @@ export const additionalContent = {
       },
       "web": {
         "title": "Web",
-        "note": "O beta para a Web começa vazio. Os desenhos e as configurações do aplicativo da web não aparecem no beta.",
         "steps": [
-          "Abra {beta} em um computador ou tablet."
+          "Abra {beta}.",
+          "Para continuar um desenho do aplicativo da web, salve-o lá com Arquivo > Salvar como… e depois escolha Arquivo > Abrir… no beta."
         ],
         "links": {
           "beta": "beta.capycanvas.art"
@@ -308,8 +306,7 @@ export const additionalContent = {
       "pastVersions": "Versi sebelumnya",
       "allReleases": "Rilis di GitHub",
       "notesLanguage": "Catatan rilis tersedia dalam bahasa Inggris.",
-      "meta": "Unduh {appName}.",
-      "otherDownloads": "Unduhan lainnya"
+      "meta": "Unduh {appName}."
     },
     "versions": {
       "title": "Versi sebelumnya",
@@ -351,9 +348,9 @@ export const additionalContent = {
       },
       "web": {
         "title": "Web",
-        "note": "Beta web dimulai dalam keadaan kosong. Gambar dan pengaturan dari aplikasi web tidak muncul di beta.",
         "steps": [
-          "Buka {beta} di komputer atau tablet."
+          "Buka {beta}.",
+          "Untuk melanjutkan gambar dari aplikasi web, simpan gambar itu di sana dengan Berkas > Simpan Sebagai…, lalu pilih Berkas > Buka… di beta."
         ],
         "links": {
           "beta": "beta.capycanvas.art"
@@ -433,8 +430,7 @@ export const additionalContent = {
       "pastVersions": "Versions précédentes",
       "allReleases": "Versions sur GitHub",
       "notesLanguage": "Les notes de version sont en anglais.",
-      "meta": "Téléchargez {appName}.",
-      "otherDownloads": "Autres téléchargements"
+      "meta": "Téléchargez {appName}."
     },
     "versions": {
       "title": "Versions précédentes",
@@ -476,9 +472,9 @@ export const additionalContent = {
       },
       "web": {
         "title": "Web",
-        "note": "La bêta Web démarre vide. Les dessins et les réglages de l'application Web n'apparaissent pas dans la bêta.",
         "steps": [
-          "Ouvrez {beta} sur un ordinateur ou une tablette."
+          "Ouvrez {beta}.",
+          "Pour continuer un dessin de l'application Web, enregistrez-le avec Fichier > Enregistrer sous…, puis choisissez Fichier > Ouvrir… dans la bêta."
         ],
         "links": {
           "beta": "beta.capycanvas.art"
@@ -558,8 +554,7 @@ export const additionalContent = {
       "pastVersions": "Frühere Versionen",
       "allReleases": "Versionen auf GitHub",
       "notesLanguage": "Die Versionshinweise sind auf Englisch.",
-      "meta": "Laden Sie {appName} herunter.",
-      "otherDownloads": "Weitere Downloads"
+      "meta": "Laden Sie {appName} herunter."
     },
     "versions": {
       "title": "Frühere Versionen",
@@ -601,9 +596,9 @@ export const additionalContent = {
       },
       "web": {
         "title": "Web",
-        "note": "Die Web-Beta startet leer. Zeichnungen und Einstellungen aus der Web-App erscheinen nicht in der Beta.",
         "steps": [
-          "Öffnen Sie {beta} auf einem Computer oder Tablet."
+          "Öffnen Sie {beta}.",
+          "Um an einer Zeichnung aus der Web-App weiterzuarbeiten, speichern Sie sie dort mit Datei > Speichern unter… und wählen Sie dann Datei > Öffnen… in der Beta."
         ],
         "links": {
           "beta": "beta.capycanvas.art"
@@ -683,8 +678,7 @@ export const additionalContent = {
       "pastVersions": "Предыдущие версии",
       "allReleases": "Выпуски на GitHub",
       "notesLanguage": "Примечания к выпуску на английском языке.",
-      "meta": "Скачайте {appName}.",
-      "otherDownloads": "Другие загрузки"
+      "meta": "Скачайте {appName}."
     },
     "versions": {
       "title": "Предыдущие версии",
@@ -726,9 +720,9 @@ export const additionalContent = {
       },
       "web": {
         "title": "Веб",
-        "note": "Веб-бета открывается пустой. Рисунки и настройки из веб-приложения не переносятся в бета-версию.",
         "steps": [
-          "Откройте {beta} на компьютере или планшете."
+          "Откройте {beta}.",
+          "Чтобы продолжить рисунок из веб-приложения, сохраните его там через Файл > Сохранить как…, затем выберите Файл > Открыть… в бета-версии."
         ],
         "links": {
           "beta": "beta.capycanvas.art"
@@ -808,8 +802,7 @@ export const additionalContent = {
       "pastVersions": "เวอร์ชันก่อนหน้า",
       "allReleases": "รุ่นที่เผยแพร่บน GitHub",
       "notesLanguage": "บันทึกประจำรุ่นเป็นภาษาอังกฤษ",
-      "meta": "ดาวน์โหลด {appName}",
-      "otherDownloads": "ดาวน์โหลดอื่น ๆ"
+      "meta": "ดาวน์โหลด {appName}"
     },
     "versions": {
       "title": "เวอร์ชันก่อนหน้า",
@@ -851,9 +844,9 @@ export const additionalContent = {
       },
       "web": {
         "title": "เว็บ",
-        "note": "เว็บเบต้าจะเริ่มต้นแบบว่างเปล่า ภาพวาดและการตั้งค่าจากเว็บแอปจะไม่ปรากฏในเวอร์ชันเบต้า",
         "steps": [
-          "เปิด {beta} บนคอมพิวเตอร์หรือแท็บเล็ต"
+          "เปิด {beta}",
+          "หากต้องการวาดภาพจากเว็บแอปต่อ ให้บันทึกภาพในเว็บแอปด้วย ไฟล์ > บันทึกเป็น… แล้วเลือก ไฟล์ > เปิด… ในเวอร์ชันเบต้า"
         ],
         "links": {
           "beta": "beta.capycanvas.art"
@@ -933,8 +926,7 @@ export const additionalContent = {
       "pastVersions": "Các phiên bản trước",
       "allReleases": "Các bản phát hành trên GitHub",
       "notesLanguage": "Ghi chú phát hành bằng tiếng Anh.",
-      "meta": "Tải xuống {appName}.",
-      "otherDownloads": "Các bản tải xuống khác"
+      "meta": "Tải xuống {appName}."
     },
     "versions": {
       "title": "Các phiên bản trước",
@@ -976,9 +968,9 @@ export const additionalContent = {
       },
       "web": {
         "title": "Web",
-        "note": "Bản beta web khởi đầu trống. Bản vẽ và cài đặt từ ứng dụng web không xuất hiện trong bản beta.",
         "steps": [
-          "Mở {beta} trên máy tính hoặc máy tính bảng."
+          "Mở {beta}.",
+          "Để vẽ tiếp một bản vẽ từ ứng dụng web, hãy lưu nó ở đó bằng Tệp > Lưu thành…, rồi chọn Tệp > Mở… trong bản beta."
         ],
         "links": {
           "beta": "beta.capycanvas.art"
@@ -1058,8 +1050,7 @@ export const additionalContent = {
       "pastVersions": "Önceki sürümler",
       "allReleases": "GitHub'daki sürümler",
       "notesLanguage": "Sürüm notları İngilizcedir.",
-      "meta": "{appName}'i indirin.",
-      "otherDownloads": "Diğer indirmeler"
+      "meta": "{appName}'i indirin."
     },
     "versions": {
       "title": "Önceki sürümler",
@@ -1101,9 +1092,9 @@ export const additionalContent = {
       },
       "web": {
         "title": "Web",
-        "note": "Web betası boş başlar. Web uygulamasındaki çizimler ve ayarlar betada görünmez.",
         "steps": [
-          "{beta} adresini bir bilgisayarda veya tablette açın."
+          "{beta} adresini açın.",
+          "Web uygulamasındaki bir çizime devam etmek için onu orada Dosya > Farklı kaydet… ile kaydedin, sonra betada Dosya > Aç… seçeneğini seçin."
         ],
         "links": {
           "beta": "beta.capycanvas.art"
@@ -1183,8 +1174,7 @@ export const additionalContent = {
       "pastVersions": "Versioni precedenti",
       "allReleases": "Versioni su GitHub",
       "notesLanguage": "Le note di rilascio sono in inglese.",
-      "meta": "Scarica {appName}.",
-      "otherDownloads": "Altri download"
+      "meta": "Scarica {appName}."
     },
     "versions": {
       "title": "Versioni precedenti",
@@ -1226,9 +1216,9 @@ export const additionalContent = {
       },
       "web": {
         "title": "Web",
-        "note": "La beta Web si apre vuota. I disegni e le impostazioni dell'app Web non compaiono nella beta.",
         "steps": [
-          "Apri {beta} su un computer o un tablet."
+          "Apri {beta}.",
+          "Per continuare un disegno dell'app Web, salvalo lì con File > Salva con nome…, poi scegli File > Apri… nella beta."
         ],
         "links": {
           "beta": "beta.capycanvas.art"

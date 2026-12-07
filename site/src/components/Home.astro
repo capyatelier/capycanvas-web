@@ -54,7 +54,6 @@ const clips: Record<string, Record<string, { file: string; hero: number }>> = Ob
     <a class="button primary" data-hide-on-store href={route(locale, 'download')}>{t.nav.download}</a>
     <a class="button" href={route(locale, 'documentation')}>{t.nav.documentation}</a>
   </div>
-  <a class="other-downloads" data-show-on-windows hidden href={route(locale, 'download')}>{t.download.otherDownloads}</a>
 </main>
 <script>
   const showcase = document.querySelector<HTMLElement>('[data-showcase]');

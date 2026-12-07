@@ -30,8 +30,7 @@ export const content = brandTranslations({
       copy: 'Copy', copied: 'Copied',
       pastVersions: 'Past versions', allReleases: 'Releases on GitHub',
       notesLanguage: 'Release notes are in English.',
-      meta: "Download {appName}.",
-      otherDownloads: "Other downloads"
+      meta: "Download {appName}."
     },
     versions: {
       title: 'Past versions', intro: 'If an update gives you trouble, you can go back to an earlier version.',
@@ -56,8 +55,7 @@ export const content = brandTranslations({
       },
       web: {
         title: 'Web',
-        note: "The web beta starts empty. Drawings and settings from the web app don't appear in the beta.",
-        steps: ['Open {beta} on a computer or tablet.'],
+        steps: ['Open {beta}.', 'To keep working on a drawing from the web app, save it there with File > Save As…, then choose File > Open… in the beta.'],
         links: { beta: 'beta.capycanvas.art' }
       }
     },
@@ -90,8 +88,7 @@ export const content = brandTranslations({
       copy: 'コピー', copied: 'コピーしました',
       pastVersions: '過去のバージョン', allReleases: 'GitHub のリリース',
       notesLanguage: 'リリースノートは英語です。',
-      meta: "{appName} をダウンロードできます。",
-      otherDownloads: "その他のダウンロード"
+      meta: "{appName} をダウンロードできます。"
     },
     versions: {
       title: '過去のバージョン', intro: 'アップデートで問題が起きたときは、以前のバージョンに戻せます。',
@@ -116,8 +113,7 @@ export const content = brandTranslations({
       },
       web: {
         title: 'ウェブ',
-        note: 'ウェブ版のベータは何もない状態から始まります。ウェブアプリの絵や設定はベータには表示されません。',
-        steps: ['パソコンまたはタブレットで{beta}を開きます。'],
+        steps: ['{beta}を開きます。', 'ウェブアプリの絵の続きを描くには、ウェブアプリで ファイル > 別名で保存… を選んで保存し、ベータで ファイル > 開く… を選びます。'],
         links: { beta: 'beta.capycanvas.art' }
       }
     },
@@ -150,8 +146,7 @@ export const content = brandTranslations({
       copy: '复制', copied: '已复制',
       pastVersions: '历史版本', allReleases: 'GitHub 上的发布页面',
       notesLanguage: '发布说明为英文。',
-      meta: "下载 {appName}。",
-      otherDownloads: "其他下载"
+      meta: "下载 {appName}。"
     },
     versions: {
       title: '历史版本', intro: '如果更新后遇到问题，可以换回之前的版本。',
@@ -176,8 +171,7 @@ export const content = brandTranslations({
       },
       web: {
         title: '网页',
-        note: '网页测试版初次打开时是空的。网页应用中的作品和设置不会出现在测试版中。',
-        steps: ['在电脑或平板上打开{beta}。'],
+        steps: ['打开{beta}。', '要继续画网页应用中的作品，请在网页应用中选择 文件 > 另存为… 保存，然后在测试版中选择 文件 > 打开…。'],
         links: { beta: 'beta.capycanvas.art' }
       }
     },
@@ -210,8 +204,7 @@ export const content = brandTranslations({
       copy: '複製', copied: '已複製',
       pastVersions: '歷史版本', allReleases: 'GitHub 上的釋出頁面',
       notesLanguage: '釋出說明為英文。',
-      meta: "下載 {appName}。",
-      otherDownloads: "其他下載"
+      meta: "下載 {appName}。"
     },
     versions: {
       title: '歷史版本', intro: '如果更新後遇到問題，可以換回之前的版本。',
@@ -236,8 +229,7 @@ export const content = brandTranslations({
       },
       web: {
         title: '網頁',
-        note: '網頁測試版初次開啟時是空的。網頁應用程式中的作品和設定不會出現在測試版中。',
-        steps: ['在電腦或平板上開啟{beta}。'],
+        steps: ['開啟{beta}。', '要繼續畫網頁應用程式中的作品，請在網頁應用程式中選擇 檔案 > 另存新檔… 儲存，然後在測試版中選擇 檔案 > 開啟…。'],
         links: { beta: 'beta.capycanvas.art' }
       }
     },
@@ -270,8 +262,7 @@ export const content = brandTranslations({
       copy: '복사', copied: '복사됨',
       pastVersions: '이전 버전', allReleases: 'GitHub 릴리스',
       notesLanguage: '릴리스 노트는 영어로 제공됩니다.',
-      meta: "{appName} 다운로드.",
-      otherDownloads: "기타 다운로드"
+      meta: "{appName} 다운로드."
     },
     versions: {
       title: '이전 버전', intro: '업데이트 후 문제가 생기면 이전 버전으로 되돌릴 수 있습니다.',
@@ -296,8 +287,7 @@ export const content = brandTranslations({
       },
       web: {
         title: '웹',
-        note: '웹 베타는 빈 상태로 시작합니다. 웹 앱의 그림과 설정은 베타에 나타나지 않습니다.',
-        steps: ['컴퓨터나 태블릿에서 {beta}에 접속합니다.'],
+        steps: ['{beta}에 접속합니다.', '웹 앱에서 그리던 그림을 이어서 그리려면 웹 앱에서 파일 > 다른 이름으로 저장…으로 저장한 뒤 베타에서 파일 > 열기…를 선택합니다.'],
         links: { beta: 'beta.capycanvas.art' }
       }
     },
