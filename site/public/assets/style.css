@@ -158,6 +158,3 @@ h1 { font-size: 28px; font-weight: 700; line-height: 1.3; letter-spacing: -.6px;
 
 .store-badge { display: inline-flex; flex: none; }
 .store-badge img { display: block; width: auto; height: 44px; }
-.actions:has(.store-badge:not([hidden])) .button { min-height: 44px; }
-.actions:has(.store-badge:not([hidden])) { gap: 6px 17px; }
-.store-badge[hidden], [data-hide-on-mobile][hidden], [data-hide-on-store][hidden], [data-show-on-windows][hidden] { display: none; }

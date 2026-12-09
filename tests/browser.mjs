@@ -83,8 +83,7 @@ try {
       await b.until("!document.querySelector('[data-pick]').hidden");
       check(await b.evaluate(`[...document.querySelectorAll('[data-pick] [data-platform]:not([hidden]) a')].map(a=>a.href).join()===${JSON.stringify(expected)}`),'Preferred installation method is the store');
       await b.navigate(releaseHost.url+'/?lang=en');
-      await b.until("document.querySelector('.store-badge:not([hidden])')");
-      check(await b.evaluate(`document.querySelector('.store-badge:not([hidden])').href===${JSON.stringify(expected)}&&!document.querySelector('[data-hide-on-store]:not([hidden])')`),'Home prefers the store');
+      check(await b.evaluate(`(()=>{const buttons=[...document.querySelectorAll('main .actions a')];return buttons.length===3&&buttons.every(a=>a.getClientRects().length)&&buttons[1].classList.contains('primary')&&new URL(buttons[1].href).pathname==='/download/'&&!document.querySelector('main .store-badge')})()`),'Home always sends Download to the download page');
       await b.call('Page.removeScriptToEvaluateOnNewDocument',{identifier});
     }
   } finally { await releaseHost.close(); }

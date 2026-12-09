@@ -74,7 +74,7 @@ for(const locale of Object.keys(languages)) {
       assert.equal(website.url, 'https://capycanvas.art/');
       assert.doesNotMatch(html,/<figcaption|class="brand"|class="eyebrow"/);
       assert.equal((html.match(/class="button(?: primary)?"/g)||[]).length,3);
-      assert.ok(html.includes(`<a class="button primary" data-hide-on-store href="/${route(locale,'download')}"`), 'Download is the primary home action');
+      assert.ok(html.includes(`<a class="button primary" href="/${route(locale,'download')}"`), 'Download is the primary home action');
       for(const slide of ['sketch','paint','photo']) {
         const [light,dark]=['light','dark'].map(theme=>capture(`showcase/${slide}`,locale,theme).file);
         assert.match(light,new RegExp(`^showcase/(${locale}|shared)/${slide}-light\\.webp$`),`Slide ${slide} shows the editor in the page language`);
