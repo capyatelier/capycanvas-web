@@ -161,6 +161,8 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
   const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
 
   const reel = document.querySelector<HTMLElement>('[data-reel]');
+  const overReel = document.querySelector<HTMLElement>('.over-reel');
+  if (reel && overReel) new ResizeObserver(([entry]) => reel.style.setProperty('--header-height', `${Math.ceil(entry.borderBoxSize[0].blockSize)}px`)).observe(overReel);
   const clip = reel?.querySelector<HTMLVideoElement>('video');
   const toggle = reel?.querySelector<HTMLButtonElement>('[data-reel-toggle]');
   if (reel && clip && toggle && !saveData) {
