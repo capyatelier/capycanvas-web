@@ -92,7 +92,7 @@ related: ["color-management/hdr", "color-management/color-spaces", "files/export
 | 提示標籤 | 顯示條件 |
 | --- | --- |
 | 「色彩被截斷」 | 螢幕無法顯示畫作或校樣中的部分可見色彩。 |
-| 「可能與列印結果不同」 | 列印校樣或色域警告已開啟，且 {appName} 無法確定螢幕如何顯示色彩。 |
+| 「可能與列印結果不同」 | 列印校樣或色域警告已開啟，且{appName}無法確定螢幕如何顯示色彩。 |
 
 對於 HDR 畫作，提示標籤還會報告螢幕是否以 HDR 顯示（參見 [HDR](/zh-Hant/docs/color-management/hdr/)）。
 

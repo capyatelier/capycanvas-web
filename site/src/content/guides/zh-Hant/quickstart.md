@@ -1,10 +1,10 @@
 ---
 title: "快速入門"
-description: "開啟 {appName}，在第一幅空白畫作上繪畫，將其儲存為 .capy 檔案並匯出 PNG。"
+description: "開啟{appName}，在第一幅空白畫作上繪畫，將其儲存為 .capy 檔案並匯出 PNG。"
 related: ["start/workspaces", "start/device-support", "files/new", "files/open-save", "files/export"]
 ---
 
-## 開啟 {appName}
+## 開啟{appName}
 
 執行以下任一操作：
 
@@ -19,9 +19,9 @@ related: ["start/workspaces", "start/device-support", "files/new", "files/open-s
 
 ![新畫作的圖層面板，目前墨色位於紙張上方。](shot:files/new-layers)
 
-首次打開 {appName} 時，會顯示[素描](/zh-Hant/docs/start/workspaces/)工作區和一幅空白橫向畫作，比例為 4:3，高度與螢幕相同。空白繪畫圖層 **目前墨色** 處於選中狀態，位於帶有 **中粗紋** 紋理的 **紙張** 上方。**鉛筆** 工具啟用，使用深灰色。
+首次打開{appName}時，會顯示[素描](/zh-Hant/docs/start/workspaces/)工作區和一幅空白橫向畫作，比例為 4:3，高度與螢幕相同。空白繪畫圖層 **目前墨色** 處於選中狀態，位於帶有 **中粗紋** 紋理的 **紙張** 上方。**鉛筆** 工具啟用，使用深灰色。
 
-之後再開啟 {appName} 時，會進入上次使用的工作區，並開啟上次開啟的畫作。
+之後再開啟{appName}時，會進入上次使用的工作區，並開啟上次開啟的畫作。
 
 ## 繪畫
 

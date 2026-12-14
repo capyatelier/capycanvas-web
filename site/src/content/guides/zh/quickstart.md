@@ -1,10 +1,10 @@
 ---
 title: "快速入门"
-description: "打开 {appName}，在第一幅空白画作上绘画，将其保存为 .capy 文件并导出 PNG。"
+description: "打开{appName}，在第一幅空白画作上绘画，将其保存为 .capy 文件并导出 PNG。"
 related: ["start/workspaces", "start/device-support", "files/new", "files/open-save", "files/export"]
 ---
 
-## 打开 {appName}
+## 打开{appName}
 
 执行以下任一操作：
 
@@ -19,9 +19,9 @@ related: ["start/workspaces", "start/device-support", "files/new", "files/open-s
 
 ![新画作的图层面板，当前墨色位于纸张上方。](shot:files/new-layers)
 
-首次打开 {appName} 时，会显示[素描](/zh/docs/start/workspaces/)工作区和一幅空白横向画作，比例为 4:3，高度与屏幕相同。空白绘画图层 **当前墨色** 处于选中状态，位于带有 **中粗纹** 纹理的 **纸张** 上方。**铅笔** 工具启用，使用深灰色。
+首次打开{appName}时，会显示[素描](/zh/docs/start/workspaces/)工作区和一幅空白横向画作，比例为 4:3，高度与屏幕相同。空白绘画图层 **当前墨色** 处于选中状态，位于带有 **中粗纹** 纹理的 **纸张** 上方。**铅笔** 工具启用，使用深灰色。
 
-之后再打开 {appName} 时，会进入上次使用的工作区，并打开上次打开的画作。
+之后再打开{appName}时，会进入上次使用的工作区，并打开上次打开的画作。
 
 ## 绘画
 

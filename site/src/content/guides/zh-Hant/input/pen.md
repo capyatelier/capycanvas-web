@@ -22,7 +22,7 @@ related: ["input/pen-pressure", "input/touch", "input/keyboard", "preferences", 
 
 - **啟用筆跡預測**同時開啟或關閉兩種預測。
 - **使用*系統*筆跡預測**（例如**使用 Windows 筆跡預測**）使用系統或瀏覽器提供的預測。
-- **預測量**設定 {appName} 自身預測的提前量，範圍為 0 到 64 ms。
+- **預測量**設定{appName}自身預測的提前量，範圍為 0 到 64 ms。
 
 兩個開關預設都開啟，**預測量**預設為 16 ms。**啟用筆跡預測**關閉時，另外兩項設定無法使用。
 
@@ -104,4 +104,4 @@ related: ["input/pen-pressure", "input/touch", "input/keyboard", "preferences", 
 - 「在目前工具和橡皮擦之間切換」會切換到**橡皮擦**，再次操作時切換回來。
 - 「在目前工具和上次使用的工具之間切換」會切換到之前選擇的工具。
 
-其他選項在 {appName} 中不起作用。擠壓在鬆開時生效。Apple Pencil 懸停在螢幕上方時會顯示游標。
+其他選項在{appName}中不起作用。擠壓在鬆開時生效。Apple Pencil 懸停在螢幕上方時會顯示游標。

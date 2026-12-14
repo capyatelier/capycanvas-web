@@ -44,7 +44,7 @@ related: ["start/command-search", "customize/bubbles", "customize/workspaces", "
 
 ## 儲存和重新開啟
 
-儲存不會清除歷史記錄。從 `.capy` 檔案開啟的畫作以空的歷史記錄開始；重新啟動 {appName} 時自動重新開啟的畫作會保留復原步驟。
+儲存不會清除歷史記錄。從 `.capy` 檔案開啟的畫作以空的歷史記錄開始；重新啟動{appName}時自動重新開啟的畫作會保留復原步驟。
 
 ## 版面配置更改
 

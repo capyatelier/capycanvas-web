@@ -11,7 +11,7 @@ related: ["brushes/basics", "drawing/brush-tools", "customize/workspaces"]
 對筆刷設定的每次更改都會立即隨其預設儲存。
 
 - 所有工作區共用這些更改，包括自己建立的工作區。
-- 重新啟動 {appName} 後，更改仍然保留。
+- 重新啟動{appName}後，更改仍然保留。
 - 筆刷設定不會儲存在 `.capy` 檔案中。
 - 更改筆刷設定不算復原步驟，版面配置歷史中也不會列出筆刷更改。
 - 筆刷不保留色彩，始終使用[色彩面板](/zh-Hant/docs/color/color-panel/)中的目前色彩繪畫。

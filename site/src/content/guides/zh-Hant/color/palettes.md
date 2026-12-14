@@ -70,7 +70,7 @@ related: ["color/color-panel", "color/edit-color", "color/eyedropper"]
 
 ## 匯入和匯出色票盤
 
-要匯入色票盤檔案，在色票盤列表中選擇 **+**，然後選擇 **Import Palette…**。{appName} 可讀取不超過 1 MB 的 `.capycolor`、`.aco`、`.cls`、`.swatches`、`.ase`、`.afpalette`、`.gpl`、`.kpl` 和 `.json` 檔案。檔案會成為一個新色票盤，名稱取自檔案中儲存的名稱或檔名。
+要匯入色票盤檔案，在色票盤列表中選擇 **+**，然後選擇 **Import Palette…**。{appName}可讀取不超過 1 MB 的 `.capycolor`、`.aco`、`.cls`、`.swatches`、`.ase`、`.afpalette`、`.gpl`、`.kpl` 和 `.json` 檔案。檔案會成為一個新色票盤，名稱取自檔案中儲存的名稱或檔名。
 
 要匯出色票盤，在色票盤列表中右鍵按一下或按住它，選擇 **Export Palette**，然後選擇一種格式：
 
@@ -83,4 +83,4 @@ related: ["color/color-panel", "color/edit-color", "color/eyedropper"]
 
 ## 預置色票盤
 
-{appName} 自帶海洋習作、像素街機、暗黑幻想、普普藝術、糖果粉彩、孔版印刷、合成器浪潮、七〇年代印刷、木版畫和墨色色票盤。預置色票盤可以像其他色票盤一樣修改。移除的預置色票盤不會恢復。
+{appName}自帶海洋習作、像素街機、暗黑幻想、普普藝術、糖果粉彩、孔版印刷、合成器浪潮、七〇年代印刷、木版畫和墨色色票盤。預置色票盤可以像其他色票盤一樣修改。移除的預置色票盤不會恢復。

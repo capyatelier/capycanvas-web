@@ -65,7 +65,7 @@ related: ["color/edit-color", "color/palettes", "color/eyedropper", "customize/b
 - 在命令搜尋中選擇**交換前景色與背景色**。
 - 在 Photoshop 風格、Krita 風格、Clip Studio Paint 風格和 GIMP 風格按鍵對應中按 **X**，在 Affinity 風格中按 **Shift+X**。
 
-交換後仍選取同一個色板。{appName} 按鍵對應沒有為**交換色彩**分配按鍵。
+交換後仍選取同一個色板。{appName}按鍵對應沒有為**交換色彩**分配按鍵。
 
 ## 黑色和白色
 

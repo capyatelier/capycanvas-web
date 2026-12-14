@@ -17,7 +17,7 @@ related: ["input/pen", "input/pen-pressure", "input/keyboard", "customize/zen", 
 - 在「繪畫」和「照片」中，選擇標題列右端的齒輪按鈕。
 - 在[命令搜尋](/zh-Hant/docs/start/command-search/)中輸入「偏好設定」。
 
-偏好設定打開 **外觀** 頁面。選擇 **編輯 > Keyboard Shortcuts…** 可打開鍵盤快捷鍵，或從應用選單選擇 **關於 {appName}** 打開關於頁面。
+偏好設定打開 **外觀** 頁面。選擇 **編輯 > Keyboard Shortcuts…** 可打開鍵盤快捷鍵，或從應用選單選擇 **關於{appName}** 打開關於頁面。
 
 偏好設定開啟期間，畫布快捷鍵、繪圖筆按鈕和手指輕點都不起作用。
 

@@ -22,7 +22,7 @@ related: ["selections/working", "transform/move-transform", "layers/types", "fil
 
 **貼上**（**Ctrl+V**）將剪貼簿中的畫作作為新圖層新增，需要放置時打開變換手柄。其他應用中的影像會成為[物件圖層](/zh-Hant/docs/layers/types/)，在點陣化之前保留其源影像。
 
-在 {appName} 內複製的內容會在原位置可見時回到複製位置。否則，貼上到視圖中央。
+在{appName}內複製的內容會在原位置可見時回到複製位置。否則，貼上到視圖中央。
 
 ## 選擇性貼上
 
@@ -40,6 +40,6 @@ related: ["selections/working", "transform/move-transform", "layers/types", "fil
 
 ## 應用程式之間
 
-其他應用收到的 {appName} 副本為 8 位 sRGB PNG。內部副本仍在剪貼簿中時，另一幅 {appName} 畫作會收到其原始精度。
+其他應用收到的{appName}副本為 8 位 sRGB PNG。內部副本仍在剪貼簿中時，另一幅{appName}畫作會收到其原始精度。
 
 在網頁編輯器中，貼上的影像最大為 512 MiB。如果瀏覽器不能貼上影像，使用 **檔案 > 將影像匯入為圖層…**。

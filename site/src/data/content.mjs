@@ -69,46 +69,46 @@ export const content = brandTranslations({
   ja: {
     footer: { madeBy: '制作：Capy Atelier' },
     lang: 'ja', locale: 'ja_JP', name: '日本語',
-    nav: { privacy: 'プライバシー', webDemo: 'ウェブデモ', download: 'ダウンロード', documentation: 'ドキュメント', home: 'ホーム', language: '言語', main: 'メインナビゲーション', skip: '本文へ移動', github: 'GitHub の {appName}' },
+    nav: { privacy: 'プライバシー', webDemo: 'ウェブデモ', download: 'ダウンロード', documentation: 'ドキュメント', home: 'ホーム', language: '言語', main: 'メインナビゲーション', skip: '本文へ移動', github: 'GitHub の{appName}' },
     home: {
       title: '{appName}',
-      description: '{appName} は、強力な GPU 加速ペイントエンジンを備えた、スケッチ、イラスト、写真のための無料アプリです。',
+      description: '{appName}は、強力な GPU 加速ペイントエンジンを備えた、スケッチ、イラスト、写真のための無料アプリです。',
       workspaces: 'ワークスペース',
       slides: {
         sketch: 'Sketchワークスペースで表示した、大きな木の下の電車を描いたペン画。絵が画面いっぱいに広がり、道具は画面の端にまとまっています。',
         paint: 'Paintワークスペースで表示した、夕暮れの海辺の家を描いた油彩。キャンバスの横にブラシ、色、レイヤーが並んでいます。',
         photo: 'Photoワークスペースで表示した、小さなテラリウムの写真。被写体が選択範囲レイヤーとして写真の上に保存されています。'
       },
-      meta: '{appName} は、強力な GPU 加速ペイントエンジンを備えた、スケッチ、イラスト、写真のための無料アプリです。'
+      meta: '{appName}は、強力な GPU 加速ペイントエンジンを備えた、スケッチ、イラスト、写真のための無料アプリです。'
     },
     download: {
-      title: 'ダウンロード', intro: "{appName} はすべてのプラットフォームで無料です。うまく動かないところや改善してほしいところがあれば、{feedback}。", feedback: "GitHub でお知らせください",
+      title: 'ダウンロード', intro: "{appName}はすべてのプラットフォームで無料です。うまく動かないところや改善してほしいところがあれば、{feedback}。", feedback: "GitHub でお知らせください",
       platforms: ["iPhone と iPad", 'Android', 'Linux', 'Windows', 'macOS'], otherPlatforms: 'その他のプラットフォーム', downloadFor: '{version} をダウンロード · {platform}', openWebApp: 'ウェブアプリを開く',
       variants: { apk: 'APK', flatpak: 'Flatpak', x64: 'x64', arm64: 'ARM64', appleSilicon: 'Appleシリコン' },
       copy: 'コピー', copied: 'コピーしました',
       pastVersions: '過去のバージョン', allReleases: 'GitHub のリリース',
       notesLanguage: 'リリースノートは英語です。',
-      meta: "{appName} をダウンロードできます。"
+      meta: "{appName}をダウンロードできます。"
     },
     versions: {
       title: '過去のバージョン', intro: 'アップデートで問題が起きたときは、以前のバージョンに戻せます。',
       empty: '公開済みのバージョンはまだありません。',
       version: 'バージョン {version}', released: '{date} 公開', latest: '最新', upcoming: '近日公開', files: 'ファイル', github: 'GitHub のその他のダウンロード',
-      meta: 'これまでに公開した {appName} のすべてのバージョンと、リリースノート、ダウンロードリンク。'
+      meta: 'これまでに公開した{appName}のすべてのバージョンと、リリースノート、ダウンロードリンク。'
     },
     beta: {
       title: "ベータプログラム",
-      intro: "公開前に {appName} の次のバージョンを試せます。",
-      feedback: "問題やアイデアを{github}で知らせて、{appName} の改善にご協力ください。",
+      intro: "公開前に{appName}の次のバージョンを試せます。",
+      feedback: "問題やアイデアを{github}で知らせて、{appName}の改善にご協力ください。",
       github: "GitHub",
-      meta: "iPhone、iPad、Android に {appName} のベータ版をインストールする方法。",
+      meta: "iPhone、iPad、Android に{appName}のベータ版をインストールする方法。",
       ipad: {
-        steps: ['App Store から Apple の TestFlight アプリをインストールします。', "iPhone または iPad で{invitation}を開きます。", '招待を承諾して、{appName} をインストールします。'],
-        links: { invitation: '{appName} ベータ版への招待リンク' }
+        steps: ['App Store から Apple の TestFlight アプリをインストールします。', "iPhone または iPad で{invitation}を開きます。", '招待を承諾して、{appName}をインストールします。'],
+        links: { invitation: '{appName}ベータ版への招待リンク' }
       },
       android: {
         note: 'スマートフォンやタブレットで使っている Google アカウントでログインしてください。',
-        steps: ['{test}を開き、テストに参加します。', 'Google Play から {appName} をインストールします。'],
+        steps: ['{test}を開き、テストに参加します。', 'Google Play から{appName}をインストールします。'],
         links: { test: 'Google Play のベータ版ページ' }
       },
       web: {
@@ -119,54 +119,54 @@ export const content = brandTranslations({
     },
     documentation: {
       title: 'ドキュメント',
-      meta: '{appName} のドキュメント。ワークスペース、ブラシ、色、レイヤー、フィルター、選択範囲、写真編集、イラスト制作と写真のチュートリアル。'
+      meta: '{appName}のドキュメント。ワークスペース、ブラシ、色、レイヤー、フィルター、選択範囲、写真編集、イラスト制作と写真のチュートリアル。'
     },
-    privacy: { title: 'プライバシーポリシー', effectiveDate: '施行日', meta: '{appName} のアプリデータ、ホスティング、診断情報、お問い合わせの取り扱い。' },
+    privacy: { title: 'プライバシーポリシー', effectiveDate: '施行日', meta: '{appName}のアプリデータ、ホスティング、診断情報、お問い合わせの取り扱い。' },
     notFound: { title: 'ページが見つかりません', text: '指定されたページは存在しません。', action: 'ホーム' }
   },
   zh: {
     footer: { madeBy: '由 Capy Atelier 制作' },
     lang: 'zh-Hans', locale: 'zh_CN', name: '简体中文',
-    nav: { privacy: '隐私', webDemo: '网页演示', download: '下载', documentation: '文档', home: '首页', language: '语言', main: '主导航', skip: '跳转到正文', github: 'GitHub 上的 {appName}' },
+    nav: { privacy: '隐私', webDemo: '网页演示', download: '下载', documentation: '文档', home: '首页', language: '语言', main: '主导航', skip: '跳转到正文', github: 'GitHub 上的{appName}' },
     home: {
       title: '{appName}',
-      description: '{appName} 是一款免费应用，配备强大的 GPU 加速绘画引擎，适用于速写、插画和摄影。',
+      description: '{appName}是一款免费应用，配备强大的 GPU 加速绘画引擎，适用于速写、插画和摄影。',
       workspaces: '工作区',
       slides: {
         sketch: 'Sketch工作区中的一幅钢笔画：大树下的一节电车。画面铺满整个屏幕，少量工具位于屏幕边缘。',
         paint: 'Paint工作区中的一幅油画：日落时分海边的房子，画布旁边是笔刷、颜色和图层。',
         photo: 'Photo工作区中的一张小型生态缸照片，主体已作为选区图层保存在照片上方。'
       },
-      meta: '{appName} 是一款免费应用，配备强大的 GPU 加速绘画引擎，适用于速写、插画和摄影。'
+      meta: '{appName}是一款免费应用，配备强大的 GPU 加速绘画引擎，适用于速写、插画和摄影。'
     },
     download: {
-      title: '下载', intro: "{appName} 在所有平台上都免费。如果遇到问题或有改进建议，欢迎{feedback}。", feedback: "在 GitHub 上告诉我们",
+      title: '下载', intro: "{appName}在所有平台上都免费。如果遇到问题或有改进建议，欢迎{feedback}。", feedback: "在 GitHub 上告诉我们",
       platforms: ["iPhone 和 iPad", 'Android', 'Linux', 'Windows', 'macOS'], otherPlatforms: '其他平台', downloadFor: '下载 {version} · {platform}', openWebApp: '打开网页应用',
       variants: { apk: 'APK', flatpak: 'Flatpak', x64: 'x64', arm64: 'ARM64', appleSilicon: 'Apple 芯片' },
       copy: '复制', copied: '已复制',
       pastVersions: '历史版本', allReleases: 'GitHub 上的发布页面',
       notesLanguage: '发布说明为英文。',
-      meta: "下载 {appName}。"
+      meta: "下载{appName}。"
     },
     versions: {
       title: '历史版本', intro: '如果更新后遇到问题，可以换回之前的版本。',
       empty: '目前还没有发布任何版本。',
       version: '版本 {version}', released: '发布于 {date}', latest: '最新', upcoming: '即将推出', files: '文件', github: 'GitHub 上的更多下载',
-      meta: '{appName} 已发布的所有版本，附发布说明和下载链接。'
+      meta: '{appName}已发布的所有版本，附发布说明和下载链接。'
     },
     beta: {
       title: "测试计划",
-      intro: "抢先体验 {appName} 即将发布的新版本。",
-      feedback: "{github}告诉我们遇到的问题和想法，帮助改进 {appName}。",
+      intro: "抢先体验{appName}即将发布的新版本。",
+      feedback: "{github}告诉我们遇到的问题和想法，帮助改进{appName}。",
       github: "在 GitHub 上",
-      meta: "如何在 iPhone、iPad 和 Android 上安装 {appName} 的测试版本。",
+      meta: "如何在 iPhone、iPad 和 Android 上安装{appName}的测试版本。",
       ipad: {
-        steps: ['从 App Store 安装 Apple 的 TestFlight 应用。', "在 iPhone 或 iPad 上打开{invitation}。", '接受邀请，然后安装 {appName}。'],
-        links: { invitation: '{appName} 测试版邀请链接' }
+        steps: ['从 App Store 安装 Apple 的 TestFlight 应用。', "在 iPhone 或 iPad 上打开{invitation}。", '接受邀请，然后安装{appName}。'],
+        links: { invitation: '{appName}测试版邀请链接' }
       },
       android: {
         note: '请登录你在手机或平板上使用的 Google 账号。',
-        steps: ['打开{test}，加入测试。', '从 Google Play 安装 {appName}。'],
+        steps: ['打开{test}，加入测试。', '从 Google Play 安装{appName}。'],
         links: { test: 'Google Play 测试版页面' }
       },
       web: {
@@ -179,13 +179,13 @@ export const content = brandTranslations({
       title: '文档',
       meta: '{appName}文档：工作区、画笔、颜色、图层、滤镜、选区、照片编辑，以及插画与照片教程。'
     },
-    privacy: { title: '隐私政策', effectiveDate: '生效日期', meta: '{appName} 如何处理应用数据、网站托管、诊断信息和支持请求。' },
+    privacy: { title: '隐私政策', effectiveDate: '生效日期', meta: '{appName}如何处理应用数据、网站托管、诊断信息和支持请求。' },
     notFound: { title: '页面不存在', text: '找不到所请求的页面。', action: '首页' }
   },
   'zh-Hant': {
     footer: { madeBy: '由 Capy Atelier 製作' },
     lang: 'zh-Hant', locale: 'zh_TW', name: '繁體中文',
-    nav: { privacy: '隱私權', webDemo: '網頁示範', download: '下載', documentation: '文件', home: '首頁', language: '語言', main: '主導航', skip: '跳至主要內容', github: 'GitHub 上的 {appName}' },
+    nav: { privacy: '隱私權', webDemo: '網頁示範', download: '下載', documentation: '文件', home: '首頁', language: '語言', main: '主導航', skip: '跳至主要內容', github: 'GitHub 上的{appName}' },
     home: {
       title: '{appName}',
       description: '{appName}是一款免費應用程式，配備強大的 GPU 加速繪畫引擎，適用於速寫、插畫和攝影。',
@@ -198,33 +198,33 @@ export const content = brandTranslations({
       meta: '{appName}是一款免費應用程式，配備強大的 GPU 加速繪畫引擎，適用於速寫、插畫和攝影。'
     },
     download: {
-      title: '下載', intro: "{appName} 在所有平台上都免費。如果遇到問題或有改進建議，歡迎{feedback}。", feedback: "在 GitHub 上告訴我們",
+      title: '下載', intro: "{appName}在所有平台上都免費。如果遇到問題或有改進建議，歡迎{feedback}。", feedback: "在 GitHub 上告訴我們",
       platforms: ["iPhone 和 iPad", 'Android', 'Linux', 'Windows', 'macOS'], otherPlatforms: '其他平台', downloadFor: '下載 {version} · {platform}', openWebApp: '開啟網頁應用程式',
       variants: { apk: 'APK', flatpak: 'Flatpak', x64: 'x64', arm64: 'ARM64', appleSilicon: 'Apple 晶片' },
       copy: '複製', copied: '已複製',
       pastVersions: '歷史版本', allReleases: 'GitHub 上的釋出頁面',
       notesLanguage: '釋出說明為英文。',
-      meta: "下載 {appName}。"
+      meta: "下載{appName}。"
     },
     versions: {
       title: '歷史版本', intro: '如果更新後遇到問題，可以換回之前的版本。',
       empty: '目前還沒有釋出任何版本。',
       version: '版本 {version}', released: '釋出於 {date}', latest: '最新', upcoming: '即將推出', files: '檔案', github: 'GitHub 上的更多下載',
-      meta: '{appName} 已釋出的所有版本，附釋出說明和下載連結。'
+      meta: '{appName}已釋出的所有版本，附釋出說明和下載連結。'
     },
     beta: {
       title: "測試計畫",
-      intro: "搶先體驗 {appName} 即將發布的新版本。",
-      feedback: "{github}告訴我們遇到的問題和想法，幫助改進 {appName}。",
+      intro: "搶先體驗{appName}即將發布的新版本。",
+      feedback: "{github}告訴我們遇到的問題和想法，幫助改進{appName}。",
       github: "在 GitHub 上",
-      meta: "如何在 iPhone、iPad 和 Android 上安裝 {appName} 的測試版本。",
+      meta: "如何在 iPhone、iPad 和 Android 上安裝{appName}的測試版本。",
       ipad: {
-        steps: ['從 App Store 安裝 Apple 的 TestFlight 應用程式。', "在 iPhone 或 iPad 上開啟{invitation}。", '接受邀請，然後安裝 {appName}。'],
-        links: { invitation: '{appName} 測試版邀請連結' }
+        steps: ['從 App Store 安裝 Apple 的 TestFlight 應用程式。', "在 iPhone 或 iPad 上開啟{invitation}。", '接受邀請，然後安裝{appName}。'],
+        links: { invitation: '{appName}測試版邀請連結' }
       },
       android: {
         note: '請登入你在手機或平板上使用的 Google 帳號。',
-        steps: ['開啟{test}，加入測試。', '從 Google Play 安裝 {appName}。'],
+        steps: ['開啟{test}，加入測試。', '從 Google Play 安裝{appName}。'],
         links: { test: 'Google Play 測試版頁面' }
       },
       web: {
@@ -237,7 +237,7 @@ export const content = brandTranslations({
       title: '文件',
       meta: '{appName}文件：工作區、筆刷、色彩、圖層、濾鏡、選取範圍、照片編輯，以及插畫與照片教學。'
     },
-    privacy: { title: '隱私權政策', effectiveDate: '生效日期', meta: '{appName} 如何處理應用程式資料、網站託管、診斷資訊和支援請求。' },
+    privacy: { title: '隱私權政策', effectiveDate: '生效日期', meta: '{appName}如何處理應用程式資料、網站託管、診斷資訊和支援請求。' },
     notFound: { title: '頁面不存在', text: '找不到所請求的頁面。', action: '首頁' }
   },
   ko: {

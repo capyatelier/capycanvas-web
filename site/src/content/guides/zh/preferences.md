@@ -17,7 +17,7 @@ related: ["input/pen", "input/pen-pressure", "input/keyboard", "customize/zen", 
 - 在“绘画”和“照片”中，选择标题栏右端的齿轮按钮。
 - 在[命令搜索](/zh/docs/start/command-search/)中输入“首选项”。
 
-首选项打开 **外观** 页面。选择 **编辑 > Keyboard Shortcuts…** 可打开键盘快捷键，或从应用菜单选择 **关于 {appName}** 打开关于页面。
+首选项打开 **外观** 页面。选择 **编辑 > Keyboard Shortcuts…** 可打开键盘快捷键，或从应用菜单选择 **关于{appName}** 打开关于页面。
 
 首选项打开期间，画布快捷键、笔按钮和手指轻点都不起作用。
 

@@ -18,7 +18,7 @@ related: ["files/new", "files/export", "transform/move-transform", "start/undo"]
 - 按 **Ctrl+O**。
 - 在“繪畫”和“照片”中，選擇命令工具列中的 **開啟…**。
 - 在網頁編輯器或 Linux 上，將文件拖到標題欄中的畫作名稱或分頁上。
-- 如果已將網頁編輯器安裝為應用，可從系統中使用 {appName} 打開受支持的文件。
+- 如果已將網頁編輯器安裝為應用，可從系統中使用{appName}打開受支持的文件。
 
 ## 照片
 
@@ -71,7 +71,7 @@ related: ["files/new", "files/export", "transform/move-transform", "start/undo"]
 
 ## 唯讀畫作
 
-{appName} 無法編輯的 `.capy` 文件（包括不受支持的新格式文件或損壞的文件）會在對話框中打開，而非分頁。**Copy Original File…** 儲存文件副本，**Export Preview Image…** 將畫作預覽儲存為 PNG。
+{appName}無法編輯的 `.capy` 文件（包括不受支持的新格式文件或損壞的文件）會在對話框中打開，而非分頁。**Copy Original File…** 儲存文件副本，**Export Preview Image…** 將畫作預覽儲存為 PNG。
 
 ## 畫作分頁
 
@@ -120,11 +120,11 @@ related: ["files/new", "files/export", "transform/move-transform", "start/undo"]
 
 ## 重新啟動後重新開啟
 
-所有開啟的畫作，無論是否已儲存，都會在下次啟動 {appName} 時重新開啟，並保留各自的復原歷史記錄、檢視、選取範圍和上次匯出設定。結束 {appName} 時不會提示儲存。
+所有開啟的畫作，無論是否已儲存，都會在下次啟動{appName}時重新開啟，並保留各自的復原歷史記錄、檢視、選取範圍和上次匯出設定。結束{appName}時不會提示儲存。
 
 在網頁版編輯器中，清除網站資料會刪除未儲存的畫作。
 
-{appName} 意外關閉後，重新開啟的畫作名稱後會顯示「（已恢復）」，直到儲存為止。
+{appName}意外關閉後，重新開啟的畫作名稱後會顯示「（已恢復）」，直到儲存為止。
 
 ## 新增視窗
 

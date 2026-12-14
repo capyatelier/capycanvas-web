@@ -2,15 +2,15 @@
 effectiveDate: "2026-11-10"
 ---
 
-本政策適用於 {appName} 以及 capycanvas.art 和 editor.capycanvas.art 網站。{appName} 由 Zachary Drach 以 Capy Atelier 專案名稱營運。
+本政策適用於{appName}以及 capycanvas.art 和 editor.capycanvas.art 網站。{appName}由 Zachary Drach 以 Capy Atelier 專案名稱營運。
 
 如有隱私權問題或相關請求，請寄電子郵件至 [zackdrach@gmail.com](mailto:zackdrach@gmail.com)。
 
 ## 應用程式資料
 
-{appName} 在您的裝置上處理畫作，並存取您選擇開啟或儲存的檔案。應用程式不會將您的畫作或匯入的影像傳送給我們。如果您在尋求支援時提交檔案，我們會收到這些檔案。
+{appName}在您的裝置上處理畫作，並存取您選擇開啟或儲存的檔案。應用程式不會將您的畫作或匯入的影像傳送給我們。如果您在尋求支援時提交檔案，我們會收到這些檔案。
 
-設定和網站偏好儲存在您的裝置上。網頁版也會快取應用程式檔案，以供離線使用。使用 {appName} 無需註冊帳戶。
+設定和網站偏好儲存在您的裝置上。網頁版也會快取應用程式檔案，以供離線使用。使用{appName}無需註冊帳戶。
 
 我們不投放廣告、不進行使用情況分析、不出售個人資訊，也不嵌入跨網站追蹤您的追蹤器。
 

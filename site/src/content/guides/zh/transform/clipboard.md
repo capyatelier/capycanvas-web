@@ -22,7 +22,7 @@ related: ["selections/working", "transform/move-transform", "layers/types", "fil
 
 **粘贴**（**Ctrl+V**）将剪贴板中的画作作为新图层添加，需要放置时打开变换手柄。其他应用中的图像会成为[对象图层](/zh/docs/layers/types/)，在栅格化之前保留其源图像。
 
-在 {appName} 内复制的内容会在原位置可见时回到复制位置。否则，粘贴到视图中央。
+在{appName}内复制的内容会在原位置可见时回到复制位置。否则，粘贴到视图中央。
 
 ## 选择性粘贴
 
@@ -40,6 +40,6 @@ related: ["selections/working", "transform/move-transform", "layers/types", "fil
 
 ## 应用之间
 
-其他应用收到的 {appName} 副本为 8 位 sRGB PNG。内部副本仍在剪贴板中时，另一幅 {appName} 画作会收到其原始精度。
+其他应用收到的{appName}副本为 8 位 sRGB PNG。内部副本仍在剪贴板中时，另一幅{appName}画作会收到其原始精度。
 
 在网页编辑器中，粘贴的图像最大为 512 MiB。如果浏览器不能粘贴图像，使用 **文件 > 将图像导入为图层…**。
