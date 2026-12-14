@@ -298,3 +298,7 @@ Blending, December 2026:
   up and down, short, that "turn the clean border into a textured one where the brush
   shows through". It will use paint mixing, now in the app. Coral with pale bristle
   tracks read as a salmon fillet, and blue over yellow as a flag.
+- Bristle Blender in Prussian blue over vermilion (and lilac): yes to the motion,
+  but longer hatches and a bigger brush so the blend is more obvious, and "colors
+  that are less ugly". Redone at 190 px with longer hatches, in violet over
+  turquoise, which mix to blue at the seam.
