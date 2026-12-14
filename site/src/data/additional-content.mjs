@@ -31,7 +31,8 @@ export const additionalContent = {
     },
     "download": {
       "title": "Descargar",
-      "intro": "{appName} es gratis en todas las plataformas. Si algo no funciona o se puede mejorar, {feedback}.",
+      "heading": "Gratis en todas las plataformas",
+      "intro": "Si algo se puede mejorar, {feedback}.",
       "feedback": "cuéntenoslo en GitHub",
 
       "platforms": [
@@ -42,6 +43,7 @@ export const additionalContent = {
         "macOS"
       ],
       "otherPlatforms": "Otras plataformas",
+      "web": "Web",
 
       "downloadFor": "Descargar {version} · {platform}",
       "openWebApp": "Abrir la aplicación web",
@@ -155,7 +157,8 @@ export const additionalContent = {
     },
     "download": {
       "title": "Baixar",
-      "intro": "O {appName} é gratuito em todas as plataformas. Se algo não funcionar ou puder melhorar, {feedback}.",
+      "heading": "Grátis em todas as plataformas",
+      "intro": "Se algo puder melhorar, {feedback}.",
       "feedback": "conte para nós no GitHub",
 
       "platforms": [
@@ -166,6 +169,7 @@ export const additionalContent = {
         "macOS"
       ],
       "otherPlatforms": "Outras plataformas",
+      "web": "Web",
 
       "downloadFor": "Baixar {version} · {platform}",
       "openWebApp": "Abrir o aplicativo da web",
@@ -279,7 +283,8 @@ export const additionalContent = {
     },
     "download": {
       "title": "Unduh",
-      "intro": "{appName} gratis di semua platform. Jika ada yang tidak berfungsi atau bisa lebih baik, {feedback}.",
+      "heading": "Gratis di semua platform",
+      "intro": "Jika ada yang bisa lebih baik, {feedback}.",
       "feedback": "beri tahu kami di GitHub",
 
       "platforms": [
@@ -290,6 +295,7 @@ export const additionalContent = {
         "macOS"
       ],
       "otherPlatforms": "Platform lainnya",
+      "web": "Web",
 
       "downloadFor": "Unduh {version} · {platform}",
       "openWebApp": "Buka aplikasi web",
@@ -403,7 +409,8 @@ export const additionalContent = {
     },
     "download": {
       "title": "Télécharger",
-      "intro": "{appName} est gratuit sur toutes les plateformes. Si quelque chose ne fonctionne pas ou pourrait être amélioré, {feedback}.",
+      "heading": "Gratuit sur toutes les plateformes",
+      "intro": "Si quelque chose peut être amélioré, {feedback}.",
       "feedback": "dites-le-nous sur GitHub",
 
       "platforms": [
@@ -414,6 +421,7 @@ export const additionalContent = {
         "macOS"
       ],
       "otherPlatforms": "Autres plateformes",
+      "web": "Web",
 
       "downloadFor": "Télécharger {version} · {platform}",
       "openWebApp": "Ouvrir l'application Web",
@@ -527,7 +535,8 @@ export const additionalContent = {
     },
     "download": {
       "title": "Herunterladen",
-      "intro": "{appName} ist auf allen Plattformen kostenlos. Wenn etwas nicht funktioniert oder besser sein könnte, {feedback}.",
+      "heading": "Auf allen Plattformen kostenlos",
+      "intro": "Wenn etwas besser sein könnte, {feedback}.",
       "feedback": "sagen Sie es uns auf GitHub",
 
       "platforms": [
@@ -538,6 +547,7 @@ export const additionalContent = {
         "macOS"
       ],
       "otherPlatforms": "Weitere Plattformen",
+      "web": "Web",
 
       "downloadFor": "{version} herunterladen · {platform}",
       "openWebApp": "Web-App öffnen",
@@ -651,7 +661,8 @@ export const additionalContent = {
     },
     "download": {
       "title": "Скачать",
-      "intro": "{appName} можно использовать бесплатно на всех платформах. Если что-то не работает или может быть лучше, {feedback}.",
+      "heading": "Бесплатно на всех платформах",
+      "intro": "Если что-то можно улучшить, {feedback}.",
       "feedback": "сообщите нам на GitHub",
 
       "platforms": [
@@ -662,6 +673,7 @@ export const additionalContent = {
         "macOS"
       ],
       "otherPlatforms": "Другие платформы",
+      "web": "Веб",
 
       "downloadFor": "Скачать {version} · {platform}",
       "openWebApp": "Открыть веб-приложение",
@@ -775,7 +787,8 @@ export const additionalContent = {
     },
     "download": {
       "title": "ดาวน์โหลด",
-      "intro": "{appName} ใช้ได้ฟรีทุกแพลตฟอร์ม หากมีอะไรใช้งานไม่ได้หรือควรปรับปรุง {feedback}",
+      "heading": "ฟรีทุกแพลตฟอร์ม",
+      "intro": "หากมีอะไรที่ควรปรับปรุง {feedback}",
       "feedback": "บอกเราได้ที่ GitHub",
 
       "platforms": [
@@ -786,6 +799,7 @@ export const additionalContent = {
         "macOS"
       ],
       "otherPlatforms": "แพลตฟอร์มอื่นๆ",
+      "web": "เว็บ",
 
       "downloadFor": "ดาวน์โหลด {version} · {platform}",
       "openWebApp": "เปิดเว็บแอป",
@@ -899,7 +913,8 @@ export const additionalContent = {
     },
     "download": {
       "title": "Tải xuống",
-      "intro": "{appName} miễn phí trên mọi nền tảng. Nếu có gì không hoạt động hoặc có thể tốt hơn, {feedback}.",
+      "heading": "Miễn phí trên mọi nền tảng",
+      "intro": "Nếu có điểm nào có thể cải thiện, {feedback}.",
       "feedback": "hãy cho chúng tôi biết trên GitHub",
 
       "platforms": [
@@ -910,6 +925,7 @@ export const additionalContent = {
         "macOS"
       ],
       "otherPlatforms": "Nền tảng khác",
+      "web": "Web",
 
       "downloadFor": "Tải xuống {version} · {platform}",
       "openWebApp": "Mở ứng dụng web",
@@ -1023,7 +1039,8 @@ export const additionalContent = {
     },
     "download": {
       "title": "İndir",
-      "intro": "{appName} tüm platformlarda ücretsiz. Bir şey çalışmıyorsa veya daha iyi olabilirse {feedback}.",
+      "heading": "Tüm platformlarda ücretsiz",
+      "intro": "Daha iyi olabilecek bir şey varsa {feedback}.",
       "feedback": "GitHub'da bize bildirin",
 
       "platforms": [
@@ -1034,6 +1051,7 @@ export const additionalContent = {
         "macOS"
       ],
       "otherPlatforms": "Diğer platformlar",
+      "web": "Web",
 
       "downloadFor": "{version} sürümünü indir · {platform}",
       "openWebApp": "Web uygulamasını aç",
@@ -1147,7 +1165,8 @@ export const additionalContent = {
     },
     "download": {
       "title": "Scarica",
-      "intro": "{appName} è gratuito su tutte le piattaforme. Se qualcosa non funziona o potrebbe essere migliore, {feedback}.",
+      "heading": "Gratis su tutte le piattaforme",
+      "intro": "Se c’è qualcosa da migliorare, {feedback}.",
       "feedback": "faccelo sapere su GitHub",
 
       "platforms": [
@@ -1158,6 +1177,7 @@ export const additionalContent = {
         "macOS"
       ],
       "otherPlatforms": "Altre piattaforme",
+      "web": "Web",
 
       "downloadFor": "Scarica {version} · {platform}",
       "openWebApp": "Apri l'app Web",

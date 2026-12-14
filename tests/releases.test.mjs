@@ -110,6 +110,7 @@ for (const locale of Object.keys(languages)) {
       ['windows', `${download}/v1.0.2/capycanvas-1.0.2-windows-x64-setup.exe`, variants.x64],
       ['windows', `${download}/v1.0.2/capycanvas-1.0.2-windows-arm64-setup.exe`, variants.arm64],
       ['mac', `${download}/v1.0.2/capycanvas-1.0.2-macos-arm64.dmg`, escapeText(variants.appleSilicon)],
+      ['web', 'https://editor.capycanvas.art/', escapeText(t.download.openWebApp)],
     ]);
     assert.ok(!page.slice(page.indexOf('<ul class="platform-list"')).replace(/<[^>]*>/g, '').includes('1.0.2'));
     const picks = [...page.matchAll(/<div data-platform="(\w+)" hidden[^>]*><a [^>]*href="([^"]+)"/g)].map(([, platform, url]) => [platform, url]);
@@ -127,7 +128,7 @@ for (const locale of Object.keys(languages)) {
     for (const name of ['Linux Flatpak', `macOS ${variants.appleSilicon}`]) {
       assert.ok(page.includes(`>${escapeText(t.download.downloadFor.replace('{version}', '1.0.2').replace('{platform}', name))}</a>`), name);
     }
-    assert.ok(page.includes(escapeText(t.versions.released.replace('{date}', new Intl.DateTimeFormat(t.lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date('2026-10-02T12:00:00Z'))))));
+    assert.ok(!page.includes(escapeText(t.versions.released.replace('{date}', new Intl.DateTimeFormat(t.lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date('2026-10-02T12:00:00Z'))))), 'The release date is left to Past versions');
     assert.ok(!page.includes('SHA256SUMS'));
     assert.ok(page.includes(`href="/${prefix(locale)}download/past-versions/"`));
     assert.ok(page.includes(`href="${releasesUrl}"`));

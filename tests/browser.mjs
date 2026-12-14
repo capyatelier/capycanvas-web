@@ -71,7 +71,7 @@ try {
     await layouts(releaseHost,['download','versions'],'releases/');
     await b.call('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
     await b.navigate(releaseHost.url+'/download/?lang=en');
-    check(await b.evaluate("(()=>{const shown=[...document.querySelectorAll('[data-pick], [data-pick] [data-platform]')].filter(e=>!e.hidden);return shown.length===2&&shown[1].dataset.platform==='linux'&&shown[1].querySelector('a').href==='https://flatpak.capycanvas.art/capycanvas.flatpakref'&&document.querySelectorAll('.platform').length===5&&[...document.querySelectorAll('.platform')].every(e=>e.getClientRects().length)})()"),'The detected platform gets the big download button and every platform stays listed');
+    check(await b.evaluate("(()=>{const shown=[...document.querySelectorAll('[data-pick], [data-pick] [data-platform]')].filter(e=>!e.hidden);return shown.length===2&&shown[1].dataset.platform==='linux'&&shown[1].querySelector('a').href==='https://flatpak.capycanvas.art/capycanvas.flatpakref'&&document.querySelectorAll('.platform').length===6&&[...document.querySelectorAll('.platform')].every(e=>e.getClientRects().length)})()"),'The detected platform gets the big download button and every platform stays listed');
     check(await b.evaluate("(()=>{const field=document.querySelector('[data-platform=\"linux\"] .command code');return field?.textContent==='flatpak install --from https://flatpak.capycanvas.art/capycanvas.flatpakref'&&field.tabIndex<0&&field.scrollWidth<=field.clientWidth&&getComputedStyle(field.parentElement,'::before').content.startsWith('\"$\"')&&field.closest('[data-platform]').querySelector('a').nextElementSibling===field.parentElement})()"),'Linux shows the whole install command below the big button');
     for (const [platform, userAgent, touchPoints, expected] of [
       ['MacIntel','Macintosh',5,'https://apps.apple.com/app/id6819141246'],
@@ -202,7 +202,7 @@ try {
   // With script and storage unavailable, every page and language link is still usable.
   await b.call('Emulation.setScriptExecutionDisabled',{value:true});
   await b.navigate(host.url+'/ja/download/');
-  check(await b.evaluate("document.documentElement.lang==='ja'&&document.querySelectorAll('.platform').length===5"),'No-JS page content');
+  check(await b.evaluate("document.documentElement.lang==='ja'&&document.querySelectorAll('.platform').length===6"),'No-JS page content');
   check(await b.evaluate("document.querySelectorAll('.platform .store-badge').length===3&&document.querySelector('[data-pick]').hidden&&!document.querySelector('.pwa')"),'No-JS store and direct download list remains available');
   await b.screenshot('artifacts/review/no-js-japanese.png',true);
   await b.navigate(host.url+'/de/download/ipad-beta/');
