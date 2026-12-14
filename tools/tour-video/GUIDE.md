@@ -58,7 +58,7 @@ Watercolor, for reference:
 - **Look at the finished poster as a stranger would.** If it reminds you of
   anything, change it. Drafts here slipped into an eye, a face, a beak, a
   flower, a butterfly, a snail shell, an egg yolk, a Venn diagram, a yin-yang,
-  a reclining figure, a tadpole, a kidney bean, a coffee bean, a pill, a loaf,
+  a reclining figure, a tadpole, a kidney bean, a salmon fillet, a flag, a coffee bean, a pill, a loaf,
   a pretzel, a horseshoe, an elephant's head, a slinky, the infinity sign, the
   letter X and polka dots. Spirals, a blob inside a ring, two overlapping
   rounds, one pale line splitting an oval, a path that closes on itself, a
@@ -207,8 +207,19 @@ what follows.
 - Paint brushes: Mixing Brush picks up the colour it crosses (crimson through
   yellow turns orange) and blends under a light touch; Bristle Paintbrush lays
   dark streaks inside its colour, which the owner found ugly; Loaded Oil and
-  Opaque Gouache lay soft-edged paint. Mixing is Oklab, so yellow and blue mix
-  to grey; pick colour pairs that mix to something clean.
+  Opaque Gouache lay soft-edged paint. Blenders and wet brushes mix in Oklab unless
+  `wet_mix.mix_space` is `Paint`, the app's pigment mixing; pick colour pairs that mix
+  to something clean.
+- Brushed Ink lays a bold stroke with dry bristle tracks, and its width follows the
+  pressure. Ease the pressure to almost nothing over the last third and lift while
+  still moving (`exit`) for a dry, pointed end; a stroke that ends at full pressure
+  ends in a round blob. Its band is about 1.2 times its diameter, so measure where two
+  strokes meet from a peek's first frame rather than planning it.
+- Bristle Blender drags the colour each run starts in through the whole run, so start
+  runs on both sides of a border or one colour wins. Short, quick hatches
+  (`marks.hatch`) centred on the measured border show its streaks; at 150 px and
+  pressure 0.7 the streaks are fine and the seam stays in place, while full pressure
+  or a lower `blender.rate` pushes soft tongues that read as flames.
 
 ## The owner's verdicts
 
@@ -281,3 +292,9 @@ Blending, December 2026:
   angles and lengths, with some arcs, for a pattern. Loaded Oil squiggles:
   each stroke travels roughly with the grain of the strokes under it and swings
   across it.
+- Bristle Blender, later: it goes first, on its own, until it passes. "Two
+  interesting looking strokes of different color one over the other, slightly
+  irregular as if they were human drawn", then quick, jittered, diagonal-ish hatches
+  up and down, short, that "turn the clean border into a textured one where the brush
+  shows through". It will use paint mixing, now in the app. Coral with pale bristle
+  tracks read as a salmon fillet, and blue over yellow as a flag.

@@ -158,3 +158,45 @@ def squiggle(start, end, amplitude, wavelength, seed, n=400):
         lateral = amplitude * (1 + 0.4 * reach(d, 0) / 1.5) * math.sin(phase) * min(1.0, d / wavelength, (length - d) / wavelength + 0.3) + 0.4 * amplitude * drift(d, 0) / 1.5
         pts.append((x0 + along[0] * d + across[0] * lateral, y0 + along[1] * d + across[1] * lateral))
     return pts
+
+
+def hatch(edge, start, end, seed, tilt=25.0, spread=12.0, up=(50, 95), down=(45, 90), turn=(16, 28), bow=6.0, rise=True, back=False):
+    if back:
+        return [(-x, y) for x, y in hatch(lambda x: edge(-x), -start, -end, seed, -tilt, spread, up, down, turn, bow, rise)]
+    r = np.random.default_rng(seed)
+    lean = lambda k: math.radians(tilt + r.uniform(-spread, spread)) + (-1 if k % 2 == 0 else 1) * math.pi / 2
+    k = 0 if rise else 1
+    pos, h = np.array([start, edge(start) + (r.uniform(*down) if rise else -r.uniform(*up))]), lean(k)
+    pts = [tuple(pos)]
+    while pos[0] < end:
+        d = np.array([math.cos(h), math.sin(h)])
+        goal = edge(pos[0]) - r.uniform(*up) if k % 2 == 0 else edge(pos[0]) + r.uniform(*down)
+        length = max((goal - pos[1]) / d[1], 20.0)
+        side, sway = np.array([-d[1], d[0]]), r.uniform(-bow, bow)
+        pts += [tuple(pos + d * length * u + side * sway * math.sin(math.pi * u)) for u in np.linspace(0, 1, 12)[1:]]
+        pos = pos + d * length
+        nxt = lean(k + 1)
+        sweep = (nxt - h) % (2 * math.pi) if k % 2 == 0 else -((h - nxt) % (2 * math.pi))
+        radius, sign = r.uniform(*turn), (1 if sweep > 0 else -1)
+        centre = pos + radius * np.array([math.cos(h + sign * math.pi / 2), math.sin(h + sign * math.pi / 2)])
+        arc = [centre + radius * np.array([math.cos(h - sign * math.pi / 2 + f), math.sin(h - sign * math.pi / 2 + f)]) for f in np.linspace(0, sweep, 14)[1:]]
+        pts += [tuple(p) for p in arc]
+        pos, h, k = arc[-1], nxt, k + 1
+    return pts
+
+
+def sway(points, amp, seed, every=170):
+    r = np.random.default_rng(seed)
+    base = catmull(points)
+    s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(base, axis=0), axis=1))])
+    stops = [0.0]
+    while stops[-1] + every * 0.75 < s[-1]:
+        stops.append(stops[-1] + every * r.uniform(0.7, 1.35))
+    stops[-1] = s[-1]
+    out = []
+    for k, d in enumerate(stops):
+        i = min(int(np.searchsorted(s, d)), len(base) - 2)
+        t = (base[i + 1] - base[i]) / np.linalg.norm(base[i + 1] - base[i])
+        off = 0.0 if k in (0, len(stops) - 1) else (1 if k % 2 else -1) * amp * r.uniform(0.5, 1.2)
+        out.append((np.interp(d, s, base[:, 0]) - off * t[1], np.interp(d, s, base[:, 1]) + off * t[0]))
+    return catmull(out)
