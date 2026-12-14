@@ -1,7 +1,6 @@
 .landing {
   --line: color-mix(in srgb, var(--ink) 14%, transparent);
   --night: #111113;
-  --frame-radius: calc(24px * var(--corner-fit));
   display: block;
   font-size: 16px;
   line-height: 1.55;
@@ -44,11 +43,6 @@
 .reel :focus-visible { outline-color: #fff; outline-offset: 3px; }
 .reel-platforms { margin-top: 16px !important; font-size: 15px; color: #ffffffc7; }
 .reel-cue { position: absolute; left: 50%; bottom: 20px; display: grid; place-items: center; width: 44px; height: 44px; margin-left: -22px; border-radius: 50%; }
-.reel-toggle { position: absolute; right: max(16px, 4vw); bottom: 22px; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: #ffffff24; cursor: pointer; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-.reel-toggle[hidden] { display: none; }
-.reel-toggle:hover { background: #ffffff3d; }
-.reel-toggle::before { content: ""; box-sizing: border-box; width: 10px; height: 12px; border-inline: 3px solid #fff; }
-.reel-toggle.stopped::before { width: 0; height: 0; margin-left: 3px; border-block: 7px solid transparent; border-inline: 11px solid #fff; border-inline-end: 0; }
 .reel-cue::before { content: ""; width: 12px; height: 12px; border-right: 2px solid #fffc; border-bottom: 2px solid #fffc; transform: translateY(-3px) rotate(45deg); }
 
 .studio { padding-block: clamp(40px, 6vw, 88px); background: var(--night); color: #fff; color-scheme: dark; }
@@ -101,8 +95,9 @@
 .row-chips .code { font: 500 13px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .row-chips b { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
 .compat-note { margin: 14px 16px 0 !important; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.compat-note a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 
-.tabshow { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: clamp(16px, 3vw, 32px); align-items: center; margin-top: 24px; overflow: hidden; border-radius: var(--surface-radius); background: var(--raised); }
+.tabshow { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: clamp(16px, 3vw, 32px); align-items: center; margin-top: 24px; overflow: hidden; border-radius: var(--frame-radius); background: var(--raised); }
 .tabshow-media { grid-column: 1; grid-row: 1; aspect-ratio: 16 / 10; }
 .tabshow-text { grid-column: 2; grid-row: 1; padding: 20px 22px 20px 0; }
 .tabshow-text [role="tabpanel"]:focus-visible { outline: 2px solid var(--primary); outline-offset: 6px; border-radius: 4px; }
@@ -153,8 +148,6 @@
   .reel { min-height: 100svh; }
   .reel-cue { display: none; }
   .landing .reel-copy { margin-block: auto 0; padding-bottom: 40px; }
-  .reel-toggle { bottom: 32px; }
-  .reel-platforms { padding-inline-end: 52px; }
   .reel-media img, .reel-media video { object-position: 50% 40%; }
   .reel-shade { background: linear-gradient(0deg, #111113f2 0, #111113cc 42%, #11111333 72%, #111113cc 88%, #111113f2 100%); }
   .stage-media { aspect-ratio: 4 / 3; }

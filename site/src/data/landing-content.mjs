@@ -4,13 +4,11 @@ export const landingContent = brandTranslations({
   en: {
     hero: {
       title: 'Your new art companion',
-      text: "A free painting and photo app that's blazing fast on any device. Pro-level features, and 100% open source.",
+      text: "A free painting and photo app that's blazing fast on every device. Pro-level features, and 100% open source.",
       download: 'Download',
       browser: 'Try it in your browser',
       platforms: 'iPad, Android, Windows, Mac, Linux and the web',
       more: 'Scroll to the details',
-      pause: 'Pause video',
-      play: 'Play video',
     },
     engines: {
       title: ['The best of every painting app,', 'in one engine'],
@@ -38,8 +36,9 @@ export const landingContent = brandTranslations({
     },
     compat: {
       title: 'Compatible with professional tools',
-      text: 'Open Photoshop and Clip Studio files with all their layers, effects, masks and blend modes. Import all of your favorite brushes from other apps.',
-      note: 'Some advanced features like dual tip brushes and text are still missing, but we are working hard to close the gap.',
+      text: 'Open Photoshop, Clip Studio and Procreate files with all their layers, effects, masks and blend modes. Import all of your favorite brushes from other apps.',
+      note: 'Some advanced features like dual tip brushes and text are still missing, we are working hard to close the {gaps}.',
+      gaps: 'remaining gaps',
       label: 'Compatibility',
       soon: 'Soon',
       files: 'Files',
@@ -73,13 +72,11 @@ export const landingContent = brandTranslations({
   ja: {
     hero: {
       title: '新しい絵の相棒',
-      text: 'どの端末でもすばやく動く、無料のペイント・写真編集アプリ。プロ向けの機能を備え、100%オープンソースです。',
+      text: 'すべての端末ですばやく動く、無料のペイント・写真編集アプリ。プロ向けの機能を備え、100%オープンソースです。',
       download: 'ダウンロード',
       browser: 'ブラウザで試す',
       platforms: 'iPad、Android、Windows、Mac、Linux、ウェブ',
       more: '下へスクロールして詳細を見る',
-      pause: '動画を一時停止',
-      play: '動画を再生',
     },
     engines: {
       title: ['ペイントアプリのいいとこ取りを', 'ひとつのエンジンに'],
@@ -105,7 +102,7 @@ export const landingContent = brandTranslations({
       desktop: 'パソコン',
       mobile: 'モバイル',
     },
-    compat: { title: 'プロのツールと互換', text: 'PhotoshopとClip Studioのファイルを、レイヤー、効果、マスク、合成モードを保ったまま開けます。他のアプリからお気に入りのブラシをすべて読み込めます。', note: 'デュアルブラシやテキストなどの一部の高度な機能は、今も対応を進めています。', label: '互換性', soon: '近日対応', files: 'ファイル', brushes: 'ブラシ', controllers: 'コントローラー', controllerChips: ['ペンのボタン', 'ペンタブレット', 'ゲームパッド'] },
+    compat: { title: 'プロのツールと互換', text: 'Photoshop、Clip Studio、Procreateのファイルを、レイヤー、効果、マスク、合成モードを保ったまま開けます。他のアプリからお気に入りのブラシをすべて読み込めます。', note: 'デュアルブラシやテキストなど、一部の高度な機能にはまだ対応していません。{gaps}の解消を進めています。', gaps: '残りの未対応項目', label: '互換性', soon: '近日対応', files: 'ファイル', brushes: 'ブラシ', controllers: 'コントローラー', controllerChips: ['ペンのボタン', 'ペンタブレット', 'ゲームパッド'] },
     workspace: {
       title: '自分好みに整える、美しいワークスペース',
       items: {
@@ -132,13 +129,11 @@ export const landingContent = brandTranslations({
   zh: {
     hero: {
       title: '你的新绘画搭档',
-      text: '在任何设备上都能流畅运行的免费绘画和照片编辑应用。功能专业，100% 开源。',
+      text: '在所有设备上都能流畅运行的免费绘画和照片编辑应用。功能专业，100% 开源。',
       download: '下载',
       browser: '在浏览器中试用',
       platforms: 'iPad、Android、Windows、Mac、Linux 和网页',
       more: '向下滚动查看详情',
-      pause: '暂停视频',
-      play: '播放视频',
     },
     engines: {
       title: ['汇集绘画应用的长处', '尽在一个引擎'],
@@ -164,7 +159,7 @@ export const landingContent = brandTranslations({
       desktop: '电脑',
       mobile: '移动设备',
     },
-    compat: { title: '兼容专业工具', text: '打开 Photoshop 和 Clip Studio 文件，保留所有图层、效果、蒙版和混合模式。从其他应用导入你喜欢的所有笔刷。', note: '双笔尖画笔和文字等高级功能暂未支持，我们正在努力补齐。', label: '兼容性', soon: '即将推出', files: '文件', brushes: '笔刷', controllers: '控制器', controllerChips: ['数位笔按键', '数位板', '游戏手柄'] },
+    compat: { title: '兼容专业工具', text: '打开 Photoshop、Clip Studio 和 Procreate 文件，保留所有图层、效果、蒙版和混合模式。从其他应用导入你喜欢的所有笔刷。', note: '双笔尖笔刷和文字等部分高级功能暂未支持。我们正在努力补齐{gaps}。', gaps: '暂缺的功能', label: '兼容性', soon: '即将推出', files: '文件', brushes: '笔刷', controllers: '控制器', controllerChips: ['数位笔按键', '数位板', '游戏手柄'] },
     workspace: {
       title: '好看又能随心布置的工作区',
       items: {
@@ -191,13 +186,11 @@ export const landingContent = brandTranslations({
   'zh-Hant': {
     hero: {
       title: '你的新繪畫夥伴',
-      text: '在任何裝置上都能流暢運作的免費繪畫與相片編輯應用程式。具備專業功能，100% 開源。',
+      text: '在所有裝置上都能流暢運作的免費繪畫與相片編輯應用程式。具備專業功能，100% 開源。',
       download: '下載',
       browser: '在瀏覽器中試用',
       platforms: 'iPad、Android、Windows、Mac、Linux 和網頁',
       more: '向下捲動查看詳細資訊',
-      pause: '暫停影片',
-      play: '播放影片',
     },
     engines: {
       title: ['集各家繪畫軟體之長', '於一個引擎'],
@@ -223,7 +216,7 @@ export const landingContent = brandTranslations({
       desktop: '電腦',
       mobile: '行動裝置',
     },
-    compat: { title: '相容專業工具', text: '開啟 Photoshop 和 Clip Studio 檔案，保留所有圖層、效果、遮色片和混合模式。從其他應用程式匯入所有喜愛的筆刷。', note: '雙筆尖筆刷和文字等進階功能尚未支援，我們正努力補齊。', label: '相容性', soon: '即將推出', files: '檔案', brushes: '筆刷', controllers: '控制器', controllerChips: ['數位筆按鈕', '繪圖板', '遊戲控制器'] },
+    compat: { title: '相容專業工具', text: '開啟 Photoshop、Clip Studio 和 Procreate 檔案，保留所有圖層、效果、遮色片和混合模式。從其他應用程式匯入所有喜愛的筆刷。', note: '雙筆尖筆刷和文字等部分進階功能尚未支援。我們正努力補齊{gaps}。', gaps: '尚未支援的功能', label: '相容性', soon: '即將推出', files: '檔案', brushes: '筆刷', controllers: '控制器', controllerChips: ['數位筆按鈕', '繪圖板', '遊戲控制器'] },
     workspace: {
       title: '好看又能隨心佈置的工作區',
       items: {
@@ -250,13 +243,11 @@ export const landingContent = brandTranslations({
   ko: {
     hero: {
       title: '그림을 함께할 새 친구',
-      text: '어떤 기기에서도 빠르게 동작하는 무료 페인팅 및 사진 편집 앱. 전문가용 기능을 갖췄고 100% 오픈 소스입니다.',
+      text: '모든 기기에서 빠르게 동작하는 무료 페인팅 및 사진 편집 앱. 전문가용 기능을 갖췄고 100% 오픈 소스입니다.',
       download: '다운로드',
       browser: '브라우저에서 사용해 보기',
       platforms: 'iPad, Android, Windows, Mac, Linux와 웹',
       more: '아래로 스크롤해 자세히 보기',
-      pause: '동영상 일시 정지',
-      play: '동영상 재생',
     },
     engines: {
       title: ['페인팅 앱의 장점을', '하나의 엔진에'],
@@ -282,7 +273,7 @@ export const landingContent = brandTranslations({
       desktop: '데스크톱',
       mobile: '모바일',
     },
-    compat: { title: '전문가용 도구와 호환', text: 'Photoshop과 Clip Studio 파일을 모든 레이어, 효과, 마스크, 혼합 모드와 함께 열 수 있습니다. 다른 앱에서 즐겨 쓰는 브러시를 모두 가져오세요.', note: '듀얼 팁 브러시와 텍스트 같은 일부 고급 기능은 아직 개발 중입니다.', label: '호환성', soon: '곧 지원', files: '파일', brushes: '브러시', controllers: '컨트롤러', controllerChips: ['펜 버튼', '드로잉 태블릿', '게임패드'] },
+    compat: { title: '전문가용 도구와 호환', text: 'Photoshop, Clip Studio 및 Procreate 파일을 모든 레이어, 효과, 마스크, 혼합 모드와 함께 열 수 있습니다. 다른 앱에서 즐겨 쓰는 브러시를 모두 가져오세요.', note: '듀얼 팁 브러시와 텍스트 같은 일부 고급 기능은 아직 지원하지 않습니다. {gaps}도 추가할 수 있도록 개발 중입니다.', gaps: '나머지 미지원 기능', label: '호환성', soon: '곧 지원', files: '파일', brushes: '브러시', controllers: '컨트롤러', controllerChips: ['펜 버튼', '드로잉 태블릿', '게임패드'] },
     workspace: {
       title: '보기 좋고 마음대로 꾸미는 작업 영역',
       items: {
@@ -309,13 +300,11 @@ export const landingContent = brandTranslations({
   es: {
     hero: {
       title: 'Tu nuevo aliado',
-      text: 'Una app gratuita para pintar y editar fotos que va a toda velocidad en cualquier dispositivo. Funciones profesionales y código 100 % abierto.',
+      text: 'Una app gratuita para pintar y editar fotos que va a toda velocidad en todos los dispositivos. Funciones profesionales y código 100 % abierto.',
       download: 'Descargar',
       browser: 'Pruébala en el navegador',
       platforms: 'iPad, Android, Windows, Mac, Linux y web',
       more: 'Desplázate para ver los detalles',
-      pause: 'Pausar vídeo',
-      play: 'Reproducir vídeo',
     },
     engines: {
       title: ['Lo mejor de cada app de dibujo', 'en un solo motor'],
@@ -341,7 +330,7 @@ export const landingContent = brandTranslations({
       desktop: 'Escritorio',
       mobile: 'Móvil',
     },
-    compat: { title: 'Compatible con herramientas pro', text: 'Abre archivos de Photoshop y Clip Studio con todas sus capas, efectos, máscaras y modos de fusión. Importa todos tus pinceles favoritos de otras apps.', note: 'Seguimos trabajando para incorporar funciones avanzadas que faltan, como los pinceles de doble punta y el texto.', label: 'Compatibilidad', soon: 'Pronto', files: 'Archivos', brushes: 'Pinceles', controllers: 'Mandos', controllerChips: ['Botones del lápiz', 'Tabletas gráficas', 'Mandos de juego'] },
+    compat: { title: 'Compatible con herramientas pro', text: 'Abre archivos de Photoshop, Clip Studio y Procreate con todas sus capas, efectos, máscaras y modos de fusión. Importa todos tus pinceles favoritos de otras apps.', note: 'Todavía faltan algunas funciones avanzadas, como los pinceles de doble punta y el texto. Trabajamos para incorporar las {gaps}.', gaps: 'funciones pendientes', label: 'Compatibilidad', soon: 'Pronto', files: 'Archivos', brushes: 'Pinceles', controllers: 'Mandos', controllerChips: ['Botones del lápiz', 'Tabletas gráficas', 'Mandos de juego'] },
     workspace: {
       title: 'Un espacio de trabajo bonito y a tu gusto',
       items: {
@@ -368,13 +357,11 @@ export const landingContent = brandTranslations({
   'pt-BR': {
     hero: {
       title: 'Sua parceira na arte',
-      text: 'Um app grátis para pintar e editar fotos que roda rápido em qualquer dispositivo. Recursos profissionais e código 100% aberto.',
+      text: 'Um app grátis para pintar e editar fotos que roda rápido em todos os dispositivos. Recursos profissionais e código 100% aberto.',
       download: 'Baixar',
       browser: 'Experimente no navegador',
       platforms: 'iPad, Android, Windows, Mac, Linux e web',
       more: 'Role para ver os detalhes',
-      pause: 'Pausar vídeo',
-      play: 'Reproduzir vídeo',
     },
     engines: {
       title: ['O melhor dos apps de pintura', 'num só motor'],
@@ -400,7 +387,7 @@ export const landingContent = brandTranslations({
       desktop: 'Computador',
       mobile: 'Celular',
     },
-    compat: { title: 'Funciona com ferramentas pro', text: 'Abra arquivos do Photoshop e do Clip Studio com todas as camadas, efeitos, máscaras e modos de mesclagem. Importe todos os seus pincéis favoritos de outros apps.', note: 'Estamos trabalhando para incluir recursos avançados que ainda faltam, como pincéis de ponta dupla e texto.', label: 'Compatibilidade', soon: 'Em breve', files: 'Arquivos', brushes: 'Pincéis', controllers: 'Controles', controllerChips: ['Botões da caneta', 'Mesas digitalizadoras', 'Controles de jogo'] },
+    compat: { title: 'Funciona com ferramentas pro', text: 'Abra arquivos do Photoshop, do Clip Studio e do Procreate com todas as camadas, efeitos, máscaras e modos de mesclagem. Importe todos os seus pincéis favoritos de outros apps.', note: 'Alguns recursos avançados, como pincéis de ponta dupla e texto, ainda faltam. Estamos trabalhando para incluir os {gaps}.', gaps: 'recursos pendentes', label: 'Compatibilidade', soon: 'Em breve', files: 'Arquivos', brushes: 'Pincéis', controllers: 'Controles', controllerChips: ['Botões da caneta', 'Mesas digitalizadoras', 'Controles de jogo'] },
     workspace: {
       title: 'Uma área de trabalho bonita, do seu jeito',
       items: {
@@ -427,13 +414,11 @@ export const landingContent = brandTranslations({
   id: {
     hero: {
       title: 'Teman baru berkarya',
-      text: 'Aplikasi gratis untuk melukis dan mengedit foto yang melaju cepat di perangkat apa pun. Fiturnya setara perangkat profesional dan 100% sumber terbuka.',
+      text: 'Aplikasi gratis untuk melukis dan mengedit foto yang melaju cepat di setiap perangkat. Fiturnya setara perangkat profesional dan 100% sumber terbuka.',
       download: 'Unduh',
       browser: 'Coba di browser',
       platforms: 'iPad, Android, Windows, Mac, Linux, dan web',
       more: 'Gulir untuk melihat detailnya',
-      pause: 'Jeda video',
-      play: 'Putar video',
     },
     engines: {
       title: ['Terbaik dari aplikasi melukis', 'dalam satu mesin'],
@@ -459,7 +444,7 @@ export const landingContent = brandTranslations({
       desktop: 'Desktop',
       mobile: 'Seluler',
     },
-    compat: { title: 'Kompatibel dengan alat profesional', text: 'Buka berkas Photoshop dan Clip Studio lengkap dengan semua lapisan, efek, masker, dan mode campurannya. Impor semua kuas favoritmu dari aplikasi lain.', note: 'Fitur lanjutan seperti kuas berujung ganda dan teks masih dalam pengembangan.', label: 'Kompatibilitas', soon: 'Segera', files: 'Berkas', brushes: 'Kuas', controllers: 'Pengontrol', controllerChips: ['Tombol pena', 'Tablet gambar', 'Gamepad'] },
+    compat: { title: 'Kompatibel dengan alat profesional', text: 'Buka berkas Photoshop, Clip Studio, dan Procreate lengkap dengan semua lapisan, efek, masker, dan mode campurannya. Impor semua kuas favoritmu dari aplikasi lain.', note: 'Beberapa fitur lanjutan seperti kuas berujung ganda dan teks belum tersedia. Kami sedang berupaya menambahkan {gaps}.', gaps: 'fitur yang masih kurang', label: 'Kompatibilitas', soon: 'Segera', files: 'Berkas', brushes: 'Kuas', controllers: 'Pengontrol', controllerChips: ['Tombol pena', 'Tablet gambar', 'Gamepad'] },
     workspace: {
       title: 'Ruang kerja apik yang bisa kamu tata',
       items: {
@@ -486,13 +471,11 @@ export const landingContent = brandTranslations({
   fr: {
     hero: {
       title: 'Votre allié créatif',
-      text: 'Une appli gratuite de peinture et de retouche photo qui tourne à toute vitesse sur tous vos appareils. Des fonctions professionnelles et un code 100 % open source.',
+      text: 'Une appli gratuite de peinture et de retouche photo qui tourne à toute vitesse sur tous les appareils. Des fonctions professionnelles et un code 100 % open source.',
       download: 'Télécharger',
       browser: 'Essayer dans le navigateur',
       platforms: 'iPad, Android, Windows, Mac, Linux et le web',
       more: 'Faites défiler pour voir les détails',
-      pause: 'Mettre la vidéo en pause',
-      play: 'Lire la vidéo',
     },
     engines: {
       title: ['Le meilleur des applis', 'dans un seul moteur'],
@@ -518,7 +501,7 @@ export const landingContent = brandTranslations({
       desktop: 'Ordinateur',
       mobile: 'Mobile',
     },
-    compat: { title: 'Compatible avec les outils pros', text: 'Ouvrez les fichiers Photoshop et Clip Studio avec tous leurs calques, effets, masques et modes de fusion. Importez tous vos pinceaux préférés depuis d’autres applis.', note: 'Certaines fonctions avancées comme les pinceaux à double pointe et le texte sont encore en développement.', label: 'Compatibilité', soon: 'Bientôt', files: 'Fichiers', brushes: 'Pinceaux', controllers: 'Contrôleurs', controllerChips: ['Boutons du stylet', 'Tablettes graphiques', 'Manettes'] },
+    compat: { title: 'Compatible avec les outils pros', text: 'Ouvrez les fichiers Photoshop, Clip Studio et Procreate avec tous leurs calques, effets, masques et modes de fusion. Importez tous vos pinceaux préférés depuis d’autres applis.', note: 'Des fonctions avancées comme les pinceaux à double pointe et le texte manquent encore. Nous travaillons à ajouter les {gaps}.', gaps: 'fonctionnalités manquantes', label: 'Compatibilité', soon: 'Bientôt', files: 'Fichiers', brushes: 'Pinceaux', controllers: 'Contrôleurs', controllerChips: ['Boutons du stylet', 'Tablettes graphiques', 'Manettes'] },
     workspace: {
       title: 'Un bel espace de travail à votre image',
       items: {
@@ -550,8 +533,6 @@ export const landingContent = brandTranslations({
       browser: 'Im Browser ausprobieren',
       platforms: 'iPad, Android, Windows, Mac, Linux und Web',
       more: 'Nach unten zu den Details scrollen',
-      pause: 'Video pausieren',
-      play: 'Video abspielen',
     },
     engines: {
       title: ['Das Beste aus jeder Mal-App', 'in einer einzigen Engine'],
@@ -577,7 +558,7 @@ export const landingContent = brandTranslations({
       desktop: 'Desktop',
       mobile: 'Mobil',
     },
-    compat: { title: 'Kompatibel mit Profi-Werkzeugen', text: 'Öffne Dateien aus Photoshop und Clip Studio mit allen Ebenen, Effekten, Masken und Mischmodi. Importiere all deine Lieblingspinsel aus anderen Apps.', note: 'Einige Profi-Funktionen wie Pinsel mit zwei Spitzen und Text fehlen noch. Wir arbeiten daran.', label: 'Kompatibilität', soon: 'Demnächst', files: 'Dateien', brushes: 'Pinsel', controllers: 'Controller', controllerChips: ['Stifttasten', 'Grafiktabletts', 'Gamepads'] },
+    compat: { title: 'Kompatibel mit Profi-Werkzeugen', text: 'Öffne Dateien aus Photoshop, Clip Studio und Procreate mit allen Ebenen, Effekten, Masken und Mischmodi. Importiere all deine Lieblingspinsel aus anderen Apps.', note: 'Einige fortgeschrittene Funktionen wie Pinsel mit zwei Spitzen und Text fehlen noch. Wir arbeiten daran, die {gaps} zu ergänzen.', gaps: 'fehlenden Funktionen', label: 'Kompatibilität', soon: 'Demnächst', files: 'Dateien', brushes: 'Pinsel', controllers: 'Controller', controllerChips: ['Stifttasten', 'Grafiktabletts', 'Gamepads'] },
     workspace: {
       title: 'Ein schöner Arbeitsbereich nach Maß',
       items: {
@@ -604,13 +585,11 @@ export const landingContent = brandTranslations({
   ru: {
     hero: {
       title: 'Ваш напарник в рисунке',
-      text: 'Бесплатное приложение для рисования и обработки фото, которое работает молниеносно на любом устройстве. Профессиональные возможности и на 100% открытый код.',
+      text: 'Бесплатное приложение для рисования и обработки фото, которое работает молниеносно на всех устройствах. Профессиональные возможности и на 100% открытый код.',
       download: 'Скачать',
       browser: 'Попробовать в браузере',
       platforms: 'iPad, Android, Windows, Mac, Linux и веб',
       more: 'Прокрутите вниз, чтобы узнать больше',
-      pause: 'Приостановить видео',
-      play: 'Воспроизвести видео',
     },
     engines: {
       title: ['Лучшее из программ рисования', 'в одном движке'],
@@ -636,7 +615,7 @@ export const landingContent = brandTranslations({
       desktop: 'Компьютер',
       mobile: 'Мобильные устройства',
     },
-    compat: { title: 'Совместимо с проф. инструментами', text: 'Открывайте файлы Photoshop и Clip Studio со всеми слоями, эффектами, масками и режимами наложения. Импортируйте все любимые кисти из других приложений.', note: 'Некоторые продвинутые возможности, например кисти с двойным наконечником и текст, пока в работе.', label: 'Совместимость', soon: 'Скоро', files: 'Файлы', brushes: 'Кисти', controllers: 'Контроллеры', controllerChips: ['Кнопки пера', 'Графические планшеты', 'Геймпады'] },
+    compat: { title: 'Совместимо с проф. инструментами', text: 'Открывайте файлы Photoshop, Clip Studio и Procreate со всеми слоями, эффектами, масками и режимами наложения. Импортируйте все любимые кисти из других приложений.', note: 'Некоторых продвинутых функций, например кистей с двумя наконечниками и текста, пока нет. Мы работаем над тем, чтобы добавить {gaps}.', gaps: 'недостающие функции', label: 'Совместимость', soon: 'Скоро', files: 'Файлы', brushes: 'Кисти', controllers: 'Контроллеры', controllerChips: ['Кнопки пера', 'Графические планшеты', 'Геймпады'] },
     workspace: {
       title: 'Красивое рабочее пространство на ваш вкус',
       items: {
@@ -668,8 +647,6 @@ export const landingContent = brandTranslations({
       browser: 'ลองใช้ในเบราว์เซอร์',
       platforms: 'iPad, Android, Windows, Mac, Linux และเว็บ',
       more: 'เลื่อนลงเพื่อดูรายละเอียด',
-      pause: 'หยุดวิดีโอชั่วคราว',
-      play: 'เล่นวิดีโอ',
     },
     engines: {
       title: ['รวมจุดเด่นของแอปวาดภาพ', 'ไว้ในระบบเดียว'],
@@ -695,7 +672,7 @@ export const landingContent = brandTranslations({
       desktop: 'เดสก์ท็อป',
       mobile: 'มือถือ',
     },
-    compat: { title: 'ใช้ร่วมกับเครื่องมือมืออาชีพ', text: 'เปิดไฟล์ Photoshop และ Clip Studio พร้อมเลเยอร์ เอฟเฟกต์ มาสก์ และโหมดผสมทั้งหมด นำเข้าแปรงโปรดทั้งหมดจากแอปอื่นได้', note: 'เรากำลังพัฒนาฟีเจอร์ขั้นสูงที่ยังขาดอยู่ เช่น แปรงสองหัวและข้อความ', label: 'ความเข้ากันได้', soon: 'เร็ว ๆ นี้', files: 'ไฟล์', brushes: 'แปรง', controllers: 'ตัวควบคุม', controllerChips: ['ปุ่มปากกา', 'แท็บเล็ตวาดภาพ', 'เกมแพด'] },
+    compat: { title: 'ใช้ร่วมกับเครื่องมือมืออาชีพ', text: 'เปิดไฟล์ Photoshop, Clip Studio และ Procreate พร้อมเลเยอร์ เอฟเฟกต์ มาสก์ และโหมดผสมทั้งหมด นำเข้าแปรงโปรดทั้งหมดจากแอปอื่นได้', note: 'ฟีเจอร์ขั้นสูงบางอย่าง เช่น แปรงสองหัวและข้อความ ยังไม่มีให้ใช้ เรากำลังพัฒนา{gaps}', gaps: 'ฟีเจอร์ที่ยังขาด', label: 'ความเข้ากันได้', soon: 'เร็ว ๆ นี้', files: 'ไฟล์', brushes: 'แปรง', controllers: 'ตัวควบคุม', controllerChips: ['ปุ่มปากกา', 'แท็บเล็ตวาดภาพ', 'เกมแพด'] },
     workspace: {
       title: 'พื้นที่ทำงานสวย จัดได้ตามใจ',
       items: {
@@ -727,8 +704,6 @@ export const landingContent = brandTranslations({
       browser: 'Thử ngay trên trình duyệt',
       platforms: 'iPad, Android, Windows, Mac, Linux và web',
       more: 'Cuộn xuống để xem chi tiết',
-      pause: 'Tạm dừng video',
-      play: 'Phát video',
     },
     engines: {
       title: ['Điểm hay nhất của các app vẽ', 'trong một bộ máy duy nhất'],
@@ -754,7 +729,7 @@ export const landingContent = brandTranslations({
       desktop: 'Máy tính',
       mobile: 'Di động',
     },
-    compat: { title: 'Tương thích công cụ chuyên nghiệp', text: 'Mở tệp Photoshop và Clip Studio với đầy đủ lớp, hiệu ứng, mặt nạ và chế độ hòa trộn. Nhập tất cả cọ yêu thích của bạn từ các ứng dụng khác.', note: 'Một số tính năng nâng cao như cọ hai đầu và văn bản vẫn đang được phát triển.', label: 'Tương thích', soon: 'Sắp có', files: 'Tệp', brushes: 'Cọ', controllers: 'Bộ điều khiển', controllerChips: ['Nút trên bút', 'Bảng vẽ', 'Tay cầm chơi game'] },
+    compat: { title: 'Tương thích công cụ chuyên nghiệp', text: 'Mở tệp Photoshop, Clip Studio và Procreate với đầy đủ lớp, hiệu ứng, mặt nạ và chế độ hòa trộn. Nhập tất cả cọ yêu thích của bạn từ các ứng dụng khác.', note: 'Một số tính năng nâng cao như cọ hai đầu và văn bản chưa có. Chúng tôi đang cố gắng bổ sung {gaps}.', gaps: 'các tính năng còn thiếu', label: 'Tương thích', soon: 'Sắp có', files: 'Tệp', brushes: 'Cọ', controllers: 'Bộ điều khiển', controllerChips: ['Nút trên bút', 'Bảng vẽ', 'Tay cầm chơi game'] },
     workspace: {
       title: 'Không gian làm việc đẹp, sắp xếp theo ý bạn',
       items: {
@@ -786,8 +761,6 @@ export const landingContent = brandTranslations({
       browser: 'Tarayıcıda dene',
       platforms: 'iPad, Android, Windows, Mac, Linux ve web',
       more: 'Ayrıntılar için aşağı kaydır',
-      pause: 'Videoyu duraklat',
-      play: 'Videoyu oynat',
     },
     engines: {
       title: ['Her uygulamanın en iyi yanı', 'tek bir motorda'],
@@ -813,7 +786,7 @@ export const landingContent = brandTranslations({
       desktop: 'Masaüstü',
       mobile: 'Mobil',
     },
-    compat: { title: 'Profesyonel araçlarla uyumlu', text: 'Photoshop ve Clip Studio dosyalarını tüm katmanları, efektleri, maskeleri ve karışım modlarıyla aç. Sevdiğin tüm fırçaları başka uygulamalardan içe aktar.', note: 'Çift uçlu fırça ve metin gibi henüz eksik olan gelişmiş özellikleri eklemek için çalışıyoruz.', label: 'Uyumluluk', soon: 'Yakında', files: 'Dosyalar', brushes: 'Fırçalar', controllers: 'Denetleyiciler', controllerChips: ['Kalem düğmeleri', 'Çizim tabletleri', 'Oyun kumandaları'] },
+    compat: { title: 'Profesyonel araçlarla uyumlu', text: 'Photoshop, Clip Studio ve Procreate dosyalarını tüm katmanları, efektleri, maskeleri ve karışım modlarıyla aç. Sevdiğin tüm fırçaları başka uygulamalardan içe aktar.', note: 'Çift uçlu fırçalar ve metin gibi bazı gelişmiş özellikler henüz yok. {gaps} eklemek için çalışıyoruz.', gaps: 'eksik özellikleri', label: 'Uyumluluk', soon: 'Yakında', files: 'Dosyalar', brushes: 'Fırçalar', controllers: 'Denetleyiciler', controllerChips: ['Kalem düğmeleri', 'Çizim tabletleri', 'Oyun kumandaları'] },
     workspace: {
       title: 'Güzel, düzeni sana kalmış bir çalışma alanı',
       items: {
@@ -845,8 +818,6 @@ export const landingContent = brandTranslations({
       browser: 'Provala nel browser',
       platforms: 'iPad, Android, Windows, Mac, Linux e web',
       more: 'Scorri per vedere i dettagli',
-      pause: 'Metti in pausa il video',
-      play: 'Riproduci il video',
     },
     engines: {
       title: ['Il meglio delle app di pittura', 'in un solo motore'],
@@ -872,7 +843,7 @@ export const landingContent = brandTranslations({
       desktop: 'Computer',
       mobile: 'Mobile',
     },
-    compat: { title: 'Compatibile con gli strumenti pro', text: 'Apri i file di Photoshop e Clip Studio con tutti i livelli, gli effetti, le maschere e i metodi di fusione. Importa tutti i tuoi pennelli preferiti da altre app.', note: 'Stiamo lavorando alle funzioni avanzate che mancano ancora, come i pennelli a doppia punta e il testo.', label: 'Compatibilità', soon: 'In arrivo', files: 'File', brushes: 'Pennelli', controllers: 'Controller', controllerChips: ['Pulsanti della penna', 'Tavolette grafiche', 'Gamepad'] },
+    compat: { title: 'Compatibile con gli strumenti pro', text: 'Apri i file di Photoshop, Clip Studio e Procreate con tutti i livelli, gli effetti, le maschere e i metodi di fusione. Importa tutti i tuoi pennelli preferiti da altre app.', note: 'Mancano ancora alcune funzioni avanzate, come i pennelli a doppia punta e il testo. Stiamo lavorando per aggiungere le {gaps}.', gaps: 'funzioni mancanti', label: 'Compatibilità', soon: 'In arrivo', files: 'File', brushes: 'Pennelli', controllers: 'Controller', controllerChips: ['Pulsanti della penna', 'Tavolette grafiche', 'Gamepad'] },
     workspace: {
       title: 'Un’area di lavoro bella e su misura',
       items: {

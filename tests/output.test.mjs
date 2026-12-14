@@ -9,16 +9,17 @@ import { content, languages } from '../site/src/data/content.mjs';
 import { appName, globalBrandAliases } from '../site/src/data/branding.mjs';
 import { homeContent, languageSuggestions } from '../site/src/data/home-content.mjs';
 import { landingContent } from '../site/src/data/landing-content.mjs';
+import { gapGroups, knownGaps } from '../site/src/data/known-gaps.mjs';
 import { releasesUrl } from '../site/src/lib/releases.mjs';
 import { capture } from '../site/src/lib/captures.mjs';
 
 const root=resolve(process.env.SITE_OUTPUT || 'docs');
 const read=path=>readFile(join(root,path),'utf8');
-const pages=['home','download','versions','beta','documentation','privacy'];
+const pages=['home','download','versions','beta','documentation','privacy','gaps'];
 const escape=text=>text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const escapeText=text=>escape(text).replaceAll("'",'&#39;');
 const lead=t=>escapeText(t.intro).replace('{feedback}',`<a href="https://github.com/capyatelier/capycanvas/issues">${escapeText(t.feedback)}</a>`);
-const segments={documentation:'docs',versions:'download/past-versions',beta:'download/beta'};
+const segments={documentation:'docs',versions:'download/past-versions',beta:'download/beta',gaps:'known-gaps'};
 const route=(l,p)=>`${l==='en'?'':l+'/'}${p==='home'?'':(segments[p]??p)+'/'}`;
 const releaseFile=/^https:\/\/downloads\.capycanvas\.art\/v([^/]+)\/capycanvas-\1-(?:android\.apk|linux-x86_64\.flatpak|windows-(?:x64|arm64)-setup\.exe|macos-arm64\.dmg)$/;
 function shape(value) { return Array.isArray(value)?value.map(shape):value && typeof value==='object'?Object.fromEntries(Object.entries(value).map(([k,v])=>[k,shape(v)])):typeof value; }
@@ -27,6 +28,9 @@ for(const locale of Object.keys(languages)) {
   test(`${locale}: homepage and language suggestion translations`,()=>{
     assert.deepEqual(shape(homeContent[locale]),shape(homeContent.en));
     assert.deepEqual(shape(landingContent[locale]),shape(landingContent.en));
+    assert.deepEqual(shape(knownGaps[locale]),shape(knownGaps.en));
+    assert.ok(landingContent[locale].compat.note.includes('{gaps}'),'The compatibility note links the known gaps');
+    assert.ok(knownGaps[locale].report.includes('{issue}'),'The known gaps page links to a new GitHub issue');
     assert.ok(languageSuggestions[locale]);
   });
   for(const page of pages) test(`${locale}/${page}: static content, metadata and navigation`,async()=>{
@@ -57,7 +61,7 @@ for(const locale of Object.keys(languages)) {
     assert.equal(new Set(ids).size,ids.length,'Component IDs are unique');
     assert.match(html,/href="https:\/\/editor\.capycanvas\.art\/"/);
     assert.match(html,/data-language="en"/); assert.match(html,/data-language="ja"/); assert.match(html,/data-language="zh"/); assert.match(html,/data-language="ko"/);
-    assert.ok(html.includes(content[locale][page].title));
+    assert.ok(html.includes(page==='gaps'?knownGaps[locale].title:content[locale][page].title));
     assert.doesNotMatch(html,/<hr(?:\s|>)/);
     assert.doesNotMatch(html,/undefined|\[object Object\]|lorem ipsum/i);
     assert.doesNotMatch(html,/\bTODO\b/);
@@ -86,7 +90,7 @@ for(const locale of Object.keys(languages)) {
       assert.ok(html.includes(`src="/assets/${capture('showcase/paint',locale,'dark').file}"`), 'The hero poster shows the editor in the page language');
       assert.ok(html.includes(`data-src="/assets/demos/${locale}/paint-dark.webm"`), 'The hero reel plays the demo in the page language');
       assert.match(html,/<video muted loop playsinline preload="none"/,'The hero video loads only when played and stays silent');
-      for(const text of [t.hero.text,t.hero.platforms,...t.engines.title,t.speed.title,t.speed.caption,t.compat.title,t.compat.text,t.compat.note,t.workspace.title,t.free.title,t.free.budget]) assert.ok(html.includes(escapeText(text)),`Home shows "${text}"`);
+      for(const text of [t.hero.text,t.hero.platforms,...t.engines.title,t.speed.title,t.speed.caption,t.compat.title,t.compat.text,...t.compat.note.split('{gaps}'),t.workspace.title,t.free.title,t.free.budget]) assert.ok(html.includes(escapeText(text)),`Home shows "${text}"`);
       for(const item of Object.values(t.engines.items)) for(const text of [item.label,item.title,...item.chips]) assert.ok(html.includes(escapeText(text)),`Home shows brush engine text "${text}"`);
       for(const item of Object.values(t.workspace.items)) for(const text of [item.label,item.title,item.text]) assert.ok(html.includes(escapeText(text)),`Home shows workspace text "${text}"`);
       const tablists=[...html.matchAll(/<div class="(stage-tabs|tabstrip)" role="tablist"[\s\S]*?<\/div>/g)];
@@ -100,10 +104,29 @@ for(const locale of Object.keys(languages)) {
       assert.ok(modules.some(code=>code.includes('[data-tabs]')), 'Tab behavior is bundled with the home page');
       assert.ok(html.includes(`<meta property="og:image" content="https://capycanvas.art/assets/${capture('showcase/paint',locale,'light').file}">`),'Link previews show the editor in the page language');
       assert.match(html,/<meta property="og:image:width" content="1920">/);
-    } else {
+    } else if(page!=='gaps') {
       assert.match(html,/aria-current="page"/);
     }
     assert.doesNotMatch(html,/github\.com\/babymastodon\//,'Pages link to the capyatelier repositories');
+    if(page==='home') assert.ok(html.includes(`<a href="/${route(locale,'gaps')}">${escapeText(landingContent[locale].compat.gaps)}</a>`),'The compatibility note links to the known gaps page');
+    if(page==='gaps') {
+      const t=knownGaps[locale];
+      assert.match(html,new RegExp(`<h1[^>]*>${escapeText(t.title)}</h1>`));
+      assert.ok(html.includes(`<title>${escape(t.title)} — ${appName(locale)}</title>`));
+      assert.ok(html.includes(`<meta name="description" content="${escape(t.meta)}">`));
+      assert.ok(html.includes(`<a href="https://github.com/capyatelier/capycanvas/issues/new">${escapeText(t.issue)}</a>`),'Known gaps asks for new issues on GitHub');
+      const rows=[...html.matchAll(/<li class="gap"[^>]* id="(\w+)"[^>]*>([\s\S]*?)<\/li>/g)];
+      const items=gapGroups.flatMap(group=>group.items);
+      assert.deepEqual(rows.map(([,id])=>id),items.map(({id})=>id),'Known gaps lists every gap in order');
+      for(const [[,,row],{id,apps=[],when,issue}] of rows.map((row,i)=>[row,items[i]])) {
+        for(const text of t.items[id]) assert.ok(row.includes(escapeText(text)),`Gap ${id} shows "${text}"`);
+        assert.equal((row.match(/class="gap-app"/g)||[]).length,apps.length,`Gap ${id} shows its apps`);
+        assert.ok(row.includes(escapeText(t.when[when])),`Gap ${id} shows its month`);
+        assert.equal(row.includes(`/issues/${issue}"`),!!issue,`Gap ${id} links its issue`);
+      }
+      for(const group of gapGroups) assert.ok(html.includes(`>${escapeText(t.groups[group.id])}</h2>`),`Known gaps shows the ${group.id} heading`);
+      assert.ok(gapGroups.slice(2).every(group=>group.items.every(item=>!item.apps)),'Only file and brush gaps name apps');
+    }
     if(page==='download'||page==='versions') {
       for(const [,url] of html.matchAll(/href="(https:\/\/downloads\.capycanvas\.art\/[^"]+)"/g)) assert.match(url,releaseFile);
     }

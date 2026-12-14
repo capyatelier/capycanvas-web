@@ -7,11 +7,12 @@ import { languages } from '../site/src/data/content.mjs';
 import { appName } from '../site/src/data/branding.mjs';
 import { buildReleaseSite } from './release-sites.mjs';
 import { docTopics } from '../site/src/data/docs-nav.mjs';
+import { gapGroups } from '../site/src/data/known-gaps.mjs';
 
 const docTopicCount = docTopics.length;
 
 const locales = Object.keys(languages);
-const segments = { documentation: 'docs', versions: 'download/past-versions', beta: 'download/beta' };
+const segments = { documentation: 'docs', versions: 'download/past-versions', beta: 'download/beta', gaps: 'known-gaps' };
 
 await mkdir('artifacts/review',{recursive:true});
 const host=await serve();
@@ -64,7 +65,7 @@ try {
     if((width===1440&&locale==='en')||(width===390&&(locale==='en'||theme==='dark'))) await b.screenshot(`artifacts/review/${name.replace('/','-')}${width}-${theme}-${locale}-${page}.png`,true);
     report.push(label);
   }};
-  await layouts(host,['home','download','versions','beta','documentation','privacy']);
+  await layouts(host,['home','download','versions','beta','documentation','privacy','gaps']);
   const releaseHost=await serve(0,await buildReleaseSite('releases'));
   try {
     await layouts(releaseHost,['download','versions'],'releases/');
@@ -103,16 +104,17 @@ try {
   check(await b.evaluate("document.querySelectorAll('.compat-rows button')[2].getAttribute('aria-pressed')==='true'&&[...document.querySelectorAll('#compatibility figure')].indexOf(document.querySelector('#compatibility figure.on'))===2"),'Choosing a compatibility row shows its picture');
   await b.evaluate("document.querySelectorAll('.tabstrip [role=tab]')[4].click()");
   check(await b.evaluate("!document.getElementById('workspace-gallery').hidden&&document.querySelectorAll('.tabshow-text [role=tabpanel]:not([hidden])').length===1"),'Choosing a workspace tab shows its text');
-  await b.evaluate("document.querySelector('[data-reel-toggle]').click()");
-  check(await b.evaluate("(()=>{const toggle=document.querySelector('[data-reel-toggle]');return document.querySelector('.reel video').paused&&toggle.getAttribute('aria-label')==='Play video'&&!toggle.hidden})()"),'The hero video can be paused');
-  await b.evaluate("document.querySelector('[data-reel-toggle]').click()");
-  await b.until("!document.querySelector('.reel video').paused&&document.querySelector('[data-reel-toggle]').getAttribute('aria-label')==='Pause video'"); checks++;
+  await b.until("!document.querySelector('.reel video').paused"); checks++;
+  check(await b.evaluate("!document.querySelector('.reel button')"),'The hero video plays without a pause button');
   await b.evaluate("scrollTo(0, document.querySelector('#free').offsetTop)");
   await b.until("document.querySelector('.reel video').paused"); checks++;
   await b.evaluate("document.dispatchEvent(new Event('visibilitychange'))");
   await b.settle();
   check(await b.evaluate("document.querySelector('.reel video').paused"),'The hero video stays paused while it is scrolled away');
   await b.evaluate("scrollTo(0, 0)");
+  await b.evaluate("document.querySelector('.compat-note a').click()");
+  await b.until("location.pathname==='/known-gaps/'&&document.readyState==='complete'"); checks++;
+  check(await b.evaluate(`document.querySelectorAll('.gap').length===${gapGroups.flatMap(group=>group.items).length}&&document.querySelector('.gaps-report a').href==='https://github.com/capyatelier/capycanvas/issues/new'&&document.querySelector('.gaps-report').getBoundingClientRect().bottom<innerHeight`),'The compatibility note opens Known gaps, which asks for issues near the top');
   await b.navigate(host.url+'/docs/?lang=en'); await b.settle();
   const press = async key => { const code = { Enter: 13, Escape: 27, ArrowDown: 40, ArrowUp: 38 }[key]; await b.call('Input.dispatchKeyEvent',{type:'keyDown',key,code:key,windowsVirtualKeyCode:code}); await b.call('Input.dispatchKeyEvent',{type:'keyUp',key,code:key,windowsVirtualKeyCode:code}); };
   const query = text => b.evaluate(`(()=>{const input=document.querySelector('.docs-search input');input.focus();input.value=${JSON.stringify(text)};input.dispatchEvent(new Event('input'))})()`);
@@ -136,7 +138,7 @@ try {
   await b.until("location.pathname==='/docs/drawing/fill/'&&location.hash==='#lasso-fill'&&!!document.getElementById('lasso-fill')"); checks++;
   await b.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:'light'},{name:'prefers-reduced-motion',value:'reduce'}]});
   await b.navigate(host.url+'/?lang=en'); await b.settle();
-  check(await b.evaluate("!document.querySelector('.reel video').getAttribute('src')&&document.querySelector('[data-reel-toggle]').getClientRects().length===0&&!performance.getEntriesByType('resource').some(r=>r.name.endsWith('.webm'))&&document.querySelector('.studio-grid').classList.contains('held')"),'Reduced motion keeps the hero still, loads no video and stops the slideshows');
+  check(await b.evaluate("!document.querySelector('.reel video').getAttribute('src')&&!performance.getEntriesByType('resource').some(r=>r.name.endsWith('.webm'))&&document.querySelector('.studio-grid').classList.contains('held')"),'Reduced motion keeps the hero still, loads no video and stops the slideshows');
   await b.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:'dark'},{name:'prefers-reduced-motion',value:'no-preference'}]});
   // Preference detection and regional language tags, including unsupported-first lists.
   for(const [langs,expected] of [
@@ -210,7 +212,7 @@ try {
   await b.until("location.pathname === '/ja/download/beta/' && location.hash === '#android'");
   check(await b.evaluate("!!document.getElementById('android')"),'Legacy Android beta URL redirects to its section');
   await b.navigate(host.url+'/ko/');
-  check(await b.evaluate("document.querySelectorAll('.stage-info:not([hidden])').length===1&&document.querySelector('.reel h1').getClientRects().length===1&&document.querySelector('[data-reel-toggle]').getClientRects().length===0&&[...document.querySelectorAll('.device-groups li')].map(li=>li.textContent).join()==='Mac mini,Surface Pro,Wacom Cintiq Pro 27,AMD Radeon 780M,Intel Iris Xe,NVIDIA RTX PRO,iPad Pro,iPad Air,iPhone 11,Samsung Galaxy Tab S7,Samsung Galaxy Note10,Wacom MovinkPad Pro 14,Wacom MovinkPad 11,Huion Kamvas Pad 12,XP-Pen Magic Note Pad,TCL NXTPAPER 14,TCL NXTPAPER 11,RubensTab T8'"),'The home page shows its first brush category and every device without JavaScript');
+  check(await b.evaluate("document.querySelectorAll('.stage-info:not([hidden])').length===1&&document.querySelector('.reel h1').getClientRects().length===1&&[...document.querySelectorAll('.device-groups li')].map(li=>li.textContent).join()==='Mac mini,Surface Pro,Wacom Cintiq Pro 27,AMD Radeon 780M,Intel Iris Xe,NVIDIA RTX PRO,iPad Pro,iPad Air,iPhone 11,Samsung Galaxy Tab S7,Samsung Galaxy Note10,Wacom MovinkPad Pro 14,Wacom MovinkPad 11,Huion Kamvas Pad 12,XP-Pen Magic Note Pad,TCL NXTPAPER 14,TCL NXTPAPER 11,RubensTab T8'"),'The home page shows its first brush category and every device without JavaScript');
   await b.navigate(host.url+'/ko/privacy/');
   check(await b.evaluate(`document.querySelectorAll('.policy-prose h2').length===5&&!!document.querySelector('a[href="mailto:zackdrach@gmail.com"]')&&document.querySelectorAll('[data-language]').length===${locales.length}`),'The full privacy policy and language links work without JavaScript');
   await b.call('Emulation.setScriptExecutionDisabled',{value:false});

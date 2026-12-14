@@ -5,6 +5,7 @@ import { capturePair } from '../lib/captures.mjs';
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import demos from '../../public/assets/demos/manifest.json';
+import Phrase from './Phrase.astro';
 import '../styles/landing.css';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -28,7 +29,7 @@ const devices = {
   mobile: ['iPad Pro', 'iPad Air', 'iPhone 11', 'Samsung Galaxy Tab S7', 'Samsung Galaxy Note10', 'Wacom MovinkPad Pro 14', 'Wacom MovinkPad 11', 'Huion Kamvas Pad 12', 'XP-Pen Magic Note Pad', 'TCL NXTPAPER 14', 'TCL NXTPAPER 11', 'RubensTab T8'],
 };
 const compat = [
-  { id: 'files', image: 'art-train', chips: ['.psd', '.psb', '.clip'], code: true, soon: [] },
+  { id: 'files', image: 'art-train', chips: ['.psd', '.psb', '.clip', '.procreate'], code: true, soon: [] },
   { id: 'brushes', image: 'dry-media', chips: ['.abr', '.sut', '.sutg', '.brush', '.brushset'], code: true, soon: [] },
   { id: 'controllers', image: 'devices', chips: t.compat.controllerChips, code: false, soon: ['Clip Studio TABMATE', 'TourBox Elite'] },
 ] as const;
@@ -41,7 +42,6 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
       <img src={poster} srcset={posterSet} sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async" />
       {reelClip && <video muted loop playsinline preload="none" data-src={`/assets/demos/${reelClip.file}`}></video>}
     </div>
-    {reelClip && <button type="button" class="reel-toggle" data-reel-toggle aria-label={t.hero.pause} data-pause={t.hero.pause} data-play={t.hero.play} hidden></button>}
     <div class="reel-shade"></div>
     <div class="wrap reel-copy">
       <h1 id="landing-title">{t.hero.title}</h1>
@@ -118,7 +118,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
               </span>
             </button>)}
           </div>
-          <p class="compat-note">{t.compat.note}</p>
+          <p class="compat-note"><Phrase text={t.compat.note} links={{ gaps: { href: route(locale, 'gaps'), text: t.compat.gaps } }} /></p>
         </div>
       </div>
     </div>
@@ -164,23 +164,14 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
   const overReel = document.querySelector<HTMLElement>('.over-reel');
   if (reel && overReel) new ResizeObserver(([entry]) => reel.style.setProperty('--header-height', `${Math.ceil(entry.borderBoxSize[0].blockSize)}px`)).observe(overReel);
   const clip = reel?.querySelector<HTMLVideoElement>('video');
-  const toggle = reel?.querySelector<HTMLButtonElement>('[data-reel-toggle]');
-  if (reel && clip && toggle && !saveData) {
+  if (reel && clip && !saveData) {
     let inView = false;
-    let stopped = false;
     let failed = false;
-    const show = (paused: boolean) => {
-      stopped = paused;
-      toggle.setAttribute('aria-label', paused ? toggle.dataset.play! : toggle.dataset.pause!);
-      toggle.classList.toggle('stopped', paused);
-    };
     const sync = () => {
-      toggle.hidden = reduced.matches || failed;
-      if (failed || stopped || !inView || reduced.matches || document.hidden) { clip.pause(); return; }
+      if (failed || !inView || reduced.matches || document.hidden) { clip.pause(); return; }
       if (!clip.getAttribute('src')) clip.src = clip.dataset.src!;
-      clip.play().catch((error: DOMException) => { if (error.name === 'NotAllowedError') show(true); });
+      clip.play().catch(() => {});
     };
-    toggle.addEventListener('click', () => { show(!stopped); sync(); });
     clip.addEventListener('playing', () => reel.setAttribute('data-playing', ''));
     clip.addEventListener('error', () => { failed = true; reel.removeAttribute('data-playing'); sync(); });
     new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; sync(); }).observe(reel);
