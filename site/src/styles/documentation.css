@@ -138,3 +138,44 @@ html[data-page="documentation"] .nav-inner { max-width: 1320px; }
   .docs-shell { display: block; }
   .platform-topics [hidden] { display: block; }
 }
+.docs-home { width: 100%; max-width: 1320px; margin: 0 auto; padding: 40px 24px 72px; }
+.docs-home h1 { margin: 0; font-size: clamp(30px, 4vw, 48px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; }
+.docs-home-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.docs-search { position: relative; flex: 0 1 420px; display: flex; align-items: center; }
+.docs-search > svg { position: absolute; left: 14px; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; color: var(--muted); pointer-events: none; }
+.docs-search input { width: 100%; min-height: 46px; padding: 0 16px 0 42px; border: 0; border-radius: var(--control-radius); background: var(--field); color: var(--ink); font: inherit; font-size: 16px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent); }
+.docs-search input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+.docs-results { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 20; margin: 0; padding: 6px; list-style: none; border-radius: var(--surface-radius); background: var(--raised); box-shadow: var(--popover-shadow); }
+.docs-results[hidden], .docs-results:empty { display: none; }
+.docs-results [role="option"] { display: flex; justify-content: space-between; gap: 12px; padding: 8px 10px; border-radius: var(--control-radius); font-size: 14px; cursor: pointer; }
+.docs-results [role="option"]:hover { background: var(--hover); }
+.docs-results [aria-selected="true"] { background: var(--selected); }
+.docs-results [role="option"] span { color: var(--muted); text-align: end; }
+.docs-results-empty { padding: 14px 16px; color: var(--muted); font-size: 14px; }
+.docs-start { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; margin-top: 28px; }
+.docs-start a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 18px; border-radius: var(--surface-radius); background: var(--raised); font-weight: 600; }
+.docs-start a:hover { background: color-mix(in srgb, var(--raised), var(--ink) 5%); }
+.docs-start svg { width: 18px; height: 18px; color: var(--muted); }
+.docs-home h2.docs-tour-title { margin: 44px 0 0; font-size: clamp(22px, 2.2vw, 28px); font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
+.docs-tour { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 20px 16px; margin: 16px 0 0; padding: 0; list-style: none; }
+.docs-tour a { display: flex; flex-direction: column; gap: 2px; }
+.docs-tour-image { display: block; aspect-ratio: 16 / 10; margin-bottom: 8px; overflow: hidden; border-radius: var(--surface-radius); background: var(--raised); }
+.docs-tour-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.docs-tour a:hover img { transform: scale(1.04); }
+.docs-tour b { font-size: 16px; line-height: 1.35; }
+.docs-tour-page { color: var(--muted); font-size: 14px; line-height: 1.4; }
+.docs-home h2.docs-manual-title { margin-top: 56px; }
+.docs-manual { columns: 4 200px; column-gap: 32px; margin-top: 20px; }
+.docs-manual > div { break-inside: avoid; padding-bottom: 40px; }
+.docs-manual h3 { margin: 0; font-size: 15px; font-weight: 650; line-height: 1.5; }
+.docs-manual ul { margin: 4px 0 0; padding: 0; list-style: none; }
+.docs-manual a { display: inline-block; padding: 3px 0; color: var(--muted); font-size: 15px; line-height: 1.45; }
+.docs-manual a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 600px) {
+  .docs-home { padding: 28px 16px 56px; }
+  .docs-tour { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  .docs-tour b { font-size: 15px; }
+  .docs-tour-page { font-size: 13px; }
+  .docs-home h2.docs-tour-title { margin-top: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { .docs-tour-image img { transition: none; } }

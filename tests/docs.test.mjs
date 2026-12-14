@@ -39,7 +39,6 @@ for (const locale of Object.keys(languages)) {
   test(`${locale}: documentation interface has complete translations`, () => {
     assert.deepEqual(Object.keys(docsUI[locale]), Object.keys(docsUI.en));
     assert.deepEqual(Object.keys(docsUI[locale].groups), docGroups);
-    assert.deepEqual(Object.keys(docsUI[locale].landing.sections), ['sketch', 'paint', 'photo']);
     assert.deepEqual(Object.keys(docsUI[locale].platformNotes), Object.keys(docsUI.en.platformNotes));
   });
   for (const { slug } of docTopics) test(`${locale}/${slug}: complete static guide, localized routes and working anchors`, async () => {

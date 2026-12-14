@@ -1,46 +1,142 @@
 ---
-import { content } from '../data/content.mjs';
+import { render } from 'astro:content';
+import { landingContent } from '../data/landing-content.mjs';
 import { docsUI } from '../data/docs-ui.mjs';
+import { docGroups } from '../data/docs-nav.mjs';
+import { appName } from '../data/branding.mjs';
+import { getGuides } from '../lib/guides';
 import { route, type Locale } from '../lib/site';
-import DocsLayout from '../layouts/DocsLayout.astro';
-import GuideFigure from './GuideFigure.astro';
-import WorkspaceDemo from './WorkspaceDemo.astro';
 import Icon from './Icon.astro';
-import { capturePair } from '../lib/captures.mjs';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
-const t = docsUI[locale];
-const overview = t.landing;
-const topics = Object.entries(overview.sections).map(([id, copy]) => ({ id, copy, paragraphs: copy.text.split('\n\n') }));
+const copy = landingContent[locale];
+const t = copy.tour;
+const ui = docsUI[locale];
+const guides = await getGuides(locale);
+const page = (slug: string) => {
+  const guide = guides.find(guide => guide.slug === slug);
+  if (!guide) throw new Error(`Missing guide for the docs tour: ${locale}/${slug}`);
+  return { href: route(locale, 'documentation', slug), title: guide.entry.data.navTitle ?? guide.entry.data.title, heading: guide.entry.data.title };
+};
+const tour = [
+  { id: 'engines', cards: ([
+    ['watercolor', 'art-house', 'brushes/wet-media'], ['blending', 'blenders', 'drawing/blend-liquify'], ['graphite', 'sketch-light', 'brushes/dry-media'],
+    ['inking', 'art-train', 'illustration/ink'], ['vector', 'vector-layers', 'layers/vector'], ['brushes', 'dry-media', 'brushes/tip-texture'],
+    ['liquify', 'paint-dark', 'drawing/blend-liquify'], ['effects', 'photo-dark', 'filters/artistic-texture'], ['retouching', 'art-terrarium', 'retouch/dodge-burn'],
+    ['hdr', 'speed-dark', 'color-management/hdr'],
+  ] as const).map(([key, image, slug]) => ({ label: copy.engines.items[key].label, image, ...page(slug) })) },
+  { id: 'compat', cards: [{ label: copy.compat.controllers, image: 'devices', ...page('input/pen') }] },
+  { id: 'workspace', cards: ([
+    ['zen', 'tool-bubbles', 'customize/zen'], ['devices', 'devices', 'start/device-support'], ['workspaces', 'paint-dark', 'customize/workspaces'],
+    ['hotkeys', 'paint-light', 'input/keyboard'], ['gallery', 'speed', 'files/open-save'],
+  ] as const).map(([key, image, slug]) => ({ label: copy.workspace.items[key].label, image, ...page(slug) })) },
+] as const;
+const starts = ['quickstart', 'illustration', 'photo'].map(slug => page(slug));
+const manual = docGroups.map(group => ({ title: ui.groups[group as keyof typeof ui.groups], pages: guides.filter(guide => guide.group === group).map(guide => page(guide.slug)) }));
+const plain = (text: string) => text.replaceAll('{appName}', appName(locale)).replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '').trim();
+const index = await Promise.all(guides.map(async guide => {
+  const { href, title, heading } = page(guide.slug);
+  const { headings } = await render(guide.entry);
+  return [[...new Set([heading, title])], ui.groups[guide.group as keyof typeof ui.groups], href, headings.filter(item => item.depth === 2).map(item => [plain(item.text), `${href}#${item.slug}`])];
+}));
 ---
-<DocsLayout locale={locale}>
-  <h1>{content[locale].documentation.title}</h1>
-  <p class="docs-lead">{t.intro}</p>
-  <div class="docs-concepts docs-stories">
-    {topics.map(({ id, copy, paragraphs }) => <section aria-labelledby={id}>
-      {id === 'sketch' || id === 'paint' || id === 'photo' ? <WorkspaceDemo locale={locale} id={id} /> : <GuideFigure locale={locale} image={{ ...capturePair(copy.image.shot, locale), alt: copy.image.alt }} />}
-      <h2 id={id}>{copy.title}</h2>
-      <div class="docs-story-text">
-        {paragraphs.slice(0, -1).map((paragraph: string) => <p>{paragraph}</p>)}
-        <div class="docs-story-summary">
-          <blockquote>{paragraphs.slice(-1).map((paragraph: string) => <p>{paragraph.split(copy.title).map((part: string, index: number) => <>{index > 0 && <em>{copy.title}</em>}{part}</>)}</p>)}</blockquote>
-          <nav aria-labelledby={id}>
-            <ul class="docs-story-links">
-              {copy.links.map(({ title, slug }: { title: string; slug: string }) => <li><a href={route(locale, 'documentation', slug)}><span>{title}</span><Icon name="arrow" /></a></li>)}
-            </ul>
-          </nav>
-        </div>
-      </div>
-    </section>)}
+<main id="main" class="docs-home">
+  <div class="docs-home-top">
+    <h1>{t.title}</h1>
+    <div class="docs-search" role="search" data-docs-search>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+      <input type="search" role="combobox" placeholder={t.search} aria-label={t.search} autocomplete="off" spellcheck="false" aria-autocomplete="list" aria-controls="docs-results" aria-expanded="false" />
+      <ul id="docs-results" class="docs-results" role="listbox" aria-label={t.search} hidden></ul>
+      <p class="docs-results docs-results-empty" role="status" data-empty={t.empty}></p>
+      <script is:inline type="application/json" set:html={JSON.stringify(index).replaceAll('<', '\\u003c')} />
+    </div>
   </div>
-  {'tools' in overview && <section class="docs-features guide-prose" aria-labelledby="tools">
-    <h2 id="tools">{overview.tools.title}</h2>
-    <table>
-      <thead><tr>{overview.tools.columns.map(column => <th scope="col">{column}</th>)}</tr></thead>
-      <tbody>{overview.tools.rows.map(row => <tr>
-        <td>{row.areas.map(({ title, slug }, index) => <>{index > 0 && ' and '}<a href={route(locale, 'documentation', slug)}>{title}</a></>)}</td>
-        <td>{row.text}</td>
-      </tr>)}</tbody>
-    </table>
-  </section>}
-</DocsLayout>
+  <nav class="docs-start" aria-label={ui.groups.start}>
+    {starts.map(start => <a href={start.href}><span>{start.heading}</span><Icon name="arrow" /></a>)}
+  </nav>
+  {tour.map(group => <section aria-labelledby={`tour-${group.id}`}>
+    <h2 class="docs-tour-title" id={`tour-${group.id}`}>{t.groups[group.id]}</h2>
+    <ul class="docs-tour">
+      {group.cards.map(card => <li><a href={card.href}>
+        <span class="docs-tour-image"><img src={`/assets/landing/${card.image}.webp`} alt="" loading="lazy" decoding="async" /></span>
+        <b>{card.label}</b>
+        <span class="docs-tour-page">{card.title}</span>
+      </a></li>)}
+    </ul>
+  </section>)}
+  <section aria-labelledby="manual">
+    <h2 class="docs-tour-title docs-manual-title" id="manual">{t.manual}</h2>
+    <div class="docs-manual">
+      {manual.map(group => <div>
+        <h3>{group.title}</h3>
+        <ul>{group.pages.map(link => <li><a href={link.href}>{link.title}</a></li>)}</ul>
+      </div>)}
+    </div>
+  </section>
+</main>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-docs-search]')) {
+    const input = root.querySelector('input')!;
+    const list = root.querySelector<HTMLUListElement>('[role="listbox"]')!;
+    const status = root.querySelector<HTMLElement>('[role="status"]')!;
+    const pages = JSON.parse(root.querySelector('script')!.textContent!) as [string[], string, string, [string, string][]][];
+    const fold = (text: string) => text.normalize('NFKD').replace(/\p{M}/gu, '').toLocaleLowerCase();
+    const entries = pages.flatMap(([titles, group, href, headings]) => [
+      { label: titles[0], detail: group, href, keys: titles.map(fold), rank: 0 },
+      ...headings.map(([heading, link]) => ({ label: heading, detail: titles[0], href: link, keys: [fold(heading)], rank: 1 })),
+    ]);
+    let hits: typeof entries = [];
+    let active = -1;
+    const options = () => [...list.querySelectorAll<HTMLElement>('[role="option"]')];
+    const highlight = (index: number) => {
+      active = index;
+      options().forEach((option, n) => option.setAttribute('aria-selected', String(n === index)));
+      if (index < 0) input.removeAttribute('aria-activedescendant');
+      else { input.setAttribute('aria-activedescendant', options()[index].id); options()[index].scrollIntoView({ block: 'nearest' }); }
+    };
+    const close = () => { list.hidden = true; status.textContent = ''; input.setAttribute('aria-expanded', 'false'); highlight(-1); };
+    const open = (href: string, tab = false) => { if (tab) window.open(href, '_blank', 'noopener'); else location.assign(href); };
+    const render = () => {
+      const query = fold(input.value.trim());
+      hits = [];
+      list.replaceChildren();
+      if (!query) { close(); return; }
+      const score = (entry: typeof entries[number]) => Number(!entry.keys.some(key => key.startsWith(query))) * 2 + entry.rank;
+      hits = entries.filter(entry => entry.keys.some(key => key.includes(query))).sort((a, b) => score(a) - score(b)).slice(0, 8);
+      list.replaceChildren(...hits.map((hit, index) => {
+        const option = document.createElement('li');
+        option.id = `docs-result-${index}`;
+        option.setAttribute('role', 'option');
+        option.setAttribute('aria-selected', 'false');
+        option.append(Object.assign(document.createElement('b'), { textContent: hit.label }), Object.assign(document.createElement('span'), { textContent: hit.detail }));
+        option.addEventListener('click', event => open(hit.href, event.metaKey || event.ctrlKey));
+        option.addEventListener('auxclick', event => { if (event.button === 1) open(hit.href, true); });
+        return option;
+      }));
+      list.hidden = !hits.length;
+      status.textContent = hits.length ? '' : status.dataset.empty!;
+      input.setAttribute('aria-expanded', String(hits.length > 0));
+      highlight(-1);
+    };
+    input.addEventListener('input', render);
+    input.addEventListener('focus', () => { if (input.value.trim()) render(); });
+    input.addEventListener('keydown', event => {
+      if (event.isComposing || event.keyCode === 229) return;
+      if (event.key === 'Escape' && (!list.hidden || status.textContent)) { event.preventDefault(); close(); return; }
+      if (event.key === 'Enter') {
+        if (list.hidden || !hits.length) return;
+        event.preventDefault();
+        open(hits[Math.max(active, 0)].href);
+        return;
+      }
+      const step = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0;
+      if (!step) return;
+      if (list.hidden) { if (input.value.trim()) { event.preventDefault(); render(); } return; }
+      event.preventDefault();
+      highlight(Math.max(-1, Math.min(active + step, hits.length - 1)));
+    });
+    list.addEventListener('mousedown', event => event.preventDefault());
+    root.addEventListener('focusout', event => { if (!root.contains(event.relatedTarget as Node)) close(); });
+    document.addEventListener('click', event => { if (!root.contains(event.target as Node)) close(); });
+  }
+</script>

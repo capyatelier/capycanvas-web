@@ -6,6 +6,9 @@ import { checkDocumentation } from './docs-browser.mjs';
 import { languages } from '../site/src/data/content.mjs';
 import { appName } from '../site/src/data/branding.mjs';
 import { buildReleaseSite } from './release-sites.mjs';
+import { docTopics } from '../site/src/data/docs-nav.mjs';
+
+const docTopicCount = docTopics.length;
 
 const locales = Object.keys(languages);
 const segments = { documentation: 'docs', versions: 'download/past-versions', beta: 'download/beta' };
@@ -32,10 +35,8 @@ try {
     const metrics=await b.evaluate(`(() => {
       const visible=e=>e.getClientRects().length>0;
       const bounds=[...document.querySelectorAll('h1,h2,h3,p,a,summary')].filter(visible).filter(e=>e.getBoundingClientRect().right>innerWidth+1||e.getBoundingClientRect().left< -1).map(e=>e.textContent);
-      const shot=document.querySelector('.showcase-frame[data-slide="paint"] img')?.getBoundingClientRect();
-      const shown=[...document.querySelectorAll('.showcase-frame')].filter(frame=>getComputedStyle(frame).opacity!=='0').map(frame=>frame.dataset.slide);
       const borders=[...document.querySelectorAll('header,nav,main,picture,section,a,li')].filter(visible).filter(e=>['Top','Right','Bottom','Left'].some(side=>parseFloat(getComputedStyle(e)['border'+side+'Width'])>0)).map(e=>e.className);
-      return { title: document.title, brand: document.querySelector('.brand span')?.textContent, brandLabel: document.querySelector('.brand')?.getAttribute('aria-label'), siteName: document.querySelector('[property="og:site_name"]')?.content, unresolved: document.body.textContent.includes('{appName}'), height:innerHeight, scrollHeight:document.documentElement.scrollHeight, shotRatio:shot?shot.width/shot.height:null, borders, width:innerWidth, scroll:document.documentElement.scrollWidth, lang:document.documentElement.dataset.locale, bg:getComputedStyle(document.body).backgroundColor, source:document.querySelector('.showcase-frame[data-slide="paint"] img')?.currentSrc, original:document.querySelector('.showcase-frame[data-slide="paint"] img')?.getAttribute('src'), shown, bounds,
+      return { title: document.title, brand: document.querySelector('.brand span')?.textContent, brandLabel: document.querySelector('.brand')?.getAttribute('aria-label'), siteName: document.querySelector('[property="og:site_name"]')?.content, unresolved: document.body.textContent.includes('{appName}'), height:innerHeight, borders, width:innerWidth, scroll:document.documentElement.scrollWidth, lang:document.documentElement.dataset.locale, bg:getComputedStyle(document.body).backgroundColor, bounds,
         labels:[...document.querySelectorAll('a,summary')].filter(visible).every(e=>(e.getAttribute('aria-label')||e.textContent||e.querySelector('img[alt]')?.alt||'').trim()),
         headings:document.querySelectorAll('h1').length,
         broken:[...document.images].some(i=>!i.complete||!i.naturalWidth)
@@ -46,21 +47,18 @@ try {
     check(metrics.bounds.length===0,`Clipped text ${label}: ${metrics.bounds}`);
     check(metrics.lang===locale,`Wrong language ${label}`);
     check(metrics.title.includes(appName(locale)) && metrics.siteName === appName(locale) && !metrics.unresolved, `Localized app identity ${label}`);
-    if (page !== 'home') check(metrics.brand === appName(locale) && metrics.brandLabel.startsWith(appName(locale)), `Localized header identity ${label}`);
+    check(metrics.brand === appName(locale) && metrics.brandLabel.startsWith(appName(locale)), `Localized header identity ${label}`);
     check(metrics.bg===(theme==='light'?'rgb(237, 237, 237)':'rgb(51, 51, 51)'),`Wrong theme ${label}`);
     check(metrics.labels&&metrics.headings===1&&!metrics.broken,`Accessibility/asset basics ${label}`);
     check(metrics.borders.length===0,`Unexpected borders ${label}: ${metrics.borders}`);
     if(page==='home') {
-      check(new RegExp(`/assets/showcase/(${locale}|shared)/paint-light\\.webp$`).test(metrics.original)&&new RegExp(`/_astro/paint-${theme}\\.`).test(metrics.source),`Wrong screenshot ${label}`);
-      check(metrics.shown.join()==='paint',`Paint slide is shown first ${label}: ${metrics.shown}`);
-      check(metrics.scrollHeight<=height+1,`Minimal home should fit viewport ${label}: ${metrics.scrollHeight}`);
-      check(await b.evaluate("document.querySelector('main').classList.contains('hero')&&document.querySelector('h1').classList.contains('visually-hidden')&&document.querySelector('h1').getBoundingClientRect().width===1&&document.querySelectorAll('main p').length===1&&document.querySelectorAll('main .button').length===3&&!document.querySelector('.home-details')&&!document.querySelector('[data-language-suggestion]')"),'Original minimal landing page design');
-      check(await b.evaluate(`[...document.querySelectorAll('main .button')].every(button=>{const s=getComputedStyle(button);return parseFloat(s.paddingLeft)===${width<=540?13:17}&&s.paddingLeft===s.paddingRight})`),'Original landing button padding');
-      check(Math.abs(metrics.shotRatio-16/9)<.01,`Screenshot aspect ratio ${label}`);
+      check(await b.evaluate(`(()=>{const reel=document.querySelector('.reel'),buttons=[...reel.querySelectorAll('.reel-actions a')];return document.querySelector('header').classList.contains('over-reel')&&/\\/assets\\/showcase\\/(${locale}|shared)\\/paint-dark\\.webp$/.test(reel.querySelector('.reel-media img').getAttribute('src'))&&reel.querySelector('video').dataset.src==='/assets/demos/${locale}/paint-dark.webm'&&buttons.length===2&&buttons[0].classList.contains('primary')&&buttons.every(a=>a.getBoundingClientRect().bottom<=innerHeight+1)&&document.querySelector('h1').getBoundingClientRect().top>=document.querySelector('header').getBoundingClientRect().bottom-1})()`),`Hero shows the localized reel, title and both actions above the fold ${label}`);
+      check(await b.evaluate("[...document.querySelectorAll('[role=tablist]')].map(list=>list.querySelectorAll('[role=tab][aria-selected=true]').length).join()==='1,1'&&document.querySelectorAll('.stage-info:not([hidden])').length===1&&document.querySelectorAll('.tabshow-text [role=tabpanel]:not([hidden])').length===1&&document.querySelectorAll('.compat-rows [aria-pressed=true]').length===1"),`One item of each control is shown ${label}`);
+      check(await b.evaluate("document.querySelectorAll('footer.site-footer').length===1"),`Home has the site footer ${label}`);
     }
     if(page==='download') check(await b.evaluate("[...document.querySelectorAll('.pick .button,.platform .button')].filter(button=>button.getClientRects().length).every(button=>{const s=getComputedStyle(button),icon=button.querySelector('svg'),start=parseFloat(s.paddingInlineStart),end=parseFloat(s.paddingInlineEnd);return icon?end-start===8&&parseFloat(s.gap)===8:start===end})"),'Download icons use a smaller leading inset without changing label gaps or text-only buttons');
     if(page==='documentation') {
-      check(await b.evaluate(`!document.querySelector('.docs-overview-image') && [...document.querySelectorAll('.docs-stories img')].length === 3 && [...document.querySelectorAll('.docs-stories img')].every(image => { const box=image.getBoundingClientRect(); return image.currentSrc.endsWith('-${theme}.webp') && Math.abs(box.width/box.height-16/9)<.01; })`), `Workspace stories and image proportions ${label}`);
+      check(await b.evaluate(`(()=>{const cards=[...document.querySelectorAll('.docs-tour a')];return cards.length===16&&cards.every(card=>{const image=card.querySelector('img').getBoundingClientRect();return image.width>100&&Math.abs(image.width/image.height-1.6)<.02})&&document.querySelectorAll('.docs-manual a').length===${docTopicCount}&&document.querySelector('.docs-search input').getBoundingClientRect().width>200})()`),`Docs home shows the tour, search and full manual ${label}`);
     }
     if((width===1440&&locale==='en')||(width===390&&(locale==='en'||theme==='dark'))) await b.screenshot(`artifacts/review/${name.replace('/','-')}${width}-${theme}-${locale}-${page}.png`,true);
     report.push(label);
@@ -83,36 +81,61 @@ try {
       await b.until("!document.querySelector('[data-pick]').hidden");
       check(await b.evaluate(`[...document.querySelectorAll('[data-pick] [data-platform]:not([hidden]) a')].map(a=>a.href).join()===${JSON.stringify(expected)}`),'Preferred installation method is the store');
       await b.navigate(releaseHost.url+'/?lang=en');
-      check(await b.evaluate(`(()=>{const buttons=[...document.querySelectorAll('main .actions a')];return buttons.length===3&&buttons.every(a=>a.getClientRects().length)&&buttons[1].classList.contains('primary')&&new URL(buttons[1].href).pathname==='/download/'&&!document.querySelector('main .store-badge')})()`),'Home always sends Download to the download page');
+      check(await b.evaluate(`(()=>{const buttons=[...document.querySelectorAll('.reel-actions a')];return buttons.length===2&&buttons.every(a=>a.getClientRects().length)&&buttons[0].classList.contains('primary')&&new URL(buttons[0].href).pathname==='/download/'&&!document.querySelector('main .store-badge')})()`),'Home always sends Download to the download page');
       await b.call('Page.removeScriptToEvaluateOnNewDocument',{identifier});
     }
   } finally { await releaseHost.close(); }
   await b.navigate(host.url+'/download/?lang=en');
   check(await b.evaluate("(()=>{const shown=document.querySelector('[data-pick] [data-platform]:not([hidden])');const released=!!document.querySelector('a[aria-describedby=\"platform-linux\"]');return !document.querySelector('[data-pick]').hidden&&shown.dataset.platform===(released?'linux':'other')})()"),'Without a Linux release, the big button opens the web app');
   const guideLayouts = await checkDocumentation(b,host,check);
-  // Live OS appearance changes swap both the site palette and the actual screenshot.
-  await b.navigate(host.url+'/?lang=en'); await b.theme('light'); await b.settle();
-  await b.theme('dark'); await b.until("document.querySelector('.showcase-frame[data-slide=\"paint\"] img').currentSrc.includes('/paint-dark.')"); checks++;
-  await b.until("document.querySelector('[data-showcase]').hasAttribute('data-playing')"); checks++;
-  const clip = slide => `document.querySelector('.showcase-frame[data-slide="${slide}"] video')`;
-  const finish = slide => b.evaluate(`${clip(slide)}.currentTime=Number(${clip(slide)}.dataset.end)-.4`);
-  await b.until(`${clip('paint')}.currentSrc.endsWith('/assets/demos/en/paint-dark.webm')&&${clip('paint')}.currentTime>.05&&document.querySelector('.showcase-frame[data-slide="paint"]').hasAttribute('data-playing')`, 20000); checks++;
-  await finish('paint');
-  await b.until("document.querySelector('.showcase input[value=\"photo\"]').checked", 10000); checks++;
-  check(await b.evaluate(`${clip('paint')}.paused`),'The Paint clip stops when the slideshow moves on');
-  await b.until(`${clip('photo')}.currentSrc.endsWith('/assets/demos/en/photo-dark.webm')&&${clip('photo')}.currentTime>.05`, 20000); checks++;
-  await b.evaluate("[...document.querySelectorAll('.showcase-switcher label')].find(label=>label.textContent.trim()==='Sketch').click()");
-  check(await b.evaluate("document.querySelector('.showcase input[value=\"sketch\"]').checked&&document.querySelector('[data-showcase]').hasAttribute('data-playing')"),'Choosing a workspace shows it and the slideshow continues');
-  await b.until("getComputedStyle(document.querySelector('.showcase-frame[data-slide=\"sketch\"]')).opacity==='1'"); checks++;
-  await b.until(`${clip('sketch')}.currentSrc.endsWith('/assets/demos/en/sketch-dark.webm')&&${clip('sketch')}.currentTime>.05`, 20000); checks++;
-  await finish('sketch');
-  await b.until("document.querySelector('.showcase input[value=\"paint\"]').checked", 10000); checks++;
-  await b.until(`!${clip('paint')}.paused&&${clip('paint')}.currentTime<2`, 10000); checks++;
-  check(await b.evaluate("(()=>{const shot=document.querySelector('.showcase').getBoundingClientRect(),dots=document.querySelector('.showcase-switcher').getBoundingClientRect();return dots.top>=shot.top&&dots.bottom<=shot.bottom&&dots.width<shot.width*.6})()"),'The slide indicator sits inside the screenshot');
+  await b.call('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+  await b.navigate(host.url+'/?lang=en'); await b.settle();
+  await b.until("document.querySelector('.reel').hasAttribute('data-playing')&&document.querySelector('.reel video').currentSrc.endsWith('/assets/demos/en/paint-dark.webm')&&document.querySelector('.reel video').currentTime>.05", 20000); checks++;
+  const tabs = "[...document.querySelectorAll('.stage-tabs [role=tab]')]";
+  await b.evaluate(`${tabs}[3].click()`);
+  check(await b.evaluate(`${tabs}[3].getAttribute('aria-selected')==='true'&&!document.getElementById(${tabs}[3].getAttribute('aria-controls')).hidden&&document.querySelectorAll('.stage-info:not([hidden])').length===1&&document.querySelectorAll('.stage-media figure.on').length===1&&[...document.querySelectorAll('.stage-media figure')].indexOf(document.querySelector('.stage-media figure.on'))===3&&document.querySelector('.studio-grid').classList.contains('held')`),'Choosing a brush category shows it and stops the slideshow');
+  await b.evaluate(`${tabs}[3].focus()`);
+  await b.call('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
+  await b.call('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
+  check(await b.evaluate(`document.activeElement===${tabs}[4]&&${tabs}[4].getAttribute('aria-selected')==='true'&&${tabs}[4].tabIndex===0&&${tabs}[3].tabIndex===-1`),'Arrow keys move between brush categories');
+  await b.evaluate("document.querySelectorAll('.compat-rows button')[2].click()");
+  check(await b.evaluate("document.querySelectorAll('.compat-rows button')[2].getAttribute('aria-pressed')==='true'&&[...document.querySelectorAll('#compatibility figure')].indexOf(document.querySelector('#compatibility figure.on'))===2"),'Choosing a compatibility row shows its picture');
+  await b.evaluate("document.querySelectorAll('.tabstrip [role=tab]')[4].click()");
+  check(await b.evaluate("!document.getElementById('workspace-gallery').hidden&&document.querySelectorAll('.tabshow-text [role=tabpanel]:not([hidden])').length===1"),'Choosing a workspace tab shows its text');
+  await b.evaluate("document.querySelector('[data-reel-toggle]').click()");
+  check(await b.evaluate("(()=>{const toggle=document.querySelector('[data-reel-toggle]');return document.querySelector('.reel video').paused&&toggle.getAttribute('aria-label')==='Play video'&&!toggle.hidden})()"),'The hero video can be paused');
+  await b.evaluate("document.querySelector('[data-reel-toggle]').click()");
+  await b.until("!document.querySelector('.reel video').paused&&document.querySelector('[data-reel-toggle]').getAttribute('aria-label')==='Pause video'"); checks++;
+  await b.evaluate("scrollTo(0, document.querySelector('#free').offsetTop)");
+  await b.until("document.querySelector('.reel video').paused"); checks++;
+  await b.evaluate("document.dispatchEvent(new Event('visibilitychange'))");
+  await b.settle();
+  check(await b.evaluate("document.querySelector('.reel video').paused"),'The hero video stays paused while it is scrolled away');
+  await b.evaluate("scrollTo(0, 0)");
+  await b.navigate(host.url+'/docs/?lang=en'); await b.settle();
+  const press = async key => { const code = { Enter: 13, Escape: 27, ArrowDown: 40, ArrowUp: 38 }[key]; await b.call('Input.dispatchKeyEvent',{type:'keyDown',key,code:key,windowsVirtualKeyCode:code}); await b.call('Input.dispatchKeyEvent',{type:'keyUp',key,code:key,windowsVirtualKeyCode:code}); };
+  const query = text => b.evaluate(`(()=>{const input=document.querySelector('.docs-search input');input.focus();input.value=${JSON.stringify(text)};input.dispatchEvent(new Event('input'))})()`);
+  await query('lasso');
+  check(await b.evaluate("(()=>{const input=document.querySelector('.docs-search input'),options=[...document.querySelectorAll('.docs-results [role=option]')];return input.getAttribute('role')==='combobox'&&input.getAttribute('aria-expanded')==='true'&&!document.querySelector('.docs-results[role=listbox]').hidden&&options.some(o=>o.querySelector('b').textContent==='Lasso fill')})()"),'Docs search lists sections by heading');
+  await press('ArrowDown');
+  check(await b.evaluate("(()=>{const input=document.querySelector('.docs-search input'),first=document.querySelector('.docs-results [role=option]');return document.activeElement===input&&input.getAttribute('aria-activedescendant')===first.id&&first.getAttribute('aria-selected')==='true'})()"),'Arrow keys move through search results while focus stays in the field');
+  await press('Escape');
+  check(await b.evaluate("(()=>{const input=document.querySelector('.docs-search input');return document.querySelector('.docs-results[role=listbox]').hidden&&input.getAttribute('aria-expanded')==='false'&&!input.hasAttribute('aria-activedescendant')&&document.activeElement===input&&input.value==='lasso'})()"),'Escape closes search results and keeps the query');
+  await query('');
+  await press('Enter');
+  await b.settle();
+  check(await b.evaluate("location.pathname==='/docs/'&&document.querySelector('.docs-results[role=listbox]').hidden&&!document.querySelectorAll('.docs-results [role=option]').length"),'Enter in an empty search field opens nothing');
+  await query('zzzz');
+  check(await b.evaluate("document.querySelector('.docs-results-empty').textContent==='No pages match'&&document.querySelector('.docs-results[role=listbox]').hidden"),'Docs search says when nothing matches');
+  await query('Illustration tutorial');
+  check(await b.evaluate("[...document.querySelectorAll('.docs-results [role=option] b')].some(b=>b.textContent==='Illustration tutorial')"),'Docs search finds pages by their full title');
+  await query('lasso fill');
+  for (let step = 0, index = await b.evaluate("[...document.querySelectorAll('.docs-results [role=option]')].findIndex(o=>o.querySelector('b').textContent==='Lasso fill')"); step <= index; step++) await press('ArrowDown');
+  await press('Enter');
+  await b.until("location.pathname==='/docs/drawing/fill/'&&location.hash==='#lasso-fill'&&!!document.getElementById('lasso-fill')"); checks++;
   await b.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:'light'},{name:'prefers-reduced-motion',value:'reduce'}]});
   await b.navigate(host.url+'/?lang=en'); await b.settle();
-  await b.until("document.querySelector('[data-showcase]').hasAttribute('data-playing')", 10000);
-  check(await b.evaluate("[...document.querySelectorAll('.showcase video')].every(video=>!video.getAttribute('src'))&&!performance.getEntriesByType('resource').some(r=>r.name.endsWith('.webm'))"),'Reduced motion keeps the homepage stills and loads no video');
+  check(await b.evaluate("!document.querySelector('.reel video').getAttribute('src')&&document.querySelector('[data-reel-toggle]').getClientRects().length===0&&!performance.getEntriesByType('resource').some(r=>r.name.endsWith('.webm'))&&document.querySelector('.studio-grid').classList.contains('held')"),'Reduced motion keeps the hero still, loads no video and stops the slideshows');
   await b.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:'dark'},{name:'prefers-reduced-motion',value:'no-preference'}]});
   // Preference detection and regional language tags, including unsupported-first lists.
   for(const [langs,expected] of [
@@ -144,7 +167,8 @@ try {
   await b.until("document.documentElement.dataset.locale==='ko'");
   check(await b.evaluate("location.pathname==='/ko/docs/'&&localStorage.getItem('capycanvas.language')==='ko'"),'Manual selection persists and preserves page');
   await b.navigate(host.url+'/');
-  check(await b.evaluate("document.documentElement.dataset.locale==='en'&&document.querySelector('.language-menu [data-language=ko]').href.endsWith('/ko/')&&!document.querySelector('[data-language-suggestion]')"),'The minimal home preserves its URL and offers translations through the original menu');
+  await b.until("!document.querySelector('[data-language-suggestion]').hidden");
+  check(await b.evaluate("location.pathname==='/'&&document.documentElement.dataset.locale==='en'&&document.querySelector('.language-menu [data-language=ko]').href.endsWith('/ko/')&&document.querySelector('[data-language-suggestion]').dataset.language==='ko'&&new URL(document.querySelector('[data-language-suggestion]').href).pathname==='/ko/'"),'The home page keeps its URL and suggests the saved language');
   await b.navigate(host.url+'/ja/');check(await b.evaluate("document.documentElement.dataset.locale==='ja'"),'Explicit locale URL wins over storage');
   await b.evaluate("document.querySelector('[data-language=en]').click()");await b.until("document.documentElement.dataset.locale==='en'");checks++;
   await b.until("document.readyState==='complete'");await b.settle();
@@ -185,8 +209,7 @@ try {
   await b.until("location.pathname === '/ja/download/beta/' && location.hash === '#android'");
   check(await b.evaluate("!!document.getElementById('android')"),'Legacy Android beta URL redirects to its section');
   await b.navigate(host.url+'/ko/');
-  await b.evaluate("[...document.querySelectorAll('.showcase-switcher label')].find(label=>label.textContent.trim()==='Photo').click()");
-  await b.until("getComputedStyle(document.querySelector('.showcase-frame[data-slide=\"photo\"]')).opacity==='1'&&getComputedStyle(document.querySelector('.showcase-frame[data-slide=\"paint\"]')).opacity==='0'"); checks++;
+  check(await b.evaluate("document.querySelectorAll('.stage-info:not([hidden])').length===1&&document.querySelector('.reel h1').getClientRects().length===1&&document.querySelector('[data-reel-toggle]').getClientRects().length===0&&[...document.querySelectorAll('.device-groups li')].map(li=>li.textContent).join()==='Mac mini,Surface Pro,Wacom Cintiq Pro 27,AMD Radeon 780M,Intel Iris Xe,NVIDIA RTX PRO,iPad Pro,iPad Air,iPhone 11,Samsung Galaxy Tab S7,Samsung Galaxy Note10,Wacom MovinkPad Pro 14,Wacom MovinkPad 11,Huion Kamvas Pad 12,XP-Pen Magic Note Pad,TCL NXTPAPER 14,TCL NXTPAPER 11,RubensTab T8'"),'The home page shows its first brush category and every device without JavaScript');
   await b.navigate(host.url+'/ko/privacy/');
   check(await b.evaluate(`document.querySelectorAll('.policy-prose h2').length===5&&!!document.querySelector('a[href="mailto:zackdrach@gmail.com"]')&&document.querySelectorAll('[data-language]').length===${locales.length}`),'The full privacy policy and language links work without JavaScript');
   await b.call('Emulation.setScriptExecutionDisabled',{value:false});

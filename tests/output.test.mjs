@@ -8,6 +8,7 @@ import { docTopics } from '../site/src/data/docs-nav.mjs';
 import { content, languages } from '../site/src/data/content.mjs';
 import { appName, globalBrandAliases } from '../site/src/data/branding.mjs';
 import { homeContent, languageSuggestions } from '../site/src/data/home-content.mjs';
+import { landingContent } from '../site/src/data/landing-content.mjs';
 import { releasesUrl } from '../site/src/lib/releases.mjs';
 import { capture } from '../site/src/lib/captures.mjs';
 
@@ -25,6 +26,7 @@ for(const locale of Object.keys(languages)) {
   test(`${locale}: translation coverage matches English`,()=>assert.deepEqual(shape(content[locale]),shape(content.en)));
   test(`${locale}: homepage and language suggestion translations`,()=>{
     assert.deepEqual(shape(homeContent[locale]),shape(homeContent.en));
+    assert.deepEqual(shape(landingContent[locale]),shape(landingContent.en));
     assert.ok(languageSuggestions[locale]);
   });
   for(const page of pages) test(`${locale}/${page}: static content, metadata and navigation`,async()=>{
@@ -59,50 +61,47 @@ for(const locale of Object.keys(languages)) {
     assert.doesNotMatch(html,/<hr(?:\s|>)/);
     assert.doesNotMatch(html,/undefined|\[object Object\]|lorem ipsum/i);
     assert.doesNotMatch(html,/\bTODO\b/);
+    const footer = html.match(/<footer class="site-footer">([\s\S]*?)<\/footer>/)?.[1];
+    assert.ok(footer?.includes(content[locale].footer.madeBy));
+    assert.ok(footer.includes(`href="/${route(locale,'privacy')}"`));
+    const header = html.match(/<header[\s\S]*?<\/header>/)?.[0];
+    assert.ok(!header.includes(`href="/${route(locale,'privacy')}" aria-current="page"`));
+    assert.ok(!header.match(/<nav[\s\S]*?<\/nav>/)?.[0].includes(`href="/${route(locale,'privacy')}"`), 'Privacy is in the footer, not header navigation');
+    assert.ok(header.includes(`aria-label="${appName(locale)} · ${escape(content[locale].nav.home)}"`));
+    assert.ok(header.includes(`<span>${appName(locale)}</span>`));
+    assert.match(html,/class="nav-links"/);
+    assert.match(html,/href="https:\/\/github.com\/capyatelier\/capycanvas" target="_blank" rel="noopener noreferrer"/);
     if(page==='home') {
-      assert.doesNotMatch(html, /<footer/);
-      assert.ok(!html.includes(`href="/${route(locale,'privacy')}"`), 'The home page has no privacy link');
-      assert.match(html,/<main id="main" class="hero">/);
-      assert.ok(html.includes(`<h1 class="visually-hidden">${appName(locale)}</h1>`));
-      assert.equal((html.match(/<p(?: [^>]*)?>/g)||[]).length,1);
-      assert.doesNotMatch(html, /home-features|home-details|home-platforms|<a\b[^>]*data-language-suggestion/);
+      const t=landingContent[locale];
+      assert.match(header,/class="site-header over-reel"/);
+      assert.match(html,/<main id="main" class="landing">/);
+      assert.ok(html.includes(`<h1 id="landing-title">${escapeText(t.hero.title)}</h1>`));
       assert.ok(html.includes(`<title>${escape(homeContent[locale].metaTitle)}</title>`));
-      assert.ok(html.includes(escapeText(content[locale].home.description)));
       const website = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1]);
       assert.equal(website.name, appName(locale));
       assert.deepEqual(website.alternateName, globalBrandAliases.filter(alias => alias !== appName(locale)));
       assert.equal(website.url, 'https://capycanvas.art/');
-      assert.doesNotMatch(html,/<figcaption|class="brand"|class="eyebrow"/);
-      assert.equal((html.match(/class="button(?: primary)?"/g)||[]).length,3);
-      assert.ok(html.includes(`<a class="button primary" href="/${route(locale,'download')}"`), 'Download is the primary home action');
-      for(const slide of ['sketch','paint','photo']) {
-        const [light,dark]=['light','dark'].map(theme=>capture(`showcase/${slide}`,locale,theme).file);
-        assert.match(light,new RegExp(`^showcase/(${locale}|shared)/${slide}-light\\.webp$`),`Slide ${slide} shows the editor in the page language`);
-        assert.match(html, /<source media="\(prefers-color-scheme: dark\)" srcset="[^"]+ 480w, [^"]+ 960w, [^"]+ 1440w, [^"]+ 1920w" sizes="/);
-        assert.ok(html.includes(`<img src="/assets/${light}" width="1920" height="1080" alt="${escape(content[locale].home.slides[slide])}"`), `Slide ${slide} has its localized description`);
-        assert.match(html,new RegExp(`<input class="visually-hidden" type="radio" name="workspace" value="${slide}"`));
-        assert.ok(html.includes(`data-light="/assets/demos/${locale}/${slide}-light.webm"`)&&html.includes(`data-dark="/assets/demos/${locale}/${slide}-dark.webm"`),`Slide ${slide} plays its documentation demo in the page language`);
-      }
-      assert.equal((html.match(/<video width="1920" height="1080" muted playsinline preload="none" aria-hidden="true"/g)||[]).length,3,'Hero videos load only when played and stay silent');
-      assert.equal((html.match(/type="radio"[^>]*checked/g)||[]).length,1,'One workspace is chosen without JavaScript');
-      assert.match(html,/value="paint" checked/);
-      assert.ok(html.includes(`<legend class="visually-hidden">${content[locale].home.workspaces}</legend>`));
-      assert.ok(modules.some(code=>code.includes('[data-showcase]')), 'Showcase behavior is bundled with the home page');
+      assert.ok(html.includes(`<a class="button primary" href="/${route(locale,'download')}">${escapeText(t.hero.download)}</a>`), 'Download is the primary home action');
+      assert.ok(html.includes(`<a class="button glass" href="https://editor.capycanvas.art/">${escapeText(t.hero.browser)}</a>`), 'The browser version is the second home action');
+      assert.ok(html.includes(`src="/assets/${capture('showcase/paint',locale,'dark').file}"`), 'The hero poster shows the editor in the page language');
+      assert.ok(html.includes(`data-src="/assets/demos/${locale}/paint-dark.webm"`), 'The hero reel plays the demo in the page language');
+      assert.match(html,/<video muted loop playsinline preload="none"/,'The hero video loads only when played and stays silent');
+      for(const text of [t.hero.text,t.hero.platforms,...t.engines.title,t.speed.title,t.speed.caption,t.compat.title,t.compat.text,t.compat.note,t.workspace.title,t.free.title,t.free.budget]) assert.ok(html.includes(escapeText(text)),`Home shows "${text}"`);
+      for(const item of Object.values(t.engines.items)) for(const text of [item.label,item.title,...item.chips]) assert.ok(html.includes(escapeText(text)),`Home shows brush engine text "${text}"`);
+      for(const item of Object.values(t.workspace.items)) for(const text of [item.label,item.title,item.text]) assert.ok(html.includes(escapeText(text)),`Home shows workspace text "${text}"`);
+      const tablists=[...html.matchAll(/<div class="(stage-tabs|tabstrip)" role="tablist"[\s\S]*?<\/div>/g)];
+      assert.deepEqual(tablists.map(([list])=>[(list.match(/role="tab" /g)||[]).length,(list.match(/aria-selected="true"/g)||[]).length]),[[10,1],[5,1]],'Each tab list has one chosen tab without JavaScript');
+      for(const [,id] of html.matchAll(/aria-controls="([^"]+)"/g)) assert.match(html,new RegExp(`role="tabpanel" id="${id}"`),`Tab ${id} controls a panel`);
+      const devices=html.match(/<div class="device-groups">([\s\S]*?)<\/section>/)[1];
+      assert.deepEqual([...devices.matchAll(/<ul class="chips"[^>]*>([\s\S]*?)<\/ul>/g)].map(([,list])=>[...list.matchAll(/<li>([^<]+)<\/li>/g)].map(([,name])=>name)),[
+        ['Mac mini','Surface Pro','Wacom Cintiq Pro 27','AMD Radeon 780M','Intel Iris Xe','NVIDIA RTX PRO'],
+        ['iPad Pro','iPad Air','iPhone 11','Samsung Galaxy Tab S7','Samsung Galaxy Note10','Wacom MovinkPad Pro 14','Wacom MovinkPad 11','Huion Kamvas Pad 12','XP-Pen Magic Note Pad','TCL NXTPAPER 14','TCL NXTPAPER 11','RubensTab T8'],
+      ],'Every validated device is listed under its group');
+      assert.ok(modules.some(code=>code.includes('[data-tabs]')), 'Tab behavior is bundled with the home page');
       assert.ok(html.includes(`<meta property="og:image" content="https://capycanvas.art/assets/${capture('showcase/paint',locale,'light').file}">`),'Link previews show the editor in the page language');
       assert.match(html,/<meta property="og:image:width" content="1920">/);
-      assert.doesNotMatch(html,/<header|class="nav-links"|href="https:\/\/github.com/);
     } else {
-      const footer = html.match(/<footer class="site-footer">([\s\S]*?)<\/footer>/)?.[1];
-      assert.ok(footer?.includes(content[locale].footer.madeBy));
-      assert.ok(footer.includes(`href="/${route(locale,'privacy')}"`));
-      const header = html.match(/<header[\s\S]*?<\/header>/)?.[0];
-      assert.ok(!header.includes(`href="/${route(locale,'privacy')}" aria-current="page"`));
-      assert.ok(!header.match(/<nav[\s\S]*?<\/nav>/)?.[0].includes(`href="/${route(locale,'privacy')}"`), 'Privacy is in the footer, not header navigation');
-      assert.ok(header.includes(`aria-label="${appName(locale)} · ${escape(content[locale].nav.home)}"`));
-      assert.ok(header.includes(`<span>${appName(locale)}</span>`));
-      assert.match(html,/class="nav-links"/); assert.match(html,/aria-current="page"/);
-      assert.match(html,/href="https:\/\/github.com\/capyatelier\/capycanvas"/);
-      assert.match(html,/href="https:\/\/github.com\/capyatelier\/capycanvas" target="_blank" rel="noopener noreferrer"/);
+      assert.match(html,/aria-current="page"/);
     }
     assert.doesNotMatch(html,/github\.com\/babymastodon\//,'Pages link to the capyatelier repositories');
     if(page==='download'||page==='versions') {
@@ -150,26 +149,27 @@ for(const locale of Object.keys(languages)) {
       assert.doesNotMatch(html,/class="pwa"|data-pwa-guide/);
     }
     if(page==='documentation') {
-      assert.ok(html.includes(escapeText(docsUI[locale].intro)));
-      const overview=docsUI[locale].landing;
-      const overviewText = html.replace(/<\/?em>/g, '');
-      for (const [id, section] of Object.entries(overview.sections)) {
-        assert.ok(html.includes(escapeText(section.title)) && section.text.split('\n\n').every(paragraph => overviewText.includes(escapeText(paragraph))) && (!section.link || html.includes(escapeText(section.link))), 'Concepts and links are translated');
-        if (section.image) {
-          for (const theme of ['light', 'dark']) assert.ok(html.includes(`/assets/${capture(section.image.shot, locale, theme).file}`), 'Each story shows its workspace in both themes');
-          const sectionHtml = html.split(`<section aria-labelledby="${id}"`)[1].split('</section>')[0];
-          for (const link of section.links) assert.ok(sectionHtml.includes(`href="/${route(locale, 'documentation')}${link.slug}/"`), 'Related guides belong to their story');
-          assert.ok(sectionHtml.indexOf('docs-story-links') > sectionHtml.indexOf('</figure>'), 'Guide links finish the story after its image');
+      const t=landingContent[locale].tour;
+      assert.ok(html.includes(`<h1>${escapeText(t.title)}</h1>`));
+      assert.ok(html.includes(`placeholder="${escape(t.search)}"`));
+      assert.ok(html.includes(`data-empty="${escape(t.empty)}"`));
+      for(const title of [...Object.values(t.groups),t.manual]) assert.ok(html.includes(escapeText(title)),`Docs home shows "${title}"`);
+      for(const group of Object.values(docsUI[locale].groups)) assert.ok(html.includes(`<h3>${escapeText(group)}</h3>`),`The manual index lists ${group}`);
+      for (const {slug} of docTopics) assert.ok(html.includes(`href="/${route(locale, 'documentation')}${slug}/"`));
+      const index=JSON.parse(html.match(/<script type="application\/json">([\s\S]*?)<\/script>/)[1]);
+      assert.equal(index.length,docTopics.length,'Search covers every manual page');
+      assert.ok(index.some(([,,href,headings])=>href===`/${route(locale,'documentation')}drawing/fill/`&&headings.length>3),'Search covers section headings');
+      assert.equal((html.match(/class="docs-tour"/g)||[]).length,3,'The tour has the landing page groups');
+      const cards=[...html.matchAll(/<ul class="docs-tour">([\s\S]*?)<\/ul>/g)].flatMap(([,list])=>[...list.matchAll(/<a href="([^"]+)"/g)].map(([,href])=>href.replace(`/${route(locale,'documentation')}`,'')));
+      assert.deepEqual(cards,['brushes/wet-media/','drawing/blend-liquify/','brushes/dry-media/','illustration/ink/','layers/vector/','brushes/tip-texture/','drawing/blend-liquify/','filters/artistic-texture/','retouch/dodge-burn/','color-management/hdr/','input/pen/','customize/zen/','start/device-support/','customize/workspaces/','input/keyboard/','files/open-save/'],'Each tour card opens its manual page');
+      assert.match(html,/<input type="search" role="combobox"[^>]*aria-controls="docs-results" aria-expanded="false"/);
+      for(const [,,href,headings] of index){
+        const target=await read(href.slice(1)+'index.html');
+        for(const [text,link] of headings){
+          const id=link.split('#')[1];
+          assert.ok(target.includes(`<h2 id="${id}"`),`Search anchor ${link} points at its heading "${text}"`);
         }
       }
-      assert.doesNotMatch(html, /class="docs-overview-image"/);
-      assert.doesNotMatch(html, /<figcaption|class="phase-card"|class="reference-grid"|class="guide-image-hint"/);
-      assert.ok(html.indexOf('class="docs-lead"') < html.indexOf('class="docs-concepts'));
-      assert.ok(html.indexOf('id="sketch"') < html.indexOf('id="paint"') && html.indexOf('id="paint"') < html.indexOf('id="photo"'));
-      assert.doesNotMatch(html, /class="docs-start"|id="painting"|id="native"/);
-      assert.ok(html.includes(`href="/${route(locale, 'documentation')}illustration/"`), 'The overview links to the tutorial introduction');
-      assert.match(html, /class="docs-sidebar"/);
-      for (const {slug} of docTopics) assert.ok(html.includes(`href="/${route(locale, 'documentation')}${slug}/"`));
     }
   });
 }

@@ -57,10 +57,10 @@ const faviconVersion = import.meta.env.FAVICON_VERSION;
     {page === 'documentation' && <link rel="stylesheet" href={docsStyleUrl} />}
     <LanguagePreference locale={locale} page={page} slug={slug} />
   </head>
-  <body class:list={{ 'has-footer': page !== 'home' }}>
+  <body class="has-footer">
     <a class="skip" href="#main">{t.nav.skip}</a>
     <Header locale={locale} page={page} slug={slug} />
     <slot />
-    {page !== 'home' && <Footer locale={locale} page={page} />}
+    <Footer locale={locale} page={page} />
   </body>
 </html>
