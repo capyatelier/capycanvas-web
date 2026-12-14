@@ -11,8 +11,11 @@ The commands on this page are in the **File** menu. In Sketch, open it from
 
 ## Opening a drawing or photo
 
-You can open `.capy` drawings and photos in OpenEXR, TIFF, PNG, WebP, BMP, JPEG,
-GIF, HEIF and AVIF format. Each opens in its own tab.
+Files open in separate tabs.
+
+- `.capy` drawings.
+- Photos in OpenEXR, TIFF, PNG, WebP, BMP, JPEG, GIF, HEIF and AVIF format.
+- Photoshop (`.psd`, `.psb`), Clip Studio (`.clip`) and Procreate (`.procreate`) files open as layered drawings.
 
 Do one of the following:
 
@@ -21,6 +24,16 @@ Do one of the following:
 - In Paint and Photo, select **Open…** in the Commands toolbar.
 - In the web editor or on Linux, drag files onto the drawing name or the tabs in the title bar.
 - If you installed the web editor as an app, open a supported file with {appName} from your system.
+
+## After opening a file from another app
+
+The import report appears automatically if opening one layered file changes or skips anything.
+
+- Choose **File > Import Report…** to see it again.
+- If the report shows a saved image, select **Compare** to see it over the drawing.
+- **Use Flattened Image** replaces the imported layers with the saved image in one undoable step.
+
+See [which layers and effects change on import](/known-gaps/).
 
 ## Photos
 

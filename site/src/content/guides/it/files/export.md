@@ -1,10 +1,10 @@
 ---
 title: "Esportare immagini"
-description: "Esportare una copia unita di un disegno come immagine con la finestra di dialogo Esporta immagine ed Esporta di nuovo."
+description: "Esportare un disegno con la finestra di dialogo Esporta immagine ed Esporta di nuovo."
 related: ["files/open-save", "layers/paper", "color-management/hdr", "color-management/color-spaces"]
 ---
 
-Puoi esportare una copia unita del disegno come immagine. L'esportazione non
+L'esportazione non
 modifica il disegno `.capy` e non vale come salvataggio.
 
 Le esportazioni native includono l’[illuminazione visibile della Carta](/it/docs/layers/paper/). Le esportazioni web attualmente la omettono. L'anteprima temporanea del rilievo mostrata dopo aver cambiato la trama della Carta o la Scala non è inclusa.
@@ -55,6 +55,9 @@ Compare solo per questi formati.
 
 **Immagine PNG**, **Immagine TIFF**, **Immagine JPEG** o **WebP · senza
 perdita** (vedi Limiti dei formati più sotto).
+
+- **Photoshop (PSD)** esporta un file `.psd` o `.psb` con livelli. **Modifiche nel PSD** elenca cosa verrà unito o salvato come pixel e segnala possibili cambiamenti nella fusione.
+- **Vettoriale SVG** (**SVG** nell’elenco) scrive gli elementi vettoriali supportati come tracciati. La pittura e i livelli da rasterizzare vengono incorporati come PNG. L’editor web non può esportare SVG.
 
 ### Profilo di uscita
 

@@ -1,10 +1,9 @@
 ---
 title: "Exporter des images"
-description: "L’exportation d’une copie aplatie d’un dessin avec la boîte de dialogue Exporter l’image et Exporter à nouveau."
+description: "L’exportation d’un dessin avec la boîte de dialogue Exporter l’image et Exporter à nouveau."
 related: ["files/open-save", "layers/paper", "color-management/hdr", "color-management/color-spaces"]
 ---
 
-Vous pouvez exporter une copie aplatie du dessin sous forme d’image.
 L’exportation ne modifie pas le dessin `.capy` et ne compte pas comme un
 enregistrement.
 
@@ -56,6 +55,9 @@ HDR. Ce réglage n’apparaît que pour ces formats.
 
 **Image PNG**, **Image TIFF**, **Image JPEG** ou **WebP · sans perte** (voir
 Limites des formats plus bas).
+
+- **Photoshop (PSD)** exporte un `.psd` ou un `.psb` avec ses calques. **Changements dans le PSD** indique les éléments qui seront fusionnés ou enregistrés en pixels et signale les changements de fusion possibles.
+- **Vecteur SVG** (**SVG** dans la liste) enregistre les éléments vectoriels pris en charge sous forme de tracés. La peinture et les calques à pixelliser sont intégrés en PNG. L’exportation SVG est indisponible dans l’éditeur web.
 
 ### Profil de sortie
 

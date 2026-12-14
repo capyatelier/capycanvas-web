@@ -13,6 +13,8 @@ Los comandos de esta página están en el menú **Archivo**. En Boceto, ábrelo 
 
 Puedes abrir dibujos `.capy` y fotos en formato OpenEXR, TIFF, PNG, WebP, BMP, JPEG, GIF, HEIF y AVIF. Cada uno se abre en su propia pestaña.
 
+Los archivos de Photoshop (`.psd`, `.psb`), Clip Studio (`.clip`) y Procreate (`.procreate`) se abren como dibujos con capas.
+
 Haz una de las siguientes acciones:
 
 - Elige **Archivo > Abrir…**. Puedes elegir varios archivos, excepto en Linux.
@@ -20,6 +22,14 @@ Haz una de las siguientes acciones:
 - En Pintura y Foto, selecciona **Abrir…** en la barra Comandos.
 - En el editor web o en Linux, arrastra archivos al nombre del dibujo o a las pestañas de la barra de título.
 - Si instalaste el editor web como aplicación, abre un archivo compatible con {appName} desde tu sistema.
+
+## Después de abrir un archivo de otra app
+
+Si al abrir un solo archivo con capas cambia o se omite algo, el informe de importación se muestra automáticamente. Elige **Archivo > Informe de importación…** para volver a verlo.
+
+Si el informe muestra una imagen guardada, selecciona **Comparar** para verla sobre el dibujo. **Usar imagen acoplada** reemplaza las capas importadas por la imagen guardada. Puedes deshacer el cambio en un solo paso.
+
+Consulta [qué capas y efectos cambian al importar](/es/known-gaps/).
 
 ## Fotos
 

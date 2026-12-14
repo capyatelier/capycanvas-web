@@ -1,10 +1,10 @@
 ---
 title: "Mengekspor gambar"
-description: "Mengekspor salinan gambar yang sudah diratakan dengan dialog Ekspor gambar dan Ekspor Lagi."
+description: "Mengekspor gambar dengan dialog Ekspor gambar dan Ekspor Lagi."
 related: ["files/open-save", "layers/paper", "color-management/hdr", "color-management/color-spaces"]
 ---
 
-Anda dapat mengekspor salinan gambar yang sudah diratakan. Mengekspor tidak mengubah
+Mengekspor tidak mengubah
 gambar `.capy` dan tidak terhitung sebagai menyimpan.
 
 Ekspor aplikasi native menyertakan [Pencahayaan Kertas](/id/docs/layers/paper/). Ekspor web saat ini tidak menyertakannya. Pratinjau relief sementara setelah mengubah tekstur Kertas atau Skala tidak disertakan.
@@ -54,6 +54,9 @@ hanya muncul untuk format-format tersebut.
 
 **Gambar PNG**, **Gambar TIFF**, **Gambar JPEG**, atau **WebP · tanpa kehilangan data**
 (lihat Batasan format di bawah).
+
+- **Photoshop (PSD)** mengekspor `.psd` atau `.psb` berlapis. **Perubahan pada PSD** mencantumkan bagian yang akan digabung atau disimpan sebagai piksel dan memberi peringatan jika pembauran mungkin berubah.
+- **Vektor SVG** (**SVG** dalam daftar) menulis vektor yang didukung sebagai jalur. Lukisan dan lapisan yang perlu dirasterisasi disematkan sebagai PNG. SVG tidak bisa diekspor di editor web.
 
 ### Profil keluaran
 

@@ -13,6 +13,8 @@ này từ **Trình đơn chính** trên thanh tiêu đề.
 
 Bạn có thể mở bản vẽ `.capy` và ảnh ở định dạng OpenEXR, TIFF, PNG, WebP, BMP, JPEG, GIF, HEIF và AVIF. Mỗi tệp mở trong thẻ riêng.
 
+Tệp Photoshop (`.psd`, `.psb`), Clip Studio (`.clip`) và Procreate (`.procreate`) mở dưới dạng bản vẽ có lớp.
+
 Thực hiện một trong các cách sau:
 
 - Chọn **Tệp > Mở…**. Bạn có thể chọn nhiều tệp, trừ trên Linux.
@@ -20,6 +22,14 @@ Thực hiện một trong các cách sau:
 - Trong Vẽ và Ảnh, chọn **Mở…** trên Thanh lệnh.
 - Trong trình chỉnh sửa web hoặc trên Linux, kéo tệp vào tên bản vẽ hoặc vào các thẻ trên thanh tiêu đề.
 - Nếu đã cài trình biên tập web thành ứng dụng, mở tệp được hỗ trợ bằng {appName} từ hệ thống.
+
+## Sau khi mở tệp từ ứng dụng khác
+
+Nếu có nội dung thay đổi hoặc bị bỏ qua khi mở một tệp có lớp, báo cáo nhập sẽ tự hiện. Chọn **Tệp > Báo cáo nhập…** để xem lại.
+
+Nếu báo cáo có ảnh đã lưu, chọn **So sánh** để xem ảnh đó phủ lên bản vẽ. **Dùng ảnh đã gộp** thay các lớp đã nhập bằng ảnh đã lưu. Bạn có thể hoàn tác việc thay thế trong một bước.
+
+Xem [những lớp và hiệu ứng thay đổi khi nhập](/vi/known-gaps/).
 
 ## Ảnh
 

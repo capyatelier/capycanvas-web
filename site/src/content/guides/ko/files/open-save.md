@@ -12,6 +12,8 @@ related: ["files/new", "files/export", "transform/move-transform", "start/undo"]
 
 `.capy` 그림과 OpenEXR, TIFF, PNG, WebP, BMP, JPEG, GIF, HEIF, AVIF 형식의 사진을 열 수 있습니다. 각 파일은 별도의 탭에서 열립니다.
 
+Photoshop(`.psd`, `.psb`), Clip Studio(`.clip`), Procreate(`.procreate`) 파일은 레이어가 있는 그림으로 열립니다.
+
 다음 중 하나를 수행합니다.
 
 - **파일 > 열기…** 메뉴를 선택합니다. Linux를 제외하면 여러 파일을 한 번에 선택할 수 있습니다.
@@ -19,6 +21,14 @@ related: ["files/new", "files/export", "transform/move-transform", "start/undo"]
 - 페인팅과 사진 작업 영역에서는 “명령” 도구 모음의 **열기…** 버튼을 선택합니다.
 - 웹 편집기나 Linux에서는 파일을 제목 표시줄의 그림 이름이나 탭으로 드래그합니다.
 - 웹 편집기를 앱으로 설치했다면 시스템에서 지원 파일을 {appName}으로 엽니다.
+
+## 다른 앱의 파일을 연 뒤
+
+레이어가 있는 파일 하나를 열 때 변경되거나 건너뛴 내용이 있으면 가져오기 보고서가 자동으로 표시됩니다. 다시 보려면 **파일 > 가져오기 보고서…** 메뉴를 선택합니다.
+
+보고서에 저장된 이미지가 있으면 **비교** 버튼으로 그림 위에 표시할 수 있습니다. **병합된 이미지 사용** 버튼을 선택하면 가져온 레이어가 저장된 이미지로 바뀝니다. 이 작업은 한 번에 실행 취소할 수 있습니다.
+
+[가져올 때 어떤 레이어와 효과가 바뀌는지](/ko/known-gaps/) 확인하세요.
 
 ## 사진
 

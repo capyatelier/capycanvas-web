@@ -1,10 +1,10 @@
 ---
 title: "Xuất ảnh"
-description: "Xuất một bản sao ảnh gộp phẳng của bản vẽ bằng hộp thoại Xuất ảnh và Xuất lại."
+description: "Xuất bản vẽ bằng hộp thoại Xuất ảnh và lệnh Xuất lại."
 related: ["files/open-save", "layers/paper", "color-management/hdr", "color-management/color-spaces"]
 ---
 
-Bạn có thể xuất một bản sao ảnh gộp phẳng của bản vẽ. Việc xuất không thay đổi bản
+Việc xuất không thay đổi bản
 vẽ `.capy` và không được tính là lưu.
 
 Ảnh xuất từ ứng dụng gốc có [Ánh sáng Giấy](/vi/docs/layers/paper/). Ảnh xuất từ web hiện không có ánh sáng giấy. Bản xem trước độ nổi tạm thời sau khi đổi kết cấu Giấy hoặc Tỷ lệ không được đưa vào.
@@ -54,6 +54,9 @@ xuất hiện với các định dạng đó.
 
 **Ảnh PNG**, **Ảnh TIFF**, **Ảnh JPEG** hoặc **WebP · không mất dữ liệu** (xem phần
 Giới hạn định dạng bên dưới).
+
+- **Photoshop (PSD)** xuất tệp `.psd` hoặc `.psb` có lớp. **Thay đổi trong PSD** liệt kê những phần sẽ được gộp hoặc lưu thành điểm ảnh và cảnh báo nếu cách hòa trộn có thể thay đổi.
+- **Vector SVG** (hiển thị là **SVG** trong danh sách) lưu nội dung vector được hỗ trợ dưới dạng đường dẫn. Nét vẽ và những lớp cần chuyển thành điểm ảnh được nhúng dưới dạng PNG. Trình chỉnh sửa web không xuất được SVG.
 
 ### Hồ sơ màu đầu ra
 

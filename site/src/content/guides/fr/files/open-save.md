@@ -13,6 +13,8 @@ ouvrez-le depuis **Menu principal** dans la barre de titre.
 
 Vous pouvez ouvrir les dessins `.capy` et les photos aux formats OpenEXR, TIFF, PNG, WebP, BMP, JPEG, GIF, HEIF et AVIF. Chaque fichier s’ouvre dans son propre onglet.
 
+Les fichiers Photoshop (`.psd`, `.psb`), Clip Studio (`.clip`) et Procreate (`.procreate`) s’ouvrent comme des dessins avec leurs calques.
+
 Effectuez l’une des opérations suivantes :
 
 - Choisissez **Fichier > Ouvrir…**. Vous pouvez choisir plusieurs fichiers, sauf sous Linux.
@@ -20,6 +22,14 @@ Effectuez l’une des opérations suivantes :
 - Dans Peinture et Photo, sélectionnez **Ouvrir…** dans la barre Commandes.
 - Dans l’éditeur web ou sous Linux, faites glisser les fichiers sur le nom du dessin ou les onglets de la barre de titre.
 - Si vous avez installé l’éditeur web comme application, ouvrez un fichier pris en charge avec {appName} depuis votre système.
+
+## Après l’ouverture d’un fichier d’une autre application
+
+Si un élément est modifié ou ignoré à l’ouverture d’un seul fichier avec des calques, le rapport d’importation s’affiche automatiquement. Choisissez **Fichier > Rapport d’importation…** pour le revoir.
+
+Si le rapport affiche une image enregistrée, sélectionnez **Comparer** pour la voir par-dessus le dessin. **Utiliser l’image aplatie** remplace les calques importés par l’image enregistrée. Vous pouvez annuler ce remplacement en une seule étape.
+
+Voir [quels calques et effets changent à l’importation](/fr/known-gaps/).
 
 ## Photos
 

@@ -14,6 +14,8 @@ I comandi di questa pagina si trovano nel menu **File**. In Schizzo, aprilo da
 Puoi aprire disegni `.capy` e foto in formato OpenEXR, TIFF, PNG, WebP, BMP,
 JPEG, GIF, HEIF e AVIF. Ogni file si apre in una scheda propria.
 
+I file di Photoshop (`.psd`, `.psb`), Clip Studio (`.clip`) e Procreate (`.procreate`) si aprono come disegni con livelli.
+
 Esegui una delle seguenti operazioni:
 
 - Scegli **File > Apri…**. Puoi scegliere più file, tranne che su Linux.
@@ -21,6 +23,14 @@ Esegui una delle seguenti operazioni:
 - In Pittura e Foto, seleziona **Apri…** nella barra strumenti Comandi.
 - Nell'editor web o su Linux, trascina i file sul nome del disegno o sulle schede nella barra del titolo.
 - Se hai installato l'editor web come app, apri un file supportato con {appName} dal tuo sistema.
+
+## Dopo aver aperto un file da un’altra app
+
+Se all’apertura di un singolo file con livelli qualcosa cambia o viene tralasciato, il rapporto di importazione appare automaticamente. Scegli **File > Rapporto di importazione…** per rivederlo.
+
+Se nel rapporto è presente un’immagine salvata, seleziona **Confronta** per vederla sopra il disegno. **Usa immagine unita** sostituisce i livelli importati con l’immagine salvata. Puoi annullare la sostituzione in un solo passaggio.
+
+Consulta [quali livelli ed effetti cambiano durante l’importazione](/it/known-gaps/).
 
 ## Foto
 

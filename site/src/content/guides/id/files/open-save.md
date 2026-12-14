@@ -14,6 +14,8 @@ Perintah di halaman ini ada di menu **Berkas**. Di Sketsa, buka menu ini dari
 Anda dapat membuka gambar `.capy` serta foto berformat OpenEXR, TIFF, PNG, WebP, BMP,
 JPEG, GIF, HEIF, dan AVIF. Setiap berkas terbuka di tabnya sendiri.
 
+Berkas Photoshop (`.psd`, `.psb`), Clip Studio (`.clip`), dan Procreate (`.procreate`) dibuka sebagai gambar berlapis.
+
 Lakukan salah satu langkah berikut:
 
 - Pilih **Berkas > Buka…**. Anda dapat memilih beberapa berkas sekaligus, kecuali di Linux.
@@ -21,6 +23,14 @@ Lakukan salah satu langkah berikut:
 - Di Lukis dan Foto, pilih **Buka…** di bilah alat Perintah.
 - Di editor web atau di Linux, seret berkas ke nama gambar atau ke tab di bilah judul.
 - Jika Anda memasang editor web sebagai aplikasi, buka file yang didukung dengan {appName} dari sistem Anda.
+
+## Setelah membuka berkas dari aplikasi lain
+
+Jika ada yang berubah atau dilewati saat membuka satu berkas berlapis, laporan impor muncul secara otomatis. Pilih **Berkas > Laporan Impor…** untuk melihatnya lagi.
+
+Jika laporan menampilkan gambar tersimpan, pilih **Bandingkan** untuk melihatnya di atas gambar kerja. **Gunakan Gambar Rata** mengganti lapisan hasil impor dengan gambar tersimpan. Anda bisa mengurungkan penggantian ini dalam satu langkah.
+
+Lihat [lapisan dan efek yang berubah saat diimpor](/id/known-gaps/).
 
 ## Foto
 

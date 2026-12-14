@@ -67,7 +67,7 @@ for (const locale of Object.keys(languages)) {
     const links = [...body.matchAll(/href="([^"]+)"/g)].map(([, href]) => href);
     for (const href of links.filter(href => href.startsWith('/'))) {
       const prefix = locale === 'en' ? '' : '/' + locale;
-      assert.ok(href.startsWith(prefix + '/docs/') || href === prefix + '/download/' || href.startsWith('/assets/examples/') || href.startsWith('/assets/docs/'), `Prose link leaves the locale: ${href}`);
+      assert.ok(href.startsWith(prefix + '/docs/') || href === prefix + '/download/' || href === prefix + '/known-gaps/' || href.startsWith('/assets/examples/') || href.startsWith('/assets/docs/'), `Prose link leaves the locale: ${href}`);
     }
     if (locale !== 'en') {
       const english = await read('en', slug);

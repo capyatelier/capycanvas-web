@@ -1,11 +1,10 @@
 ---
 title: "Exporting images"
-description: "Exporting a flattened image copy of a drawing with the Export image dialog and Export Again."
+description: "Exporting a drawing with the Export image dialog and Export Again."
 related: ["files/open-save", "layers/paper", "color-management/hdr", "color-management/color-spaces"]
 ---
 
-You can export a flattened image copy of the drawing. Exporting doesn't change
-the `.capy` drawing, and it doesn't count as saving.
+Exporting doesn't change the `.capy` drawing, and it doesn't count as saving.
 
 Native exports include [Paper lighting](/docs/layers/paper/). Web exports currently omit it. The temporary relief preview after changing a Paper texture or Scale is not included.
 
@@ -54,6 +53,9 @@ for those formats.
 
 **PNG image**, **TIFF image**, **JPEG image** or **WebP · lossless** (see
 Format limits below).
+
+- **Photoshop (PSD)** exports a layered `.psd` or `.psb`. **Changes in PSD** lists what will merge or be saved as pixels and warns about possible blending changes.
+- **SVG vector** (**SVG** in the list) writes supported vector artwork as paths. Paint and layers that need rasterizing are embedded as PNGs. SVG export is unavailable in the web editor.
 
 ### Output profile
 

@@ -1,10 +1,10 @@
 ---
 title: "Exportar imágenes"
-description: "Exportar una copia acoplada del dibujo con el diálogo Exportar imagen y Exportar de nuevo."
+description: "Exportar un dibujo con el diálogo Exportar imagen y Exportar de nuevo."
 related: ["files/open-save", "layers/paper", "color-management/hdr", "color-management/color-spaces"]
 ---
 
-Puedes exportar una copia acoplada del dibujo como imagen. Exportar no cambia el
+Exportar no cambia el
 dibujo `.capy` ni cuenta como guardar.
 
 Las exportaciones nativas incluyen la [iluminación del Papel](/es/docs/layers/paper/). Las exportaciones web la omiten actualmente. La vista previa temporal del relieve que aparece al cambiar la textura o la escala del Papel no se incluye.
@@ -55,6 +55,9 @@ aparece con esos formatos.
 
 **Imagen PNG**, **Imagen TIFF**, **Imagen JPEG** o **WebP · sin pérdida**
 (consulta Límites de los formatos, más abajo).
+
+- **Photoshop (PSD)** exporta un `.psd` o `.psb` con capas. **Cambios en PSD** indica qué se combinará o guardará como píxeles y advierte de posibles cambios de fusión.
+- **Vector SVG** (**SVG** en la lista) guarda los elementos vectoriales compatibles como trazados. La pintura y las capas que deben rasterizarse se incrustan como PNG. La exportación SVG no está disponible en el editor web.
 
 ### Perfil de salida
 

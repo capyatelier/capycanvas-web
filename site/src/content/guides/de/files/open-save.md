@@ -13,6 +13,8 @@ Die Befehle auf dieser Seite stehen im Menü **Datei**. Im Arbeitsbereich Skizze
 
 Sie können `.capy`-Zeichnungen und Fotos in OpenEXR, TIFF, PNG, WebP, BMP, JPEG, GIF, HEIF und AVIF öffnen. Jede Datei öffnet sich in einem eigenen Reiter.
 
+Dateien aus Photoshop (`.psd`, `.psb`), Clip Studio (`.clip`) und Procreate (`.procreate`) werden als Zeichnungen mit Ebenen geöffnet.
+
 Führen Sie eine der folgenden Aktionen aus:
 
 - Wählen Sie **Datei > Öffnen…**. Außer unter Linux können Sie mehrere Dateien wählen.
@@ -20,6 +22,14 @@ Führen Sie eine der folgenden Aktionen aus:
 - Wählen Sie in Malen und Foto **Öffnen…** in der Befehlsleiste.
 - Ziehen Sie Dateien im Webeditor oder unter Linux auf den Zeichnungsnamen oder die Reiter in der Titelleiste.
 - Wenn Sie den Webeditor als App installiert haben, öffnen Sie eine unterstützte Datei über Ihr System mit {appName}.
+
+## Nach dem Öffnen einer Datei aus einer anderen App
+
+Wenn sich beim Öffnen einer einzelnen Datei mit Ebenen etwas ändert oder ausgelassen wird, erscheint der Importbericht automatisch. Wählen Sie **Datei > Importbericht…**, um ihn erneut zu öffnen.
+
+Zeigt der Bericht ein gespeichertes Bild, können Sie es mit **Vergleichen** über der Zeichnung anzeigen. **Reduziertes Bild verwenden** ersetzt die importierten Ebenen durch das gespeicherte Bild. Sie können das in einem Schritt rückgängig machen.
+
+Hier erfahren Sie, [welche Ebenen und Effekte sich beim Import ändern](/de/known-gaps/).
 
 ## Fotos
 

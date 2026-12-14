@@ -1,10 +1,10 @@
 ---
 title: "Görüntüleri dışa aktarma"
-description: "Görüntüyü dışa aktar iletişim kutusu ve Yeniden Dışa Aktar ile çizimin düzleştirilmiş bir görüntü kopyasını dışa aktarma."
+description: "Görüntüyü dışa aktar iletişim kutusu ve Yeniden Dışa Aktar ile çizimi dışa aktarma."
 related: ["files/open-save", "layers/paper", "color-management/hdr", "color-management/color-spaces"]
 ---
 
-Çizimin düzleştirilmiş bir görüntü kopyasını dışa aktarabilirsiniz. Dışa aktarma
+Dışa aktarma
 `.capy` çizimini değiştirmez ve kaydetme sayılmaz.
 
 Yerel uygulamadan dışa aktarma [Kâğıt ışığı](/tr/docs/layers/paper/) içerir. Web dışa aktarmaları şu anda bunu içermez. Kâğıt dokusu veya Ölçek değiştirildikten sonra gösterilen geçici kabartma önizlemesi dahil edilmez.
@@ -54,6 +54,9 @@ biçimlerde görünür.
 ### Biçim
 
 **PNG görüntüsü**, **TIFF görüntüsü**, **JPEG görüntüsü** veya **WebP · kayıpsız** (aşağıdaki Biçim sınırları bölümüne bakın).
+
+- **Photoshop (PSD)** katmanlı bir `.psd` veya `.psb` dışa aktarır. **PSD Değişiklikleri**, birleştirilecek veya piksel olarak kaydedilecek öğeleri listeler ve karışımın değişebileceği durumları bildirir.
+- **SVG vektör** (listede **SVG**), desteklenen vektörleri yol olarak yazar. Boyama ve rasterleştirilmesi gereken katmanlar PNG olarak gömülür. Web düzenleyicide SVG dışa aktarılamaz.
 
 ### Çıktı profili
 

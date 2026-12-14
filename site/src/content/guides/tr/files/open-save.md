@@ -13,6 +13,8 @@ Bu sayfadaki komutlar **Dosya** menüsündedir. Eskiz'de bu menüyü başlık
 
 `.capy` çizimlerini ve OpenEXR, TIFF, PNG, WebP, BMP, JPEG, GIF, HEIF ve AVIF biçimindeki fotoğrafları açabilirsiniz. Her biri kendi sekmesinde açılır.
 
+Photoshop (`.psd`, `.psb`), Clip Studio (`.clip`) ve Procreate (`.procreate`) dosyaları katmanlı çizimler olarak açılır.
+
 Aşağıdakilerden birini yapın:
 
 - **Dosya > Aç…** seçin. Linux dışında birden fazla dosya seçebilirsiniz.
@@ -20,6 +22,14 @@ Aşağıdakilerden birini yapın:
 - Boyama ve Fotoğraf alanlarında Komutlar çubuğunda **Aç…** seçin.
 - Web düzenleyicisinde veya Linux üzerinde dosyaları başlık çubuğundaki çizim adına veya sekmelere sürükleyin.
 - Web düzenleyicisini uygulama olarak yüklediyseniz sisteminizden desteklenen bir dosyayı {appName} ile açın.
+
+## Başka bir uygulamadan dosya açtıktan sonra
+
+Tek bir katmanlı dosyayı açarken içerik değişir veya atlanırsa içe aktarma raporu otomatik olarak görünür. Raporu tekrar görmek için **Dosya > İçe Aktarma Raporu…** seçeneğini kullanın.
+
+Raporda kayıtlı bir görüntü varsa çizimin üzerinde görmek için **Karşılaştır** seçeneğini kullanın. **Düzleştirilmiş Görüntüyü Kullan**, içe aktarılan katmanların yerine kayıtlı görüntüyü koyar. Bu işlemi tek adımda geri alabilirsiniz.
+
+[İçe aktarmada hangi katmanların ve efektlerin değiştiğini](/tr/known-gaps/) inceleyin.
 
 ## Fotoğraflar
 

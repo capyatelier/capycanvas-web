@@ -13,6 +13,8 @@ Os comandos desta página ficam no menu **Arquivo**. Em Esboço, abra-o pelo
 
 Você pode abrir desenhos `.capy` e fotos nos formatos OpenEXR, TIFF, PNG, WebP, BMP, JPEG, GIF, HEIF e AVIF. Cada um abre em sua própria aba.
 
+Arquivos do Photoshop (`.psd`, `.psb`), do Clip Studio (`.clip`) e do Procreate (`.procreate`) abrem como desenhos com camadas.
+
 Faça uma das seguintes ações:
 
 - Escolha **Arquivo > Abrir…**. Você pode escolher vários arquivos, exceto no Linux.
@@ -20,6 +22,14 @@ Faça uma das seguintes ações:
 - Em Pintura e Foto, selecione **Abrir…** na barra Comandos.
 - No editor web ou no Linux, arraste arquivos para o nome do desenho ou para as abas na barra de título.
 - Se você instalou o editor web como aplicativo, abra um arquivo compatível com {appName} pelo sistema.
+
+## Depois de abrir um arquivo de outro app
+
+Se algo mudar ou for ignorado ao abrir um único arquivo com camadas, o relatório de importação aparece automaticamente. Escolha **Arquivo > Relatório de importação…** para vê-lo novamente.
+
+Se o relatório mostrar uma imagem salva, selecione **Comparar** para vê-la sobre o desenho. **Usar imagem achatada** substitui as camadas importadas pela imagem salva. Você pode desfazer essa troca em uma etapa.
+
+Veja [quais camadas e efeitos mudam na importação](/pt-BR/known-gaps/).
 
 ## Fotos
 

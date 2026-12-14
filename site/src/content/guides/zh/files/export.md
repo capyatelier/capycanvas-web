@@ -1,10 +1,10 @@
 ---
 title: "导出图像"
-description: "使用导出图像对话框和再次导出，将画作导出为拼合的图像副本。"
+description: "使用导出图像对话框和再次导出功能导出画作。"
 related: ["files/open-save", "layers/paper", "color-management/hdr", "color-management/color-spaces"]
 ---
 
-可以将画作导出为拼合的图像副本。导出不会更改 `.capy` 画作，也不算保存。
+导出不会更改 `.capy` 画作，也不算保存。
 
 原生应用导出时包含[纸张光照](/zh/docs/layers/paper/)。网页导出目前不包含纸张光照。更改纸张纹理或缩放后短暂显示的浮雕预览不包含在内。
 
@@ -45,6 +45,9 @@ SDR 画作为 **SDR**；HDR 画作可以选择 HDR 格式（参见下文的 HDR 
 ### 格式
 
 **PNG 图像**、**TIFF 图像**、**JPEG 图像**或 **WebP · 无损**（参见下文的格式限制）。
+
+- **Photoshop (PSD)** 可导出带图层的 `.psd` 或 `.psb`。**PSD 中的更改** 会列出要合并或保存为像素的内容，并提示混合效果可能发生的变化。
+- **SVG 矢量**（列表中为 **SVG**）将支持的矢量内容导出为路径。绘画内容和需要栅格化的图层以 PNG 嵌入。网页编辑器无法导出 SVG。
 
 ### 输出配置文件
 

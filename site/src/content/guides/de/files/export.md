@@ -1,10 +1,10 @@
 ---
 title: "Bilder exportieren"
-description: "Eine reduzierte Bildkopie mit dem Dialog Bild exportieren und Erneut exportieren ausgeben."
+description: "Eine Zeichnung mit dem Dialog Bild exportieren und Erneut exportieren ausgeben."
 related: ["files/open-save", "layers/paper", "color-management/hdr", "color-management/color-spaces"]
 ---
 
-Sie können eine auf eine Ebene reduzierte Bildkopie der Zeichnung exportieren. Das
+Das
 Exportieren ändert die `.capy`-Zeichnung nicht und zählt nicht als Speichern.
 
 Native Exporte enthalten [Papierbeleuchtung](/de/docs/layers/paper/). Web-Exporte lassen sie derzeit weg. Die vorübergehende Reliefvorschau nach Änderungen an Papiertextur oder Skalierung wird nicht eingeschlossen.
@@ -55,6 +55,9 @@ Erscheint nur bei diesen Formaten.
 
 **PNG-Bild**, **TIFF-Bild**, **JPEG-Bild** oder **WebP · verlustfrei** (siehe
 Formatgrenzen weiter unten).
+
+- **Photoshop (PSD)** exportiert eine `.psd`- oder `.psb`-Datei mit Ebenen. **Änderungen in PSD** zeigt, was zusammengefasst oder als Pixel gespeichert wird, und warnt vor möglichen Änderungen bei der Verrechnung.
+- **SVG-Vektor** (**SVG** in der Liste) schreibt unterstützte Vektorinhalte als Pfade. Malerei und Ebenen, die gerastert werden müssen, werden als PNGs eingebettet. Im Webeditor ist kein SVG-Export verfügbar.
 
 ### Ausgabeprofil
 

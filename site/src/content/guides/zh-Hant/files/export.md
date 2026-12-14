@@ -1,10 +1,10 @@
 ---
 title: "匯出影像"
-description: "使用匯出影像對話方塊和再次匯出，將畫作匯出為拼合的影像副本。"
+description: "使用匯出影像對話方塊和再次匯出功能匯出畫作。"
 related: ["files/open-save", "layers/paper", "color-management/hdr", "color-management/color-spaces"]
 ---
 
-可以將畫作匯出為拼合的影像副本。匯出不會更改 `.capy` 畫作，也不算儲存。
+匯出不會更改 `.capy` 畫作，也不算儲存。
 
 原生應用程式匯出時包含[紙張光照](/zh-Hant/docs/layers/paper/)。網頁匯出目前不包含紙張光照。更改紙張紋理或縮放後短暫顯示的浮雕預覽不包含在內。
 
@@ -45,6 +45,9 @@ SDR 畫作為 **SDR**；HDR 畫作可以選擇 HDR 格式（參見下文的 HDR 
 ### 格式
 
 **PNG 影像**、**TIFF 影像**、**JPEG 影像**或 **WebP · 無損**（參見下文的格式限制）。
+
+- **Photoshop (PSD)** 可匯出含圖層的 `.psd` 或 `.psb`。**PSD 中的變更** 會列出要合併或儲存為像素的內容，並提示混合效果可能發生的變化。
+- **SVG 向量**（清單中為 **SVG**）將支援的向量內容匯出為路徑。繪畫內容和需要點陣化的圖層會以 PNG 嵌入。網頁編輯器無法匯出 SVG。
 
 ### 輸出描述檔
 

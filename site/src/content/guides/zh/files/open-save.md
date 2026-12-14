@@ -12,6 +12,8 @@ related: ["files/new", "files/export", "transform/move-transform", "start/undo"]
 
 可以打开 `.capy` 画作，以及 OpenEXR、TIFF、PNG、WebP、BMP、JPEG、GIF、HEIF 和 AVIF 格式的照片。每个文件在自己的标签页中打开。
 
+Photoshop（`.psd`、`.psb`）、Clip Studio（`.clip`）和 Procreate（`.procreate`）文件会以带图层的画作打开。
+
 执行以下任一操作：
 
 - 选择 **文件 > 打开…**。除 Linux 外，可以选择多个文件。
@@ -19,6 +21,14 @@ related: ["files/new", "files/export", "transform/move-transform", "start/undo"]
 - 在“绘画”和“照片”中，选择命令工具栏中的 **打开…**。
 - 在网页编辑器或 Linux 上，将文件拖到标题栏中的画作名称或标签页上。
 - 如果已将网页编辑器安装为应用，可从系统中使用{appName}打开受支持的文件。
+
+## 打开其他应用的文件后
+
+打开单个带图层的文件时，如果有内容被更改或跳过，导入报告会自动显示。选择 **文件 > 导入报告…** 可再次查看。
+
+如果报告中有保存的图像，选择 **对比** 可将它显示在画作上。**使用拼合图像** 会用保存的图像替换导入的图层。这项操作可以一步撤销。
+
+查看[哪些图层和效果会在导入时变化](/zh/known-gaps/)。
 
 ## 照片
 
