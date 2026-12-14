@@ -97,6 +97,7 @@ try {
   const parts = "[...document.querySelectorAll('.stage-media .clip video')]";
   const picks = "[...document.querySelectorAll('#engine-watercolor [data-chip]')]";
   check(await b.evaluate(`${parts}.length===7&&${parts}.every(clip=>!clip.getAttribute('src'))`),'The watercolor clips wait until their section is on screen');
+  check(await b.evaluate(`${picks}.every(chip=>{const button=chip.getBoundingClientRect(),pill=chip.parentElement.getBoundingClientRect();return Math.abs(button.width-pill.width)<1&&Math.abs(button.height-pill.height)<1;})`),'Each watercolor chip button fills its chip');
   await b.evaluate("document.getElementById('brushes').scrollIntoView()");
   await b.until(`${parts}[0].hasAttribute('data-playing')&&${parts}[0].currentSrc.endsWith('/assets/landing/watercolor.webm')&&${parts}[0].currentTime>.05`, 20000); checks++;
   check(await b.evaluate(`Math.abs(parseFloat(getComputedStyle(${tabs}[0].querySelector('i')).animationDuration)-${parts}[0].duration)<.01`),'The watercolor tab fills its bar over the length of the clip');
