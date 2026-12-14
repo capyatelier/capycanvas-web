@@ -4,14 +4,14 @@ export const landingContent = brandTranslations({
   en: {
     hero: {
       title: 'Your mighty art companion',
-      text: "A free painting and photo app that's blazing fast on every device. Pro-level features, and 100% open source.",
+      text: "A free painting and photo app that's blazing fast on every device. Pro-level features and 100% open source.",
       download: 'Download',
       browser: 'Try it in your browser',
       platforms: 'iPad, Android, Windows, Mac, Linux and the web',
       more: 'Scroll to the details',
     },
     engines: {
-      title: ['The best of every painting app,', 'in one brush engine'],
+      title: ['The best of every painting app', 'in one brush engine'],
       label: 'Brush engines',
       items: {
         watercolor: { label: 'Watercolor', title: 'Live watercolor brushes', chips: ['Wet bleed', 'Dry bleed', 'Edge darkening', 'Water load', 'Lifting Brush', 'Clear water', 'Mop', 'Rigger', 'Filbert'] },
