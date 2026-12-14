@@ -43,10 +43,9 @@ const items: Record<string, string[]> = t.items;
   .gap-issue { text-align: end; font-size: 14px; }
   .gap-issue a { color: var(--accent); }
   @media (max-width: 760px) {
-    .gap { grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 12px; }
-    .gap b { grid-column: 1; grid-row: 1; }
-    .gap p { grid-column: 1 / -1; grid-row: 2; }
-    .gap-issue { grid-column: 2; grid-row: 1; }
-    .gap-when { grid-column: 3; grid-row: 1; }
+    .gap { grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; }
+    .gap b, .gap p { grid-column: 1 / -1; }
+    .gap-when { grid-column: 1; max-width: 100%; white-space: normal; }
+    .gap-issue { grid-column: 2; text-align: start; }
   }
 </style>
