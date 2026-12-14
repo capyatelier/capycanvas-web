@@ -57,7 +57,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
 
   <section class="studio" id="brushes" aria-labelledby="brushes-title">
     <div class="wrap">
-      <h2 id="brushes-title"><span>{t.engines.title[0]}</span> <span>{t.engines.title[1]}</span></h2>
+      <h2 id="brushes-title"><span>{t.engines.title[0]}</span><br /><span>{t.engines.title[1]}</span></h2>
       <div class="studio-grid" data-tabs>
         <div class="stage-tabs" role="tablist" aria-label={t.engines.label} aria-orientation="vertical">
           {engines.map(([key], index) => <button type="button" role="tab" id={`engine-tab-${key}`} aria-controls={`engine-${key}`} aria-selected={index === 0 ? 'true' : 'false'} tabindex={index === 0 ? 0 : -1}><i></i>{t.engines.items[key].label}</button>)}

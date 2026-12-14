@@ -11,7 +11,7 @@ export const landingContent = brandTranslations({
       more: 'Scroll to the details',
     },
     engines: {
-      title: ['The best of every painting app', 'in one brush engine'],
+      title: ['The best brush engines', 'combined into one'],
       label: 'Brush engines',
       items: {
         watercolor: { label: 'Watercolor', title: 'Live watercolor brushes', chips: ['Wet bleed', 'Dry bleed', 'Edge darkening', 'Water load', 'Lifting Brush', 'Clear water', 'Mop', 'Rigger', 'Filbert'] },
@@ -79,7 +79,7 @@ export const landingContent = brandTranslations({
       more: '下へスクロールして詳細を見る',
     },
     engines: {
-      title: ['ペイントアプリのいいとこ取りを', 'ひとつのブラシエンジンに'],
+      title: ['優れたブラシエンジンを', 'ひとつのアプリに'],
       label: 'ブラシエンジン',
       items: {
         watercolor: { label: '水彩', title: 'リアルタイム水彩ブラシ', chips: ['湿ったにじみ', '乾いたにじみ', '縁の濃淡', '水の量', 'リフティング筆', 'きれいな水', 'モップ筆', 'ライナー筆', 'フィルバート'] },
@@ -136,7 +136,7 @@ export const landingContent = brandTranslations({
       more: '向下滚动查看详情',
     },
     engines: {
-      title: ['汇集绘画应用的长处', '尽在一个笔刷引擎'],
+      title: ['把出色的笔刷引擎', '汇集在一个应用里'],
       label: '笔刷引擎',
       items: {
         watercolor: { label: '水彩', title: '实时水彩画笔', chips: ['湿洇色', '干洇色', '边缘变深', '含水量', '洗色笔', '清水', '拖把头', '勾线头', '榛形'] },
@@ -193,7 +193,7 @@ export const landingContent = brandTranslations({
       more: '向下捲動查看詳細資訊',
     },
     engines: {
-      title: ['集各家繪畫軟體之長', '於一個筆刷引擎'],
+      title: ['出色的筆刷引擎', '集結在同一款應用程式'],
       label: '筆刷引擎',
       items: {
         watercolor: { label: '水彩', title: '即時水彩筆刷', chips: ['濕暈染', '乾暈染', '邊緣加深', '含水量', '洗色筆', '清水', '拖把頭', '勾線頭', '榛形'] },
@@ -250,7 +250,7 @@ export const landingContent = brandTranslations({
       more: '아래로 스크롤해 자세히 보기',
     },
     engines: {
-      title: ['페인팅 앱의 장점을', '하나의 브러시 엔진에'],
+      title: ['뛰어난 브러시 엔진을', '한 앱에 모았습니다'],
       label: '브러시 엔진',
       items: {
         watercolor: { label: '수채', title: '실시간 수채화 브러시', chips: ['젖은 번짐', '마른 번짐', '가장자리 농도', '물의 양', '색 빼기 붓', '맑은 물', '몹', '리거', '필버트'] },
@@ -307,7 +307,7 @@ export const landingContent = brandTranslations({
       more: 'Desplázate para ver los detalles',
     },
     engines: {
-      title: ['Lo mejor de cada app de dibujo', 'en un solo motor de pinceles'],
+      title: ['Los mejores motores de pinceles', 'reunidos en una sola app'],
       label: 'Motores de pinceles',
       items: {
         watercolor: { label: 'Acuarela', title: 'Acuarela en vivo', chips: ['Difusión en húmedo', 'Difusión en seco', 'Bordes más oscuros', 'Carga de agua', 'Pincel de levantado', 'Agua limpia', 'Mop', 'Delineador largo', 'Lengua de gato'] },
@@ -364,7 +364,7 @@ export const landingContent = brandTranslations({
       more: 'Role para ver os detalhes',
     },
     engines: {
-      title: ['O melhor dos apps de pintura', 'num só motor de pincéis'],
+      title: ['Os melhores motores de pincéis', 'reunidos em um só app'],
       label: 'Motores de pincéis',
       items: {
         watercolor: { label: 'Aquarela', title: 'Aquarela ao vivo', chips: ['Espalhamento úmido', 'Espalhamento seco', 'Bordas mais escuras', 'Carga de água', 'Pincel de remoção', 'Água limpa', 'Mop', 'Filete longo', 'Língua de gato'] },
@@ -421,7 +421,7 @@ export const landingContent = brandTranslations({
       more: 'Gulir untuk melihat detailnya',
     },
     engines: {
-      title: ['Terbaik dari aplikasi melukis', 'dalam satu mesin kuas'],
+      title: ['Mesin kuas terbaik', 'dalam satu aplikasi'],
       label: 'Mesin kuas',
       items: {
         watercolor: { label: 'Cat air', title: 'Kuas cat air real-time', chips: ['Rembesan basah', 'Rembesan kering', 'Tepi menggelap', 'Muatan air', 'Kuas Angkat Warna', 'Air Jernih', 'Mop', 'Rigger', 'Filbert'] },
@@ -478,7 +478,7 @@ export const landingContent = brandTranslations({
       more: 'Faites défiler pour voir les détails',
     },
     engines: {
-      title: ['Le meilleur des applis', 'dans un seul moteur de pinceaux'],
+      title: ['Les meilleurs moteurs de pinceaux', 'réunis dans une seule appli'],
       label: 'Moteurs de pinceaux',
       items: {
         watercolor: { label: 'Aquarelle', title: 'Aquarelle en direct', chips: ['Diffusion humide', 'Diffusion à sec', 'Bords plus foncés', 'Charge d’eau', 'Pinceau à retrait', 'Eau claire', 'Mouilleur', 'Traînard', 'Langue de chat'] },
@@ -535,7 +535,7 @@ export const landingContent = brandTranslations({
       more: 'Nach unten zu den Details scrollen',
     },
     engines: {
-      title: ['Das Beste aus jeder Mal-App', 'in einer einzigen Pinsel-Engine'],
+      title: ['Die besten Pinsel-Engines', 'vereint in einer App'],
       label: 'Pinsel-Engines',
       items: {
         watercolor: { label: 'Aquarell', title: 'Aquarell in Echtzeit', chips: ['Nasse Farbausbreitung', 'Trockene Farbausbreitung', 'Dunklere Ränder', 'Wasserauftrag', 'Auswaschpinsel', 'Klares Wasser', 'Verwaschpinsel', 'Schlepper', 'Katzenzunge'] },
@@ -592,7 +592,7 @@ export const landingContent = brandTranslations({
       more: 'Прокрутите вниз, чтобы узнать больше',
     },
     engines: {
-      title: ['Лучшее из программ рисования', 'в одном движке кистей'],
+      title: ['Лучшие движки кистей', 'в одном приложении'],
       label: 'Движки кистей',
       items: {
         watercolor: { label: 'Акварель', title: 'Живые акварельные кисти', chips: ['Влажное растекание', 'Сухое растекание', 'Затемнение краёв', 'Набор воды', 'Кисть для высветления', 'Чистая вода', 'Мягкая круглая', 'Лайнер', 'Овальная'] },
@@ -649,7 +649,7 @@ export const landingContent = brandTranslations({
       more: 'เลื่อนลงเพื่อดูรายละเอียด',
     },
     engines: {
-      title: ['รวมจุดเด่นของแอปวาดภาพ', 'ไว้ในระบบแปรงเดียว'],
+      title: ['ระบบแปรงที่ดีที่สุด', 'รวมไว้ในแอปเดียว'],
       label: 'ระบบแปรง',
       items: {
         watercolor: { label: 'สีน้ำ', title: 'แปรงสีน้ำแบบเรียลไทม์', chips: ['สีซึมเมื่อเปียก', 'สีซึมเมื่อแห้ง', 'ขอบสีเข้มขึ้น', 'ปริมาณน้ำ', 'พู่กันซับสี', 'น้ำเปล่า', 'ม็อป', 'ตัดเส้นยาว', 'ปลายมน'] },
@@ -706,7 +706,7 @@ export const landingContent = brandTranslations({
       more: 'Cuộn xuống để xem chi tiết',
     },
     engines: {
-      title: ['Điểm hay nhất của các app vẽ', 'trong một bộ máy cọ duy nhất'],
+      title: ['Những bộ máy cọ tốt nhất', 'trong cùng một ứng dụng'],
       label: 'Bộ máy cọ',
       items: {
         watercolor: { label: 'Màu nước', title: 'Cọ màu nước tức thì', chips: ['Loang ướt', 'Loang khô', 'Viền đậm', 'Lượng nước', 'Cọ nhấc màu', 'Nước sạch', 'Bầu mềm', 'Tỉa nét dài', 'Lưỡi mèo'] },
@@ -763,7 +763,7 @@ export const landingContent = brandTranslations({
       more: 'Ayrıntılar için aşağı kaydır',
     },
     engines: {
-      title: ['Her uygulamanın en iyi yanı', 'tek bir fırça motorunda'],
+      title: ['En iyi fırça motorları', 'tek uygulamada bir arada'],
       label: 'Fırça motorları',
       items: {
         watercolor: { label: 'Suluboya', title: 'Canlı sulu boya', chips: ['Islak yayılma', 'Kuru yayılma', 'Kenar koyulaşması', 'Su yükü', 'Renk açma fırçası', 'Temiz su', 'Mop', 'İnce çizgi', 'Kedi dili'] },
@@ -820,7 +820,7 @@ export const landingContent = brandTranslations({
       more: 'Scorri per vedere i dettagli',
     },
     engines: {
-      title: ['Il meglio delle app di pittura', 'in un solo motore di pennelli'],
+      title: ['I migliori motori di pennelli', 'riuniti in un’unica app'],
       label: 'Motori di pennelli',
       items: {
         watercolor: { label: 'Acquerello', title: 'Acquerelli dal vivo', chips: ['Diffusione sul bagnato', 'Diffusione a secco', 'Bordi più scuri', "Carica d'acqua", 'Pennello di schiaritura', 'Acqua pulita', 'Mop', 'Tiralinee', 'Lingua di gatto'] },
