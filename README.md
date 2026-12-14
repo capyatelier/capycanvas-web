@@ -266,6 +266,9 @@ See [the capture guide](site/scripts/capture/README.md#sketch-paint-and-photo-de
 for recording and publishing the videos. The homepage plays the opening of the
 same Paint, Sketch and Photo videos; store heroes stay static.
 
+The brush engine tabs on the homepage play short loops of the app engine painting;
+[the tour video guide](tools/tour-video/README.md) covers making and approving them.
+
 Google Play listing assets and the manual publishing workflow are documented in
 [the Google Play listing guide](store/google-play/README.md).
 
