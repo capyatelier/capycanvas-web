@@ -15,13 +15,14 @@ const sources = import.meta.glob<{ default: ImageMetadata }>('../../public/asset
 const posterSet = (await getImage({ src: sources[`../../public${poster}`].default, widths: [960, 1440, 1920], format: 'webp', quality: 80 })).srcSet.attribute;
 const reelClip = demos.demos.paint.videos.find(video => video.locale === locale && video.theme === 'dark');
 const sizes: Record<string, [number, number]> = {
-  'art-house': [1000, 1000], 'art-terrarium': [1400, 933], 'art-train': [1400, 933], blenders: [1800, 600], devices: [1800, 600],
+  'art-house': [1000, 1000], watercolor: [1600, 900], 'art-terrarium': [1400, 933], 'art-train': [1400, 933], blenders: [1800, 600], devices: [1800, 600],
   'dry-media': [1600, 1112], 'paint-dark': [1600, 900], 'paint-light': [1600, 900], 'photo-dark': [1600, 900], 'sketch-light': [1600, 900],
   'speed-dark': [1800, 600], speed: [1800, 600], 'tool-bubbles': [1800, 600], 'vector-layers': [1800, 600],
 };
 const picture = (name: string) => ({ src: `/assets/landing/${name}.webp`, width: sizes[name][0], height: sizes[name][1] });
+const clips: Partial<Record<string, string>> = { watercolor: '/assets/landing/watercolor.webm' };
 const engines = [
-  ['watercolor', 'art-house'], ['blending', 'blenders'], ['graphite', 'sketch-light'], ['inking', 'art-train'], ['vector', 'vector-layers'],
+  ['watercolor', 'watercolor'], ['blending', 'blenders'], ['graphite', 'sketch-light'], ['inking', 'art-train'], ['vector', 'vector-layers'],
   ['brushes', 'dry-media'], ['liquify', 'paint-dark'], ['effects', 'photo-dark'], ['retouching', 'art-terrarium'], ['hdr', 'speed-dark'],
 ] as const;
 const devices = {
@@ -64,7 +65,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
         </div>
         <div class="stage">
           <div class="stage-media" aria-hidden="true">
-            {engines.map(([, image], index) => <figure data-frame class:list={{ on: index === 0 }}><img {...picture(image)} alt="" loading="lazy" decoding="async" /></figure>)}
+            {engines.map(([key, image], index) => <figure data-frame class:list={{ on: index === 0, clip: !!clips[key] }}><img {...picture(image)} alt="" loading="lazy" decoding="async" />{clips[key] && <video muted playsinline preload="none" data-src={clips[key]}></video>}</figure>)}
           </div>
           {engines.map(([key], index) => <div class="stage-info" role="tabpanel" id={`engine-${key}`} aria-labelledby={`engine-tab-${key}`} tabindex="0" hidden={index !== 0}>
             <h3>{t.engines.items[key].title}</h3>
@@ -182,6 +183,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
   for (const root of document.querySelectorAll<HTMLElement>('[data-tabs]')) {
     const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"], [data-tab]')];
     const frames = [...root.querySelectorAll<HTMLElement>('[data-frame]')];
+    const clips = frames.map(frame => frame.querySelector('video'));
     const strip = tabs[0].parentElement!;
     const orient = () => { if (strip.hasAttribute('aria-orientation')) strip.setAttribute('aria-orientation', getComputedStyle(strip).flexDirection === 'column' ? 'vertical' : 'horizontal'); };
     orient();
@@ -190,7 +192,25 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
     let current = 0;
     let visible = false;
     let timer: number | undefined;
-    const hold = () => { window.clearInterval(timer); timer = undefined; root.classList.add('held'); };
+    const refused = new Set<number>();
+    const playable = (n: number) => !!clips[n] && !saveData && !clips[n]!.error && !refused.has(n);
+    const play = () => clips.forEach((clip, n) => {
+      if (!clip) return;
+      if (n !== current || !visible || document.hidden || reduced.matches || !playable(n)) { clip.pause(); return; }
+      if (!clip.getAttribute('src')) clip.src = clip.dataset.src!;
+      clip.play().catch(error => { if (error.name === 'NotAllowedError') { refused.add(n); run(); } });
+    });
+    const fill = () => {
+      const bar = tabs[current].querySelector<HTMLElement>('i');
+      if (!bar) return;
+      const clip = playable(current) && clips[current]!.duration ? clips[current]! : null;
+      bar.style.animation = 'none';
+      void bar.offsetWidth;
+      bar.style.animation = '';
+      bar.style.animationDuration = clip ? `${clip.duration}s` : '';
+      bar.style.animationDelay = clip ? `${-clip.currentTime}s` : '';
+    };
+    const hold = () => { window.clearTimeout(timer); timer = undefined; root.classList.add('held'); };
     const select = (index: number, focus = false) => {
       current = index;
       tabs.forEach((tab, n) => {
@@ -202,6 +222,8 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
         } else tab.setAttribute('aria-pressed', String(on));
       });
       frames.forEach((frame, n) => frame.classList.toggle('on', n === index));
+      if (clips[index]?.getAttribute('src')) clips[index]!.currentTime = 0;
+      play();
       if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: tabs[index].offsetLeft - strip.offsetLeft - 16, behavior: reduced.matches ? 'auto' : 'smooth' });
       if (focus) tabs[index].focus();
     };
@@ -218,17 +240,23 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
       });
     });
     const run = () => {
-      window.clearInterval(timer);
+      play();
+      window.clearTimeout(timer);
       timer = undefined;
       if (root.classList.contains('held') || reduced.matches || !visible || document.hidden) { root.classList.toggle('paused', !visible || document.hidden); return; }
       root.classList.remove('paused');
-      const bar = tabs[current].querySelector<HTMLElement>('i');
-      if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
-      timer = window.setInterval(() => select((current + 1) % tabs.length), 7000);
+      fill();
+      if (!playable(current)) timer = window.setTimeout(next, 7000);
     };
+    const next = () => { select((current + 1) % tabs.length); run(); };
+    clips.forEach((clip, n) => {
+      clip?.addEventListener('playing', () => { frames[n].setAttribute('data-playing', ''); if (n === current) fill(); });
+      clip?.addEventListener('error', () => { frames[n].removeAttribute('data-playing'); if (n === current) run(); });
+      clip?.addEventListener('ended', () => { if (n !== current) return; if (root.classList.contains('held')) play(); else next(); });
+    });
     new IntersectionObserver(([entry]) => { visible = entry.intersectionRatio >= .35; run(); }, { threshold: [0, .35] }).observe(root);
     document.addEventListener('visibilitychange', run);
-    reduced.addEventListener('change', () => { if (reduced.matches) hold(); });
+    reduced.addEventListener('change', () => { if (reduced.matches) hold(); play(); });
     if (reduced.matches) hold();
   }
 </script>

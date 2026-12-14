@@ -94,7 +94,15 @@ try {
   await b.navigate(host.url+'/?lang=en'); await b.settle();
   await b.until("document.querySelector('.reel').hasAttribute('data-playing')&&document.querySelector('.reel video').currentSrc.endsWith('/assets/demos/en/paint-dark.webm')&&document.querySelector('.reel video').currentTime>.05", 20000); checks++;
   const tabs = "[...document.querySelectorAll('.stage-tabs [role=tab]')]";
+  const watercolor = "document.querySelector('.stage-media .clip video')";
+  check(await b.evaluate(`!${watercolor}.getAttribute('src')`),'The watercolor clip waits until its section is on screen');
+  await b.evaluate("document.getElementById('brushes').scrollIntoView()");
+  await b.until(`${watercolor}.parentElement.hasAttribute('data-playing')&&${watercolor}.currentSrc.endsWith('/assets/landing/watercolor.webm')&&${watercolor}.currentTime>.05`, 20000); checks++;
+  check(await b.evaluate(`Math.abs(parseFloat(getComputedStyle(${tabs}[0].querySelector('i')).animationDuration)-${watercolor}.duration)<.01`),'The watercolor tab fills its bar over the length of the clip');
+  await b.evaluate(`${watercolor}.currentTime=${watercolor}.duration-.2`);
+  await b.until(`${tabs}[1].getAttribute('aria-selected')==='true'&&${watercolor}.paused`, 5000); checks++;
   await b.evaluate(`${tabs}[3].click()`);
+  await b.evaluate('scrollTo(0, 0)');
   check(await b.evaluate(`${tabs}[3].getAttribute('aria-selected')==='true'&&!document.getElementById(${tabs}[3].getAttribute('aria-controls')).hidden&&document.querySelectorAll('.stage-info:not([hidden])').length===1&&document.querySelectorAll('.stage-media figure.on').length===1&&[...document.querySelectorAll('.stage-media figure')].indexOf(document.querySelector('.stage-media figure.on'))===3&&document.querySelector('.studio-grid').classList.contains('held')`),'Choosing a brush category shows it and stops the slideshow');
   await b.evaluate(`${tabs}[3].focus()`);
   await b.call('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});

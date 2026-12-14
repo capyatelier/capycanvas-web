@@ -90,6 +90,7 @@ for(const locale of Object.keys(languages)) {
       assert.ok(html.includes(`src="/assets/${capture('showcase/paint',locale,'dark').file}"`), 'The hero poster shows the editor in the page language');
       assert.ok(html.includes(`data-src="/assets/demos/${locale}/paint-dark.webm"`), 'The hero reel plays the demo in the page language');
       assert.match(html,/<video muted loop playsinline preload="none"/,'The hero video loads only when played and stays silent');
+      assert.ok(html.includes('<figure data-frame class="on clip"><img src="/assets/landing/watercolor.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"><video muted playsinline preload="none" data-src="/assets/landing/watercolor.webm"></video></figure>'), 'The Watercolor tab paints its clip over a still of the finished drop');
       for(const text of [t.hero.text,t.hero.platforms,...t.engines.title,t.speed.title,t.speed.caption,t.compat.title,t.compat.text,...t.compat.note.split('{gaps}'),t.workspace.title,t.free.title,t.free.budget]) assert.ok(html.includes(escapeText(text)),`Home shows "${text}"`);
       for(const item of Object.values(t.engines.items)) for(const text of [item.label,item.title,...item.chips]) assert.ok(html.includes(escapeText(text)),`Home shows brush engine text "${text}"`);
       for(const item of Object.values(t.workspace.items)) for(const text of [item.label,item.title,item.text]) assert.ok(html.includes(escapeText(text)),`Home shows workspace text "${text}"`);
