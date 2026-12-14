@@ -786,8 +786,8 @@ wording: the most common slop reads smoothly and says only the obvious.
 ### Speak the artist's language
 
 Use the industry term and don't define it: live watercolor brushes,
-wet-in-wet, a thirsty brush, broken color, spectral pigment mixing, paper
-tooth, blending stump, line weight, flats, gap closing, frequency separation,
+wet-in-wet, a thirsty brush, broken color, spectral pigment mixing,
+blending stump, line weight, flats, gap closing, frequency separation,
 dodge and burn, mesh warp, gain map, soft proofing. Using the term shows we
 know the craft. Spelling it out is slop, and so is describing what the real
 medium always does. The words after a term have to add something it doesn't
