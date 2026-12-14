@@ -58,7 +58,7 @@ export const landingContent = brandTranslations({
     },
     free: {
       title: 'Free and open source',
-      budget: 'We think everyone who wants to make art should have great tools, whatever their budget, so {appName} is free, with no ads.',
+      budget: 'Everyone who wants to make art should have great tools, whatever their budget, so {appName} is free, with no ads.',
       code: "It's open source, and the code is on {github}. Anyone can see how it works, report a problem, suggest a feature or help build it.",
     },
     tour: {
@@ -343,7 +343,7 @@ export const landingContent = brandTranslations({
     },
     free: {
       title: 'Gratis, código libre',
-      budget: 'Creemos que toda persona que quiera crear arte merece buenas herramientas, sea cual sea su presupuesto. Por eso {appName} es gratis y no tiene anuncios.',
+      budget: 'Toda persona que quiera crear arte merece buenas herramientas, sea cual sea su presupuesto. Por eso {appName} es gratis y no tiene anuncios.',
       code: 'El código es abierto y está en {github}. Cualquiera puede ver cómo funciona, informar de un problema, sugerir una función o contribuir al desarrollo.',
     },
     tour: {
@@ -457,7 +457,7 @@ export const landingContent = brandTranslations({
     },
     free: {
       title: 'Gratis dan terbuka',
-      budget: 'Kami percaya siapa pun yang ingin berkarya layak punya alat yang bagus, berapa pun anggarannya. Karena itu {appName} gratis dan bebas iklan.',
+      budget: 'Siapa pun yang ingin berkarya layak punya alat yang bagus, berapa pun anggarannya. Karena itu {appName} gratis dan bebas iklan.',
       code: 'Kode sumbernya terbuka di {github}. Siapa pun bisa melihat cara kerjanya, melaporkan masalah, mengusulkan fitur, atau ikut mengembangkan.',
     },
     tour: {
@@ -628,7 +628,7 @@ export const landingContent = brandTranslations({
     },
     free: {
       title: 'Бесплатно и открыто',
-      budget: 'Мы считаем, что хорошие инструменты должны быть у всех, кто хочет творить, независимо от бюджета. Поэтому {appName} бесплатен и не содержит рекламы.',
+      budget: 'Хорошие инструменты должны быть у всех, кто хочет творить, независимо от бюджета. Поэтому {appName} бесплатен и не содержит рекламы.',
       code: 'Исходный код открыт на {github}. Любой может посмотреть, как всё устроено, сообщить о проблеме, предложить функцию или помочь с разработкой.',
     },
     tour: {
@@ -685,7 +685,7 @@ export const landingContent = brandTranslations({
     },
     free: {
       title: 'ฟรีและโอเพนซอร์ส',
-      budget: 'เราอยากให้ทุกคนที่อยากสร้างงานศิลป์มีเครื่องมือดี ๆ ใช้ไม่ว่างบเท่าไร {appName} จึงฟรีและไม่มีโฆษณา',
+      budget: 'ทุกคนที่อยากสร้างงานศิลป์ควรได้ใช้เครื่องมือดี ๆ ไม่ว่างบเท่าไร {appName} จึงฟรีและไม่มีโฆษณา',
       code: 'โค้ดเปิดให้ดูได้ใน {github} ทุกคนดูการทำงาน แจ้งปัญหา เสนอฟีเจอร์ หรือร่วมพัฒนาได้',
     },
     tour: {
@@ -856,7 +856,7 @@ export const landingContent = brandTranslations({
     },
     free: {
       title: 'Gratis, open source',
-      budget: 'Crediamo che chiunque voglia fare arte meriti buoni strumenti, qualunque sia il suo budget. Per questo {appName} è gratuito e senza pubblicità.',
+      budget: 'Chiunque voglia fare arte merita buoni strumenti, qualunque sia il suo budget. Per questo {appName} è gratuito e senza pubblicità.',
       code: 'Il codice sorgente è aperto e si trova su {github}. Chiunque può vedere come funziona, segnalare un problema, proporre una funzione o contribuire allo sviluppo.',
     },
     tour: {
