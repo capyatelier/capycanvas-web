@@ -831,7 +831,7 @@ Name each feature by what makes it different, then back it with the most
 impressive true example. Strong words are fine when the proof sits right
 behind them.
 
-> Accelerated for desktop and mobile GPUs
+> Accelerated by desktop and mobile GPUs
 >
 > Capy Canvas runs on the GPU, so even massive brushes draw instantly.
 >
@@ -857,7 +857,7 @@ apps only as the place artists' artwork and brushes come from.
 
 | Avoid | Use |
 | --- | --- |
-| You can still edit your PSDs after your Photoshop subscription ends | Open Photoshop, Clip Studio and Procreate files with all their layers, effects, masks and blend modes. |
+| You can still edit your PSDs after your Photoshop subscription ends | Import Photoshop, Clip Studio and Procreate files with all their layers, effects, masks and blend modes. |
 | There's no account or license check, and if we stopped working on it tomorrow, the copy you installed would keep working. | No login needed, and your drawings are on your device, not the cloud. |
 
 "X, not Y" is fine when both halves say something, as in that last line. "Made

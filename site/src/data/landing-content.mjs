@@ -11,7 +11,7 @@ export const landingContent = brandTranslations({
       more: 'Scroll to the details',
     },
     engines: {
-      title: ['The best of every painting app,', 'in one engine'],
+      title: ['The best of every painting app,', 'in one brush engine'],
       label: 'Brush engines',
       items: {
         watercolor: { label: 'Watercolor', title: 'Live watercolor brushes', chips: ['Wet bleed', 'Dry bleed', 'Edge darkening', 'Water load', 'Lifting Brush', 'Clear water', 'Mop', 'Rigger', 'Filbert'] },
@@ -27,7 +27,7 @@ export const landingContent = brandTranslations({
       },
     },
     speed: {
-      title: 'Accelerated for desktop and mobile GPUs',
+      title: 'Accelerated by desktop and mobile GPUs',
       text: '{appName} runs on the GPU, so even massive brushes draw instantly.',
       caption: 'A 10,000-pixel brush on a gigapixel image',
       validated: 'Validated on',
@@ -36,8 +36,8 @@ export const landingContent = brandTranslations({
     },
     compat: {
       title: 'Compatible with professional tools',
-      text: 'Open Photoshop, Clip Studio and Procreate files with all their layers, effects, masks and blend modes. Import all of your favorite brushes from other apps.',
-      note: 'Some advanced features like dual tip brushes and text are still missing, we are working hard to close the {gaps}.',
+      text: 'Import Photoshop, Clip Studio and Procreate files with all their layers, effects, masks and blend modes. Use all of your favorite brushes from other apps.',
+      note: 'Some features like dual tip brushes and text are still missing, we are working hard to close the {gaps}.',
       gaps: 'remaining gaps',
       label: 'Compatibility',
       soon: 'Soon',
@@ -50,10 +50,10 @@ export const landingContent = brandTranslations({
       title: 'A beautiful and customizable workspace',
       items: {
         zen: { label: 'Zen mode', title: 'Just you and the canvas', text: 'Click the capybara to remove all distractions and make the interface disappear.' },
-        devices: { label: 'On the go', title: 'Start on your phone and finish on your computer', text: 'Open your drawings from iCloud Drive or any synced folder. The same features are available on every device.' },
+        devices: { label: 'On the go', title: 'Start on your phone and finish on your computer', text: 'Open your drawings from iCloud Drive or any synced folder. The mobile app has exactly the same features as desktop.' },
         workspaces: { label: 'Workspaces', title: 'Rearrange as much as you like', text: 'Every panel and button can be moved. Export your workspace to use it on your other devices.' },
         hotkeys: { label: 'Hotkeys', title: 'Anything can be a hotkey', text: 'Use the shortcuts you know from Photoshop, Clip Studio, Procreate, Krita, GIMP or Affinity, or map your own to pen buttons and gamepads.' },
-        gallery: { label: 'Gallery', title: 'A file manager made for artwork', text: 'Your PSDs and Clip Studio files show up next to your drawings, in your own folders.' },
+        gallery: { label: 'Gallery', title: 'A file manager made for artwork', text: 'Browse and organize your creations from Capy, Procreate, Photoshop, and Clip Studio from a single app.' },
       },
     },
     free: {
@@ -79,7 +79,7 @@ export const landingContent = brandTranslations({
       more: '下へスクロールして詳細を見る',
     },
     engines: {
-      title: ['ペイントアプリのいいとこ取りを', 'ひとつのエンジンに'],
+      title: ['ペイントアプリのいいとこ取りを', 'ひとつのブラシエンジンに'],
       label: 'ブラシエンジン',
       items: {
         watercolor: { label: '水彩', title: 'リアルタイム水彩ブラシ', chips: ['湿ったにじみ', '乾いたにじみ', '縁の濃淡', '水の量', 'リフティング筆', 'きれいな水', 'モップ筆', 'ライナー筆', 'フィルバート'] },
@@ -102,15 +102,15 @@ export const landingContent = brandTranslations({
       desktop: 'パソコン',
       mobile: 'モバイル',
     },
-    compat: { title: 'プロのツールと互換', text: 'Photoshop、Clip Studio、Procreateのファイルを、レイヤー、効果、マスク、合成モードを保ったまま開けます。他のアプリからお気に入りのブラシをすべて読み込めます。', note: 'デュアルブラシやテキストなど、一部の高度な機能にはまだ対応していません。{gaps}の解消を進めています。', gaps: '残りの未対応項目', label: '互換性', soon: '近日対応', files: 'ファイル', brushes: 'ブラシ', controllers: 'コントローラー', controllerChips: ['ペンのボタン', 'ペンタブレット', 'ゲームパッド'] },
+    compat: { title: 'プロのツールと互換', text: 'Photoshop、Clip Studio、Procreateのファイルを、レイヤー、効果、マスク、合成モードをすべて保ったまま読み込めます。他のアプリのお気に入りのブラシもすべて使えます。', note: 'デュアルブラシやテキストなど、一部の機能にはまだ対応していません。{gaps}の解消を進めています。', gaps: '残りの未対応項目', label: '互換性', soon: '近日対応', files: 'ファイル', brushes: 'ブラシ', controllers: 'コントローラー', controllerChips: ['ペンのボタン', 'ペンタブレット', 'ゲームパッド'] },
     workspace: {
       title: '自分好みに整える、美しいワークスペース',
       items: {
         zen: { label: '集中モード', title: '描くことだけに集中', text: 'カピバラをクリックすると画面の操作部が消え、キャンバスだけが残ります。' },
-        devices: { label: '外出先でも', title: 'スマホで描き始め、パソコンで仕上げる', text: 'iCloud Driveや同期フォルダーから絵を開けます。どの端末でも同じ機能が使えます。' },
+        devices: { label: '外出先でも', title: 'スマホで描き始め、パソコンで仕上げる', text: 'iCloud Driveや同期フォルダーから絵を開けます。モバイル版でも、パソコン版とまったく同じ機能が使えます。' },
         workspaces: { label: 'ワークスペース', title: '配置は自由自在', text: 'パネルもボタンも移動できます。作業環境を書き出して、他の端末でも使えます。' },
         hotkeys: { label: 'キーボードショートカット', title: 'どの操作にもショートカットを', text: 'Photoshop、Clip Studio、Procreate、Krita、GIMP、Affinityで使い慣れたショートカットを使ったり、ペンのボタンやゲームパッドに好きな操作を割り当てたりできます。' },
-        gallery: { label: 'ギャラリー', title: '作品のためのファイル管理', text: 'いつものフォルダーで、自分の絵と一緒にPSDやClip Studioのファイルも表示されます。' },
+        gallery: { label: 'ギャラリー', title: '作品のためのファイル管理', text: '{appName}、Procreate、Photoshop、Clip Studioで作った作品を、ひとつのアプリで見たり整理したりできます。' },
       },
     },
     free: {
@@ -136,7 +136,7 @@ export const landingContent = brandTranslations({
       more: '向下滚动查看详情',
     },
     engines: {
-      title: ['汇集绘画应用的长处', '尽在一个引擎'],
+      title: ['汇集绘画应用的长处', '尽在一个笔刷引擎'],
       label: '笔刷引擎',
       items: {
         watercolor: { label: '水彩', title: '实时水彩画笔', chips: ['湿洇色', '干洇色', '边缘变深', '含水量', '洗色笔', '清水', '拖把头', '勾线头', '榛形'] },
@@ -153,30 +153,30 @@ export const landingContent = brandTranslations({
     },
     speed: {
       title: '电脑和移动设备均支持 GPU 加速',
-      text: '{appName} 使用 GPU 加速，再大的画笔也能即刻落笔。',
+      text: '{appName}使用 GPU 加速，再大的画笔也能即刻落笔。',
       caption: '在十亿像素图像上使用 10,000 像素的画笔',
       validated: '已验证设备',
       desktop: '电脑',
       mobile: '移动设备',
     },
-    compat: { title: '兼容专业工具', text: '打开 Photoshop、Clip Studio 和 Procreate 文件，保留所有图层、效果、蒙版和混合模式。从其他应用导入你喜欢的所有笔刷。', note: '双笔尖笔刷和文字等部分高级功能暂未支持。我们正在努力补齐{gaps}。', gaps: '暂缺的功能', label: '兼容性', soon: '即将推出', files: '文件', brushes: '笔刷', controllers: '控制器', controllerChips: ['数位笔按键', '数位板', '游戏手柄'] },
+    compat: { title: '兼容专业工具', text: '导入 Photoshop、Clip Studio 和 Procreate 文件，保留所有图层、效果、蒙版和混合模式。其他应用里你喜欢的笔刷也都能用。', note: '双笔尖笔刷和文字等部分功能暂未支持。我们正在努力补齐{gaps}。', gaps: '暂缺的功能', label: '兼容性', soon: '即将推出', files: '文件', brushes: '笔刷', controllers: '控制器', controllerChips: ['数位笔按键', '数位板', '游戏手柄'] },
     workspace: {
       title: '好看又能随心布置的工作区',
       items: {
         zen: { label: '专注模式', title: '你和画布', text: '点击水豚，隐藏整个界面，专心画画。' },
-        devices: { label: '随时随地', title: '手机起稿，电脑完稿', text: '从 iCloud Drive 或任意同步文件夹打开画作。每台设备上的功能都一样。' },
+        devices: { label: '随时随地', title: '手机起稿，电脑完稿', text: '从 iCloud Drive 或任意同步文件夹打开画作。移动版和电脑版的功能完全一样。' },
         workspaces: { label: '工作区', title: '想怎么摆就怎么摆', text: '每个面板和按钮都可以移动。导出工作区，就能在其他设备上使用。' },
         hotkeys: { label: '键盘快捷键', title: '任何操作都能设快捷键', text: '沿用你在 Photoshop、Clip Studio、Procreate、Krita、GIMP 或 Affinity 中用惯的快捷键，也可以为数位笔按键和游戏手柄自定义快捷操作。' },
-        gallery: { label: '图库', title: '为画作而设的文件管理器', text: 'PSD 和 Clip Studio 文件与你的画作一起显示在你自己的文件夹里。' },
+        gallery: { label: '图库', title: '为画作而设的文件管理器', text: '在一个应用里浏览和整理你用{appName}、Procreate、Photoshop 和 Clip Studio 创作的作品。' },
       },
     },
     free: {
       title: '免费且开源',
-      budget: '无论预算多少，想创作的人都该用上好工具。因此 {appName} 免费，也没有广告。',
+      budget: '无论预算多少，想创作的人都该用上好工具。因此{appName}免费，也没有广告。',
       code: '源代码在 {github} 上公开。任何人都可以查看它的工作原理、报告问题、建议功能或参与开发。',
     },
     tour: {
-      title: '{appName} 导览',
+      title: '{appName}导览',
       search: '搜索手册',
       empty: '没有匹配的页面',
       manual: '使用手册',
@@ -193,7 +193,7 @@ export const landingContent = brandTranslations({
       more: '向下捲動查看詳細資訊',
     },
     engines: {
-      title: ['集各家繪畫軟體之長', '於一個引擎'],
+      title: ['集各家繪畫軟體之長', '於一個筆刷引擎'],
       label: '筆刷引擎',
       items: {
         watercolor: { label: '水彩', title: '即時水彩筆刷', chips: ['濕暈染', '乾暈染', '邊緣加深', '含水量', '洗色筆', '清水', '拖把頭', '勾線頭', '榛形'] },
@@ -210,30 +210,30 @@ export const landingContent = brandTranslations({
     },
     speed: {
       title: '電腦與行動裝置皆支援 GPU 加速',
-      text: '{appName} 採用 GPU 加速，再大的筆刷也能即刻下筆。',
+      text: '{appName}採用 GPU 加速，再大的筆刷也能即刻下筆。',
       caption: '在十億像素影像上使用 10,000 像素的筆刷',
       validated: '已驗證裝置',
       desktop: '電腦',
       mobile: '行動裝置',
     },
-    compat: { title: '相容專業工具', text: '開啟 Photoshop、Clip Studio 和 Procreate 檔案，保留所有圖層、效果、遮色片和混合模式。從其他應用程式匯入所有喜愛的筆刷。', note: '雙筆尖筆刷和文字等部分進階功能尚未支援。我們正努力補齊{gaps}。', gaps: '尚未支援的功能', label: '相容性', soon: '即將推出', files: '檔案', brushes: '筆刷', controllers: '控制器', controllerChips: ['數位筆按鈕', '繪圖板', '遊戲控制器'] },
+    compat: { title: '相容專業工具', text: '匯入 Photoshop、Clip Studio 和 Procreate 檔案，保留所有圖層、效果、遮色片和混合模式。其他應用程式裡喜愛的筆刷也都能使用。', note: '雙筆尖筆刷和文字等部分功能尚未支援。我們正努力補齊{gaps}。', gaps: '尚未支援的功能', label: '相容性', soon: '即將推出', files: '檔案', brushes: '筆刷', controllers: '控制器', controllerChips: ['數位筆按鈕', '繪圖板', '遊戲控制器'] },
     workspace: {
       title: '好看又能隨心佈置的工作區',
       items: {
         zen: { label: '專注模式', title: '你和畫布', text: '點一下水豚，隱藏整個介面，專心畫畫。' },
-        devices: { label: '隨時隨地', title: '手機起稿，電腦完稿', text: '從 iCloud Drive 或任何同步資料夾開啟畫作。每部裝置上的功能都一樣。' },
+        devices: { label: '隨時隨地', title: '手機起稿，電腦完稿', text: '從 iCloud Drive 或任何同步資料夾開啟畫作。行動版和電腦版的功能完全一樣。' },
         workspaces: { label: '工作區', title: '想怎麼擺就怎麼擺', text: '每個面板和按鈕都能移動。匯出工作區，就能在其他裝置上使用。' },
         hotkeys: { label: '鍵盤快捷鍵', title: '任何操作都能設快速鍵', text: '沿用你在 Photoshop、Clip Studio、Procreate、Krita、GIMP 或 Affinity 中用慣的快速鍵，也可以自訂數位筆按鈕和遊戲控制器的操作。' },
-        gallery: { label: '圖庫', title: '為畫作設計的檔案管理員', text: 'PSD 和 Clip Studio 檔案與你的畫作一起顯示在你自己的資料夾中。' },
+        gallery: { label: '圖庫', title: '為畫作設計的檔案管理員', text: '在同一個應用程式裡瀏覽、整理你用{appName}、Procreate、Photoshop 和 Clip Studio 創作的作品。' },
       },
     },
     free: {
       title: '免費且開源',
-      budget: '無論預算多少，想創作的人都該用上好工具。因此 {appName} 免費，也沒有廣告。',
+      budget: '無論預算多少，想創作的人都該用上好工具。因此{appName}免費，也沒有廣告。',
       code: '原始碼在 {github} 上公開。任何人都能查看運作方式、回報問題、建議功能或參與開發。',
     },
     tour: {
-      title: '{appName} 導覽',
+      title: '{appName}導覽',
       search: '搜尋手冊',
       empty: '沒有符合的頁面',
       manual: '使用手冊',
@@ -250,7 +250,7 @@ export const landingContent = brandTranslations({
       more: '아래로 스크롤해 자세히 보기',
     },
     engines: {
-      title: ['페인팅 앱의 장점을', '하나의 엔진에'],
+      title: ['페인팅 앱의 장점을', '하나의 브러시 엔진에'],
       label: '브러시 엔진',
       items: {
         watercolor: { label: '수채', title: '실시간 수채화 브러시', chips: ['젖은 번짐', '마른 번짐', '가장자리 농도', '물의 양', '색 빼기 붓', '맑은 물', '몹', '리거', '필버트'] },
@@ -273,15 +273,15 @@ export const landingContent = brandTranslations({
       desktop: '데스크톱',
       mobile: '모바일',
     },
-    compat: { title: '전문가용 도구와 호환', text: 'Photoshop, Clip Studio 및 Procreate 파일을 모든 레이어, 효과, 마스크, 혼합 모드와 함께 열 수 있습니다. 다른 앱에서 즐겨 쓰는 브러시를 모두 가져오세요.', note: '듀얼 팁 브러시와 텍스트 같은 일부 고급 기능은 아직 지원하지 않습니다. {gaps}도 추가할 수 있도록 개발 중입니다.', gaps: '나머지 미지원 기능', label: '호환성', soon: '곧 지원', files: '파일', brushes: '브러시', controllers: '컨트롤러', controllerChips: ['펜 버튼', '드로잉 태블릿', '게임패드'] },
+    compat: { title: '전문가용 도구와 호환', text: 'Photoshop, Clip Studio 및 Procreate 파일을 모든 레이어, 효과, 마스크, 혼합 모드와 함께 가져올 수 있습니다. 다른 앱에서 즐겨 쓰는 브러시도 모두 사용할 수 있습니다.', note: '듀얼 팁 브러시와 텍스트 같은 일부 기능은 아직 지원하지 않습니다. {gaps}도 추가할 수 있도록 개발 중입니다.', gaps: '나머지 미지원 기능', label: '호환성', soon: '곧 지원', files: '파일', brushes: '브러시', controllers: '컨트롤러', controllerChips: ['펜 버튼', '드로잉 태블릿', '게임패드'] },
     workspace: {
       title: '보기 좋고 마음대로 꾸미는 작업 영역',
       items: {
         zen: { label: '집중 모드', title: '나와 캔버스만', text: '카피바라를 클릭하면 인터페이스가 사라져 그림에 집중할 수 있습니다.' },
-        devices: { label: '어디서나', title: '폰에서 시작해 컴퓨터에서 마무리', text: 'iCloud Drive나 동기화 폴더에서 그림을 여세요. 어느 기기에서나 같은 기능을 쓸 수 있습니다.' },
+        devices: { label: '어디서나', title: '폰에서 시작해 컴퓨터에서 마무리', text: 'iCloud Drive나 동기화 폴더에서 그림을 여세요. 모바일 앱에서도 데스크톱 앱과 똑같은 기능을 쓸 수 있습니다.' },
         workspaces: { label: '작업 영역', title: '원하는 대로 배치', text: '모든 패널과 버튼을 옮길 수 있습니다. 작업 영역을 내보내 다른 기기에서도 쓰세요.' },
         hotkeys: { label: '키보드 단축키', title: '모든 작업에 단축키를', text: 'Photoshop, Clip Studio, Procreate, Krita, GIMP, Affinity에서 익힌 단축키를 쓰거나 펜 버튼과 게임패드에 원하는 기능을 지정하세요.' },
-        gallery: { label: '갤러리', title: '그림을 위한 파일 관리자', text: '내 폴더에서 그림과 PSD, Clip Studio 파일을 함께 볼 수 있습니다.' },
+        gallery: { label: '갤러리', title: '그림을 위한 파일 관리자', text: '카피, Procreate, Photoshop, Clip Studio에서 만든 작품을 한 앱에서 둘러보고 정리할 수 있습니다.' },
       },
     },
     free: {
@@ -307,7 +307,7 @@ export const landingContent = brandTranslations({
       more: 'Desplázate para ver los detalles',
     },
     engines: {
-      title: ['Lo mejor de cada app de dibujo', 'en un solo motor'],
+      title: ['Lo mejor de cada app de dibujo', 'en un solo motor de pinceles'],
       label: 'Motores de pinceles',
       items: {
         watercolor: { label: 'Acuarela', title: 'Acuarela en vivo', chips: ['Difusión en húmedo', 'Difusión en seco', 'Bordes más oscuros', 'Carga de agua', 'Pincel de levantado', 'Agua limpia', 'Mop', 'Delineador largo', 'Lengua de gato'] },
@@ -330,15 +330,15 @@ export const landingContent = brandTranslations({
       desktop: 'Escritorio',
       mobile: 'Móvil',
     },
-    compat: { title: 'Compatible con herramientas pro', text: 'Abre archivos de Photoshop, Clip Studio y Procreate con todas sus capas, efectos, máscaras y modos de fusión. Importa todos tus pinceles favoritos de otras apps.', note: 'Todavía faltan algunas funciones avanzadas, como los pinceles de doble punta y el texto. Trabajamos para incorporar las {gaps}.', gaps: 'funciones pendientes', label: 'Compatibilidad', soon: 'Pronto', files: 'Archivos', brushes: 'Pinceles', controllers: 'Mandos', controllerChips: ['Botones del lápiz', 'Tabletas gráficas', 'Mandos de juego'] },
+    compat: { title: 'Compatible con herramientas pro', text: 'Importa archivos de Photoshop, Clip Studio y Procreate con todas sus capas, efectos, máscaras y modos de mezcla. Usa todos tus pinceles favoritos de otras apps.', note: 'Todavía faltan algunas funciones, como los pinceles de doble punta y el texto. Trabajamos para incorporar las {gaps}.', gaps: 'funciones pendientes', label: 'Compatibilidad', soon: 'Pronto', files: 'Archivos', brushes: 'Pinceles', controllers: 'Mandos', controllerChips: ['Botones del lápiz', 'Tabletas gráficas', 'Mandos de juego'] },
     workspace: {
       title: 'Un espacio de trabajo bonito y a tu gusto',
       items: {
         zen: { label: 'Modo Zen', title: 'Tú y el lienzo', text: 'Haz clic en el capibara para ocultar la interfaz y quitar las distracciones.' },
-        devices: { label: 'Sobre la marcha', title: 'Empieza en el móvil y acaba en el ordenador', text: 'Abre tus dibujos desde iCloud Drive o cualquier carpeta sincronizada. Tienes las mismas funciones en todos tus dispositivos.' },
+        devices: { label: 'Sobre la marcha', title: 'Empieza en el móvil y acaba en el ordenador', text: 'Abre tus dibujos desde iCloud Drive o cualquier carpeta sincronizada. La app móvil tiene exactamente las mismas funciones que la versión de escritorio.' },
         workspaces: { label: 'Espacios de trabajo', title: 'Colócalo todo a tu gusto', text: 'Mueve cualquier panel o botón. Exporta tu espacio de trabajo para usarlo en tus otros dispositivos.' },
         hotkeys: { label: 'Atajos de teclado', title: 'Atajos para todo', text: 'Usa los atajos que conoces de Photoshop, Clip Studio, Procreate, Krita, GIMP o Affinity, o asigna los tuyos a botones del lápiz y mandos de juego.' },
-        gallery: { label: 'Galería', title: 'Archivos para tus obras', text: 'Tus archivos PSD y de Clip Studio aparecen junto a tus dibujos, en tus propias carpetas.' },
+        gallery: { label: 'Galería', title: 'Archivos para tus obras', text: 'Explora y organiza en una sola app tus creaciones de Capy, Procreate, Photoshop y Clip Studio.' },
       },
     },
     free: {
@@ -364,7 +364,7 @@ export const landingContent = brandTranslations({
       more: 'Role para ver os detalhes',
     },
     engines: {
-      title: ['O melhor dos apps de pintura', 'num só motor'],
+      title: ['O melhor dos apps de pintura', 'num só motor de pincéis'],
       label: 'Motores de pincéis',
       items: {
         watercolor: { label: 'Aquarela', title: 'Aquarela ao vivo', chips: ['Espalhamento úmido', 'Espalhamento seco', 'Bordas mais escuras', 'Carga de água', 'Pincel de remoção', 'Água limpa', 'Mop', 'Filete longo', 'Língua de gato'] },
@@ -387,15 +387,15 @@ export const landingContent = brandTranslations({
       desktop: 'Computador',
       mobile: 'Celular',
     },
-    compat: { title: 'Funciona com ferramentas pro', text: 'Abra arquivos do Photoshop, do Clip Studio e do Procreate com todas as camadas, efeitos, máscaras e modos de mesclagem. Importe todos os seus pincéis favoritos de outros apps.', note: 'Alguns recursos avançados, como pincéis de ponta dupla e texto, ainda faltam. Estamos trabalhando para incluir os {gaps}.', gaps: 'recursos pendentes', label: 'Compatibilidade', soon: 'Em breve', files: 'Arquivos', brushes: 'Pincéis', controllers: 'Controles', controllerChips: ['Botões da caneta', 'Mesas digitalizadoras', 'Controles de jogo'] },
+    compat: { title: 'Funciona com ferramentas pro', text: 'Importe arquivos do Photoshop, do Clip Studio e do Procreate com todas as camadas, efeitos, máscaras e modos de mesclagem. Use todos os seus pincéis favoritos de outros apps.', note: 'Alguns recursos, como pincéis de ponta dupla e texto, ainda faltam. Estamos trabalhando para incluir os {gaps}.', gaps: 'recursos pendentes', label: 'Compatibilidade', soon: 'Em breve', files: 'Arquivos', brushes: 'Pincéis', controllers: 'Controles', controllerChips: ['Botões da caneta', 'Mesas digitalizadoras', 'Controles de jogo'] },
     workspace: {
       title: 'Uma área de trabalho bonita, do seu jeito',
       items: {
         zen: { label: 'Modo Zen', title: 'Só você e a tela', text: 'Clique na capivara para esconder a interface e tirar as distrações de cena.' },
-        devices: { label: 'Em qualquer lugar', title: 'Comece no celular e termine no computador', text: 'Abra seus desenhos no iCloud Drive ou em qualquer pasta sincronizada. Os mesmos recursos estão disponíveis em todos os dispositivos.' },
+        devices: { label: 'Em qualquer lugar', title: 'Comece no celular e termine no computador', text: 'Abra seus desenhos no iCloud Drive ou em qualquer pasta sincronizada. O app para dispositivos móveis tem exatamente os mesmos recursos que a versão para computador.' },
         workspaces: { label: 'Áreas de trabalho', title: 'Organize do seu jeito', text: 'Mova qualquer painel ou botão. Exporte seu espaço de trabalho para usar em outros dispositivos.' },
         hotkeys: { label: 'Atalhos de teclado', title: 'Atalhos para tudo', text: 'Use os atalhos que você conhece do Photoshop, Clip Studio, Procreate, Krita, GIMP ou Affinity, ou configure os seus nos botões da caneta e nos controles de jogo.' },
-        gallery: { label: 'Galeria', title: 'Arquivos feitos para arte', text: 'Seus arquivos PSD e do Clip Studio aparecem ao lado dos desenhos, nas suas próprias pastas.' },
+        gallery: { label: 'Galeria', title: 'Arquivos feitos para arte', text: 'Explore e organize suas criações do Capy, do Procreate, do Photoshop e do Clip Studio em um só app.' },
       },
     },
     free: {
@@ -421,7 +421,7 @@ export const landingContent = brandTranslations({
       more: 'Gulir untuk melihat detailnya',
     },
     engines: {
-      title: ['Terbaik dari aplikasi melukis', 'dalam satu mesin'],
+      title: ['Terbaik dari aplikasi melukis', 'dalam satu mesin kuas'],
       label: 'Mesin kuas',
       items: {
         watercolor: { label: 'Cat air', title: 'Kuas cat air real-time', chips: ['Rembesan basah', 'Rembesan kering', 'Tepi menggelap', 'Muatan air', 'Kuas Angkat Warna', 'Air Jernih', 'Mop', 'Rigger', 'Filbert'] },
@@ -444,15 +444,15 @@ export const landingContent = brandTranslations({
       desktop: 'Desktop',
       mobile: 'Seluler',
     },
-    compat: { title: 'Kompatibel dengan alat profesional', text: 'Buka berkas Photoshop, Clip Studio, dan Procreate lengkap dengan semua lapisan, efek, masker, dan mode campurannya. Impor semua kuas favoritmu dari aplikasi lain.', note: 'Beberapa fitur lanjutan seperti kuas berujung ganda dan teks belum tersedia. Kami sedang berupaya menambahkan {gaps}.', gaps: 'fitur yang masih kurang', label: 'Kompatibilitas', soon: 'Segera', files: 'Berkas', brushes: 'Kuas', controllers: 'Pengontrol', controllerChips: ['Tombol pena', 'Tablet gambar', 'Gamepad'] },
+    compat: { title: 'Kompatibel dengan alat profesional', text: 'Impor berkas Photoshop, Clip Studio, dan Procreate lengkap dengan semua lapisan, efek, masker, dan mode baurnya. Gunakan semua kuas favoritmu dari aplikasi lain.', note: 'Beberapa fitur seperti kuas berujung ganda dan teks belum tersedia. Kami sedang berupaya menambahkan {gaps}.', gaps: 'fitur yang masih kurang', label: 'Kompatibilitas', soon: 'Segera', files: 'Berkas', brushes: 'Kuas', controllers: 'Pengontrol', controllerChips: ['Tombol pena', 'Tablet gambar', 'Gamepad'] },
     workspace: {
       title: 'Ruang kerja apik yang bisa kamu tata',
       items: {
         zen: { label: 'Mode Zen', title: 'Hanya kamu dan kanvas', text: 'Klik kapibara untuk menyembunyikan antarmuka dan menyingkirkan gangguan.' },
-        devices: { label: 'Saat bepergian', title: 'Mulai di ponsel, selesaikan di komputer', text: 'Buka gambar dari iCloud Drive atau folder mana pun yang disinkronkan. Fitur yang sama tersedia di setiap perangkat.' },
+        devices: { label: 'Saat bepergian', title: 'Mulai di ponsel, selesaikan di komputer', text: 'Buka gambar dari iCloud Drive atau folder mana pun yang disinkronkan. Aplikasi seluler punya fitur yang persis sama dengan versi desktop.' },
         workspaces: { label: 'Ruang kerja', title: 'Tata sesukamu', text: 'Semua panel dan tombol bisa dipindah. Ekspor ruang kerja untuk dipakai di perangkat lain.' },
         hotkeys: { label: 'Pintasan Papan Ketik', title: 'Pintasan untuk apa pun', text: 'Gunakan pintasan yang sudah kamu kenal dari Photoshop, Clip Studio, Procreate, Krita, GIMP, atau Affinity, atau atur sendiri pintasan untuk tombol pena dan gamepad.' },
-        gallery: { label: 'Galeri', title: 'Pengelola berkas karya', text: 'Berkas PSD dan Clip Studio tampil di samping gambarmu, di foldermu sendiri.' },
+        gallery: { label: 'Galeri', title: 'Pengelola berkas karya', text: 'Jelajahi dan tata karyamu dari Capy, Procreate, Photoshop, dan Clip Studio dalam satu aplikasi.' },
       },
     },
     free: {
@@ -478,7 +478,7 @@ export const landingContent = brandTranslations({
       more: 'Faites défiler pour voir les détails',
     },
     engines: {
-      title: ['Le meilleur des applis', 'dans un seul moteur'],
+      title: ['Le meilleur des applis', 'dans un seul moteur de pinceaux'],
       label: 'Moteurs de pinceaux',
       items: {
         watercolor: { label: 'Aquarelle', title: 'Aquarelle en direct', chips: ['Diffusion humide', 'Diffusion à sec', 'Bords plus foncés', 'Charge d’eau', 'Pinceau à retrait', 'Eau claire', 'Mouilleur', 'Traînard', 'Langue de chat'] },
@@ -501,15 +501,15 @@ export const landingContent = brandTranslations({
       desktop: 'Ordinateur',
       mobile: 'Mobile',
     },
-    compat: { title: 'Compatible avec les outils pros', text: 'Ouvrez les fichiers Photoshop, Clip Studio et Procreate avec tous leurs calques, effets, masques et modes de fusion. Importez tous vos pinceaux préférés depuis d’autres applis.', note: 'Des fonctions avancées comme les pinceaux à double pointe et le texte manquent encore. Nous travaillons à ajouter les {gaps}.', gaps: 'fonctionnalités manquantes', label: 'Compatibilité', soon: 'Bientôt', files: 'Fichiers', brushes: 'Pinceaux', controllers: 'Contrôleurs', controllerChips: ['Boutons du stylet', 'Tablettes graphiques', 'Manettes'] },
+    compat: { title: 'Compatible avec les outils pros', text: 'Importez les fichiers Photoshop, Clip Studio et Procreate en conservant tous leurs calques, effets, masques et modes de fusion. Utilisez tous vos pinceaux préférés d’autres applis.', note: 'Des fonctions comme les pinceaux à double pointe et le texte manquent encore. Nous travaillons à ajouter les {gaps}.', gaps: 'fonctionnalités manquantes', label: 'Compatibilité', soon: 'Bientôt', files: 'Fichiers', brushes: 'Pinceaux', controllers: 'Contrôleurs', controllerChips: ['Boutons du stylet', 'Tablettes graphiques', 'Manettes'] },
     workspace: {
       title: 'Un bel espace de travail à votre image',
       items: {
         zen: { label: 'Mode Zen', title: 'Vous et la toile', text: 'Cliquez sur le capybara pour masquer l’interface et écarter les distractions.' },
-        devices: { label: 'En déplacement', title: 'Du téléphone à l’ordinateur', text: 'Ouvrez vos dessins depuis iCloud Drive ou un dossier synchronisé. Les mêmes fonctions sont disponibles sur tous vos appareils.' },
+        devices: { label: 'En déplacement', title: 'Du téléphone à l’ordinateur', text: 'Ouvrez vos dessins depuis iCloud Drive ou un dossier synchronisé. L’appli mobile offre exactement les mêmes fonctions que la version pour ordinateur.' },
         workspaces: { label: 'Espaces de travail', title: 'Disposez tout à votre guise', text: 'Déplacez chaque panneau et chaque bouton. Exportez votre espace de travail pour l’utiliser sur vos autres appareils.' },
         hotkeys: { label: 'Raccourcis clavier', title: 'Un raccourci pour tout', text: 'Retrouvez vos raccourcis de Photoshop, Clip Studio, Procreate, Krita, GIMP ou Affinity, ou attribuez les vôtres aux boutons du stylet et aux manettes.' },
-        gallery: { label: 'Galerie', title: 'Des fichiers pour vos œuvres', text: 'Vos PSD et fichiers Clip Studio apparaissent à côté de vos dessins, dans vos propres dossiers.' },
+        gallery: { label: 'Galerie', title: 'Des fichiers pour vos œuvres', text: 'Parcourez et organisez dans une seule appli vos créations faites avec Capy, Procreate, Photoshop et Clip Studio.' },
       },
     },
     free: {
@@ -535,7 +535,7 @@ export const landingContent = brandTranslations({
       more: 'Nach unten zu den Details scrollen',
     },
     engines: {
-      title: ['Das Beste aus jeder Mal-App', 'in einer einzigen Engine'],
+      title: ['Das Beste aus jeder Mal-App', 'in einer einzigen Pinsel-Engine'],
       label: 'Pinsel-Engines',
       items: {
         watercolor: { label: 'Aquarell', title: 'Aquarell in Echtzeit', chips: ['Nasse Farbausbreitung', 'Trockene Farbausbreitung', 'Dunklere Ränder', 'Wasserauftrag', 'Auswaschpinsel', 'Klares Wasser', 'Verwaschpinsel', 'Schlepper', 'Katzenzunge'] },
@@ -558,15 +558,15 @@ export const landingContent = brandTranslations({
       desktop: 'Desktop',
       mobile: 'Mobil',
     },
-    compat: { title: 'Kompatibel mit Profi-Werkzeugen', text: 'Öffne Dateien aus Photoshop, Clip Studio und Procreate mit allen Ebenen, Effekten, Masken und Mischmodi. Importiere all deine Lieblingspinsel aus anderen Apps.', note: 'Einige fortgeschrittene Funktionen wie Pinsel mit zwei Spitzen und Text fehlen noch. Wir arbeiten daran, die {gaps} zu ergänzen.', gaps: 'fehlenden Funktionen', label: 'Kompatibilität', soon: 'Demnächst', files: 'Dateien', brushes: 'Pinsel', controllers: 'Controller', controllerChips: ['Stifttasten', 'Grafiktabletts', 'Gamepads'] },
+    compat: { title: 'Kompatibel mit Profi-Werkzeugen', text: 'Importiere Dateien aus Photoshop, Clip Studio und Procreate mit allen Ebenen, Effekten, Masken und Verrechnungsmodi. Verwende all deine Lieblingspinsel aus anderen Apps.', note: 'Einige Funktionen wie Pinsel mit zwei Spitzen und Text fehlen noch. Wir arbeiten daran, die {gaps} zu ergänzen.', gaps: 'fehlenden Funktionen', label: 'Kompatibilität', soon: 'Demnächst', files: 'Dateien', brushes: 'Pinsel', controllers: 'Controller', controllerChips: ['Stifttasten', 'Grafiktabletts', 'Gamepads'] },
     workspace: {
       title: 'Ein schöner Arbeitsbereich nach Maß',
       items: {
         zen: { label: 'Zen-Modus', title: 'Du und die Leinwand', text: 'Klick auf das Wasserschwein, um die Oberfläche auszublenden und Ablenkungen loszuwerden.' },
-        devices: { label: 'Unterwegs', title: 'Am Handy anfangen, am Rechner fertig malen', text: 'Öffne Zeichnungen aus iCloud Drive oder einem synchronisierten Ordner. Auf allen Geräten stehen dieselben Funktionen bereit.' },
+        devices: { label: 'Unterwegs', title: 'Am Handy anfangen, am Rechner fertig malen', text: 'Öffne Zeichnungen aus iCloud Drive oder einem synchronisierten Ordner. Die mobile App hat genau dieselben Funktionen wie die Version für den Rechner.' },
         workspaces: { label: 'Arbeitsbereiche', title: 'Ordne alles nach deinem Wunsch', text: 'Jedes Bedienfeld und jede Schaltfläche lassen sich verschieben. Exportiere deinen Arbeitsbereich für deine anderen Geräte.' },
         hotkeys: { label: 'Tastenkürzel', title: 'Kürzel für alles', text: 'Nutze vertraute Kürzel aus Photoshop, Clip Studio, Procreate, Krita, GIMP oder Affinity. Eigene Kürzel kannst du Stifttasten und Gamepads zuweisen.' },
-        gallery: { label: 'Galerie', title: 'Eine Dateiverwaltung fürs Malen', text: 'Deine PSD- und Clip Studio-Dateien erscheinen neben deinen Zeichnungen in deinen eigenen Ordnern.' },
+        gallery: { label: 'Galerie', title: 'Eine Dateiverwaltung fürs Malen', text: 'In einer App kannst du deine Werke aus Capy, Procreate, Photoshop und Clip Studio durchsehen und sortieren.' },
       },
     },
     free: {
@@ -592,7 +592,7 @@ export const landingContent = brandTranslations({
       more: 'Прокрутите вниз, чтобы узнать больше',
     },
     engines: {
-      title: ['Лучшее из программ рисования', 'в одном движке'],
+      title: ['Лучшее из программ рисования', 'в одном движке кистей'],
       label: 'Движки кистей',
       items: {
         watercolor: { label: 'Акварель', title: 'Живые акварельные кисти', chips: ['Влажное растекание', 'Сухое растекание', 'Затемнение краёв', 'Набор воды', 'Кисть для высветления', 'Чистая вода', 'Мягкая круглая', 'Лайнер', 'Овальная'] },
@@ -615,15 +615,15 @@ export const landingContent = brandTranslations({
       desktop: 'Компьютер',
       mobile: 'Мобильные устройства',
     },
-    compat: { title: 'Совместимо с проф. инструментами', text: 'Открывайте файлы Photoshop, Clip Studio и Procreate со всеми слоями, эффектами, масками и режимами наложения. Импортируйте все любимые кисти из других приложений.', note: 'Некоторых продвинутых функций, например кистей с двумя наконечниками и текста, пока нет. Мы работаем над тем, чтобы добавить {gaps}.', gaps: 'недостающие функции', label: 'Совместимость', soon: 'Скоро', files: 'Файлы', brushes: 'Кисти', controllers: 'Контроллеры', controllerChips: ['Кнопки пера', 'Графические планшеты', 'Геймпады'] },
+    compat: { title: 'Совместимо с проф. инструментами', text: 'Импортируйте файлы Photoshop, Clip Studio и Procreate со всеми слоями, эффектами, масками и режимами наложения. Пользуйтесь всеми любимыми кистями из других приложений.', note: 'Некоторых функций, например кистей с двумя наконечниками и текста, пока нет. Мы работаем над тем, чтобы добавить {gaps}.', gaps: 'недостающие функции', label: 'Совместимость', soon: 'Скоро', files: 'Файлы', brushes: 'Кисти', controllers: 'Контроллеры', controllerChips: ['Кнопки пера', 'Графические планшеты', 'Геймпады'] },
     workspace: {
       title: 'Красивое рабочее пространство на ваш вкус',
       items: {
         zen: { label: 'Режим дзен', title: 'Вы и холст', text: 'Нажмите на капибару, чтобы скрыть интерфейс и сосредоточиться на рисунке.' },
-        devices: { label: 'В дороге', title: 'Начните на телефоне, закончите на компьютере', text: 'Открывайте рисунки из iCloud Drive или любой синхронизируемой папки. На всех устройствах доступны одни и те же функции.' },
+        devices: { label: 'В дороге', title: 'Начните на телефоне, закончите на компьютере', text: 'Открывайте рисунки из iCloud Drive или любой синхронизируемой папки. В мобильном приложении доступны ровно те же функции, что и в версии для компьютера.' },
         workspaces: { label: 'Рабочие пространства', title: 'Расставьте всё по-своему', text: 'Любую панель и кнопку можно переместить. Экспортируйте рабочее пространство для других устройств.' },
         hotkeys: { label: 'Сочетания клавиш', title: 'Клавиши для любых команд', text: 'Используйте знакомые сочетания из Photoshop, Clip Studio, Procreate, Krita, GIMP или Affinity. Свои команды можно назначить на кнопки пера и геймпада.' },
-        gallery: { label: 'Галерея', title: 'Файлы для художника', text: 'Файлы PSD и Clip Studio отображаются рядом с рисунками в ваших папках.' },
+        gallery: { label: 'Галерея', title: 'Файлы для художника', text: 'Просматривайте и упорядочивайте свои работы из Капи, Procreate, Photoshop и Clip Studio в одном приложении.' },
       },
     },
     free: {
@@ -649,7 +649,7 @@ export const landingContent = brandTranslations({
       more: 'เลื่อนลงเพื่อดูรายละเอียด',
     },
     engines: {
-      title: ['รวมจุดเด่นของแอปวาดภาพ', 'ไว้ในระบบเดียว'],
+      title: ['รวมจุดเด่นของแอปวาดภาพ', 'ไว้ในระบบแปรงเดียว'],
       label: 'ระบบแปรง',
       items: {
         watercolor: { label: 'สีน้ำ', title: 'แปรงสีน้ำแบบเรียลไทม์', chips: ['สีซึมเมื่อเปียก', 'สีซึมเมื่อแห้ง', 'ขอบสีเข้มขึ้น', 'ปริมาณน้ำ', 'พู่กันซับสี', 'น้ำเปล่า', 'ม็อป', 'ตัดเส้นยาว', 'ปลายมน'] },
@@ -672,15 +672,15 @@ export const landingContent = brandTranslations({
       desktop: 'เดสก์ท็อป',
       mobile: 'มือถือ',
     },
-    compat: { title: 'ใช้ร่วมกับเครื่องมือมืออาชีพ', text: 'เปิดไฟล์ Photoshop, Clip Studio และ Procreate พร้อมเลเยอร์ เอฟเฟกต์ มาสก์ และโหมดผสมทั้งหมด นำเข้าแปรงโปรดทั้งหมดจากแอปอื่นได้', note: 'ฟีเจอร์ขั้นสูงบางอย่าง เช่น แปรงสองหัวและข้อความ ยังไม่มีให้ใช้ เรากำลังพัฒนา{gaps}', gaps: 'ฟีเจอร์ที่ยังขาด', label: 'ความเข้ากันได้', soon: 'เร็ว ๆ นี้', files: 'ไฟล์', brushes: 'แปรง', controllers: 'ตัวควบคุม', controllerChips: ['ปุ่มปากกา', 'แท็บเล็ตวาดภาพ', 'เกมแพด'] },
+    compat: { title: 'ใช้ร่วมกับเครื่องมือมืออาชีพ', text: 'นำเข้าไฟล์ Photoshop, Clip Studio และ Procreate พร้อมเลเยอร์ เอฟเฟกต์ มาสก์ และโหมดผสมทั้งหมด ใช้แปรงโปรดทั้งหมดจากแอปอื่นได้', note: 'ฟีเจอร์บางอย่าง เช่น แปรงสองหัวและข้อความ ยังไม่มีให้ใช้ เรากำลังพัฒนา{gaps}', gaps: 'ฟีเจอร์ที่ยังขาด', label: 'ความเข้ากันได้', soon: 'เร็ว ๆ นี้', files: 'ไฟล์', brushes: 'แปรง', controllers: 'ตัวควบคุม', controllerChips: ['ปุ่มปากกา', 'แท็บเล็ตวาดภาพ', 'เกมแพด'] },
     workspace: {
       title: 'พื้นที่ทำงานสวย จัดได้ตามใจ',
       items: {
         zen: { label: 'โหมดเซน', title: 'มีแค่คุณกับผืนผ้าใบ', text: 'คลิกคาปิบาราเพื่อซ่อนหน้าตาแอปและตัดสิ่งรบกวน' },
-        devices: { label: 'ทุกที่', title: 'เริ่มบนมือถือ วาดต่อจนเสร็จบนคอม', text: 'เปิดภาพวาดจาก iCloud Drive หรือโฟลเดอร์ที่ซิงค์ไว้ ใช้ฟีเจอร์เดียวกันได้ทุกอุปกรณ์' },
+        devices: { label: 'ทุกที่', title: 'เริ่มบนมือถือ วาดต่อจนเสร็จบนคอม', text: 'เปิดภาพวาดจาก iCloud Drive หรือโฟลเดอร์ที่ซิงค์ไว้ แอปบนมือถือและแท็บเล็ตมีฟีเจอร์เหมือนกับเวอร์ชันบนคอมทุกอย่าง' },
         workspaces: { label: 'พื้นที่ทำงาน', title: 'จัดได้ตามใจ', text: 'ย้ายแผงและปุ่มได้ทุกชิ้น ส่งออกพื้นที่ทำงานไปใช้บนอุปกรณ์อื่นได้' },
         hotkeys: { label: 'แป้นพิมพ์ลัด', title: 'ทุกคำสั่งมีคีย์ลัดได้', text: 'ใช้คีย์ลัดที่คุ้นเคยจาก Photoshop, Clip Studio, Procreate, Krita, GIMP หรือ Affinity หรือตั้งคำสั่งของคุณเองให้ปุ่มปากกาและเกมแพด' },
-        gallery: { label: 'แกลเลอรี', title: 'ตัวจัดการไฟล์สำหรับงานศิลป์', text: 'ไฟล์ PSD และ Clip Studio จะแสดงคู่กับภาพวาดในโฟลเดอร์ของคุณเอง' },
+        gallery: { label: 'แกลเลอรี', title: 'ตัวจัดการไฟล์สำหรับงานศิลป์', text: 'เปิดดูและจัดระเบียบผลงานของคุณจากคาปิ, Procreate, Photoshop และ Clip Studio ได้ในแอปเดียว' },
       },
     },
     free: {
@@ -706,7 +706,7 @@ export const landingContent = brandTranslations({
       more: 'Cuộn xuống để xem chi tiết',
     },
     engines: {
-      title: ['Điểm hay nhất của các app vẽ', 'trong một bộ máy duy nhất'],
+      title: ['Điểm hay nhất của các app vẽ', 'trong một bộ máy cọ duy nhất'],
       label: 'Bộ máy cọ',
       items: {
         watercolor: { label: 'Màu nước', title: 'Cọ màu nước tức thì', chips: ['Loang ướt', 'Loang khô', 'Viền đậm', 'Lượng nước', 'Cọ nhấc màu', 'Nước sạch', 'Bầu mềm', 'Tỉa nét dài', 'Lưỡi mèo'] },
@@ -729,15 +729,15 @@ export const landingContent = brandTranslations({
       desktop: 'Máy tính',
       mobile: 'Di động',
     },
-    compat: { title: 'Tương thích công cụ chuyên nghiệp', text: 'Mở tệp Photoshop, Clip Studio và Procreate với đầy đủ lớp, hiệu ứng, mặt nạ và chế độ hòa trộn. Nhập tất cả cọ yêu thích của bạn từ các ứng dụng khác.', note: 'Một số tính năng nâng cao như cọ hai đầu và văn bản chưa có. Chúng tôi đang cố gắng bổ sung {gaps}.', gaps: 'các tính năng còn thiếu', label: 'Tương thích', soon: 'Sắp có', files: 'Tệp', brushes: 'Cọ', controllers: 'Bộ điều khiển', controllerChips: ['Nút trên bút', 'Bảng vẽ', 'Tay cầm chơi game'] },
+    compat: { title: 'Tương thích công cụ chuyên nghiệp', text: 'Nhập tệp Photoshop, Clip Studio và Procreate với đầy đủ lớp, hiệu ứng, mặt nạ và chế độ hòa trộn. Dùng tất cả cọ yêu thích của bạn từ các ứng dụng khác.', note: 'Một số tính năng như cọ hai đầu và văn bản chưa có. Chúng tôi đang cố gắng bổ sung {gaps}.', gaps: 'các tính năng còn thiếu', label: 'Tương thích', soon: 'Sắp có', files: 'Tệp', brushes: 'Cọ', controllers: 'Bộ điều khiển', controllerChips: ['Nút trên bút', 'Bảng vẽ', 'Tay cầm chơi game'] },
     workspace: {
       title: 'Không gian làm việc đẹp, sắp xếp theo ý bạn',
       items: {
         zen: { label: 'Chế độ Zen', title: 'Chỉ bạn và khung vẽ', text: 'Bấm vào capybara để ẩn giao diện và tập trung vào bức vẽ.' },
-        devices: { label: 'Vẽ mọi nơi', title: 'Vẽ trên điện thoại, hoàn thiện trên máy tính', text: 'Mở tranh từ iCloud Drive hoặc thư mục đồng bộ bất kỳ. Mọi thiết bị đều có cùng các tính năng.' },
+        devices: { label: 'Vẽ mọi nơi', title: 'Vẽ trên điện thoại, hoàn thiện trên máy tính', text: 'Mở tranh từ iCloud Drive hoặc thư mục đồng bộ bất kỳ. Ứng dụng di động có đầy đủ các tính năng như bản trên máy tính.' },
         workspaces: { label: 'Không gian làm việc', title: 'Sắp xếp tùy ý', text: 'Di chuyển bất kỳ bảng hay nút nào. Xuất không gian làm việc để dùng trên các thiết bị khác.' },
         hotkeys: { label: 'Phím tắt', title: 'Phím tắt cho mọi lệnh', text: 'Dùng phím tắt quen thuộc từ Photoshop, Clip Studio, Procreate, Krita, GIMP hoặc Affinity, hay tự gán lệnh cho nút bút và tay cầm chơi game.' },
-        gallery: { label: 'Thư viện', title: 'Quản lý tệp dành cho tranh', text: 'Tệp PSD và Clip Studio hiện cạnh các bức vẽ trong thư mục của chính bạn.' },
+        gallery: { label: 'Thư viện', title: 'Quản lý tệp dành cho tranh', text: 'Duyệt và sắp xếp các tác phẩm bạn tạo bằng Capy, Procreate, Photoshop và Clip Studio trong cùng một ứng dụng.' },
       },
     },
     free: {
@@ -763,7 +763,7 @@ export const landingContent = brandTranslations({
       more: 'Ayrıntılar için aşağı kaydır',
     },
     engines: {
-      title: ['Her uygulamanın en iyi yanı', 'tek bir motorda'],
+      title: ['Her uygulamanın en iyi yanı', 'tek bir fırça motorunda'],
       label: 'Fırça motorları',
       items: {
         watercolor: { label: 'Suluboya', title: 'Canlı sulu boya', chips: ['Islak yayılma', 'Kuru yayılma', 'Kenar koyulaşması', 'Su yükü', 'Renk açma fırçası', 'Temiz su', 'Mop', 'İnce çizgi', 'Kedi dili'] },
@@ -786,15 +786,15 @@ export const landingContent = brandTranslations({
       desktop: 'Masaüstü',
       mobile: 'Mobil',
     },
-    compat: { title: 'Profesyonel araçlarla uyumlu', text: 'Photoshop, Clip Studio ve Procreate dosyalarını tüm katmanları, efektleri, maskeleri ve karışım modlarıyla aç. Sevdiğin tüm fırçaları başka uygulamalardan içe aktar.', note: 'Çift uçlu fırçalar ve metin gibi bazı gelişmiş özellikler henüz yok. {gaps} eklemek için çalışıyoruz.', gaps: 'eksik özellikleri', label: 'Uyumluluk', soon: 'Yakında', files: 'Dosyalar', brushes: 'Fırçalar', controllers: 'Denetleyiciler', controllerChips: ['Kalem düğmeleri', 'Çizim tabletleri', 'Oyun kumandaları'] },
+    compat: { title: 'Profesyonel araçlarla uyumlu', text: 'Photoshop, Clip Studio ve Procreate dosyalarını tüm katmanları, efektleri, maskeleri ve karıştırma modlarıyla içe aktar. Başka uygulamalardaki favori fırçalarının hepsini kullan.', note: 'Çift uçlu fırçalar ve metin gibi bazı özellikler henüz yok. {gaps} eklemek için çalışıyoruz.', gaps: 'eksik özellikleri', label: 'Uyumluluk', soon: 'Yakında', files: 'Dosyalar', brushes: 'Fırçalar', controllers: 'Denetleyiciler', controllerChips: ['Kalem düğmeleri', 'Çizim tabletleri', 'Oyun kumandaları'] },
     workspace: {
       title: 'Güzel, düzeni sana kalmış bir çalışma alanı',
       items: {
         zen: { label: 'Zen modu', title: 'Sen ve tuval', text: 'Kapibaraya tıkla, arayüz gizlensin ve dikkatin çizimde kalsın.' },
-        devices: { label: 'Yoldayken', title: 'Telefonda başla, bilgisayarda bitir', text: 'Çizimlerini iCloud Drive’dan veya eşitlenen herhangi bir klasörden aç. Her cihazda aynı özellikler var.' },
+        devices: { label: 'Yoldayken', title: 'Telefonda başla, bilgisayarda bitir', text: 'Çizimlerini iCloud Drive’dan veya eşitlenen herhangi bir klasörden aç. Mobil uygulama, masaüstü sürümüyle tam olarak aynı özelliklere sahip.' },
         workspaces: { label: 'Çalışma alanları', title: 'Dilediğin gibi yerleştir', text: 'Her paneli ve düğmeyi taşıyabilirsin. Çalışma alanını dışa aktar, diğer cihazlarında da kullan.' },
         hotkeys: { label: 'Klavye kısayolları', title: 'Her işleme bir kısayol', text: 'Photoshop, Clip Studio, Procreate, Krita, GIMP veya Affinity’den bildiğin kısayolları kullan. Kalem düğmelerine ve oyun kumandalarına kendi kısayollarını ata.' },
-        gallery: { label: 'Galeri', title: 'Çizimler için dosya yöneticisi', text: 'PSD ve Clip Studio dosyaların, kendi klasörlerinde çizimlerinin yanında görünür.' },
+        gallery: { label: 'Galeri', title: 'Çizimler için dosya yöneticisi', text: 'Capy, Procreate, Photoshop ve Clip Studio’da yaptığın çalışmalara tek bir uygulamada göz at ve hepsini orada düzenli tut.' },
       },
     },
     free: {
@@ -820,7 +820,7 @@ export const landingContent = brandTranslations({
       more: 'Scorri per vedere i dettagli',
     },
     engines: {
-      title: ['Il meglio delle app di pittura', 'in un solo motore'],
+      title: ['Il meglio delle app di pittura', 'in un solo motore di pennelli'],
       label: 'Motori di pennelli',
       items: {
         watercolor: { label: 'Acquerello', title: 'Acquerelli dal vivo', chips: ['Diffusione sul bagnato', 'Diffusione a secco', 'Bordi più scuri', "Carica d'acqua", 'Pennello di schiaritura', 'Acqua pulita', 'Mop', 'Tiralinee', 'Lingua di gatto'] },
@@ -843,15 +843,15 @@ export const landingContent = brandTranslations({
       desktop: 'Computer',
       mobile: 'Mobile',
     },
-    compat: { title: 'Compatibile con gli strumenti pro', text: 'Apri i file di Photoshop, Clip Studio e Procreate con tutti i livelli, gli effetti, le maschere e i metodi di fusione. Importa tutti i tuoi pennelli preferiti da altre app.', note: 'Mancano ancora alcune funzioni avanzate, come i pennelli a doppia punta e il testo. Stiamo lavorando per aggiungere le {gaps}.', gaps: 'funzioni mancanti', label: 'Compatibilità', soon: 'In arrivo', files: 'File', brushes: 'Pennelli', controllers: 'Controller', controllerChips: ['Pulsanti della penna', 'Tavolette grafiche', 'Gamepad'] },
+    compat: { title: 'Compatibile con gli strumenti pro', text: 'Importa i file di Photoshop, Clip Studio e Procreate con tutti i livelli, gli effetti, le maschere e i metodi di fusione. Usa tutti i tuoi pennelli preferiti delle altre app.', note: 'Mancano ancora alcune funzioni, come i pennelli a doppia punta e il testo. Stiamo lavorando per aggiungere le {gaps}.', gaps: 'funzioni mancanti', label: 'Compatibilità', soon: 'In arrivo', files: 'File', brushes: 'Pennelli', controllers: 'Controller', controllerChips: ['Pulsanti della penna', 'Tavolette grafiche', 'Gamepad'] },
     workspace: {
       title: 'Un’area di lavoro bella e su misura',
       items: {
         zen: { label: 'Modalità Zen', title: 'Tu e la tela', text: 'Fai clic sul capibara per nascondere l’interfaccia e togliere le distrazioni.' },
-        devices: { label: 'In movimento', title: 'Inizia sul telefono e finisci al computer', text: 'Apri i disegni da iCloud Drive o da una qualsiasi cartella sincronizzata. Le stesse funzioni sono disponibili su ogni dispositivo.' },
+        devices: { label: 'In movimento', title: 'Inizia sul telefono e finisci al computer', text: 'Apri i disegni da iCloud Drive o da una qualsiasi cartella sincronizzata. L’app mobile ha esattamente le stesse funzioni della versione per computer.' },
         workspaces: { label: 'Aree di lavoro', title: 'Sistema tutto come vuoi', text: 'Puoi spostare ogni pannello e pulsante. Esporta lo spazio di lavoro per usarlo sugli altri dispositivi.' },
         hotkeys: { label: 'Scorciatoie da tastiera', title: 'Scorciatoie per tutto', text: 'Usa le scorciatoie che conosci da Photoshop, Clip Studio, Procreate, Krita, GIMP o Affinity. Puoi anche assegnare i tuoi comandi ai pulsanti della penna e del gamepad.' },
-        gallery: { label: 'Galleria', title: 'Un archivio per le tue opere', text: 'I tuoi PSD e file di Clip Studio compaiono accanto ai disegni, nelle tue cartelle.' },
+        gallery: { label: 'Galleria', title: 'Un archivio per le tue opere', text: 'Sfoglia e organizza in un’unica app le tue creazioni fatte con Capy, Procreate, Photoshop e Clip Studio.' },
       },
     },
     free: {
