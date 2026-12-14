@@ -3,7 +3,7 @@ import { brandTranslations } from './branding.mjs';
 export const landingContent = brandTranslations({
   en: {
     hero: {
-      title: 'Your new art companion',
+      title: 'Your mighty art companion',
       text: "A free painting and photo app that's blazing fast on every device. Pro-level features, and 100% open source.",
       download: 'Download',
       browser: 'Try it in your browser',
@@ -71,7 +71,7 @@ export const landingContent = brandTranslations({
   },
   ja: {
     hero: {
-      title: '新しい絵の相棒',
+      title: '頼もしい絵の相棒',
       text: 'すべての端末ですばやく動く、無料のペイント・写真編集アプリ。プロ向けの機能を備え、100%オープンソースです。',
       download: 'ダウンロード',
       browser: 'ブラウザで試す',
@@ -128,7 +128,7 @@ export const landingContent = brandTranslations({
   },
   zh: {
     hero: {
-      title: '你的新绘画搭档',
+      title: '你的得力绘画搭档',
       text: '在所有设备上都能流畅运行的免费绘画和照片编辑应用。功能专业，100% 开源。',
       download: '下载',
       browser: '在浏览器中试用',
@@ -185,7 +185,7 @@ export const landingContent = brandTranslations({
   },
   'zh-Hant': {
     hero: {
-      title: '你的新繪畫夥伴',
+      title: '你的得力繪畫夥伴',
       text: '在所有裝置上都能流暢運作的免費繪畫與相片編輯應用程式。具備專業功能，100% 開源。',
       download: '下載',
       browser: '在瀏覽器中試用',
@@ -242,7 +242,7 @@ export const landingContent = brandTranslations({
   },
   ko: {
     hero: {
-      title: '그림을 함께할 새 친구',
+      title: '그림을 함께할 든든한 친구',
       text: '모든 기기에서 빠르게 동작하는 무료 페인팅 및 사진 편집 앱. 전문가용 기능을 갖췄고 100% 오픈 소스입니다.',
       download: '다운로드',
       browser: '브라우저에서 사용해 보기',
@@ -299,7 +299,7 @@ export const landingContent = brandTranslations({
   },
   es: {
     hero: {
-      title: 'Tu nuevo aliado',
+      title: 'Tu aliado de peso',
       text: 'Una app gratuita para pintar y editar fotos que va a toda velocidad en todos los dispositivos. Funciones profesionales y código 100 % abierto.',
       download: 'Descargar',
       browser: 'Pruébala en el navegador',
@@ -356,7 +356,7 @@ export const landingContent = brandTranslations({
   },
   'pt-BR': {
     hero: {
-      title: 'Sua parceira na arte',
+      title: 'Sua parceira de peso na arte',
       text: 'Um app grátis para pintar e editar fotos que roda rápido em todos os dispositivos. Recursos profissionais e código 100% aberto.',
       download: 'Baixar',
       browser: 'Experimente no navegador',
@@ -413,7 +413,7 @@ export const landingContent = brandTranslations({
   },
   id: {
     hero: {
-      title: 'Teman baru berkarya',
+      title: 'Teman andal berkarya',
       text: 'Aplikasi gratis untuk melukis dan mengedit foto yang melaju cepat di setiap perangkat. Fiturnya setara perangkat profesional dan 100% sumber terbuka.',
       download: 'Unduh',
       browser: 'Coba di browser',
@@ -470,7 +470,7 @@ export const landingContent = brandTranslations({
   },
   fr: {
     hero: {
-      title: 'Votre allié créatif',
+      title: 'Votre allié créatif de taille',
       text: 'Une appli gratuite de peinture et de retouche photo qui tourne à toute vitesse sur tous les appareils. Des fonctions professionnelles et un code 100 % open source.',
       download: 'Télécharger',
       browser: 'Essayer dans le navigateur',
@@ -527,7 +527,7 @@ export const landingContent = brandTranslations({
   },
   de: {
     hero: {
-      title: 'Dein neuer Malpartner',
+      title: 'Dein starker Malpartner',
       text: 'Eine kostenlose Mal- und Foto-App, die auf jedem Gerät blitzschnell läuft. Mit Profi-Funktionen und zu 100 % Open Source.',
       download: 'Herunterladen',
       browser: 'Im Browser ausprobieren',
@@ -584,7 +584,7 @@ export const landingContent = brandTranslations({
   },
   ru: {
     hero: {
-      title: 'Ваш напарник в рисунке',
+      title: 'Ваш умелый напарник в рисовании',
       text: 'Бесплатное приложение для рисования и обработки фото, которое работает молниеносно на всех устройствах. Профессиональные возможности и на 100% открытый код.',
       download: 'Скачать',
       browser: 'Попробовать в браузере',
@@ -641,7 +641,7 @@ export const landingContent = brandTranslations({
   },
   th: {
     hero: {
-      title: 'เพื่อนใหม่ของคนวาด',
+      title: 'เพื่อนฝีมือดีของคนวาด',
       text: 'แอปวาดภาพและแต่งภาพฟรีที่ทำงานฉับไวบนทุกอุปกรณ์ พร้อมเครื่องมือระดับมืออาชีพและเป็นโอเพนซอร์ส 100%',
       download: 'ดาวน์โหลด',
       browser: 'ลองใช้ในเบราว์เซอร์',
@@ -698,7 +698,7 @@ export const landingContent = brandTranslations({
   },
   vi: {
     hero: {
-      title: 'Bạn đồng hành khi vẽ',
+      title: 'Bạn đồng hành đắc lực khi vẽ',
       text: 'Ứng dụng vẽ và chỉnh ảnh miễn phí, chạy nhanh trên mọi thiết bị. Tính năng chuyên nghiệp, mã nguồn mở 100%.',
       download: 'Tải xuống',
       browser: 'Thử ngay trên trình duyệt',
@@ -755,7 +755,7 @@ export const landingContent = brandTranslations({
   },
   tr: {
     hero: {
-      title: 'Yeni sanat arkadaşın',
+      title: 'Becerikli sanat arkadaşın',
       text: 'Her cihazda ışık hızında çalışan ücretsiz bir boyama ve fotoğraf düzenleme uygulaması. Profesyonel özellikler ve %100 açık kaynak.',
       download: 'İndir',
       browser: 'Tarayıcıda dene',
@@ -812,7 +812,7 @@ export const landingContent = brandTranslations({
   },
   it: {
     hero: {
-      title: 'Un compagno per creare',
+      title: 'Un compagno in gamba per creare',
       text: 'Un’app gratuita per dipingere e ritoccare foto, velocissima su ogni dispositivo. Funzioni professionali e codice 100% open source.',
       download: 'Scarica',
       browser: 'Provala nel browser',
