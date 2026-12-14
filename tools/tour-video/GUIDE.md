@@ -193,8 +193,11 @@ what follows.
   them into facets; Dither Blender turns them into an ordered pixel dither.
   Soft Blender, Blur and Natural Blender all give the same clean gradient;
   Smudge and Blending Stump the same streaky one. Color Mixer turns everything
-  into one flat colour, Wet Blender stops blending almost as soon as the stroke
-  starts, and Comb Blender, Sharpen and Hue Blender show little on a gradient.
+  into one flat colour, Wet Blender only mixes wet paint (it does nothing on
+  chalk), and Comb Blender, Sharpen and Hue Blender show little on a gradient.
+  On wet paint (`surveys/paint-mixing.py`), Mixing Brush at a light touch mixes
+  the strokes into new colours as real paint does, with brush marks; Natural
+  Blender gives the same mixes smoothly; Color Mixer flattens them to mud.
   Soft Blender's rounding of a form only reads with `blender.rate` near 12.
 - Paint brushes: Mixing Brush picks up the colour it crosses (crimson through
   yellow turns orange) and blends under a light touch; Bristle Paintbrush lays
@@ -253,4 +256,5 @@ Blending, December 2026:
   blenders (like Clip Studio's textured blending), some of the physical paint
   blenders, and some of the exotic effect blenders: Dither is the most
   impressive, Crystal is also cool. Start by finding the set of blenders that
-  really stand out.
+  really stand out. At least one clip must show real paint mixing, and its chip
+  name must say so.
