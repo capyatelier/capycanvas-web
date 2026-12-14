@@ -2,6 +2,8 @@ import math
 
 import numpy as np
 
+from motion import catmull
+
 CREAM = dict(paper='cold_press', tint=[0.946, 0.92, 0.855], relief=50, paper_seed=7)
 BLEED = {'water_load': 1.0, 'transport.wet_flow': 1.0, 'transport.distance': 96.0}
 
@@ -117,3 +119,42 @@ def knotted(top, knots, reach=30):
         swell = max((math.exp(-((x - a) ** 2 + (y - b) ** 2) / reach ** 2) for a, b in knots), default=0.0)
         return max(0.16, top * (1 - u ** 1.3) * (0.72 + 0.5 * swell + 0.22 * math.sin(math.pi * u) ** 2))
     return pressure
+
+
+def lens(left, right, top, bottom, gap, lean=0.0, seed=1, ragged=50):
+    r = np.random.default_rng(seed)
+    rows = []
+    for y in np.arange(top, bottom + 1, gap):
+        t = (y - top) / max(1, bottom - top)
+        inset = (right - left) * 0.22 * (1 - math.sin(math.pi * t)) ** 1.5
+        shift = lean * (t - 0.5)
+        rows.append((left + inset + shift + r.uniform(-ragged, ragged), right - inset + shift + r.uniform(-ragged, ragged), float(y)))
+    return rows
+
+
+def stepped(stops, count, seed=1, blur=0.35):
+    r = np.random.default_rng(seed)
+    return [stops[int(min(len(stops) - 1, max(0, (i + 0.5) / count * len(stops) + r.uniform(-blur, blur))))] for i in range(count)]
+
+
+def lay_lines(s, preset, width, rows, colours, seed, speed=800, bow=10.0, slope=0.0, **settings):
+    r = np.random.default_rng(seed)
+    for i, ((a, b, y), colour) in enumerate(zip(rows, colours)):
+        mid = (a + b) / 2
+        pts = [(a + (b - a) * k / 4, y + slope * ((a + (b - a) * k / 4) - mid) + bow * math.sin(math.pi * k / 4) + r.uniform(-4, 4)) for k in range(5)]
+        s.add(preset, width * r.uniform(0.9, 1.1), colour, catmull(pts if i % 2 == 0 else pts[::-1]), speed * r.uniform(0.9, 1.1), textured(0.78, 0.2, seed + i, 22), 0.04, **settings)
+
+
+def squiggle(start, end, amplitude, wavelength, seed, n=400):
+    r = np.random.default_rng(seed)
+    (x0, y0), (x1, y1) = start, end
+    length = math.hypot(x1 - x0, y1 - y0)
+    along, across = ((x1 - x0) / length, (y1 - y0) / length), (-(y1 - y0) / length, (x1 - x0) / length)
+    reach, pace, drift = noise(seed, length / 3), noise(seed + 1, length / 2), noise(seed + 2, length / 1.5)
+    pts, phase = [], r.uniform(0, 2 * math.pi)
+    for k in range(n + 1):
+        d = length * k / n
+        phase += 2 * math.pi * (length / n) / (wavelength * (1 + 0.3 * pace(d, 0) / 1.5))
+        lateral = amplitude * (1 + 0.4 * reach(d, 0) / 1.5) * math.sin(phase) * min(1.0, d / wavelength, (length - d) / wavelength + 0.3) + 0.4 * amplitude * drift(d, 0) / 1.5
+        pts.append((x0 + along[0] * d + across[0] * lateral, y0 + along[1] * d + across[1] * lateral))
+    return pts
