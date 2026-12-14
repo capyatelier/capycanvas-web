@@ -46,17 +46,18 @@ La selezione diventa la maschera del livello **Ombre/Luci**. Cambia solo la rocc
 
 ## 5. Salva il disegno
 
-Scegli **File > Salva** o premi **Ctrl+S**. Al primo salvataggio, scegli nella finestra di
-selezione file una cartella e un nome per il nuovo file `.capy`. Il file `.capy` conserva
-la foto originale, i livelli, le maschere e i filtri
-([Aprire e salvare](/it/docs/files/open-save/)).
+Scegli **File > Salva** o premi **Ctrl+S**.
+
+In Firefox e Safari, il disegno viene salvato in **Disegni**. Scegli **File > Salva una copia…** per scaricare un file `.capy`. Se al primo salvataggio si apre una finestra di selezione file, scegli una cartella e un nome per il nuovo file `.capy`.
+
+Il file `.capy` conserva la foto originale, i livelli, le maschere e i filtri ([Aprire e salvare](/it/docs/files/open-save/)).
 
 ## 6. Esporta un JPEG
 
 1. Scegli **File > Esporta…**, o premi **Ctrl+Maiusc+E**.
 2. Lascia **Destinazione** impostata su **Web / Condivisione** e imposta **Formato** su **Immagine JPEG**.
 3. Imposta **Dimensioni in pixel** su **Adatta entro i limiti** e lascia **Larghezza massima (px)** e **Altezza massima (px)** a 2048.
-4. Seleziona **Scegli file…** e scegli una cartella e un nome.
+4. Seleziona **Scegli file…**. In Firefox e Safari, il JPEG viene scaricato. Se si apre la finestra di selezione file, scegli una cartella e un nome.
 
 ![Le impostazioni di esportazione con Web / Condivisione, Immagine JPEG, Qualità 90 e Adatta entro i limiti.](shot:photo/export-jpeg)
 

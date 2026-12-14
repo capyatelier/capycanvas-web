@@ -67,31 +67,30 @@ Thực hiện một trong các cách sau:
 
 ### Lưu vào Bản vẽ
 
-Các bản vẽ sau được lưu trong **Bản vẽ**.
+Lệnh **Lưu** lưu các bản vẽ sau vào **Bản vẽ**.
 
 - Bản vẽ mới.
 - Ảnh và các tệp khác được nhập bằng **Nhập** trong **Bản vẽ**.
 - Tệp Photoshop, Clip Studio và Procreate mở bằng **Tệp > Mở…**.
+- Tệp `.capy` và ảnh mở bằng **Tệp > Mở…** trong trình duyệt không có hộp thoại chọn tệp khi lưu, như Firefox hoặc Safari.
+
+Trong trình chỉnh sửa web, các bản vẽ trong **Bản vẽ** mặc định được lưu trong trình duyệt.
 
 Chọn **Tệp > Lưu bản sao…** để tạo một tệp `.capy` riêng. Những lần lưu sau vẫn lưu vào
-**Bản vẽ**.
+**Bản vẽ**. Trong Firefox và Safari, bản sao được tải xuống.
 
 ### Lưu tệp đã mở từ ổ đĩa
 
+Các bước này áp dụng cho ứng dụng trên máy tính và thiết bị di động, cũng như các trình duyệt có hộp thoại chọn tệp khi lưu, chẳng hạn Chrome và Edge trên máy tính.
+
+- Với tệp `.capy` đã mở, **Lưu** cập nhật tệp đó. Chrome và Edge có thể yêu cầu cấp quyền khi bạn lưu lần đầu.
 - Khi mở ảnh bằng **Tệp > Mở…**, lần đầu dùng **Lưu** bạn sẽ được hỏi thư mục và tên cho tệp `.capy`
   mới. Những lần lưu sau cập nhật tệp `.capy` đó. Tệp ảnh gốc vẫn nguyên vẹn.
-- Với tệp `.capy` đã mở, **Lưu** cập nhật tệp đó.
 
 Chọn **Tệp > Lưu thành…** để lưu sang tệp `.capy` khác. Nếu bạn lưu qua hộp thoại chọn tệp,
 **Lưu** sẽ cập nhật tệp mới trong những lần sau.
 
 ![Trình đơn Tệp.](shot:files/file-menu)
-
-Trong trình chỉnh sửa web, Chrome và Edge có thể hỏi quyền sửa tệp `.capy` đã mở vào lần
-lưu đầu tiên. Sau khi bạn cấp quyền, **Lưu** cập nhật trực tiếp tệp. Trong Firefox và
-Safari, **Lưu** tải xuống một bản sao.
-
-![Hộp thoại Tải tệp xuống với Hủy, Tải xuống và Đã lưu tệp.](shot:files/download-file)
 
 Không dùng được **Lưu** khi đang mở thao tác cắt xén hoặc biến đổi.
 

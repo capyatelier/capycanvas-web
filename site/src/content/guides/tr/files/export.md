@@ -16,11 +16,7 @@ Aşağıdakilerden birini yapın:
 - **Dosya > Dışa aktar…** komutunu seçin.
 - **Ctrl+Shift+E** tuşlarına basın.
 
-**Görüntüyü dışa aktar** iletişim kutusu **Web / paylaşım** hedefiyle açılır.
-**Dosya seç…** düğmesini seçin ve bir konum belirleyin. Önerilen ad, çizimin adı
-ile biçimin uzantısından oluşur, örneğin “Adsız.png”. Firefox ve Safari'de bunun
-yerine **Dosyayı indir** iletişim kutusu açılır (bkz.
-[Açma ve kaydetme](/tr/docs/files/open-save/)).
+**Görüntüyü dışa aktar** iletişim kutusu **Web / paylaşım** hedefiyle açılır. **Dosya seç…** düğmesini seçin. Firefox ve Safari'de görüntü indirilir. Dosya seçici açılırsa bir konum belirleyin. Önerilen ad, çizimin adı ile biçimin uzantısından oluşur, örneğin “Adsız.png”.
 
 Dosya adı biçimin uzantısıyla bitmelidir. Kırpma veya dönüştürme açıkken
 **Dışa aktar…** kullanılamaz.
@@ -168,13 +164,9 @@ HDR JPEG ve HDR AVIF için **Çıktıyı önizle**, **HDR yeniden oluşturma · 
 
 ## Yeniden Dışa Aktar
 
-**Dosya > Yeniden Dışa Aktar**, çizimin son dışa aktarımını iletişim kutusunu
-açmadan aynı ayarlarla ve aynı dosyaya tekrarlar. Çizimi bir kez dışa aktarana
-kadar kullanılamaz.
+**Dosya > Yeniden Dışa Aktar**, çizimin son dışa aktarımını aynı ayarlarla tekrarlar. Bu komut ilk dışa aktarımdan sonra kullanılabilir. Her çizimin son dışa aktarımı uygulama yeniden başlatıldıktan sonra da saklanır.
 
-Her çizim kendi son dışa aktarımını yeniden başlatmadan sonra da korur. Firefox
-ve Safari'de **Yeniden Dışa Aktar**, **Dosyayı indir** iletişim kutusunu
-gösterir.
+Firefox ve Safari'de **Yeniden Dışa Aktar**, görüntüyü yeniden indirir.
 
 ## Diğer platformlar
 

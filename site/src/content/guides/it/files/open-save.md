@@ -68,32 +68,31 @@ Esegui una delle seguenti operazioni:
 
 ### Salvataggio in Disegni
 
-Questi disegni vengono salvati in **Disegni**.
+**Salva** salva questi disegni in **Disegni**.
 
 - I disegni nuovi.
 - Le foto e gli altri file importati con **Importa** in **Disegni**.
 - I file di Photoshop, Clip Studio e Procreate aperti con **File > Apri…**.
+- I file `.capy` e le foto aperti con **File > Apri…** in un browser senza una finestra di selezione file per il salvataggio, come Firefox o Safari.
+
+Nell’editor web, i disegni in **Disegni** sono conservati nel browser per impostazione predefinita.
 
 Scegli **File > Salva una copia…** per creare un file `.capy` separato. I salvataggi
-successivi continuano ad aggiornare il disegno in **Disegni**.
+successivi continuano ad aggiornare il disegno in **Disegni**. In Firefox e Safari, la copia viene scaricata.
 
 ### Salvataggio dei file aperti dal disco
 
+Questi passaggi si applicano nelle app per computer e dispositivi mobili e nei browser con una finestra di selezione file per il salvataggio, come Chrome ed Edge su computer.
+
+- Se hai aperto un file `.capy`, **Salva** aggiorna quel file. Chrome ed Edge possono chiederti il permesso al primo salvataggio.
 - Per una foto aperta con **File > Apri…**, il primo **Salva** chiede una cartella e un nome per un
   nuovo file `.capy`. I salvataggi successivi aggiornano il file `.capy`. Il file della foto originale
   resta intatto.
-- Se hai aperto un file `.capy`, **Salva** aggiorna quel file.
 
 Scegli **File > Salva con nome…** per salvare in un altro file `.capy`. Se salvi tramite la
 finestra di selezione file, **Salva** aggiornerà il nuovo file.
 
 ![Il menu File.](shot:files/file-menu)
-
-Nell’editor web, Chrome ed Edge possono chiedere il permesso di modificare un file `.capy`
-aperto al primo salvataggio. Dopo che hai dato il permesso, **Salva** aggiorna il file
-direttamente. In Firefox e Safari, **Salva** scarica una copia.
-
-![La finestra di dialogo Scarica file con Annulla, Scarica e File salvato.](shot:files/download-file)
 
 **Salva** non è disponibile mentre è aperto un ritaglio o una trasformazione.
 

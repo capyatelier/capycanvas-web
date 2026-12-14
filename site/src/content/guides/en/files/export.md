@@ -16,9 +16,9 @@ Do one of the following:
 - Press **Ctrl+Shift+E**.
 
 The **Export image** dialog opens on the **Web / Share** destination. Select
-**Choose File…** and choose a location. The suggested name is the drawing's name
-with the format's extension, such as "Untitled.png". In Firefox and Safari, the
-**Download file** dialog opens instead (see [Opening and saving](/docs/files/open-save/)).
+**Choose File…**. In Firefox and Safari, this downloads the image. If a file
+picker opens, choose a location. The suggested name is the drawing's name
+with the format's extension, such as "Untitled.png".
 
 The file name must end in the format's extension. **Export…** isn't available
 while a crop or a transform is open.
@@ -169,12 +169,11 @@ choose OpenEXR.
 
 ## Export Again
 
-**File > Export Again** repeats the drawing's last export with the same settings
-and file, without the dialog. It's unavailable until you export the drawing
-once.
+**File > Export Again** repeats the drawing's last export with the same settings.
+It's unavailable until you export the drawing once. Each drawing keeps its own
+last export after a restart.
 
-Each drawing keeps its own last export, also after a restart. In Firefox and
-Safari, **Export Again** shows the **Download file** dialog.
+In Firefox and Safari, **Export Again** downloads the image again.
 
 ## Other platforms
 

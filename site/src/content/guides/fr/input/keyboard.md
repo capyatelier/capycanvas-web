@@ -194,7 +194,7 @@ Appuyez de nouveau sur la touche pour passer à l’outil suivant de la famille.
 | **Ouvrir…** | **Ctrl+O** |
 | **Importer une image comme calque…** | **Ctrl+Maj+O** |
 | **Enregistrer** | **Ctrl+S** |
-| **Enregistrer une copie…** (dessin dans **Dessins**) ou **Enregistrer sous…** (photo ou fichier `.capy` ouvert avec **Fichier > Ouvrir…**) | **Ctrl+Maj+S** |
+| **Enregistrer une copie…** (dessin dans **Dessins**) ou **Enregistrer sous…** | **Ctrl+Maj+S** |
 | **Exporter…** | **Ctrl+Maj+E** |
 | **Fermer** | **Ctrl+W** |
 | **Rechercher des commandes…** | **Ctrl+K**, **Ctrl+Maj+P** |

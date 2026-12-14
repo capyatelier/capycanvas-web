@@ -46,16 +46,18 @@ Seleksi menjadi mask lapisan **Bayangan/Sorotan**. Hanya batu yang berubah.
 
 ## 5. Simpan gambar
 
-Pilih **Berkas > Simpan** atau tekan **Ctrl+S**. Saat pertama kali menyimpan, pilih folder
-dan nama untuk berkas `.capy` baru di pemilih berkas. Berkas `.capy` menyimpan foto asli,
-lapisan, masker, dan filter ([Membuka dan menyimpan](/id/docs/files/open-save/)).
+Pilih **Berkas > Simpan** atau tekan **Ctrl+S**.
+
+Di Firefox dan Safari, gambar disimpan di **Gambar**. Pilih **Berkas > Simpan Salinan…** untuk mengunduh berkas `.capy`. Jika pemilih berkas terbuka saat pertama kali menyimpan, pilih folder dan nama untuk berkas `.capy` baru.
+
+Berkas `.capy` menyimpan foto asli, lapisan, masker, dan filter ([Membuka dan menyimpan](/id/docs/files/open-save/)).
 
 ## 6. Ekspor JPEG
 
 1. Pilih **Berkas > Ekspor…**, atau tekan **Ctrl+Shift+E**.
 2. Biarkan **Tujuan** tetap **Web / Bagikan**, lalu setel **Format** ke **Gambar JPEG**.
 3. Setel **Ukuran piksel** ke **Sesuaikan dalam batas**, lalu biarkan **Lebar maksimum (px)** dan **Tinggi maksimum (px)** tetap 2048.
-4. Pilih **Pilih Berkas…**, lalu pilih folder dan tentukan nama.
+4. Pilih **Pilih Berkas…**. Di Firefox dan Safari, berkas JPEG akan diunduh. Jika pemilih berkas terbuka, pilih folder dan tentukan nama.
 
 ![Pengaturan ekspor dengan Web / Bagikan, Gambar JPEG, Kualitas 90, dan Sesuaikan dalam batas.](shot:photo/export-jpeg)
 

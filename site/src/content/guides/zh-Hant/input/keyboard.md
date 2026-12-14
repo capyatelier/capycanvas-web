@@ -155,7 +155,7 @@ related: ["input/pen", "input/touch", "start/command-search", "preferences"]
 | **開啟…** | **Ctrl+O** |
 | **將影像匯入為圖層…** | **Ctrl+Shift+O** |
 | **儲存** | **Ctrl+S** |
-| **另存複本…**（**作品**中的畫作）或**另存新檔…**（透過**檔案 > 開啟…** 開啟的照片或 `.capy` 檔案） | **Ctrl+Shift+S** |
+| **另存複本…**（**作品**中的畫作）或**另存新檔…** | **Ctrl+Shift+S** |
 | **匯出…** | **Ctrl+Shift+E** |
 | **關閉** | **Ctrl+W** |
 | **搜尋命令…** | **Ctrl+K**、**Ctrl+Shift+P** |

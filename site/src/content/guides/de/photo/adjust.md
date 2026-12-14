@@ -47,17 +47,18 @@ Die Auswahl wird zur Maske der Ebene **Tiefen/Lichter**. Nur der Felsen ändert 
 
 ## 5. Zeichnung speichern
 
-Wählen Sie **Datei > Speichern** oder drücken Sie **Strg+S**. Wählen Sie beim ersten
-Speichern im Dateidialog einen Ordner und einen Namen für die neue `.capy`-Datei. Die
-`.capy`-Datei enthält das Originalfoto, die Ebenen, die Masken und die Filter
-([Öffnen und Speichern](/de/docs/files/open-save/)).
+Wählen Sie **Datei > Speichern** oder drücken Sie **Strg+S**.
+
+In Firefox und Safari wird die Zeichnung unter **Zeichnungen** gespeichert. Wählen Sie **Datei > Kopie speichern…**, um eine `.capy`-Datei herunterzuladen. Wenn beim ersten Speichern ein Dateidialog erscheint, wählen Sie einen Ordner und einen Namen für die neue `.capy`-Datei.
+
+Die `.capy`-Datei enthält das Originalfoto, die Ebenen, die Masken und die Filter ([Öffnen und Speichern](/de/docs/files/open-save/)).
 
 ## 6. JPEG exportieren
 
 1. Wählen Sie **Datei > Exportieren…** oder drücken Sie **Strg+Umschalt+E**.
 2. Lassen Sie **Ziel** auf **Web / Teilen** und stellen Sie **Format** auf **JPEG-Bild**.
 3. Stellen Sie **Pixelgröße** auf **In Grenzen einpassen** und lassen Sie **Maximale Breite (px)** und **Maximale Höhe (px)** auf 2048.
-4. Wählen Sie **Datei auswählen…** aus und wählen Sie einen Ordner und einen Namen.
+4. Wählen Sie **Datei auswählen…**. In Firefox und Safari wird die JPEG-Datei heruntergeladen. Wenn sich ein Dateidialog öffnet, wählen Sie einen Ordner und einen Namen.
 
 ![Die Exporteinstellungen mit Web / Teilen, JPEG-Bild, Qualität 90 und In Grenzen einpassen.](shot:photo/export-jpeg)
 

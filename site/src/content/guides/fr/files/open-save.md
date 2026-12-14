@@ -67,34 +67,32 @@ Effectuez l’une des opérations suivantes :
 
 ### Enregistrement dans Dessins
 
-Ces dessins sont enregistrés dans **Dessins**.
+**Enregistrer** conserve ces dessins dans **Dessins**.
 
 - Les nouveaux dessins.
 - Les photos et autres fichiers importés avec **Importer** dans **Dessins**.
 - Les fichiers Photoshop, Clip Studio et Procreate ouverts avec **Fichier > Ouvrir…**.
+- Les fichiers `.capy` et les photos ouverts avec **Fichier > Ouvrir…** dans un navigateur sans sélecteur de fichiers pour l’enregistrement, comme Firefox ou Safari.
+
+Dans l’éditeur web, les dessins de la section **Dessins** sont enregistrés par défaut dans le navigateur.
 
 Choisissez **Fichier > Enregistrer une copie…** pour créer un fichier `.capy` séparé. Les
-enregistrements suivants se font toujours dans **Dessins**.
+enregistrements suivants se font toujours dans **Dessins**. Dans Firefox et Safari, la copie est téléchargée.
 
 ### Enregistrement des fichiers ouverts depuis le disque
 
+Ces étapes s’appliquent aux applications de bureau et mobiles et aux navigateurs qui proposent un sélecteur de fichiers pour enregistrer, comme Chrome et Edge sur ordinateur.
+
+- Pour un fichier `.capy` ouvert, **Enregistrer** met à jour ce fichier. Chrome et Edge peuvent demander votre autorisation au premier enregistrement.
 - Pour une photo ouverte avec **Fichier > Ouvrir…**, le premier enregistrement vous demande un dossier
   et un nom pour un nouveau fichier `.capy`. Les enregistrements suivants mettent à jour ce fichier
   `.capy`. Le fichier de la photo d’origine reste intact.
-- Pour un fichier `.capy` ouvert, **Enregistrer** met à jour ce fichier.
 
 Choisissez **Fichier > Enregistrer sous…** pour enregistrer dans un autre fichier `.capy`.
 Si vous passez par le sélecteur de fichiers, **Enregistrer** met ensuite à jour le nouveau
 fichier.
 
 ![Le menu Fichier.](shot:files/file-menu)
-
-Dans l’éditeur web, Chrome et Edge peuvent demander l’autorisation de modifier un fichier
-`.capy` ouvert au premier enregistrement. Une fois l’autorisation accordée, **Enregistrer**
-met à jour le fichier directement. Dans Firefox et Safari, **Enregistrer** télécharge une
-copie.
-
-![La boîte de dialogue Télécharger le fichier avec Annuler, Télécharger et Fichier enregistré.](shot:files/download-file)
 
 **Enregistrer** n’est pas disponible pendant un recadrage ou une transformation.
 

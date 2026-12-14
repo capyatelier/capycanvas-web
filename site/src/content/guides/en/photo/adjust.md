@@ -49,16 +49,22 @@ the rock changes.
 
 ## 5. Save the drawing
 
-Choose **File > Save** or press **Ctrl+S**. On the first save, choose a folder and name for
-a new `.capy` file in the file picker. The `.capy` file keeps the original photo, the
-layers, the masks, and the filters ([Opening and saving](/docs/files/open-save/)).
+Choose **File > Save** or press **Ctrl+S**.
+
+In Firefox and Safari, the drawing saves in **Drawings**. Choose **File > Save a Copy…**
+to download a `.capy` file. If a file picker opens on the first save, choose a
+folder and name for the new `.capy` file.
+
+The drawing keeps the original photo, layers, masks, and filters
+([Opening and saving](/docs/files/open-save/)).
 
 ## 6. Export a JPEG
 
 1. Choose **File > Export…**, or press **Ctrl+Shift+E**.
 2. Leave **Destination** set to **Web / Share**, and set **Format** to **JPEG image**.
 3. Set **Pixel size** to **Fit within bounds**, and leave **Maximum width (px)** and **Maximum height (px)** at 2048.
-4. Select **Choose File…**, and choose a folder and a name.
+4. Select **Choose File…**. In Firefox and Safari, this downloads the JPEG. If a file picker
+   opens, choose a folder and name.
 
 ![The export settings with Web / Share, JPEG image, Quality 90 and Fit within bounds.](shot:photo/export-jpeg)
 

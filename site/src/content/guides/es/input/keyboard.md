@@ -189,7 +189,7 @@ herramientas. Pulsa la tecla otra vez para pasar a la siguiente herramienta de l
 | **Abrir…** | **Ctrl+O** |
 | **Importar imagen como capa…** | **Ctrl+Mayús+O** |
 | **Guardar** | **Ctrl+S** |
-| **Guardar una copia…** (dibujo en **Dibujos**) o **Guardar como…** (foto o archivo `.capy` abierto con **Archivo > Abrir…**) | **Ctrl+Mayús+S** |
+| **Guardar una copia…** (dibujo en **Dibujos**) o **Guardar como…** | **Ctrl+Mayús+S** |
 | **Exportar…** | **Ctrl+Mayús+E** |
 | **Cerrar** | **Ctrl+W** |
 | **Buscar comandos…** | **Ctrl+K**, **Ctrl+Mayús+P** |

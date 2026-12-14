@@ -47,17 +47,18 @@ Seçim, **Gölgeler/Parlak alanlar** katmanının maskesi olur. Yalnızca kaya d
 
 ## 5. Çizimi kaydedin
 
-**Dosya > Kaydet** komutunu seçin veya **Ctrl+S** tuşlarına basın. İlk kayıtta dosya
-seçiciden yeni `.capy` dosyası için bir klasör ve ad seçin. `.capy` dosyasında özgün
-fotoğraf, katmanlar, maskeler ve filtreler saklanır
-([Açma ve kaydetme](/tr/docs/files/open-save/)).
+**Dosya > Kaydet** komutunu seçin veya **Ctrl+S** tuşlarına basın.
+
+Firefox ve Safari'de çizim **Çizimler** bölümüne kaydedilir. Bir `.capy` dosyası indirmek için **Dosya > Kopyasını Kaydet…** komutunu seçin. İlk kayıtta dosya seçici açılırsa yeni `.capy` dosyası için bir klasör ve ad seçin.
+
+`.capy` dosyasında özgün fotoğraf, katmanlar, maskeler ve filtreler saklanır ([Açma ve kaydetme](/tr/docs/files/open-save/)).
 
 ## 6. JPEG dışa aktarın
 
 1. **Dosya > Dışa aktar…** komutunu seçin veya **Ctrl+Shift+E** tuşlarına basın.
 2. **Hedef** ayarını **Web / paylaşım** olarak bırakın ve **Biçim** ayarını **JPEG görüntüsü** yapın.
 3. **Piksel boyutu** ayarını **Sınırlara sığdır** yapın ve **En büyük genişlik (px)** ile **En büyük yükseklik (px)** değerlerini 2048 olarak bırakın.
-4. **Dosya seç…** düğmesini seçin, bir klasör ve ad seçin.
+4. **Dosya seç…** düğmesini seçin. Firefox ve Safari'de JPEG indirilir. Dosya seçici açılırsa bir klasör ve ad seçin.
 
 ![Web / paylaşım, JPEG görüntüsü, Kalite 90 ve Sınırlara sığdır ayarlarıyla dışa aktarma ayarları.](shot:photo/export-jpeg)
 

@@ -16,11 +16,7 @@ Esegui una delle seguenti operazioni:
 - Scegli **File > Esporta…**.
 - Premi **Ctrl+Maiusc+E**.
 
-La finestra di dialogo **Esporta immagine** si apre sulla destinazione **Web /
-Condivisione**. Seleziona **Scegli file…** e scegli una posizione. Il nome
-proposto è il nome del disegno con l'estensione del formato, per esempio
-«Senza titolo.png». In Firefox e Safari si apre invece la finestra di dialogo
-**Scarica file** (vedi [Aprire e salvare](/it/docs/files/open-save/)).
+La finestra di dialogo **Esporta immagine** si apre sulla destinazione **Web / Condivisione**. Seleziona **Scegli file…**. In Firefox e Safari, l’immagine viene scaricata. Se si apre la finestra di selezione file, scegli una posizione. Il nome proposto è quello del disegno con l’estensione del formato, per esempio «Senza titolo.png».
 
 Il nome del file deve terminare con l'estensione del formato. **Esporta…** non è
 disponibile mentre è aperto un ritaglio o una trasformazione.
@@ -175,13 +171,9 @@ intervallo** o non scegli OpenEXR.
 
 ## Esporta di nuovo
 
-**File > Esporta di nuovo** ripete l'ultima esportazione del disegno con le
-stesse impostazioni e lo stesso file, senza la finestra di dialogo. Non è
-disponibile finché non hai esportato il disegno almeno una volta.
+**File > Esporta di nuovo** ripete l’ultima esportazione del disegno con le stesse impostazioni. Il comando è disponibile dopo la prima esportazione. Ogni disegno conserva l’ultima esportazione dopo un riavvio.
 
-Ogni disegno conserva la propria ultima esportazione, anche dopo un riavvio. In
-Firefox e Safari, **Esporta di nuovo** mostra la finestra di dialogo **Scarica
-file**.
+In Firefox e Safari, **Esporta di nuovo** scarica di nuovo l’immagine.
 
 ## Altre piattaforme
 

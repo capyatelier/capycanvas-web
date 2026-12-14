@@ -1745,40 +1745,6 @@
       "annotations": []
     },
     {
-      "file": "docs/de/files/download-file-dark.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "dark",
-      "locales": [
-        "de"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        266
-      ],
-      "bytes": 14018,
-      "sha256": "5ceb708c107e7be00aa91003692a0ffc104f955af608942f4b6f355ec098204c",
-      "annotations": []
-    },
-    {
-      "file": "docs/de/files/download-file-light.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "light",
-      "locales": [
-        "de"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        266
-      ],
-      "bytes": 16460,
-      "sha256": "b2f0668a7fdb6ab7b9cba7ada8f6fe214a401137006567d53bbc23fb2bc58cb0",
-      "annotations": []
-    },
-    {
       "file": "docs/de/files/drawing-tabs-dark.webp",
       "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
       "shot": "docs/files/drawing-tabs",
@@ -9634,40 +9600,6 @@
       ],
       "bytes": 70162,
       "sha256": "3f14346a802854947f5ebf9f729df2ecb781d84afcd3c7fbd341e2b50b6bf930",
-      "annotations": []
-    },
-    {
-      "file": "docs/en/files/download-file-dark.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "dark",
-      "locales": [
-        "en"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        206
-      ],
-      "bytes": 10138,
-      "sha256": "41f0552b32a4cebf9931c363ac2d9be03b5fae4d3a57285a6555c52d9be34c06",
-      "annotations": []
-    },
-    {
-      "file": "docs/en/files/download-file-light.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "light",
-      "locales": [
-        "en"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        206
-      ],
-      "bytes": 12328,
-      "sha256": "1fbf63de7873b88b2ed734b71f73c6531367d2a6eb9b10604ebab232a4fc9a3b",
       "annotations": []
     },
     {
@@ -17529,40 +17461,6 @@
       "annotations": []
     },
     {
-      "file": "docs/es/files/download-file-dark.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "dark",
-      "locales": [
-        "es"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        248
-      ],
-      "bytes": 11418,
-      "sha256": "31e9e75cd5a3601c0e2cb445e87b2d68f24dccc917a0ba33fa45af5562527ae3",
-      "annotations": []
-    },
-    {
-      "file": "docs/es/files/download-file-light.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "light",
-      "locales": [
-        "es"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        248
-      ],
-      "bytes": 13590,
-      "sha256": "4469ba4343e4b8748bb140ed68de9835f3cd1cdb8a3315e1f3a6ab549d13cbb6",
-      "annotations": []
-    },
-    {
       "file": "docs/es/files/drawing-tabs-dark.webp",
       "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
       "shot": "docs/files/drawing-tabs",
@@ -25418,40 +25316,6 @@
       ],
       "bytes": 79512,
       "sha256": "6a494f3d5c05d3283765b815272c8039c6708dfb110180f1580f9aac514e5a8e",
-      "annotations": []
-    },
-    {
-      "file": "docs/fr/files/download-file-dark.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "dark",
-      "locales": [
-        "fr"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        266
-      ],
-      "bytes": 12716,
-      "sha256": "65daa47ddf12152508571ac090af1e0516b0b7da8c613e6f9a8652ba179615ca",
-      "annotations": []
-    },
-    {
-      "file": "docs/fr/files/download-file-light.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "light",
-      "locales": [
-        "fr"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        266
-      ],
-      "bytes": 15112,
-      "sha256": "5a0890cd1a1c0324fe0563e03a38598ac48a7a81078a442222043a15548257a3",
       "annotations": []
     },
     {
@@ -33313,40 +33177,6 @@
       "annotations": []
     },
     {
-      "file": "docs/id/files/download-file-dark.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "dark",
-      "locales": [
-        "id"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        224
-      ],
-      "bytes": 11622,
-      "sha256": "c51cd009af30721c23946f0f9382185919f3e22ee7ba30bc33d5af2bed27607d",
-      "annotations": []
-    },
-    {
-      "file": "docs/id/files/download-file-light.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "light",
-      "locales": [
-        "id"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        224
-      ],
-      "bytes": 13654,
-      "sha256": "07cbb02341f50860600c2fc65916c9432c379159e173992d4f266fae7bb4f83d",
-      "annotations": []
-    },
-    {
       "file": "docs/id/files/drawing-tabs-dark.webp",
       "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
       "shot": "docs/files/drawing-tabs",
@@ -41202,40 +41032,6 @@
       ],
       "bytes": 80968,
       "sha256": "b338aea0f1c61d24d3b920992465885bf3ef2084180817f242dae91094a7b2a5",
-      "annotations": []
-    },
-    {
-      "file": "docs/it/files/download-file-dark.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "dark",
-      "locales": [
-        "it"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        224
-      ],
-      "bytes": 10630,
-      "sha256": "f7f1bf319f9738bb32b37dedad909ecb2d01bc1952b988489aa7117dd20996ec",
-      "annotations": []
-    },
-    {
-      "file": "docs/it/files/download-file-light.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "light",
-      "locales": [
-        "it"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        224
-      ],
-      "bytes": 12622,
-      "sha256": "e3b9ea3f25b2545262466eff9464a40dcb5f96e723fdfd129c0f0f2eb5f10868",
       "annotations": []
     },
     {
@@ -49097,40 +48893,6 @@
       "annotations": []
     },
     {
-      "file": "docs/ja/files/download-file-dark.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "dark",
-      "locales": [
-        "ja"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        278
-      ],
-      "bytes": 12872,
-      "sha256": "4521e66f3fe6f4773ab0572f38bb6ee5e4687090846c3fb16779b55300015992",
-      "annotations": []
-    },
-    {
-      "file": "docs/ja/files/download-file-light.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "light",
-      "locales": [
-        "ja"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        278
-      ],
-      "bytes": 15174,
-      "sha256": "f8f17916d41ea4e9ba8ff5494468a9c2ac9264e13d655c38dcc26cff099666cf",
-      "annotations": []
-    },
-    {
       "file": "docs/ja/files/drawing-tabs-dark.webp",
       "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
       "shot": "docs/files/drawing-tabs",
@@ -56986,40 +56748,6 @@
       ],
       "bytes": 58322,
       "sha256": "287d5ce1dc7f5647bd5de84b1a011700dd7a59da496cd651acf2c96c002789bf",
-      "annotations": []
-    },
-    {
-      "file": "docs/ko/files/download-file-dark.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "dark",
-      "locales": [
-        "ko"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        214
-      ],
-      "bytes": 9652,
-      "sha256": "be1f12d826043f33865c0127aab4225603dbeff1f048e758554a4507ff784d13",
-      "annotations": []
-    },
-    {
-      "file": "docs/ko/files/download-file-light.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "light",
-      "locales": [
-        "ko"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        214
-      ],
-      "bytes": 11766,
-      "sha256": "7d058e851152fe97b19bf42c021e875751f7985510445ad98cc3a75c04465f7d",
       "annotations": []
     },
     {
@@ -64881,40 +64609,6 @@
       "annotations": []
     },
     {
-      "file": "docs/pt-BR/files/download-file-dark.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "dark",
-      "locales": [
-        "pt-BR"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        206
-      ],
-      "bytes": 10038,
-      "sha256": "99a007bda04bc0f271a5eb85c58d6d4f91822c5186de3b42ecdb2f2e376ae2f2",
-      "annotations": []
-    },
-    {
-      "file": "docs/pt-BR/files/download-file-light.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "light",
-      "locales": [
-        "pt-BR"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        206
-      ],
-      "bytes": 11984,
-      "sha256": "68fb29b1d83834b34faf920aabbcbe315390ac3bc76933411204919d8ecc7eec",
-      "annotations": []
-    },
-    {
       "file": "docs/pt-BR/files/drawing-tabs-dark.webp",
       "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
       "shot": "docs/files/drawing-tabs",
@@ -72770,40 +72464,6 @@
       ],
       "bytes": 82190,
       "sha256": "b54d9dcf2de10a953fb399fd897cb7a9537047cdb80c957b2cdd2839d9a4bf0f",
-      "annotations": []
-    },
-    {
-      "file": "docs/ru/files/download-file-dark.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "dark",
-      "locales": [
-        "ru"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        224
-      ],
-      "bytes": 11094,
-      "sha256": "d6cb729f595a9e43eff626f0b452dc522465f6245b7e1714614ee6421f93d0c7",
-      "annotations": []
-    },
-    {
-      "file": "docs/ru/files/download-file-light.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "light",
-      "locales": [
-        "ru"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        224
-      ],
-      "bytes": 13296,
-      "sha256": "ce7db8057d13837c7d3a9b21992713b397033bf30e41330dcad5b97b25f5d3fc",
       "annotations": []
     },
     {
@@ -81781,40 +81441,6 @@
       "annotations": []
     },
     {
-      "file": "docs/th/files/download-file-dark.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "dark",
-      "locales": [
-        "th"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        216
-      ],
-      "bytes": 10186,
-      "sha256": "36fb6a76ebaf9a124f61b92f758b776d013303eca2cd804d92bce6a8834325a9",
-      "annotations": []
-    },
-    {
-      "file": "docs/th/files/download-file-light.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "light",
-      "locales": [
-        "th"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        216
-      ],
-      "bytes": 12280,
-      "sha256": "5a6703cdf2e643a0ada342dea1c1d15a130fc851698584c39e8eb4174b010dc3",
-      "annotations": []
-    },
-    {
       "file": "docs/th/files/drawing-tabs-dark.webp",
       "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
       "shot": "docs/files/drawing-tabs",
@@ -89670,40 +89296,6 @@
       ],
       "bytes": 73108,
       "sha256": "e5059c6fd152896015b7595cdaa19b122fd471ee517fbe477ee25a307a1fe291",
-      "annotations": []
-    },
-    {
-      "file": "docs/tr/files/download-file-dark.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "dark",
-      "locales": [
-        "tr"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        224
-      ],
-      "bytes": 11162,
-      "sha256": "b228c9473236918fac86a63217d38411cf6ce8125c2fb9dd2013e8cec8a055f3",
-      "annotations": []
-    },
-    {
-      "file": "docs/tr/files/download-file-light.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "light",
-      "locales": [
-        "tr"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        224
-      ],
-      "bytes": 13310,
-      "sha256": "8184e21553d516b93674fd70e05a5180dc7121505fdbc8df61200d69d9b102d8",
       "annotations": []
     },
     {
@@ -97565,40 +97157,6 @@
       "annotations": []
     },
     {
-      "file": "docs/vi/files/download-file-dark.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "dark",
-      "locales": [
-        "vi"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        206
-      ],
-      "bytes": 9410,
-      "sha256": "9300cd414467dd92c988b5e6fc0207b0b226ab5647ac2a05868d2a566dd30ed3",
-      "annotations": []
-    },
-    {
-      "file": "docs/vi/files/download-file-light.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "light",
-      "locales": [
-        "vi"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        206
-      ],
-      "bytes": 11508,
-      "sha256": "6c756ff74d8a27ac74a9759df1fb4a5c88c17bcaf3b0f2a331219efeb3108c9c",
-      "annotations": []
-    },
-    {
       "file": "docs/vi/files/drawing-tabs-dark.webp",
       "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
       "shot": "docs/files/drawing-tabs",
@@ -105457,40 +105015,6 @@
       "annotations": []
     },
     {
-      "file": "docs/zh-Hant/files/download-file-dark.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "dark",
-      "locales": [
-        "zh-Hant"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        214
-      ],
-      "bytes": 10244,
-      "sha256": "5c8d539d6c2f53a1ce15643634a9ca8784d0b67f75d73faab92682714f110356",
-      "annotations": []
-    },
-    {
-      "file": "docs/zh-Hant/files/download-file-light.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "light",
-      "locales": [
-        "zh-Hant"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        214
-      ],
-      "bytes": 12376,
-      "sha256": "544e7c7ef02a0f7afee2b6ef33908a2c8676eecd2ad43671257e5dcb1381b53b",
-      "annotations": []
-    },
-    {
       "file": "docs/zh-Hant/files/drawing-tabs-dark.webp",
       "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
       "shot": "docs/files/drawing-tabs",
@@ -113346,40 +112870,6 @@
       ],
       "bytes": 65588,
       "sha256": "0585c06f5f8d21eaf4d1ac3cdd53c3837468b759bff12fa69456f4b0cac251f9",
-      "annotations": []
-    },
-    {
-      "file": "docs/zh/files/download-file-dark.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "dark",
-      "locales": [
-        "zh"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        214
-      ],
-      "bytes": 9514,
-      "sha256": "7a9600d17db4de9a86e4ab961efba52ff291d04a0e1a4ef9c9267016fae1afb7",
-      "annotations": []
-    },
-    {
-      "file": "docs/zh/files/download-file-light.webp",
-      "revision": "8261dd86a2464c3c6c5de32f6f68ff987d5c34c0",
-      "shot": "docs/files/download-file",
-      "theme": "light",
-      "locales": [
-        "zh"
-      ],
-      "quality": 70,
-      "size": [
-        456,
-        214
-      ],
-      "bytes": 11530,
-      "sha256": "9c8c0243320655d6e578b0bb49e060c59a353b4b85dbea498418ee9952ad42b2",
       "annotations": []
     },
     {

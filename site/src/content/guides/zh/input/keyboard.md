@@ -155,7 +155,7 @@ related: ["input/pen", "input/touch", "start/command-search", "preferences"]
 | **打开…** | **Ctrl+O** |
 | **将图像导入为图层…** | **Ctrl+Shift+O** |
 | **保存** | **Ctrl+S** |
-| **另存副本…**（**作品**中的画作）或**另存为…**（通过**文件 > 打开…** 打开的照片或 `.capy` 文件） | **Ctrl+Shift+S** |
+| **另存副本…**（**作品**中的画作）或**另存为…** | **Ctrl+Shift+S** |
 | **导出…** | **Ctrl+Shift+E** |
 | **关闭** | **Ctrl+W** |
 | **搜索命令…** | **Ctrl+K**、**Ctrl+Shift+P** |

@@ -66,32 +66,31 @@ Faça uma das seguintes ações:
 
 ### Salvar em Desenhos
 
-Estes desenhos são salvos em **Desenhos**.
+**Salvar** mantém estes desenhos em **Desenhos**.
 
 - Desenhos novos.
 - Fotos e outros arquivos trazidos com **Importar** em **Desenhos**.
 - Arquivos do Photoshop, Clip Studio e Procreate abertos com **Arquivo > Abrir…**.
+- Arquivos `.capy` e fotos abertos com **Arquivo > Abrir…** em um navegador sem seletor de arquivos para salvar, como o Firefox ou o Safari.
+
+No editor web, os desenhos de **Desenhos** ficam no navegador por padrão.
 
 Escolha **Arquivo > Salvar uma cópia…** para criar um arquivo `.capy` separado. Os próximos
-salvamentos continuam em **Desenhos**.
+salvamentos continuam em **Desenhos**. No Firefox e no Safari, a cópia é baixada.
 
 ### Salvar arquivos abertos do disco
 
+Esses passos valem nos aplicativos para computador e dispositivos móveis e nos navegadores com seletor de arquivos para salvar, como o Chrome e o Edge no computador.
+
+- Em um arquivo `.capy` aberto, **Salvar** atualiza o arquivo que você abriu. O Chrome e o Edge podem pedir permissão na primeira vez que você salvar.
 - Se você abrir uma foto com **Arquivo > Abrir…**, **Salvar** pede uma pasta e um nome para um novo
   arquivo `.capy` na primeira vez. Os próximos salvamentos atualizam esse `.capy`. O arquivo da foto
   original fica intacto.
-- Em um arquivo `.capy` aberto, **Salvar** atualiza o arquivo que você abriu.
 
 Escolha **Arquivo > Salvar como…** para salvar em outro arquivo `.capy`. Se você salvar
 pelo seletor de arquivos, **Salvar** passa a atualizar o novo arquivo.
 
 ![O menu Arquivo.](shot:files/file-menu)
-
-No editor web, o Chrome e o Edge podem pedir permissão para alterar um arquivo `.capy`
-aberto na primeira vez que você salvar. Depois de permitir, **Salvar** atualiza o arquivo
-diretamente. No Firefox e no Safari, **Salvar** baixa uma cópia.
-
-![A caixa de diálogo Baixar arquivo com Cancelar, Baixar e Arquivo salvo.](shot:files/download-file)
 
 **Salvar** não está disponível enquanto um recorte ou uma transformação está aberto.
 

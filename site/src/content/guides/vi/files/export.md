@@ -16,10 +16,7 @@ Thực hiện một trong các cách sau:
 - Chọn **Tệp > Xuất…**.
 - Nhấn **Ctrl+Shift+E**.
 
-Hộp thoại **Xuất ảnh** mở với đích **Web / Chia sẻ**. Chọn **Chọn tệp…** rồi chọn
-vị trí lưu. Tên đề xuất là tên bản vẽ kèm phần mở rộng của định dạng, ví dụ
-“Chưa đặt tên.png”. Trong Firefox và Safari, hộp thoại **Tải tệp xuống** mở ra thay
-vào đó (xem [Mở và lưu](/vi/docs/files/open-save/)).
+Hộp thoại **Xuất ảnh** mở với đích **Web / Chia sẻ**. Chọn **Chọn tệp…**. Trong Firefox và Safari, ảnh được tải xuống. Nếu hộp thoại chọn tệp mở ra, hãy chọn vị trí lưu. Tên đề xuất là tên bản vẽ kèm phần mở rộng của định dạng, ví dụ “Chưa đặt tên.png”.
 
 Tên tệp phải kết thúc bằng phần mở rộng của định dạng. Không dùng được **Xuất…** khi
 đang mở thao tác cắt xén hoặc biến đổi.
@@ -171,12 +168,9 @@ vi** hoặc chọn OpenEXR.
 
 ## Xuất lại
 
-**Tệp > Xuất lại** lặp lại lần xuất gần nhất của bản vẽ với cùng thiết lập và cùng
-tệp, không mở hộp thoại. Lệnh này không dùng được cho đến khi bạn xuất bản vẽ một
-lần.
+**Tệp > Xuất lại** lặp lại lần xuất gần nhất của bản vẽ với cùng thiết lập. Lệnh này có thể dùng sau lần xuất đầu tiên. Mỗi bản vẽ giữ riêng lần xuất gần nhất sau khi khởi động lại ứng dụng.
 
-Mỗi bản vẽ giữ riêng lần xuất gần nhất, kể cả sau khi khởi động lại. Trong Firefox
-và Safari, **Xuất lại** hiện hộp thoại **Tải tệp xuống**.
+Trong Firefox và Safari, **Xuất lại** tải ảnh xuống lần nữa.
 
 ## Nền tảng khác
 

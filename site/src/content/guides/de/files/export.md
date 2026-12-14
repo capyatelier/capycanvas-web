@@ -16,11 +16,7 @@ Führen Sie eine der folgenden Aktionen aus:
 - Wählen Sie **Datei > Exportieren…**.
 - Drücken Sie **Strg+Umschalt+E**.
 
-Der Dialog **Bild exportieren** öffnet sich mit dem Ziel **Web / Teilen**. Wählen Sie
-**Datei auswählen…** und dann einen Speicherort aus. Vorgeschlagen wird der Name der
-Zeichnung mit der Endung des Formats, etwa „Unbenannt.png“. In Firefox und Safari
-öffnet sich stattdessen der Dialog **Datei herunterladen** (siehe
-[Öffnen und Speichern](/de/docs/files/open-save/)).
+Der Dialog **Bild exportieren** öffnet sich mit dem Ziel **Web / Teilen**. Wählen Sie **Datei auswählen…**. In Firefox und Safari wird das Bild heruntergeladen. Wenn sich ein Dateidialog öffnet, wählen Sie einen Speicherort. Vorgeschlagen wird der Name der Zeichnung mit der Endung des Formats, etwa „Unbenannt.png“.
 
 Der Dateiname muss auf die Endung des Formats enden. **Exportieren…** ist nicht
 verfügbar, während ein Zuschnitt oder eine Transformation geöffnet ist.
@@ -172,12 +168,9 @@ beschneiden** aktivieren oder OpenEXR wählen.
 
 ## Erneut exportieren
 
-**Datei > Erneut exportieren** wiederholt den letzten Export der Zeichnung mit
-denselben Einstellungen und derselben Datei, ohne den Dialog. Bis Sie die Zeichnung
-einmal exportiert haben, ist der Befehl nicht verfügbar.
+**Datei > Erneut exportieren** wiederholt den letzten Export der Zeichnung mit denselben Einstellungen. Der Befehl ist erst nach dem ersten Export verfügbar. Jede Zeichnung behält ihren letzten Export auch nach einem Neustart.
 
-Jede Zeichnung behält ihren letzten Export, auch nach einem Neustart. In Firefox und
-Safari zeigt **Erneut exportieren** den Dialog **Datei herunterladen**.
+In Firefox und Safari lädt **Erneut exportieren** das Bild erneut herunter.
 
 ## Andere Plattformen
 

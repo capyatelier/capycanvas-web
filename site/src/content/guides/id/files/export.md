@@ -16,10 +16,7 @@ Lakukan salah satu langkah berikut:
 - Pilih **Berkas > Ekspor…**.
 - Tekan **Ctrl+Shift+E**.
 
-Dialog **Ekspor gambar** terbuka dengan tujuan **Web / Bagikan**. Pilih
-**Pilih Berkas…** lalu pilih lokasi. Nama yang disarankan adalah nama gambar dengan
-ekstensi formatnya, misalnya "Tanpa judul.png". Di Firefox dan Safari, yang terbuka
-adalah dialog **Unduh berkas** (lihat [Membuka dan menyimpan](/id/docs/files/open-save/)).
+Dialog **Ekspor gambar** terbuka dengan tujuan **Web / Bagikan**. Pilih **Pilih Berkas…**. Di Firefox dan Safari, gambar akan diunduh. Jika pemilih berkas terbuka, pilih lokasi. Nama yang disarankan adalah nama gambar dengan ekstensi formatnya, misalnya "Tanpa judul.png".
 
 Nama berkas harus diakhiri dengan ekstensi format. **Ekspor…** tidak tersedia selama
 pemangkasan atau transformasi sedang terbuka.
@@ -172,12 +169,9 @@ Jika pratinjau menemukan warna di luar rentang HDR PNG, JPEG, atau AVIF,
 
 ## Ekspor Lagi
 
-**Berkas > Ekspor Lagi** mengulangi ekspor terakhir gambar dengan pengaturan dan berkas
-yang sama, tanpa dialog. Perintah ini tidak tersedia sampai Anda mengekspor gambar
-satu kali.
+**Berkas > Ekspor Lagi** mengulangi ekspor terakhir gambar dengan pengaturan yang sama. Perintah ini tersedia setelah ekspor pertama. Setiap gambar menyimpan ekspor terakhirnya setelah aplikasi dimulai ulang.
 
-Setiap gambar menyimpan ekspor terakhirnya sendiri, juga setelah aplikasi dimulai ulang.
-Di Firefox dan Safari, **Ekspor Lagi** menampilkan dialog **Unduh berkas**.
+Di Firefox dan Safari, **Ekspor Lagi** mengunduh gambar lagi.
 
 ## Platform lain
 

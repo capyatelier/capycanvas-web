@@ -16,10 +16,7 @@ Faça uma das seguintes ações:
 - Escolha **Arquivo > Exportar…**.
 - Pressione **Ctrl+Shift+E**.
 
-A caixa de diálogo **Exportar imagem** abre no destino **Web / Compartilhar**.
-Selecione **Escolher arquivo…** e escolha um local. O nome sugerido é o nome do
-desenho com a extensão do formato, como "Sem título.png". No Firefox e no
-Safari, abre em vez disso a caixa de diálogo **Baixar arquivo** (consulte [Abrir e salvar](/pt-BR/docs/files/open-save/)).
+A caixa de diálogo **Exportar imagem** abre no destino **Web / Compartilhar**. Selecione **Escolher arquivo…**. No Firefox e no Safari, a imagem é baixada. Se aparecer um seletor de arquivos, escolha um local. O nome sugerido é o nome do desenho com a extensão do formato, como "Sem título.png".
 
 O nome do arquivo precisa terminar com a extensão do formato. **Exportar…** não
 está disponível enquanto um recorte ou uma transformação está aberto.
@@ -171,12 +168,9 @@ do intervalo** ou escolher OpenEXR.
 
 ## Exportar novamente
 
-**Arquivo > Exportar novamente** repete a última exportação do desenho com as
-mesmas configurações e o mesmo arquivo, sem a caixa de diálogo. Fica indisponível
-até você exportar o desenho uma vez.
+**Arquivo > Exportar novamente** repete a última exportação do desenho com as mesmas configurações. O comando fica disponível após a primeira exportação. Cada desenho guarda sua última exportação depois de reiniciar o aplicativo.
 
-Cada desenho guarda sua última exportação, inclusive depois de reiniciar. No
-Firefox e no Safari, **Exportar novamente** mostra a caixa de diálogo **Baixar arquivo**.
+No Firefox e no Safari, **Exportar novamente** baixa a imagem outra vez.
 
 ## Outras plataformas
 

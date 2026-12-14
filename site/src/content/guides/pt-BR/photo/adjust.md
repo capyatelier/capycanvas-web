@@ -46,16 +46,18 @@ A seleção se torna a máscara da camada **Sombras/Realces**. Só a rocha muda.
 
 ## 5. Salvar o desenho
 
-Escolha **Arquivo > Salvar** ou pressione **Ctrl+S**. No primeiro salvamento, escolha uma
-pasta e um nome para o novo arquivo `.capy`. O `.capy` mantém a foto original, as camadas,
-as máscaras e os filtros ([Abrir e salvar](/pt-BR/docs/files/open-save/)).
+Escolha **Arquivo > Salvar** ou pressione **Ctrl+S**.
+
+No Firefox e no Safari, o desenho é salvo em **Desenhos**. Escolha **Arquivo > Salvar uma cópia…** para baixar um arquivo `.capy`. Se aparecer um seletor de arquivos na primeira vez que você salvar, escolha uma pasta e um nome para o novo arquivo `.capy`.
+
+O `.capy` mantém a foto original, as camadas, as máscaras e os filtros ([Abrir e salvar](/pt-BR/docs/files/open-save/)).
 
 ## 6. Exportar um JPEG
 
 1. Escolha **Arquivo > Exportar…** ou pressione **Ctrl+Shift+E**.
 2. Deixe **Destino** em **Web / Compartilhar** e defina **Formato** como **Imagem JPEG**.
 3. Defina **Tamanho em pixels** como **Ajustar aos limites** e deixe **Largura máxima (px)** e **Altura máxima (px)** em 2048.
-4. Selecione **Escolher arquivo…** e escolha uma pasta e um nome.
+4. Selecione **Escolher arquivo…**. No Firefox e no Safari, o JPEG é baixado. Se aparecer um seletor de arquivos, escolha uma pasta e um nome.
 
 ![As configurações de exportação com Web / Compartilhar, Imagem JPEG, Qualidade 90 e Ajustar aos limites.](shot:photo/export-jpeg)
 

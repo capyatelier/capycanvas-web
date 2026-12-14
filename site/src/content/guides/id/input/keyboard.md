@@ -184,7 +184,7 @@ lagi untuk alat berikutnya dalam keluarga tersebut.
 | **Buka…** | **Ctrl+O** |
 | **Impor Gambar sebagai Lapisan…** | **Ctrl+Shift+O** |
 | **Simpan** | **Ctrl+S** |
-| **Simpan Salinan…** (gambar di **Gambar**) atau **Simpan Sebagai…** (foto atau berkas `.capy` yang dibuka lewat **Berkas > Buka…**) | **Ctrl+Shift+S** |
+| **Simpan Salinan…** (gambar di **Gambar**) atau **Simpan Sebagai…** | **Ctrl+Shift+S** |
 | **Ekspor…** | **Ctrl+Shift+E** |
 | **Tutup** | **Ctrl+W** |
 | **Cari Perintah…** | **Ctrl+K**, **Ctrl+Shift+P** |

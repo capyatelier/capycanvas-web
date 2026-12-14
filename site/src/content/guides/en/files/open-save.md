@@ -72,31 +72,33 @@ Do one of the following:
 
 ### Saving in Drawings
 
-These drawings save in **Drawings**.
+**Save** keeps these drawings in **Drawings**.
 
 - New drawings.
 - Photos and other files brought in with **Import** in **Drawings**.
 - Photoshop, Clip Studio, and Procreate files opened with **File > Open…**.
+- `.capy` files and photos opened with **File > Open…** in a browser
+  without a save file picker, such as Firefox or Safari.
 
-Choose **File > Save a Copy…** to make a separate `.capy` file. Later saves go to
-**Drawings**.
+On the web, **Drawings** uses browser storage by default.
+
+Choose **File > Save a Copy…** for a separate `.capy` file. **Save** still writes
+to **Drawings**. Firefox and Safari download the copy.
 
 ### Saving files opened from disk
 
-- For a photo opened with **File > Open…**, the first **Save** asks for a folder and name for a new
-  `.capy` file. Later saves update the `.capy` file. The source photo stays intact.
-- For an opened `.capy` file, **Save** updates the file you opened.
+These steps apply in the desktop and mobile apps and in browsers with a
+save file picker.
 
-Choose **File > Save As…** to save to a different `.capy` file. If you save through a file
-picker, **Save** then updates the new file.
+- **Save** updates an opened `.capy` file. Chrome and Edge can ask for permission
+  on the first save.
+- A photo's first **Save** asks for a folder and name for a new `.capy` file.
+  Later saves update the `.capy`. The source photo stays intact.
+
+Choose **File > Save As…** for another `.capy` file. When you use a file
+picker, **Save** updates the new file.
 
 ![The File menu.](shot:files/file-menu)
-
-On the web, Chrome and Edge can ask for permission to change an opened `.capy` file the
-first time you save. With permission, **Save** updates the file directly. In Firefox and
-Safari, **Save** downloads a copy.
-
-![The Download file dialog with Cancel, Download and File saved.](shot:files/download-file)
 
 **Save** isn't available while a crop or a transform is open.
 

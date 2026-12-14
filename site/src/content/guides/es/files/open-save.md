@@ -67,32 +67,31 @@ Haz una de las siguientes acciones:
 
 ### Guardar en Dibujos
 
-Estos dibujos se guardan en **Dibujos**.
+**Guardar** mantiene estos dibujos en **Dibujos**.
 
 - Dibujos nuevos.
 - Fotos y otros archivos que traes con **Importar** en **Dibujos**.
 - Archivos de Photoshop, Clip Studio y Procreate abiertos con **Archivo > Abrir…**.
+- Archivos `.capy` y fotos abiertos con **Archivo > Abrir…** en un navegador sin selector de archivos para guardar, como Firefox o Safari.
+
+En el editor web, los dibujos de **Dibujos** se guardan en el navegador de forma predeterminada.
 
 Elige **Archivo > Guardar una copia…** para crear un archivo `.capy` aparte. Cuando vuelvas
-a guardar, el dibujo se guardará en **Dibujos**.
+a guardar, el dibujo se guardará en **Dibujos**. En Firefox y Safari, la copia se descarga.
 
 ### Guardar archivos abiertos desde el disco
 
+Estos pasos se aplican en las aplicaciones de escritorio y móviles y en navegadores con selector de archivos para guardar, como Chrome y Edge en el ordenador.
+
+- Si abres un archivo `.capy`, **Guardar** actualiza ese archivo. Chrome y Edge pueden pedirte permiso la primera vez que guardes.
 - Si abres una foto con **Archivo > Abrir…**, la primera vez que uses **Guardar** se te pedirá una
   carpeta y un nombre para un archivo `.capy` nuevo. Los guardados siguientes actualizan ese archivo
   `.capy`. El archivo de la foto original queda intacto.
-- Si abres un archivo `.capy`, **Guardar** actualiza ese archivo.
 
 Elige **Archivo > Guardar como…** para guardar en otro archivo `.capy`. Si guardas con el
 selector de archivos, **Guardar** actualizará el archivo nuevo.
 
 ![El menú Archivo.](shot:files/file-menu)
-
-En el editor web, Chrome y Edge pueden pedirte permiso para modificar un archivo `.capy`
-abierto la primera vez que lo guardas. Si das permiso, **Guardar** actualiza el archivo
-directamente. En Firefox y Safari, **Guardar** descarga una copia.
-
-![El diálogo Descargar archivo con Cancelar, Descargar y Archivo guardado.](shot:files/download-file)
 
 **Guardar** no está disponible mientras hay un recorte o una transformación en curso.
 

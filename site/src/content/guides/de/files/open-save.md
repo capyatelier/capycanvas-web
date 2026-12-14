@@ -67,32 +67,31 @@ Führen Sie eine der folgenden Aktionen aus:
 
 ### Speichern in Zeichnungen
 
-Diese Zeichnungen werden in **Zeichnungen** gespeichert.
+**Speichern** legt diese Zeichnungen unter **Zeichnungen** ab.
 
 - Neue Zeichnungen.
 - Fotos und andere Dateien, die Sie mit **Importieren** in **Zeichnungen** hinzufügen.
 - Dateien aus Photoshop, Clip Studio und Procreate, die Sie über **Datei > Öffnen…** öffnen.
+- `.capy`-Dateien und Fotos, die Sie über **Datei > Öffnen…** in einem Browser ohne Dateidialog zum Speichern öffnen, etwa Firefox oder Safari.
+
+Im Web-Editor werden die Zeichnungen unter **Zeichnungen** standardmäßig im Browser gespeichert.
 
 Wählen Sie **Datei > Kopie speichern…** für eine separate `.capy`-Datei. Beim nächsten
-Speichern landet die Zeichnung wieder in **Zeichnungen**.
+Speichern landet die Zeichnung wieder in **Zeichnungen**. In Firefox und Safari wird die Kopie heruntergeladen.
 
 ### Dateien speichern, die Sie vom Datenträger geöffnet haben
 
+Diese Schritte gelten in den Desktop- und Mobil-Apps und in Browsern mit einem Dateidialog zum Speichern, etwa Chrome und Edge auf dem Computer.
+
+- Bei einer geöffneten `.capy`-Datei aktualisiert **Speichern** die Datei, die Sie geöffnet haben. Chrome und Edge können beim ersten Speichern um Erlaubnis bitten.
 - Wenn Sie ein Foto über **Datei > Öffnen…** öffnen, fragt **Speichern** beim ersten Mal nach einem
   Ordner und Namen für eine neue `.capy`-Datei. Weitere Speichervorgänge aktualisieren diese
   `.capy`-Datei. Die ursprüngliche Fotodatei bleibt erhalten.
-- Bei einer geöffneten `.capy`-Datei aktualisiert **Speichern** die Datei, die Sie geöffnet haben.
 
 Wählen Sie **Datei > Speichern unter…**, um in einer anderen `.capy`-Datei zu speichern.
 Wenn Sie über den Dateidialog speichern, aktualisiert **Speichern** danach die neue Datei.
 
 ![Das Menü Datei.](shot:files/file-menu)
-
-Im Web-Editor können Chrome und Edge beim ersten Speichern um Erlaubnis bitten, eine
-geöffnete `.capy`-Datei zu ändern. Mit Ihrer Erlaubnis aktualisiert **Speichern** die Datei
-direkt. In Firefox und Safari lädt **Speichern** eine Kopie herunter.
-
-![Der Dialog Datei herunterladen mit Abbrechen, Herunterladen und Datei gespeichert.](shot:files/download-file)
 
 **Speichern** ist nicht verfügbar, während ein Zuschnitt oder eine Transformation
 geöffnet ist.

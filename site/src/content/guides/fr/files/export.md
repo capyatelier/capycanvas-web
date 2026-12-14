@@ -16,11 +16,7 @@ Effectuez l’une des opérations suivantes :
 - Choisissez **Fichier > Exporter…**.
 - Appuyez sur **Ctrl+Maj+E**.
 
-La boîte de dialogue **Exporter l’image** s’ouvre sur la destination
-**Web / Partage**. Sélectionnez **Choisir un fichier…** et choisissez un emplacement. Le
-nom proposé est le nom du dessin suivi de l’extension du format, par exemple
-« Sans titre.png ». Dans Firefox et Safari, c’est la boîte de dialogue
-**Télécharger le fichier** qui s’ouvre (voir [Ouvrir et enregistrer](/fr/docs/files/open-save/)).
+La boîte de dialogue **Exporter l’image** s’ouvre sur la destination **Web / Partage**. Sélectionnez **Choisir un fichier…**. Dans Firefox et Safari, l’image est téléchargée. Si un sélecteur de fichiers s’ouvre, choisissez un emplacement. Le nom proposé est celui du dessin suivi de l’extension du format, par exemple « Sans titre.png ».
 
 Le nom du fichier doit se terminer par l’extension du format. **Exporter…** n’est
 pas disponible pendant un recadrage ou une transformation.
@@ -177,13 +173,9 @@ activiez **Écrêter les couleurs HDR hors plage** ou choisissiez l’OpenEXR.
 
 ## Exporter à nouveau
 
-**Fichier > Exporter à nouveau** répète la dernière exportation du dessin avec les
-mêmes réglages et le même fichier, sans la boîte de dialogue. La commande reste
-indisponible tant que vous n’avez pas exporté le dessin une première fois.
+**Fichier > Exporter à nouveau** répète la dernière exportation du dessin avec les mêmes réglages. La commande est disponible après la première exportation. Chaque dessin conserve sa dernière exportation après un redémarrage.
 
-Chaque dessin conserve sa propre dernière exportation, y compris après un
-redémarrage. Dans Firefox et Safari, **Exporter à nouveau** affiche la boîte de
-dialogue **Télécharger le fichier**.
+Dans Firefox et Safari, **Exporter à nouveau** télécharge de nouveau l’image.
 
 ## Autres plateformes
 

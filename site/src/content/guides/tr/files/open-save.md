@@ -66,32 +66,31 @@ Aşağıdakilerden birini yapın:
 
 ### Çizimler’e kaydetme
 
-Şu çizimler **Çizimler** bölümüne kaydedilir.
+**Kaydet** komutu şu çizimleri **Çizimler** bölümüne kaydeder.
 
 - Yeni çizimler.
 - **Çizimler** bölümünde **İçe aktar** ile içe aktarılan fotoğraflar ve diğer dosyalar.
 - **Dosya > Aç…** ile açılan Photoshop, Clip Studio ve Procreate dosyaları.
+- Firefox veya Safari gibi kayıt için dosya seçici sunmayan bir tarayıcıda **Dosya > Aç…** ile açılan `.capy` dosyaları ve fotoğraflar.
+
+Web düzenleyicisinde **Çizimler** bölümündeki çizimler varsayılan olarak tarayıcıda saklanır.
 
 Ayrı bir `.capy` dosyası oluşturmak için **Dosya > Kopyasını Kaydet…** komutunu seçin.
-Sonraki kayıtlar yine **Çizimler** bölümüne yapılır.
+Sonraki kayıtlar yine **Çizimler** bölümüne yapılır. Firefox ve Safari'de kopya indirilir.
 
 ### Diskten açılan dosyaları kaydetme
 
+Bu adımlar masaüstü ve mobil uygulamalarda ve bilgisayardaki Chrome ve Edge gibi kayıt için dosya seçici sunan tarayıcılarda geçerlidir.
+
+- Açık bir `.capy` dosyasında **Kaydet** o dosyayı günceller. Chrome ve Edge ilk kayıtta izin isteyebilir.
 - **Dosya > Aç…** ile açılan bir fotoğrafı ilk kez kaydederken **Kaydet**, yeni `.capy` dosyası için
   klasör ve ad ister. Sonraki kayıtlar bu `.capy` dosyasını günceller. Özgün fotoğraf dosyası olduğu
   gibi kalır.
-- Açık bir `.capy` dosyasında **Kaydet** o dosyayı günceller.
 
 Başka bir `.capy` dosyasına kaydetmek için **Dosya > Farklı kaydet…** komutunu seçin. Dosya
 seçiciden kaydederseniz **Kaydet** daha sonra yeni dosyayı günceller.
 
 ![Dosya menüsü.](shot:files/file-menu)
-
-Web düzenleyicisinde Chrome ve Edge, ilk kayıtta açık bir `.capy` dosyasını değiştirmek
-için izin isteyebilir. İzin verdikten sonra **Kaydet** dosyayı doğrudan günceller. Firefox
-ve Safari’de **Kaydet** bir kopya indirir.
-
-![İptal, İndir ve Dosya kaydedildi düğmelerini içeren Dosyayı indir iletişim kutusu.](shot:files/download-file)
 
 Kırpma veya dönüştürme açıkken **Kaydet** kullanılamaz.
 

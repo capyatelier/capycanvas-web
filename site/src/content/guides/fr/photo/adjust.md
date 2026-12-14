@@ -47,17 +47,18 @@ La sélection devient le masque du calque **Tons foncés/Tons clairs**. Seule la
 
 ## 5. Enregistrer le dessin
 
-Choisissez **Fichier > Enregistrer** ou appuyez sur **Ctrl+S**. Au premier enregistrement,
-choisissez un dossier et un nom pour le nouveau fichier `.capy` dans le sélecteur de
-fichiers. Le fichier `.capy` conserve la photo d’origine, les calques, les masques et les
-filtres ([Ouvrir et enregistrer](/fr/docs/files/open-save/)).
+Choisissez **Fichier > Enregistrer** ou appuyez sur **Ctrl+S**.
+
+Dans Firefox et Safari, le dessin est enregistré dans **Dessins**. Choisissez **Fichier > Enregistrer une copie…** pour télécharger un fichier `.capy`. Si un sélecteur de fichiers apparaît au premier enregistrement, choisissez un dossier et un nom pour le nouveau fichier `.capy`.
+
+Le fichier `.capy` conserve la photo d’origine, les calques, les masques et les filtres ([Ouvrir et enregistrer](/fr/docs/files/open-save/)).
 
 ## 6. Exporter un JPEG
 
 1. Choisissez **Fichier > Exporter…**, ou appuyez sur **Ctrl+Maj+E**.
 2. Laissez **Destination** sur **Web / Partage**, et réglez **Format** sur **Image JPEG**.
 3. Réglez **Dimensions en pixels** sur **Ajuster aux limites**, et laissez **Largeur maximale (px)** et **Hauteur maximale (px)** à 2048.
-4. Sélectionnez **Choisir un fichier…**, puis choisissez un dossier et un nom.
+4. Sélectionnez **Choisir un fichier…**. Dans Firefox et Safari, le fichier JPEG est téléchargé. Si un sélecteur de fichiers s’ouvre, choisissez un dossier et un nom.
 
 ![Les réglages d’exportation avec Web / Partage, Image JPEG, Qualité 90 et Ajuster aux limites.](shot:photo/export-jpeg)
 

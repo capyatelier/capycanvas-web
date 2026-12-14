@@ -67,32 +67,31 @@ Lakukan salah satu langkah berikut:
 
 ### Menyimpan ke Gambar
 
-Gambar berikut disimpan di **Gambar**.
+**Simpan** menyimpan gambar berikut di **Gambar**.
 
 - Gambar baru.
 - Foto dan berkas lain yang dimasukkan lewat **Impor** di **Gambar**.
 - Berkas Photoshop, Clip Studio, dan Procreate yang dibuka lewat **Berkas > Buka…**.
+- Berkas `.capy` dan foto yang dibuka lewat **Berkas > Buka…** di peramban tanpa pemilih berkas untuk menyimpan, seperti Firefox atau Safari.
+
+Di editor web, gambar dalam **Gambar** secara bawaan disimpan di peramban.
 
 Pilih **Berkas > Simpan Salinan…** untuk membuat berkas `.capy` terpisah. Penyimpanan
-berikutnya tetap masuk ke **Gambar**.
+berikutnya tetap masuk ke **Gambar**. Di Firefox dan Safari, salinannya diunduh.
 
 ### Menyimpan berkas yang dibuka dari disk
 
+Langkah ini berlaku di aplikasi desktop dan seluler, serta di peramban yang menyediakan pemilih berkas untuk menyimpan, seperti Chrome dan Edge di komputer.
+
+- Jika Anda membuka berkas `.capy`, **Simpan** memperbarui berkas tersebut. Chrome dan Edge dapat meminta izin saat Anda pertama kali menyimpan.
 - Untuk foto yang dibuka dengan **Berkas > Buka…**, **Simpan** pertama kali meminta folder dan nama
   untuk berkas `.capy` baru. Penyimpanan berikutnya memperbarui berkas `.capy` itu. Berkas foto asli
   tetap utuh.
-- Jika Anda membuka berkas `.capy`, **Simpan** memperbarui berkas tersebut.
 
 Pilih **Berkas > Simpan Sebagai…** untuk menyimpan ke berkas `.capy` lain. Jika Anda
 menyimpan lewat pemilih berkas, **Simpan** selanjutnya memperbarui berkas baru.
 
 ![Menu Berkas.](shot:files/file-menu)
-
-Di editor web, Chrome dan Edge dapat meminta izin untuk mengubah berkas `.capy` yang dibuka
-saat pertama kali Anda menyimpannya. Setelah Anda memberi izin, **Simpan** langsung
-memperbarui berkas. Di Firefox dan Safari, **Simpan** mengunduh salinan.
-
-![Dialog Unduh berkas dengan Batal, Unduh, dan Berkas disimpan.](shot:files/download-file)
 
 **Simpan** tidak tersedia selama pemangkasan atau transformasi sedang terbuka.
 
