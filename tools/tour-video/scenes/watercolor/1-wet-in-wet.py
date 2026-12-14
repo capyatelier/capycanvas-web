@@ -5,6 +5,9 @@ import numpy as np
 from motion import Scene, catmull, follow_edge
 
 TAB = 'watercolor'
+CLIP = 'watercolor'
+CHIP = 'Wet-in-wet'
+SHOWS = 'Two drops: a light wash, darker paint run into it while it is still wet, and a deep charge along one side that bleeds out to the edge.'
 PLAN = {
     'paper': 'cold_press', 'tint': [0.946, 0.92, 0.855], 'relief': 50, 'seed': 7, 'flaw_seed': 4,
     'speed': 2200, 'big_brush': 240, 'small_brush': 140, 'floor': 0.5, 'point': 0.04, 'point_curve': 0.9,

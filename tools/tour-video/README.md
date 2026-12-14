@@ -1,9 +1,13 @@
 # Tour videos
 
-Each brush engine tab on the home page can play a 7-second loop of the app's own
-engine painting at human speed. A scene script generates the pen input, the app
-replays it (`gpu-bench --replay`) and `make.py` checks the motion, cuts the loop
-and builds a review page.
+Each chip of a brush engine tab on the home page plays a 7-second loop of the
+app's own engine painting at human speed. A scene script generates the pen input,
+the app replays it (`gpu-bench --replay`) and `make.py` checks the motion and
+framing, cuts the loop and builds review pages.
+
+Read [GUIDE.md](GUIDE.md) first: it covers which brushes a tab shows, the bar for
+the picture and the motion, how to check your own renders and the owner's
+verdicts so far.
 
 ## Make one
 
@@ -11,16 +15,29 @@ You need a Capy Canvas checkout (`CAPY_APP`, default `~/code/capycanvas`), Pytho
 with numpy and Pillow, and ffmpeg with libvpx-vp9. Work files go to
 `TOUR_VIDEO_WORK` (default `/mnt/localssd/tour-video`).
 
-1. Copy `scenes/watercolor.py` to `scenes/<tab>.py`. `TAB` is the tab's key in
-   `site/src/data/landing-content.mjs`, `PLAN` holds every value you'll tune, and
-   `build(plan, mask)` returns a `Scene`.
-2. `python3 tools/tour-video/make.py render tools/tour-video/scenes/<tab>.py --name v1 --note "what changed"`
-   takes about 30 seconds. Try a value with `--set relief=80`. Fix every `CHECK` line.
-3. `make.py review v1 [v1b v1c]` writes a page with the first video on the landing
-   stage and the others as options. Publish that folder for the owner.
-4. Once the owner approves, `make.py install v1` copies the WebM and poster into
-   `site/public/assets/landing/` and records the scene in `approved.json`. Wire a new
-   tab into `clips` in `Home.astro`, then run the site checks in the main README.
+1. Each tab has a folder of scenes, one per chip, numbered in chip order:
+   `scenes/watercolor/2-broad-wash.py`. Copy the nearest one. A scene sets `TAB`
+   (the tab's key in `site/src/data/landing-content.mjs`), `CLIP` (the file name
+   the site plays), `CHIP` (the brush or technique), `SHOWS` (one sentence on
+   what the clip proves, shown to the owner), `PLAN` (every value you'll tune) and
+   `build(plan, mask)`, which returns a `Scene`.
+2. `python3 tools/tour-video/make.py render tools/tour-video/scenes/watercolor/*.py --note "what changed"`
+   renders each scene into `$TOUR_VIDEO_WORK/<CLIP>`, about 30 seconds each when
+   a GPU is free. Try a value with `--set relief=80`, and keep a variant apart
+   with `--name`. Fix every `CHECK` line.
+3. `make.py peek <scene> [<scene> …]` renders only each scene's first and
+   finished frames into `peek.png`, with its checks, for trying ideas quickly.
+4. `make.py contact <clip> [<clip> …]` stacks a row per clip: the finished frame
+   with the phone crop and caption lines, then the painting at 20, 40, 60 and 80%.
+   Check each against GUIDE.md before anyone else sees it.
+5. `make.py tour watercolor` writes a page with every clip of the tab in chip
+   order, marked approved or draft. Publish that folder for the owner.
+   `make.py review <clip> [<variant> …]` shows one clip on the landing stage
+   with its variants beside it.
+6. Once the owner approves, `make.py install <clip> [<clip> …]` copies each WebM
+   and poster into `site/public/assets/landing/` and records its pen input in
+   `approved.json`. Wire new clips into `Home.astro`, then run the site checks in
+   the main README.
 
 ## Scenes
 
@@ -30,6 +47,14 @@ with numpy and Pillow, and ffmpeg with libvpx-vp9. Work files go to
   app's own brush settings by full path (`wet_mix.amount_of_paint`) or unique name
   (`capacity`). `pressure(u, x, y)` gives the base pressure along the stroke;
   `colour` is linear RGB.
+- `s.wait(seconds)` holds the brush until that time, as a painter waits for a
+  wash before glazing over it.
+- `s.roll(gap=0.3)` starts the clip: strokes before it are already on the paper
+  when the clip opens, for brushes that work on paint already laid.
+- `marks.py` has the approved paper (`CREAM`), bleed settings, path shapes
+  (`scrub` loops, back-and-forth `passes`, `spiral`, `scribble`, and `gnarl` for
+  knotted twigs) and pressure shapes: `noise`, `blots` and `textured` for
+  irregular mottling and texture, `knotted` for twigs, `lively` and `steady`.
 - `s.painted()` returns the paint laid so far as a mask, or `None` on the first pass.
   `make.py` then renders the strokes before that point and builds the scene again.
   `follow_edge(mask, centre, points, inset)` moves points onto the painted edge.
@@ -45,6 +70,9 @@ most of this in; keep the rest in mind when you write paths.
   turns, and let each movement reach its own top speed. Don't add jitter to a path.
 - Change direction smoothly. Turn reversals into arcs. `make.py` flags turns faster
   than 1800° a second or sharper than 110° within 30 px.
+- Keep pressure and speed alive along a stroke. `make.py` flags a stroke of 300 px
+  or more with fewer than 1.5 swells of pressure or speed every 400 px of its
+  middle.
 - Keep shapes a little imperfect, and never let two objects repeat each other's motion.
 - Paint the objects side by side, one colour at a time, with a short pause
   (0.1–0.2 s) between strokes, as a painter reloads the brush.
@@ -59,7 +87,9 @@ most of this in; keep the rest in mind when you write paths.
   leaves the paper still moving.
 - Wet paint spreads past a stroke's outline, so follow the painted edge, not the
   shape you planned.
-- Two renders of one scene differ slightly along wet edges. The installed files
-  are the reference, and `approved.json` records the scene and app revision behind
-  them.
+- Two renders of one scene differ slightly along wet edges, so a scene that
+  follows painted edges can give a slightly different pen input each time. The
+  installed files are the reference; `approved.json` records the scene, its pen
+  input's hash and the app build behind them, and `render` notes when either
+  differs.
 - Render on a desktop GPU: a slower one lowers the wet detail, as the app would.

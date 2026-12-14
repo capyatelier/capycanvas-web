@@ -7,6 +7,7 @@ LEAD_S = 0.5
 LAST_HOLD_S = 0.5
 ABRUPT_DEG_PER_S = 1800
 SHARPEST_DEG_PER_30PX = 110
+SWELLS_PER_400PX = 1.5
 
 
 def catmull(points, per=40):
@@ -96,7 +97,8 @@ class Hand:
         press = 0.1 * (1 - np.clip(vs / speed, 0, 1))
         lift = np.clip((t[-1] - times) / r.uniform(0.06, 0.12), 0, 1) ** 1.4
         p = np.clip((base * drift + press) * attack, 0.03, 1.0) * np.maximum(lift, 0.12)
-        turn = np.convolve(np.sin(np.interp(times, t, heading)), np.ones(41) / 41, mode='same')
+        window = min(41, len(times))
+        turn = np.convolve(np.sin(np.interp(times, t, heading)), np.ones(window) / window, mode='same')
         alt = self.tilt[0] + ripple(times, r, (3.0, 1.2, 2.2)) - 9 * (p - 0.6)
         az = self.tilt[1] + ripple(times, r, (6, 1.5, 3.0)) + 8 * turn
         return [[round(float(a), 5), round(float(x), 2), round(float(y), 2), round(float(q), 4), round(float(b), 2), round(float(c), 2)]
@@ -131,7 +133,7 @@ class Scene:
         self.canvas = {'width_px': width, 'height_px': height, 'paper_seed': paper_seed, 'paper': paper,
                        'paper_color_srgb': list(tint), 'paper_relief': relief}
         self.hand, self.round, self.loop_s, self.mask = Hand(**hand), round, loop_s, mask
-        self.strokes, self.t, self.masked_from = [], 0.0, None
+        self.strokes, self.t, self.masked_from, self.rolls_s = [], 0.0, None, 0.0
 
     def painted(self):
         if self.masked_from is None:
@@ -144,11 +146,18 @@ class Scene:
         self.strokes.append({'start_s': round(self.t, 4), 'brush': brush, 'color_linear': list(colour), 'samples': samples})
         self.t += samples[-1][0] + self.hand.pause(gap)
 
+    def roll(self, gap=0.3):
+        self.t += gap
+        self.rolls_s = self.t
+
+    def wait(self, until_s):
+        self.t = max(self.t, until_s)
+
     def painting_ends(self):
         return max(s['start_s'] + s['samples'][-1][0] for s in self.strokes)
 
     def finished_s(self):
-        return self.loop_s - LEAD_S
+        return self.rolls_s + self.loop_s - LEAD_S
 
     def json(self, capture_fps=30):
         return {'canvas': self.canvas, 'frames_per_second': 60, 'capture_fps': capture_fps,
@@ -156,10 +165,32 @@ class Scene:
 
 
 def late(scene):
-    ends = scene.painting_ends()
-    if ends > scene.finished_s() - LAST_HOLD_S:
-        return f"the painting ends at {ends:.2f} s, but the {scene.loop_s} s loop shows the finished painting from {scene.finished_s():.2f} s; finish by {scene.finished_s() - LAST_HOLD_S:.2f} s"
+    ends, finished = scene.painting_ends() - scene.rolls_s, scene.finished_s() - scene.rolls_s
+    if ends > finished - LAST_HOLD_S:
+        return f"the painting ends at {ends:.2f} s, but the {scene.loop_s} s loop shows the finished painting from {finished:.2f} s; finish by {finished - LAST_HOLD_S:.2f} s"
     return None
+
+
+def swells(values, depth):
+    floor = depth * np.median(values)
+    count, direction, extreme = 0, 0, values[0]
+    for x in values[1:]:
+        if direction == 0:
+            if abs(x - extreme) > floor:
+                direction, extreme = (1 if x > extreme else -1), x
+        elif (x - extreme) * direction > 0:
+            extreme = x
+        elif abs(x - extreme) > floor:
+            count, direction, extreme = count + 1, -direction, x
+    return count
+
+
+def liveliness(pressure, s):
+    if s[-1] < 300:
+        return None
+    grid = np.arange(0.1 * s[-1], 0.9 * s[-1], 10)
+    speed = np.gradient(s) * HZ
+    return (swells(np.interp(grid, s, pressure), 0.12) + swells(np.interp(grid, s, speed), 0.15)) * 400 / s[-1]
 
 
 def check(scene):
@@ -176,10 +207,13 @@ def check(scene):
         sharpest = max((abs(np.interp(x + 30, s, heading) - np.interp(x, s, heading)) for x in np.arange(0, s[-1] - 30, 3)), default=0)
         row = {'stroke': i, 'brush': f"{st['brush']['preset']} {st['brush']['diameter_px']:.0f}px", 'start_s': st['start_s'],
                'seconds': a[-1, 0], 'length_px': s[-1], 'peak_px_s': speed.max(), 'fastest_turn': swing[moving].max() if moving.any() else 0.0,
-               'sharpest_30px': math.degrees(sharpest), 'pressure': (a[:, 3].min(), a[:, 3].max())}
+               'sharpest_30px': math.degrees(sharpest), 'pressure': (a[:, 3].min(), a[:, 3].max()), 'swells': liveliness(a[:, 3], s)}
         rows.append(row)
         if row['fastest_turn'] > ABRUPT_DEG_PER_S:
             problems.append(f"stroke {i} swings round at {row['fastest_turn']:.0f}°/s; a hand stays under {ABRUPT_DEG_PER_S}")
         if row['sharpest_30px'] > SHARPEST_DEG_PER_30PX:
             problems.append(f"stroke {i} turns {row['sharpest_30px']:.0f}° within 30 px; make the turn an arc")
+        if row['swells'] is not None and row['swells'] < SWELLS_PER_400PX:
+            problems.append(f"stroke {i} keeps an even pressure and speed ({row['swells']:.1f} swells every 400 px); a hand presses and eases, "
+                            f"speeds up and slows, at least {SWELLS_PER_400PX} times every 400 px")
     return rows, problems

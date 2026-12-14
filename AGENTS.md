@@ -13,5 +13,8 @@
   name.
 - Release-note images work on the light and dark site themes. Look at each one
   at display size on both backgrounds before committing it.
+- The home page's brush tab videos are made with
+  [tools/tour-video](tools/tour-video/README.md): read its GUIDE.md before you
+  propose or render a clip.
 - [README.md](README.md) covers building and testing, and
   [DEPLOYMENT.md](DEPLOYMENT.md) covers deploying.

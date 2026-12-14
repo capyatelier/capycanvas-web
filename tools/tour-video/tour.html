@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="claude:search" content="Engine-rendered videos for every chip of one brush tab, in tab order, each looping on a paper-coloured card with a sentence on what it shows and whether it is approved or still a draft. Like a dailies or rough-cut review page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#121213);--ink:light-dark(#1b1b1d,#ececea);--soft:light-dark(#5d5d63,#a3a3a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1360px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;margin:0 0 14px}
+.lede{font-size:18px;color:var(--soft);max-width:70ch;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.6vw,34px)}
+figure{margin:0}
+.frame{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#efe8d8;corner-shape:squircle}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+h2{font-size:22px;margin:12px 0 2px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h2 span{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px}
+h2 .done{background:#2f7d4f;color:#fff}
+h2 .draft{background:light-dark(#e6e2d6,#2c2b28);color:var(--soft)}
+.note{font-size:14px;margin-top:4px}
+.contact{display:block;width:100%;height:auto;margin-top:18px;border-radius:12px}
+figcaption p{margin:0;color:var(--soft);max-width:62ch}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1>{{LABEL}} tour videos</h1>
+  <p class="lede">Every chip of the {{LABEL}} tab, in tab order. Each is a 7-second loop of the app's own engine painting at human speed.</p>
+  {{INTRO}}
+</header>
+<main class="band grid">
+{{CARDS}}
+</main>
+<section class="band">
+  <h2>Contact sheet</h2>
+  <p class="lede">One row per clip, in tab order: the finished frame, then the painting at 20, 40, 60 and 80% of its time. On the finished frame, the grey lines mark what a phone shows and the red line is where the caption starts.</p>
+  <img class="contact" src="contact.webp" alt="Contact sheet of every clip in the tab">
+</section>
+</body>
+</html>

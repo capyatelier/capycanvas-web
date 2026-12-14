@@ -1,0 +1,197 @@
+# Choosing and judging tour videos
+
+The owner set this bar while we made the Watercolor tab, in December 2026. Read
+all of it before you propose a tab's clips, and hold every render against it
+before anyone else sees it. Their verdicts are logged at the end; add new ones as
+they come.
+
+## What a tab shows
+
+- Each brush engine tab has a row of chips, and each chip gets its own clip. The
+  first chip's clip is the tab's opening video.
+- The chips are a tour of the engine's best brushes and techniques, picked from a
+  painter's point of view: what would they want to see it do? They aren't a list
+  of settings or every preset in the app. Watercolor started with settings (Wet
+  bleed, Dry bleed, Edge darkening, Water load) and the owner swapped them for
+  techniques a painter recognises.
+- Pick six or seven. Each must show something the others don't, and between them
+  they should cover what the engine is best at.
+- Before rendering, give the owner the chip list and a one-line idea per clip,
+  and get a yes.
+
+Watercolor, for reference:
+
+| Chip | What it proves | Preset |
+|---|---|---|
+| Wet-in-wet | Paint runs into a wet wash and blooms to its edge | Round Wash, Charger |
+| Broad Wash | A big, soft, mottled wash with no stroke marks | Broad Wash (`Mop`) |
+| Glaze | A clear layer over dry paint mixes optically | Round Wash, then Glaze |
+| Lifting Brush | Light can be taken back out of a damp wash | Broad Wash, then Lifting Brush |
+| Clear Water | Colour spreads only where the paper is wet | Clear Water, then Charger |
+| Dry Brush | A dry brush skips over the paper grain | Dry Brush |
+| Rigger | One long stroke that tapers to a hair | Rigger |
+
+## What each clip must prove
+
+- One capability, obvious within a few seconds at phone size. If it's subtle
+  with the defaults, push the brush's own settings until it reads, and keep to
+  values a painter could choose. Clear Water's bleed only showed once the paint
+  went in slowly with Wet bleed at full and Bleed distance at its maximum.
+- Show it happening: paint spreading, a light band opening, a glaze turning
+  green. A finished swatch fading in proves nothing.
+
+## The picture
+
+- **Abstract marks, never things.** People are wary of AI art, and a script
+  painting a pear looks like AI art. Drops and a branch passed because painters
+  practise them. A pear, a leaf, mountain peaks and water were rejected outright.
+- **Not sterile either.** No test-sheet marks: straight parallel drags, perfect
+  circles and ovals, even spacing, mirror symmetry. A set of swatches with one
+  glaze across them was "too sterile".
+- **Loose, lopsided and a little random**, like the drops: an irregular outline,
+  one side heavier than the other, edges that wander.
+- **Look at the finished poster as a stranger would.** If it reminds you of
+  anything, change it. Drafts here slipped into an eye, a face, a beak, a
+  flower, a butterfly, a snail shell, an egg yolk, a Venn diagram, a yin-yang,
+  a reclining figure, a tadpole, a kidney bean, a coffee bean, a pill, a loaf,
+  a pretzel, a horseshoe, an elephant's head, a slinky, the infinity sign, the
+  letter X and polka dots. Spirals, a blob inside a ring, two overlapping
+  rounds, one pale line splitting an oval, a path that closes on itself, a
+  dense blob where a stroke starts, two strokes crossing at a steep angle and a
+  pale bloom ringed by a dark edge are the usual culprits.
+- **Texture comes from noise, never from a pattern.** Mottling, blots and
+  pressure that follow sine waves come out evenly spaced, like polka dots. Use
+  `marks.noise`, `blots` and `textured`, which vary at every scale.
+- **Different from its neighbours.** The clips play one after another, so vary
+  the outline, colours, placement and kind of motion from clip to clip.
+- **Big and balanced.** One main mass, filling most of the stage, centred in the
+  phone crop (x 240–1680 of 1920). Keep the interest above the caption (y 648);
+  quieter paint can run under it. `make.py` flags anything outside the crop, and
+  anything with too much paint under the caption.
+- **Colour.** One or two transparent colours a clip, on the approved cream paper
+  (`marks.CREAM`), each tab's set spread around the colour wheel.
+
+## The motion
+
+The rules in the README's "How a hand moves" apply. The owner added:
+
+- **Long strokes with the pen held down**, travelling back and forth on curved,
+  interesting paths, the way a painter lays in a sky. Keep the brush busy for
+  most of the six seconds.
+- **Nothing straight and nothing evenly repeated.** Vary spacing, angles,
+  lengths and speed. A rigger branch with twigs alternating at even steps and one
+  angle was "too robotic".
+- **Paint the way a painter would**: one gesture per colour, reload, go again.
+- **Every line has texture.** A painter presses and eases, speeds up and slows,
+  and turns at knots, so a twig or a lift is never one smooth, even pass.
+  `make.py` flags a long stroke with fewer than 1.5 swells of pressure or speed
+  every 400 px. Twigs use `marks.gnarl` and `knotted`: they bend, kink and swell
+  at knots, and taper to a dark, fine tip.
+- **Start light and build.** A stroke that starts at full pressure leaves a
+  dense blob that reads as a head.
+- **A loop traces an outline.** Back-and-forth loops lift or lay paint only
+  where the brush travels, so run a pass down the middle too, or the centre
+  stays untouched and reads as a slit.
+
+## Tabs that work on paint already laid
+
+Blenders, smudges, liquify and retouching need paint to work on. Lay it before
+`s.roll()`: the clip opens with that paint already on the paper and shows only
+what follows.
+
+- The starting paint is part of the picture and passes the same bar: loose,
+  abstract and lopsided strokes. No stripes or test patterns.
+- Make it crisp, textured and high in contrast, so the change reads. Soft,
+  fuzzy paint looks blended already and the blender seems to do nothing.
+- Leave part of it untouched, so before and after sit side by side.
+- Lay it with the brushes a painter would blend: Bristle Paintbrush or Mixing
+  Brush for paint, Chalk for pastel.
+
+## How to work
+
+1. Propose the chips and a one-line idea per clip, and get the owner's yes.
+2. Draft straight in the engine with `make.py render`. Don't mock clips up as
+   sketches: they never look like the engine's paint, and paint is what the
+   owner judges.
+3. Try ideas quickly with `make.py peek <scenes>`: it renders only the first
+   and finished frames, side by side with the checks, in a fraction of the time.
+4. Check every render yourself before showing it:
+   - fix every `CHECK` line;
+   - run `make.py contact <clips>` and look at each row: the finished frame with
+     the crop and caption guides, then the painting at 20, 40, 60 and 80%;
+   - look at each poster as a stranger would, then hold it against the bar above
+     and the verdicts below.
+5. Show the whole tab at once: `make.py tour <tab>`, publish that folder, and ask
+   which clips are approved and what to change in the rest. Redo only what they
+   rejected, and log their verdicts here.
+6. Redo the rejected clips, then brief Astra (or another reviewer) with the
+   owner's notes, word for word, and the finished frames, progress sheets and
+   contact sheet. Ask whether each note is visibly addressed, what each picture
+   could be mistaken for, and for a pass or one fix per clip. Don't send this
+   guide; the reviewer judges what they see. Repeat until every clip passes.
+7. Install the clips with `make.py install`, wire them into the tab, run the
+   site checks, and push to main.
+
+## Engine notes
+
+- Paint spreads only while a stroke is moving, never after the pen lifts. To
+  show a bleed, move slowly through the wet area.
+- Broad Wash (`Mop`) melts back-and-forth passes into one soft, mottled patch.
+  Round Wash leaves rows, and Wet-in-Wet Round pools dark where strokes end.
+- Clear Water is invisible. Charger with `BLEED` (`marks.py`) and full paint,
+  moving at about 300–760 px/s, feathers out clearly inside it.
+- Glaze over a dry wash layers like real glazing: light blue over yellow comes out
+  olive.
+- One pass of Lifting Brush is faint. At 300 px and pressure 0.3–0.45 it lifts a
+  broad, soft band, but strips everything it crosses almost to the paper, so
+  overlapping passes merge into one even, hard-edged pill whatever the pressure.
+  At `capacity` 0.12 the brush fills as it goes and lifts a graded, streaky light
+  like a real one.
+- Dry Brush breaks up over the paper grain, more as the pressure drops.
+- Every stroke fades its pressure over its last 0.06–0.12 s. At rigger speed that
+  tail is 60–120 px long, and the Rigger lays pale, broken dashes there. End
+  twigs slowly (`exit` about 0.05) so the tail is only a few pixels.
+- A Rigger twig at the preset's settings is an even, slick line whatever its
+  pressure or `capacity`. Stronger bristles (`fiber_strength` 0.25, up from
+  0.15), more `hair_drag` (1.0) and pressure that dips with `noise` give it
+  grain, pinches and skips where the paper shows through.
+- Waiting for a wash to dry doesn't change how a glaze or Clear Water takes in
+  this engine; `s.wait()` is only for pacing.
+- Blending, from test sheets in December 2026: Loaded Oil lays soft clouds, too
+  fuzzy to blend. Bristle Paintbrush lays crisp, glossy impasto, Mixing Brush
+  strong colour with a firm edge, and Chalk crisp grain. Smudge, Soft Blender,
+  Blending Knife and Bristle Blender read best over broad Bristle Paintbrush
+  strokes (250 px), and Blending Stump and Tissue over Chalk. Narrow strokes
+  under a blender look timid. Color Mixer turns everything it touches into one
+  flat colour, and Wet Blender turns it to mud. Yellow and blue mix to slate
+  grey, not green; a crimson brush through yellow picks up a clear orange.
+
+## The owner's verdicts
+
+Watercolor, December 2026:
+
+- Settings as chips: replaced by a tour of the top brushes and techniques, judged
+  by what a painter wants to see, with the hero clip first.
+- Storyboard with a pear, a leaf, peaks and water: rejected; stay abstract.
+  Drops and a branch are fine.
+- Test-sheet swatches and drags: "too sterile". Make the marks random and
+  interesting like the drops, with more motion.
+- Wanted a nicely blotted wash: that's Broad Wash.
+- Broad Wash: bigger, more space, the brush going back and forth like a sky.
+  Later: not mottled enough. Blots from sine waves came out as polka dots;
+  noise gave blooms of every size.
+- Glaze: not straight lines. Later: OK.
+- Lifting Brush: softer. Later: a larger lifting brush, softer overall, and a
+  natural brush pattern for the lift itself, not a row of stamped loops.
+- Clear Water: the bleed must be obvious. Later: OK.
+- Dry Brush: three straight drags "looks terrible"; later "too boring". What
+  passed: a scumble held down over overlapping rows, its pressure easing and
+  catching again so the paint breaks up and returns, then one sienna sweep.
+- Rigger: twigs at even steps and angles: "too robotic". Later: each twig must
+  vary its pressure, direction and speed so it has texture and is never smooth
+  and straight, "and ensure our rules catch this going forward": that is the
+  swells check. What passed: drier twigs with bristle grain and skips (see the
+  engine notes).
+- Every clip: more motion, strokes held down going back and forth, interesting
+  paths.
+- Process: render in the real engine and check the look yourself before asking.
