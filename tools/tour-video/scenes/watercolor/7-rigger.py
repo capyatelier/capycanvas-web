@@ -14,7 +14,7 @@ TWIGS = [(0.09, -1, 0.3), (0.2, 1, 0.24), (0.31, -1, 0.42), (0.37, 1, 0.34), (0.
 
 
 def grainy(pressure, seed):
-    field = noise(seed, 22)
+    field = noise(seed, 30)
     return lambda u, x, y: pressure(u, x, y) * (1 + 0.25 * max(-1.0, min(1.0, field(x, y) / 1.5)))
 
 

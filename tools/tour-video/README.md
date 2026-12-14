@@ -53,8 +53,10 @@ with numpy and Pillow, and ffmpeg with libvpx-vp9. Work files go to
   when the clip opens, for brushes that work on paint already laid.
 - `marks.py` has the approved paper (`CREAM`), bleed settings, path shapes
   (`scrub` loops, back-and-forth `passes`, `spiral`, `scribble`, and `gnarl` for
-  knotted twigs) and pressure shapes: `noise`, `blots` and `textured` for
-  irregular mottling and texture, `knotted` for twigs, `lively` and `steady`.
+  knotted twigs) and pressure shapes: `noise` and `textured` for irregular
+  texture, `blots` for colour that comes and goes slowly along a pass,
+  `knotted` for twigs, `lively` and `steady`. Keep their scale large enough for
+  a hand to follow at the stroke's speed; `make.py` flags anything faster.
 - `s.painted()` returns the paint laid so far as a mask, or `None` on the first pass.
   `make.py` then renders the strokes before that point and builds the scene again.
   `follow_edge(mask, centre, points, inset)` moves points onto the painted edge.
@@ -73,6 +75,8 @@ most of this in; keep the rest in mind when you write paths.
 - Keep pressure and speed alive along a stroke. `make.py` flags a stroke of 300 px
   or more with fewer than 1.5 swells of pressure or speed every 400 px of its
   middle.
+- Stay within what a hand can do. `make.py` flags a pressure swing deeper than
+  0.35 that reverses within 0.1 s, and any stroke faster than 4500 px/s.
 - Keep shapes a little imperfect, and never let two objects repeat each other's motion.
 - Paint the objects side by side, one colour at a time, with a short pause
   (0.1–0.2 s) between strokes, as a painter reloads the brush.

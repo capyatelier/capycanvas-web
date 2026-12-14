@@ -61,7 +61,11 @@ Watercolor, for reference:
   pale bloom ringed by a dark edge are the usual culprits.
 - **Texture comes from noise, never from a pattern.** Mottling, blots and
   pressure that follow sine waves come out evenly spaced, like polka dots. Use
-  `marks.noise`, `blots` and `textured`, which vary at every scale.
+  `marks.noise` and `textured`, which vary at every scale, and keep them slow
+  enough for a hand (see the motion rules).
+- **Less is more.** A few deliberate passes read as a painter's intent; many
+  scattered touches read as random. Mottle a wash by charging colours into it
+  while it is wet, not by dabbing.
 - **Different from its neighbours.** The clips play one after another, so vary
   the outline, colours, placement and kind of motion from clip to clip.
 - **Big and balanced.** One main mass, filling most of the stage, centred in the
@@ -87,6 +91,12 @@ The rules in the README's "How a hand moves" apply. The owner added:
   `make.py` flags a long stroke with fewer than 1.5 swells of pressure or speed
   every 400 px. Twigs use `marks.gnarl` and `knotted`: they bend, kink and swell
   at knots, and taper to a dark, fine tip.
+- **Only what a hand can do.** A hand can't press and ease more than a few
+  times a second, so texture from pressure must be slow swells, and fine
+  texture comes from the paint itself: colours mingling, bristles, paper grain.
+  Pressure switched on and off by a noise map lays dabs and dots no hand could
+  ("physically impossible"). `make.py` flags a pressure swing deeper than 0.35
+  that reverses within 0.1 s, and any stroke faster than 4500 px/s.
 - **Start light and build.** A stroke that starts at full pressure leaves a
   dense blob that reads as a head.
 - **A loop traces an outline.** Back-and-forth loops lift or lay paint only
@@ -99,13 +109,22 @@ Blenders, smudges, liquify and retouching need paint to work on. Lay it before
 `s.roll()`: the clip opens with that paint already on the paper and shows only
 what follows.
 
-- The starting paint is part of the picture and passes the same bar: loose,
-  abstract and lopsided strokes. No stripes or test patterns.
+- The starting paint is laid on purpose, the way a painter sets up what they
+  are about to blend: two colours meeting along a seam to be softened, hatching
+  to be smoothed into a tone, bands of colour to be swirled, dabs of paint for a
+  knife to spread. Pick that set-up first, the way each Watercolor clip had one
+  intended shape. Random crossing strokes have no intent ("random lines is not
+  going to cut it").
+- It passes the same bar as any picture: loose, abstract and lopsided, in
+  colours chosen to look good together and to mix well (see the engine notes).
 - Make it crisp, textured and high in contrast, so the change reads. Soft,
   fuzzy paint looks blended already and the blender seems to do nothing.
 - Leave part of it untouched, so before and after sit side by side.
-- Lay it with the brushes a painter would blend: Bristle Paintbrush or Mixing
-  Brush for paint, Chalk for pastel.
+- The blender moves the way a painter blends that set-up: back and forth along
+  a seam, small circles over hatching, one firm pull of a knife. It works where
+  the blend is needed, not all over.
+- Pick blenders that each do something different. Four smudgers that all smear
+  were "basically all the same".
 
 ## How to work
 
@@ -179,7 +198,12 @@ Watercolor, December 2026:
 - Wanted a nicely blotted wash: that's Broad Wash.
 - Broad Wash: bigger, more space, the brush going back and forth like a sky.
   Later: not mottled enough. Blots from sine waves came out as polka dots;
-  noise gave blooms of every size.
+  noise gave blooms of every size. Later still: "more humanlike motion, maybe
+  less water, less randomness, and the final dabs/dots are physically
+  impossible". The blots were pressure flicking on and off dozens of times a
+  second at 5000 px/s. Redone as a variegated wash: sage passes at 2500 px/s,
+  then one indigo pass along the top and one sienna pass along the bottom,
+  charged in wet, at water load 0.7.
 - Glaze: not straight lines. Later: OK.
 - Lifting Brush: softer. Later: a larger lifting brush, softer overall, and a
   natural brush pattern for the lift itself, not a row of stamped loops.
@@ -193,5 +217,16 @@ Watercolor, December 2026:
   swells check. What passed: drier twigs with bristle grain and skips (see the
   engine notes).
 - Every clip: more motion, strokes held down going back and forth, interesting
-  paths.
+  paths, and nothing a hand couldn't do.
 - Process: render in the real engine and check the look yourself before asking.
+
+Blending, December 2026:
+
+- First drafts (Paint mixing, Soft Blender, Smudge, Blending Knife, Bristle
+  Blender, Blending Stump, each over crossing Bristle Paintbrush or Chalk
+  strokes): rejected. "The original strokes are ugly", the two-tone Bristle
+  Paintbrush strokes with dark streaks are ugly, the colours were poor, and there
+  was "lack of intention": be mindful of the starting strokes and of what you
+  are trying to blend, pick an intentional shape for each clip as for
+  Watercolor, and think about what motion blending follows. The blenders were
+  "poor and unimpressive" and "basically all the same". Start from scratch.

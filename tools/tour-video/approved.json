@@ -10,7 +10,7 @@
   "app": "v1.1.0-1755-g0b259db4d1",
   "build": "1cd01d93e752fe9a",
   "scene": "tools/tour-video/scenes/watercolor/2-broad-wash.py",
-  "scene_sha256": "b4a19d043ad8a327eca4660e2c4383dc09baf61c90625c621cdbb87bd5d33648",
+  "scene_sha256": "522a748d9c60139ab22198387839779ca45e06a4d3feef7680e70685e28fafbb",
   "set": {}
  },
  "watercolor-clear-water": {
@@ -45,7 +45,7 @@
   "app": "v1.1.0-1755-g0b259db4d1",
   "build": "1cd01d93e752fe9a",
   "scene": "tools/tour-video/scenes/watercolor/7-rigger.py",
-  "scene_sha256": "8c107ea784fef196910453ad71ae7a18aa8c4cd4e29980a390003e64b2525184",
+  "scene_sha256": "be2e37400590e36ebba455bbd2e056f0e453178e0f27e4ae05b14fd0df5e91b7",
   "set": {}
  }
 }

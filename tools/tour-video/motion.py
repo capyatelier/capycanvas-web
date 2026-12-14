@@ -8,6 +8,9 @@ LAST_HOLD_S = 0.5
 ABRUPT_DEG_PER_S = 1800
 SHARPEST_DEG_PER_30PX = 110
 SWELLS_PER_400PX = 1.5
+PRESS_SWING = 0.35
+PRESS_SWING_S = 0.1
+TOP_SPEED = 4500
 
 
 def catmull(points, per=40):
@@ -185,6 +188,24 @@ def swells(values, depth):
     return count
 
 
+def quickest_swing(t, pressure, depth):
+    inner = (t > 0.15) & (t < t[-1] - 0.15)
+    turns, direction, extreme = [], 0, None
+    for when, x in zip(t[inner], pressure[inner]):
+        if extreme is None:
+            extreme = x
+        elif direction == 0:
+            if abs(x - extreme) > depth:
+                direction, extreme = (1 if x > extreme else -1), x
+                turns.append(when)
+        elif (x - extreme) * direction > 0:
+            extreme = x
+        elif abs(x - extreme) > depth:
+            direction, extreme = -direction, x
+            turns.append(when)
+    return min(np.diff(turns), default=None)
+
+
 def liveliness(pressure, s):
     if s[-1] < 300:
         return None
@@ -207,12 +228,18 @@ def check(scene):
         sharpest = max((abs(np.interp(x + 30, s, heading) - np.interp(x, s, heading)) for x in np.arange(0, s[-1] - 30, 3)), default=0)
         row = {'stroke': i, 'brush': f"{st['brush']['preset']} {st['brush']['diameter_px']:.0f}px", 'start_s': st['start_s'],
                'seconds': a[-1, 0], 'length_px': s[-1], 'peak_px_s': speed.max(), 'fastest_turn': swing[moving].max() if moving.any() else 0.0,
-               'sharpest_30px': math.degrees(sharpest), 'pressure': (a[:, 3].min(), a[:, 3].max()), 'swells': liveliness(a[:, 3], s)}
+               'sharpest_30px': math.degrees(sharpest), 'pressure': (a[:, 3].min(), a[:, 3].max()), 'swells': liveliness(a[:, 3], s),
+               'quickest_swing_s': quickest_swing(a[:, 0], a[:, 3], PRESS_SWING)}
         rows.append(row)
         if row['fastest_turn'] > ABRUPT_DEG_PER_S:
             problems.append(f"stroke {i} swings round at {row['fastest_turn']:.0f}°/s; a hand stays under {ABRUPT_DEG_PER_S}")
         if row['sharpest_30px'] > SHARPEST_DEG_PER_30PX:
             problems.append(f"stroke {i} turns {row['sharpest_30px']:.0f}° within 30 px; make the turn an arc")
+        if row['peak_px_s'] > TOP_SPEED:
+            problems.append(f"stroke {i} moves at {row['peak_px_s']:.0f} px/s; a painting hand stays under {TOP_SPEED}")
+        if row['quickest_swing_s'] is not None and row['quickest_swing_s'] < PRESS_SWING_S:
+            problems.append(f"stroke {i} swings its pressure by {PRESS_SWING} and back within {row['quickest_swing_s']:.2f} s; "
+                            f"a hand takes at least {PRESS_SWING_S} s to press and ease that far")
         if row['swells'] is not None and row['swells'] < SWELLS_PER_400PX:
             problems.append(f"stroke {i} keeps an even pressure and speed ({row['swells']:.1f} swells every 400 px); a hand presses and eases, "
                             f"speeds up and slows, at least {SWELLS_PER_400PX} times every 400 px")
