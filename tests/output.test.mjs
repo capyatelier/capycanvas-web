@@ -166,7 +166,7 @@ for(const locale of Object.keys(languages)) {
       assert.match(html,/<div class="pick" data-pick hidden[^>]*>/);
       assert.ok(modules.some(code=>code.includes('[data-pick]')), 'Platform detection is bundled with the download page');
       assert.match(html,new RegExp(`<h1[^>]*>${escapeText(t.heading)}</h1><p class="lead"[^>]*>${lead(t)}</p><div class="pick"`));
-      assert.match(html,new RegExp(`<h3 id="platform-web"[^>]*>${escapeText(t.web)}</h3><div class="platform-actions"[^>]*><a class="button" href="https:\\/\\/editor\\.capycanvas\\.art\\/" aria-describedby="platform-web"[^>]*>${escapeText(t.openWebApp)}</a></div></li></ul>`),'The platform list ends with the web app');
+      assert.match(html,new RegExp(`<h3 id="platform-web"[^>]*>${escapeText(t.web)}</h3></div><div class="platform-actions"[^>]*><a class="button" href="https:\\/\\/editor\\.capycanvas\\.art\\/" aria-describedby="platform-web"[^>]*>${escapeText(t.openWebApp)}</a></div></li></ul>`),'The platform list ends with the web app');
       assert.ok(html.indexOf('class="pick"')<html.indexOf(`>${escapeText(t.otherPlatforms)}</h2>`));
       assert.ok(html.includes(`href="/${route(locale,'versions')}"`)&&html.includes(`href="/${route(locale,'beta')}"`)&&html.includes(`href="${releasesUrl}"`));
       assert.ok(html.includes(`<meta name="description" content="${escape(t.meta)}">`));
