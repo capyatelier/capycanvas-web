@@ -1,0 +1,35 @@
+# Owner verdicts on the calibration lines
+
+Keep this file away from reviewers being calibrated. The numbers match lines.md.
+
+1. KEEP
+2. REJECT
+3. KEEP
+4. KEEP
+5. KEEP
+6. REJECT
+7. REJECT
+8. KEEP
+9. REJECT
+10. REJECT
+11. REJECT
+12. REJECT
+13. KEEP
+14. KEEP
+15. KEEP
+16. REJECT
+17. KEEP
+18. KEEP
+19. REJECT
+20. REJECT
+21. KEEP
+22. REJECT
+23. REJECT
+24. REJECT
+25. REJECT
+26. REJECT
+27. REJECT
+28. KEEP
+29. REJECT
+30. REJECT
+31. REJECT

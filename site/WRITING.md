@@ -1,11 +1,13 @@
-# Writing the Capy Canvas manual
+# Writing for Capy Canvas
 
 This guide sets the language, structure and tone of everything Capy Canvas
 publishes for artists: the manual, the website, release notes, store listings and
 the app's own text. All of it must follow this guide. Sections 1 to 4 and 8 to 11
-cover the manual, section 12 covers release notes and store copy, and the words,
-cadence and punctuation rules in sections 5 to 7 apply to every text. Every
-English text is checked against it before it is published, and translations
+cover the manual, section 12 covers release notes and store copy, and section 13
+covers the website. The words, cadence and punctuation rules in sections 5 to 7
+apply to every text, with the website exceptions listed in section 13. Section
+14 describes how every text is reviewed before the owner sees it. Every English
+text is checked against this guide before it is published, and translations
 follow it too. Read it in full before writing your first page, then keep the
 checklist for your kind of text open while you work.
 
@@ -200,7 +202,7 @@ Use a **Memo** for the one thing most likely to surprise a reader, written as a
 blockquote that starts with `**Memo:**`. Use at most one per section, and only
 when the fact would otherwise be lost among routes.
 
-> **Memo:** Fingers never draw. Use a pen or a mouse to draw on the canvas.
+> **Memo:** The macOS app doesn't have **One-finger drag**.
 
 ### Procedures
 
@@ -287,13 +289,16 @@ and link to that page elsewhere.
 
 ### Words to leave out
 
-Engineering words. Describe what the reader sees instead.
+Engineering words. Describe what the reader sees instead. On the website,
+"GPU" is allowed where speed is the point (section 13).
 
 GPU, shader, tile, texture (meaning GPU memory), renderer, compositor,
 pipeline, buffer, cache, WebAssembly, WebGPU, session, state, host, client,
 package, manifest, payload, thread, frame time, latency, toggle (as a noun).
 
-Promotional and filler words. Delete them, or say what you actually mean.
+Promotional and filler words. Delete them, or say what you actually mean. On
+the website, strong words are allowed when proof sits right behind them
+(section 13).
 
 powerful, seamless, intuitive, effortless, flexible, robust, smooth (unless it
 describes a stroke), beautiful, stunning, perfect, great, amazing, best,
@@ -377,7 +382,7 @@ reader came for, stated plainly.
 
 | Avoid | Use |
 | --- | --- |
-| Fingers never paint. | **Memo:** Fingers never draw. Use a pen or a mouse to draw on the canvas. |
+| Fingers can do anything. | **One-finger drag** sets what dragging one finger on the canvas does. |
 | Layers are where your drawing lives. | You can keep parts of a drawing on separate layers in the **Layers** panel. |
 
 ### Connective tissue
@@ -554,7 +559,8 @@ as a test report and pick the best case. Give one multiplier in prose ("up to
 - No em dashes or en dashes in prose. Use a period, a colon or parentheses.
   Ranges in tables can use an en dash: 150–450.
 - No exclamation marks.
-- No questions, except in a heading of a troubleshooting section, and there are none yet.
+- No questions in the manual, except in a heading of a troubleshooting section,
+  and there are none yet. On the website, a call to action can be a question.
 - Semicolons only to join two very short related facts. Never in a chain.
 - Bold only for control labels, keys and menu paths. Never for emphasis.
 - Italics only for layer names the reader typed, such as *Line art*, and for
@@ -622,13 +628,17 @@ painting. "Lower **Opacity** to 40%" is an instruction.
 
 ## 10. Translations
 
-- Translate from the English page, one page at a time.
+- Translate from the English page, one page at a time, and only once the
+  English is final.
 - Write the app name as `{appName}` in all translated copy, Markdown and
   frontmatter, including English. Keep this placeholder unchanged. The build
   supplies the approved name for the page language from `src/data/branding.mjs`.
   Run `npm run check:branding` before submitting a translation.
 - Use the app's own labels for that language, from the app's translation files,
   word for word. Never translate a control label yourself.
+- For a feature named after another app, such as Blend If or Puppet Warp, use
+  the name that app shows in that language. If that app isn't localized into
+  it, keep the English name.
 - Keep keys, file names, menu separators (`>`), `shot:` references and link
   targets exactly as in English, with the locale prefix on links.
 - Use the register the app uses in that language.
@@ -756,3 +766,150 @@ and look at every image at display size on both backgrounds before committing.
 7. No qualifier exists only to keep a claim technically true.
 8. The AppStream entry fits in 500 characters.
 9. Every image reads well on both themes.
+
+## 13. Website copy
+
+The landing page and other showcase pages tell a working artist what's new,
+impressive or useful about Capy Canvas. They're written by someone proud of the
+work, not in the manual's voice. Sections 5 to 7 still apply, with the
+exceptions at the end of this section. Read the owner's notes in
+[review/owner-words.md](review/owner-words.md) before drafting. Their own lines
+are the model.
+
+### What slop is
+
+Slop says what is literal, when people care about what they want. A line is
+slop when it only states what's there, how it works, or what anyone would
+expect from its title or a shorter term. It's about the idea as much as the
+wording: the most common slop reads smoothly and says only the obvious.
+
+### Speak the artist's language
+
+Use the industry term and don't define it: live watercolor brushes,
+wet-in-wet, a thirsty brush, broken color, spectral pigment mixing, paper
+tooth, blending stump, line weight, flats, gap closing, frequency separation,
+dodge and burn, mesh warp, gain map, soft proofing. Using the term shows we
+know the craft. Spelling it out is slop, and so is describing what the real
+medium always does. The words after a term have to add something it doesn't
+already say.
+
+| Avoid | Use |
+| --- | --- |
+| Washes that keep flowing after you lift the pen | Live watercolor brushes |
+| Watercolor bleeds into wet paper and dries with a darker edge, and wet paint mixes into new colors right on the canvas. | (Name what's new, not what watercolor does.) |
+| Every line ends in a clean point, like a real ink pen, even if you don't ease off the pressure. | Fully customizable taper: relative or fixed distance, round or pointy or anything in between. |
+
+Take the artist's side of things: "artwork", not "files"; "No login needed",
+not "no account".
+
+### Show what they don't already have
+
+Most readers already use Procreate, Photoshop or Clip Studio, and expect the
+basics to work: taper makes points, fill fills, warp bends, panels hide. A line
+about something those apps already do fails, however well it's worded. Find the
+one or two things our version does that they wouldn't assume, in the app's
+docs and strings, before writing. Never write a feature line from its name.
+
+| Avoid | Use |
+| --- | --- |
+| Real paint mixing: one stroke can drag several colors at once. | (Every smudge tool does that. Name what's different: the optional spectral mixing, where blue and yellow make green.) |
+| There are 57 filters, and you can go back and change any of them later. | 57 live GPU effects (title), with chips: Animated filters, Halftone, Crosshatch, Pencil sketch… |
+| Bubbles nudge each other aside and slide back when there's room. | (True, and nobody cares. Show motion in the video.) |
+
+Three quick checks catch most of the rest:
+
+- **Predict first.** From the label or title, guess what the line will say. If
+  it says that, it's literal.
+- **Video test.** Whatever the video or picture plainly shows is wasted in
+  words.
+- **Swap test.** If the line could sit unchanged on another painting app's
+  page, it's generic.
+
+### Lead with proof
+
+Name each feature by what makes it different, then back it with the most
+impressive true example. Strong words are fine when the proof sits right
+behind them.
+
+> Accelerated for desktop and mobile GPUs
+>
+> Capy Canvas runs on the GPU, so even massive brushes draw instantly.
+>
+> *Caption:* A 10,000-pixel brush on a gigapixel image
+
+Specs and numbers go in captions, charts and chips, not sentences. The devices
+we validate on are chips under "Validated on", and file formats are chips in
+the compatibility rows. If a feature is an option rather than the default, the
+line says so or leaves it out.
+
+### Say it out loud
+
+Write the sentence you'd say to an artist friend. The owner's release-note
+voice is the model (section 12). Compressed copywriting phrases fail, because
+no real person says "big brushes stay smooth" or "paint anywhere, with the
+brushes you love".
+
+### Keep it positive
+
+Be warm and confident. Never sell with fear or a dig: no subscriptions,
+license checks, AI worries or "if we stopped working on it tomorrow". Name other
+apps only as the place artists' artwork and brushes come from.
+
+| Avoid | Use |
+| --- | --- |
+| You can still edit your PSDs after your Photoshop subscription ends | Open Photoshop, Clip Studio and Procreate files with all their layers, effects, masks and blend modes. |
+| There's no account or license check, and if we stopped working on it tomorrow, the copy you installed would keep working. | No login needed, and your drawings are on your device, not the cloud. |
+
+"X, not Y" is fine when both halves say something, as in that last line. "Made
+for your phone, not squeezed onto it" fails as an empty slogan.
+
+Say what's missing plainly, with a line that looks forward, and link the Known
+gaps page.
+
+### Say each thing once
+
+- The heading carries the hook. Tabs and cards carry the specifics, without
+  repeating the heading or their own labels.
+- A tab's label names the thing, its title is the hook, and its line gives one
+  or two specifics. Leave out the intro paragraph when tabs carry the content.
+- Cut framing sentences that announce what comes next: "Capy Canvas has
+  several brush engines, and each one behaves like the real medium." "Here are
+  a few of the tools we use the most."
+- Cut soft tails that restate the title: "…, and they open wherever you are."
+- A self-evident name such as "live brush editor" needs no explanation.
+- Cut words that don't change what the artist sees, such as "GPU-powered" on
+  one brush when every brush runs on the GPU.
+
+### Before you show it
+
+Read the whole page top to bottom, out loud. A page can pass every test line by
+line and still be off in tone. Then have it reviewed as section 14 describes.
+
+### Exceptions on the website
+
+- "GPU" is fine where speed is the point. The other engineering words in
+  section 5 stay out.
+- Strong words such as "blazing fast", "powerful", "beautiful" and "best" are
+  fine with proof right behind them. The filler words in section 5 still apply.
+- A call to action can be a question: "Missing something from this list?"
+
+## 14. Reviewing copy
+
+Nothing an artist reads reaches the owner until other agents have reviewed it.
+The writer's own checklist isn't enough, because it carries the writer's blind
+spots. [review/README.md](review/README.md) has the steps and every prompt. In
+short:
+
+1. Every claim is checked in the app, and with the session that owns the
+   feature.
+2. Writers draft from the owner's own words and the checked facts.
+3. Three artist reviewers read the lines cold, each in a separate agent, and
+   react in their own words: a Procreate illustrator, a Clip Studio comic
+   artist and a Photoshop painter.
+4. The coordinator weighs their flags, since they don't check truth, and the
+   writers revise.
+5. A separate agent checks the built page against the app.
+6. The owner sees it. Their verdict is recorded and becomes the next test for
+   the reviewers.
+7. Translations follow the final English, and every language is checked on
+   screen.
