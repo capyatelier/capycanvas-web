@@ -43,14 +43,7 @@ related: ["start/workspaces", "start/device-support", "files/new", "files/open-s
 
 ## 保存画作
 
-![文件菜单，包含新建…、打开…、保存、另存为…和导出…。](shot:files/file-menu)
-
-要保存包含所有图层的画作：
-
-1. 选择**文件 > 保存**，或按 **Ctrl+S**。
-2. 选择文件夹和名称。建议的名称为“未命名.capy”。
-
-之后标题栏会显示文件名。在 Firefox 和 Safari 中，只有在**下载文件**对话框中选择**下载**，再选择**文件已保存**之后，画作才算已保存。
+选择**文件 > 保存**，或按 **Ctrl+S**，将新建的画作保存到**作品**。要单独存一份 `.capy` 文件，请选择**文件 > 另存副本…**。参见[打开和保存](/zh/docs/files/open-save/)。
 
 ## 导出 PNG
 

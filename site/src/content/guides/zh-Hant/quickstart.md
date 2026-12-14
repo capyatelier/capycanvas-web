@@ -43,14 +43,7 @@ related: ["start/workspaces", "start/device-support", "files/new", "files/open-s
 
 ## 儲存畫作
 
-![檔案選單，包含新增…、開啟…、儲存、另存新檔…和匯出…。](shot:files/file-menu)
-
-要儲存包含所有圖層的畫作：
-
-1. 選擇**檔案 > 儲存**，或按 **Ctrl+S**。
-2. 選擇資料夾和名稱。建議的名稱為「未命名.capy」。
-
-之後標題列會顯示檔名。在 Firefox 和 Safari 中，只有在**下載檔案**對話方塊中選擇**下載**，再選擇**檔案已儲存**之後，畫作才算已儲存。
+選擇**檔案 > 儲存**，或按 **Ctrl+S**，將新增的畫作儲存到**作品**。若要另存一份 `.capy` 檔案，請選擇**檔案 > 另存複本…**。請參閱[開啟和儲存](/zh-Hant/docs/files/open-save/)。
 
 ## 匯出 PNG
 

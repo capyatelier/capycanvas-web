@@ -49,10 +49,9 @@ the rock changes.
 
 ## 5. Save the drawing
 
-Choose **File > Save**, or press **Ctrl+S**. The first save of an opened photo
-asks for a folder and a name, as **Save As…** does. The `.capy` file keeps the
-original photo, the layers, the masks, and the filter layers
-([Opening and saving](/docs/files/open-save/)).
+Choose **File > Save** or press **Ctrl+S**. On the first save, choose a folder and name for
+a new `.capy` file in the file picker. The `.capy` file keeps the original photo, the
+layers, the masks, and the filters ([Opening and saving](/docs/files/open-save/)).
 
 ## 6. Export a JPEG
 

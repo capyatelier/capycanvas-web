@@ -46,10 +46,9 @@ La selección se convierte en la máscara de la capa **Sombras/Iluminaciones**. 
 
 ## 5. Guarda el dibujo
 
-Elige **Archivo > Guardar**, o pulsa **Ctrl+S**. La primera vez que guardas una
-foto abierta, se te pide una carpeta y un nombre, igual que con
-**Guardar como…**. El archivo `.capy` conserva la foto original, las capas, las
-máscaras y las capas de filtro ([Abrir y guardar](/es/docs/files/open-save/)).
+Elige **Archivo > Guardar** o pulsa **Ctrl+S**. La primera vez, elige una carpeta y un
+nombre para un archivo `.capy` nuevo. El archivo `.capy` conserva la foto original, las
+capas, las máscaras y los filtros ([Abrir y guardar](/es/docs/files/open-save/)).
 
 ## 6. Exporta un JPEG
 

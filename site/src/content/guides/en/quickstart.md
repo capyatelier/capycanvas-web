@@ -58,16 +58,9 @@ drawing opens in its own tab next to the first one.
 
 ## Saving the drawing
 
-![The File menu with New…, Open…, Save, Save As… and Export….](shot:files/file-menu)
-
-To save the drawing with all its layers:
-
-1. Choose **File > Save**, or press **Ctrl+S**.
-2. Choose a folder and a name. The suggested name is "Untitled.capy".
-
-The title bar then shows the file name. In Firefox and Safari, the drawing
-counts as saved only after you select **Download** and then **File saved** in
-the **Download file** dialog.
+Choose **File > Save** or press **Ctrl+S** to save your new drawing in **Drawings**. For a
+separate `.capy` file, choose **File > Save a Copy…**. See
+[Opening and saving](/docs/files/open-save/).
 
 ## Exporting a PNG
 

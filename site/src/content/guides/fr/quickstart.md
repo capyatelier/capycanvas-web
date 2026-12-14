@@ -54,17 +54,10 @@ Choisissez **Fichier > Nouveau…** pour ouvrir la boîte de dialogue [Nouveau d
 
 ## Enregistrer le dessin
 
-![Le menu Fichier avec Nouveau…, Ouvrir…, Enregistrer, Enregistrer sous… et Exporter….](shot:files/file-menu)
-
-Pour enregistrer le dessin avec tous ses calques :
-
-1. Choisissez **Fichier > Enregistrer**, ou appuyez sur **Ctrl+S**.
-2. Choisissez un dossier et un nom. Le nom proposé est « Sans titre.capy ».
-
-La barre de titre affiche ensuite le nom du fichier. Dans Firefox et Safari, le
-dessin n’est considéré comme enregistré qu’une fois que vous avez sélectionné
-**Télécharger**, puis **Fichier enregistré** dans la boîte de dialogue
-**Télécharger le fichier**.
+Choisissez **Fichier > Enregistrer** ou appuyez sur **Ctrl+S** pour enregistrer votre
+nouveau dessin dans **Dessins**. Pour créer un fichier `.capy` séparé, choisissez
+**Fichier > Enregistrer une copie…**. Consultez
+[Ouvrir et enregistrer](/fr/docs/files/open-save/).
 
 ## Exporter un PNG
 

@@ -46,10 +46,9 @@ A seleção se torna a máscara da camada **Sombras/Realces**. Só a rocha muda.
 
 ## 5. Salvar o desenho
 
-Escolha **Arquivo > Salvar** ou pressione **Ctrl+S**. O primeiro salvamento de
-uma foto aberta pede uma pasta e um nome, como faz **Salvar como…**. O arquivo
-`.capy` mantém a foto original, as camadas, as máscaras e as camadas de filtro
-([Abrir e salvar](/pt-BR/docs/files/open-save/)).
+Escolha **Arquivo > Salvar** ou pressione **Ctrl+S**. No primeiro salvamento, escolha uma
+pasta e um nome para o novo arquivo `.capy`. O `.capy` mantém a foto original, as camadas,
+as máscaras e os filtros ([Abrir e salvar](/pt-BR/docs/files/open-save/)).
 
 ## 6. Exportar um JPEG
 

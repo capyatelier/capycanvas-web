@@ -190,7 +190,7 @@ Taste erneut für das nächste Werkzeug der Familie.
 | **Öffnen…** | **Strg+O** |
 | **Bild als Ebene importieren…** | **Strg+Umschalt+O** |
 | **Speichern** | **Strg+S** |
-| **Speichern unter…** | **Strg+Umschalt+S** |
+| **Kopie speichern…** (Zeichnung in **Zeichnungen**) oder **Speichern unter…** (über **Datei > Öffnen…** geöffnetes Foto oder geöffnete `.capy`-Datei) | **Strg+Umschalt+S** |
 | **Exportieren…** | **Strg+Umschalt+E** |
 | **Schließen** | **Strg+W** |
 | **Befehle suchen…** | **Strg+K**, **Strg+Umschalt+P** |

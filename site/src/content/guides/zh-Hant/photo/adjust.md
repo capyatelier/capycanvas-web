@@ -37,7 +37,7 @@ related: ["filters/how-filters-apply", "filters/tone", "selections/working", "fi
 
 ## 5. 儲存畫作
 
-選擇**檔案 > 儲存**，或按 **Ctrl+S**。開啟的照片第一次儲存時，會像**另存新檔…** 一樣詢問資料夾和名稱。`.capy` 檔案會保留原始照片、圖層、遮罩和濾鏡圖層（[開啟和儲存](/zh-Hant/docs/files/open-save/)）。
+選擇**檔案 > 儲存**，或按 **Ctrl+S**。第一次儲存時，為新的 `.capy` 檔案選擇資料夾並輸入檔名。`.capy` 檔案會保留原始照片、圖層、遮罩和濾鏡（[開啟和儲存](/zh-Hant/docs/files/open-save/)）。
 
 ## 6. 匯出 JPEG
 

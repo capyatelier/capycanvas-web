@@ -55,16 +55,9 @@ bir komutu menüden veya [komut aramadan](/tr/docs/start/command-search/) seçin
 
 ## Çizimi kaydetme
 
-![Yeni…, Aç…, Kaydet, Farklı kaydet… ve Dışa aktar… öğelerini içeren Dosya menüsü.](shot:files/file-menu)
-
-Çizimi tüm katmanlarıyla kaydetmek için:
-
-1. **Dosya > Kaydet** komutunu seçin veya **Ctrl+S** tuşlarına basın.
-2. Bir klasör ve ad seçin. Önerilen ad “Adsız.capy” olur.
-
-Ardından başlık çubuğunda dosya adı görünür. Firefox ve Safari'de çizim, ancak
-**Dosyayı indir** iletişim kutusunda önce **İndir**, sonra **Dosya kaydedildi**
-düğmesini seçtiğinizde kaydedilmiş sayılır.
+Yeni çiziminizi **Çizimler** bölümüne kaydetmek için **Dosya > Kaydet** komutunu seçin veya
+**Ctrl+S** tuşlarına basın. Ayrı bir `.capy` dosyası için **Dosya > Kopyasını Kaydet…**
+komutunu seçin. Bkz. [Açma ve kaydetme](/tr/docs/files/open-save/).
 
 ## PNG dışa aktarma
 

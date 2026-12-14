@@ -7,8 +7,6 @@ related: ["files/new", "files/export", "transform/move-transform", "start/undo"]
 Die Befehle auf dieser Seite stehen im Menü **Datei**. Im Arbeitsbereich Skizze öffnen Sie es über
 **Hauptmenü** in der Titelleiste.
 
-![Das Menü Datei.](shot:files/file-menu)
-
 ## Eine Zeichnung oder ein Foto öffnen
 
 Sie können `.capy`-Zeichnungen und Fotos in OpenEXR, TIFF, PNG, WebP, BMP, JPEG, GIF, HEIF und AVIF öffnen. Jede Datei öffnet sich in einem eigenen Reiter.
@@ -33,7 +31,7 @@ Hier erfahren Sie, [welche Ebenen und Effekte sich beim Import ändern](/de/know
 
 ## Fotos
 
-Ein Foto wird als neue Zeichnung mit einer Malebene geöffnet, die nach der Datei benannt ist. Die Zeichnung behält die Originalgröße, das Farbprofil und standardmäßig die Bittiefe des Fotos bei. Beim Speichern wird eine `.capy`-Datei erstellt. Das Quellbild wird nie überschrieben.
+Ein Foto wird als neue Zeichnung mit einer Malebene geöffnet, die nach der Datei benannt ist. Die Zeichnung behält die Originalgröße, das Farbprofil und standardmäßig die Bittiefe des Fotos bei.
 
 - Bei einem animierten GIF oder WebP öffnet sich das erste Einzelbild.
 - Ein Foto kann pro Seite bis zu 32768 Pixel groß sein.
@@ -61,25 +59,40 @@ Eine `.capy`-Datei lässt sich nicht importieren. Im Web-Editor kann ein Bild bi
 
 ## Speichern
 
-Sie können die Zeichnung mit allen Ebenen als `.capy`-Datei speichern.
-
 Führen Sie eine der folgenden Aktionen aus:
 
 - Wählen Sie **Datei > Speichern**.
 - Drücken Sie **Strg+S**.
 - Wählen Sie in den Arbeitsbereichen Malen und Foto **Speichern** in der Werkzeugleiste Befehle aus.
 
-Beim ersten Speichern wird nach einem Speicherort gefragt; spätere Speichervorgänge verwenden dieselbe Datei. Der gespeicherte Reiter zeigt den Dateinamen ohne die Markierung ●.
+### Speichern in Zeichnungen
 
-In Firefox und Safari gilt die Zeichnung erst als gespeichert, wenn Sie im Dialog
-**Datei herunterladen** zuerst **Herunterladen** und dann **Datei gespeichert** auswählen.
+Diese Zeichnungen werden in **Zeichnungen** gespeichert.
+
+- Neue Zeichnungen.
+- Fotos und andere Dateien, die Sie mit **Importieren** in **Zeichnungen** hinzufügen.
+- Dateien aus Photoshop, Clip Studio und Procreate, die Sie über **Datei > Öffnen…** öffnen.
+
+Wählen Sie **Datei > Kopie speichern…** für eine separate `.capy`-Datei. Beim nächsten
+Speichern landet die Zeichnung wieder in **Zeichnungen**.
+
+### Dateien speichern, die Sie vom Datenträger geöffnet haben
+
+- Wenn Sie ein Foto über **Datei > Öffnen…** öffnen, fragt **Speichern** beim ersten Mal nach einem
+  Ordner und Namen für eine neue `.capy`-Datei. Weitere Speichervorgänge aktualisieren diese
+  `.capy`-Datei. Die ursprüngliche Fotodatei bleibt erhalten.
+- Bei einer geöffneten `.capy`-Datei aktualisiert **Speichern** die Datei, die Sie geöffnet haben.
+
+Wählen Sie **Datei > Speichern unter…**, um in einer anderen `.capy`-Datei zu speichern.
+Wenn Sie über den Dateidialog speichern, aktualisiert **Speichern** danach die neue Datei.
+
+![Das Menü Datei.](shot:files/file-menu)
+
+Im Web-Editor können Chrome und Edge beim ersten Speichern um Erlaubnis bitten, eine
+geöffnete `.capy`-Datei zu ändern. Mit Ihrer Erlaubnis aktualisiert **Speichern** die Datei
+direkt. In Firefox und Safari lädt **Speichern** eine Kopie herunter.
 
 ![Der Dialog Datei herunterladen mit Abbrechen, Herunterladen und Datei gespeichert.](shot:files/download-file)
-
-**Datei > Speichern unter…** (**Strg+Umschalt+S**) fragt immer nach einem Speicherort,
-und spätere Speichervorgänge gehen in die neue Datei. **Speichern** fragt ebenfalls
-nach einem Speicherort, wenn sich die Datei auf dem Datenträger geändert hat, seit Sie
-sie geöffnet oder gespeichert haben.
 
 **Speichern** ist nicht verfügbar, während ein Zuschnitt oder eine Transformation
 geöffnet ist.
@@ -90,7 +103,11 @@ Eine `.capy`-Datei enthält jede Ebene mit Maske und Einstellungen, eingebettete
 
 ## Nur lesbare Zeichnungen
 
-Eine `.capy`-Datei, die {appName} nicht bearbeiten kann, einschließlich einer Datei in einem nicht unterstützten neueren Format oder einer beschädigten Datei, öffnet sich in einem Dialog statt in einem Reiter. **Copy Original File…** speichert eine Kopie der Datei, und **Export Preview Image…** speichert die Zeichnungsvorschau als PNG.
+Eine `.capy`-Datei, die {appName} nicht bearbeiten kann, einschließlich einer Datei in einem nicht unterstützten neueren Format oder einer beschädigten Datei, öffnet sich in einem Dialog statt in einem Reiter.
+
+Wählen Sie **Copy Original File…** für die ursprüngliche `.capy`-Datei oder
+**Export Preview Image…** für ein PNG der Vorschau. Im Web-Editor startet jede Schaltfläche
+einen Download.
 
 ## Zeichnungsregisterkarten
 

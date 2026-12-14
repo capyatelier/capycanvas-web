@@ -54,16 +54,9 @@ Scegli **File > Nuovo…** per aprire la finestra [Nuovo disegno](/it/docs/files
 
 ## Salvare il disegno
 
-![Il menu File con Nuovo…, Apri…, Salva, Salva con nome… ed Esporta….](shot:files/file-menu)
-
-Per salvare il disegno con tutti i suoi livelli:
-
-1. Scegli **File > Salva** oppure premi **Ctrl+S**.
-2. Scegli una cartella e un nome. Il nome proposto è «Senza titolo.capy».
-
-La barra del titolo mostra poi il nome del file. In Firefox e Safari, il disegno
-risulta salvato solo dopo che hai selezionato **Scarica** e poi **File salvato**
-nella finestra di dialogo **Scarica file**.
+Scegli **File > Salva** o premi **Ctrl+S** per salvare il nuovo disegno in **Disegni**. Per
+creare un file `.capy` separato, scegli **File > Salva una copia…**. Vedi
+[Aprire e salvare](/it/docs/files/open-save/).
 
 ## Esportare un PNG
 

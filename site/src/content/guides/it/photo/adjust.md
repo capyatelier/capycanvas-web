@@ -46,9 +46,9 @@ La selezione diventa la maschera del livello **Ombre/Luci**. Cambia solo la rocc
 
 ## 5. Salva il disegno
 
-Scegli **File > Salva**, o premi **Ctrl+S**. Il primo salvataggio di una foto
-aperta chiede una cartella e un nome, come fa **Salva con nome…**. Il file
-`.capy` conserva la foto originale, i livelli, le maschere e i livelli filtro
+Scegli **File > Salva** o premi **Ctrl+S**. Al primo salvataggio, scegli nella finestra di
+selezione file una cartella e un nome per il nuovo file `.capy`. Il file `.capy` conserva
+la foto originale, i livelli, le maschere e i filtri
 ([Aprire e salvare](/it/docs/files/open-save/)).
 
 ## 6. Esporta un JPEG

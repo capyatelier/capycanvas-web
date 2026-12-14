@@ -54,16 +54,8 @@ Chọn **Tệp > Mới…** để mở hộp thoại [Bản vẽ mới](/vi/docs
 
 ## Lưu bản vẽ
 
-![Trình đơn Tệp với Mới…, Mở…, Lưu, Lưu thành… và Xuất….](shot:files/file-menu)
-
-Để lưu bản vẽ cùng toàn bộ các lớp:
-
-1. Chọn **Tệp > Lưu**, hoặc nhấn **Ctrl+S**.
-2. Chọn thư mục và tên. Tên đề xuất là “Chưa đặt tên.capy”.
-
-Sau đó thanh tiêu đề hiện tên tệp. Trong Firefox và Safari, bản vẽ chỉ được tính
-là đã lưu sau khi bạn chọn **Tải xuống** rồi chọn **Đã lưu tệp** trong hộp thoại
-**Tải tệp xuống**.
+Chọn **Tệp > Lưu** hoặc nhấn **Ctrl+S** để lưu bản vẽ mới trong **Bản vẽ**. Để tạo một tệp
+`.capy` riêng, chọn **Tệp > Lưu bản sao…**. Xem [Mở và lưu](/vi/docs/files/open-save/).
 
 ## Xuất ảnh PNG
 

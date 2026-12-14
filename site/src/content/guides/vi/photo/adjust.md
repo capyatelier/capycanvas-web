@@ -46,9 +46,9 @@ Vùng chọn trở thành mặt nạ của lớp **Vùng tối/Vùng sáng**. Ch
 
 ## 5. Lưu bản vẽ
 
-Chọn **Tệp > Lưu**, hoặc nhấn **Ctrl+S**. Lần lưu đầu tiên của một ảnh đã mở sẽ hỏi
-thư mục và tên, giống như **Lưu thành…**. Tệp `.capy` giữ ảnh gốc, các lớp, mặt nạ
-và các lớp bộ lọc ([Mở và lưu](/vi/docs/files/open-save/)).
+Chọn **Tệp > Lưu** hoặc nhấn **Ctrl+S**. Khi lưu lần đầu, chọn thư mục và tên cho tệp
+`.capy` mới trong hộp thoại chọn tệp. Tệp `.capy` giữ ảnh gốc, các lớp, mặt nạ và bộ lọc
+([Mở và lưu](/vi/docs/files/open-save/)).
 
 ## 6. Xuất JPEG
 

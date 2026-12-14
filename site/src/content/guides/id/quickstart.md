@@ -53,16 +53,9 @@ Pilih **Berkas > Baru…** untuk membuka dialog [Gambar baru](/id/docs/files/new
 
 ## Menyimpan gambar
 
-![Menu Berkas dengan Baru…, Buka…, Simpan, Simpan Sebagai…, dan Ekspor….](shot:files/file-menu)
-
-Untuk menyimpan gambar beserta semua lapisannya:
-
-1. Pilih **Berkas > Simpan**, atau tekan **Ctrl+S**.
-2. Pilih folder dan tentukan nama. Nama yang disarankan adalah "Tanpa judul.capy".
-
-Bilah judul lalu menampilkan nama berkas. Di Firefox dan Safari, gambar dianggap
-tersimpan hanya setelah Anda memilih **Unduh** lalu **Berkas disimpan** di dialog
-**Unduh berkas**.
+Pilih **Berkas > Simpan** atau tekan **Ctrl+S** untuk menyimpan gambar baru di **Gambar**.
+Untuk membuat berkas `.capy` terpisah, pilih **Berkas > Simpan Salinan…**. Lihat
+[Membuka dan menyimpan](/id/docs/files/open-save/).
 
 ## Mengekspor PNG
 

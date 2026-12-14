@@ -7,8 +7,6 @@ related: ["files/new", "files/export", "transform/move-transform", "start/undo"]
 I comandi di questa pagina si trovano nel menu **File**. In Schizzo, aprilo da
 **Menu principale** nella barra del titolo.
 
-![Il menu File.](shot:files/file-menu)
-
 ## Aprire un disegno o una foto
 
 Puoi aprire disegni `.capy` e foto in formato OpenEXR, TIFF, PNG, WebP, BMP,
@@ -34,7 +32,7 @@ Consulta [quali livelli ed effetti cambiano durante l’importazione](/it/known-
 
 ## Foto
 
-Una foto si apre come un nuovo disegno con un livello di pittura che prende il nome dal file. Il disegno mantiene le dimensioni, il profilo colore e, per impostazione predefinita, la profondità di bit originali della foto. Il salvataggio del disegno crea un file `.capy` e non sovrascrive mai l'immagine sorgente.
+Una foto si apre come un nuovo disegno con un livello di pittura che prende il nome dal file. Il disegno mantiene le dimensioni, il profilo colore e, per impostazione predefinita, la profondità di bit originali della foto.
 
 - Di una GIF o WebP animata si apre il primo fotogramma.
 - Una foto può misurare fino a 32768 pixel per lato.
@@ -62,26 +60,40 @@ a 512 MiB.
 
 ## Salvare
 
-Puoi salvare il disegno con tutti i suoi livelli come file `.capy`.
-
 Esegui una delle seguenti operazioni:
 
 - Scegli **File > Salva**.
 - Premi **Ctrl+S**.
 - In Pittura e Foto, seleziona **Salva** nella barra strumenti Comandi.
 
-Il primo salvataggio chiede una posizione, e i salvataggi successivi scrivono
-nello stesso file. Dopo il salvataggio, la scheda mostra il nome del file senza
-il segno ●.
+### Salvataggio in Disegni
 
-In Firefox e Safari, il disegno risulta salvato solo dopo che hai selezionato
-**Scarica** e poi **File salvato** nella finestra di dialogo **Scarica file**.
+Questi disegni vengono salvati in **Disegni**.
+
+- I disegni nuovi.
+- Le foto e gli altri file importati con **Importa** in **Disegni**.
+- I file di Photoshop, Clip Studio e Procreate aperti con **File > Apri…**.
+
+Scegli **File > Salva una copia…** per creare un file `.capy` separato. I salvataggi
+successivi continuano ad aggiornare il disegno in **Disegni**.
+
+### Salvataggio dei file aperti dal disco
+
+- Per una foto aperta con **File > Apri…**, il primo **Salva** chiede una cartella e un nome per un
+  nuovo file `.capy`. I salvataggi successivi aggiornano il file `.capy`. Il file della foto originale
+  resta intatto.
+- Se hai aperto un file `.capy`, **Salva** aggiorna quel file.
+
+Scegli **File > Salva con nome…** per salvare in un altro file `.capy`. Se salvi tramite la
+finestra di selezione file, **Salva** aggiornerà il nuovo file.
+
+![Il menu File.](shot:files/file-menu)
+
+Nell’editor web, Chrome ed Edge possono chiedere il permesso di modificare un file `.capy`
+aperto al primo salvataggio. Dopo che hai dato il permesso, **Salva** aggiorna il file
+direttamente. In Firefox e Safari, **Salva** scarica una copia.
 
 ![La finestra di dialogo Scarica file con Annulla, Scarica e File salvato.](shot:files/download-file)
-
-**File > Salva con nome…** (**Ctrl+Maiusc+S**) chiede sempre una posizione, e i
-salvataggi successivi vanno nel nuovo file. Anche **Salva** chiede una posizione
-se il file è cambiato sul disco da quando lo hai aperto o salvato.
 
 **Salva** non è disponibile mentre è aperto un ritaglio o una trasformazione.
 
@@ -91,7 +103,11 @@ Un file `.capy` conserva ogni livello con maschera e impostazioni, le immagini s
 
 ## Disegni di sola lettura
 
-Un file `.capy` che {appName} non può modificare, inclusi file di un formato più recente non supportato o danneggiati, si apre in una finestra invece che in una scheda. **Copy Original File…** salva una copia del file e **Export Preview Image…** salva l'anteprima del disegno come PNG.
+Un file `.capy` che {appName} non può modificare, inclusi file di un formato più recente non supportato o danneggiati, si apre in una finestra invece che in una scheda.
+
+Seleziona **Copy Original File…** per salvare il file `.capy` originale o
+**Export Preview Image…** per salvare l’anteprima in PNG. Nell’editor web, entrambi i
+pulsanti avviano un download.
 
 ## Schede dei disegni
 

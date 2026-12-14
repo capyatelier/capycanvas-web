@@ -56,16 +56,9 @@ Wählen Sie **Datei > Neu…**, um den Dialog [Neue Zeichnung](/de/docs/files/ne
 
 ## Die Zeichnung speichern
 
-![Das Menü Datei mit Neu…, Öffnen…, Speichern, Speichern unter… und Exportieren….](shot:files/file-menu)
-
-So speichern Sie die Zeichnung mit allen Ebenen:
-
-1. Wählen Sie **Datei > Speichern** oder drücken Sie **Strg+S**.
-2. Wählen Sie einen Ordner und einen Namen. Vorgeschlagen wird „Unbenannt.capy“.
-
-Danach zeigt die Titelleiste den Dateinamen. In Firefox und Safari gilt die Zeichnung
-erst als gespeichert, wenn Sie im Dialog **Datei herunterladen** zuerst **Herunterladen**
-und dann **Datei gespeichert** auswählen.
+Wählen Sie **Datei > Speichern** oder drücken Sie **Strg+S**, um Ihre neue Zeichnung in
+**Zeichnungen** zu speichern. Für eine separate `.capy`-Datei wählen Sie
+**Datei > Kopie speichern…**. Siehe [Öffnen und Speichern](/de/docs/files/open-save/).
 
 ## Ein PNG exportieren
 

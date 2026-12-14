@@ -183,7 +183,7 @@ sang công cụ tiếp theo trong họ.
 | **Mở…** | **Ctrl+O** |
 | **Nhập ảnh thành lớp…** | **Ctrl+Shift+O** |
 | **Lưu** | **Ctrl+S** |
-| **Lưu thành…** | **Ctrl+Shift+S** |
+| **Lưu bản sao…** (bản vẽ trong **Bản vẽ**) hoặc **Lưu thành…** (ảnh hoặc tệp `.capy` mở bằng **Tệp > Mở…**) | **Ctrl+Shift+S** |
 | **Xuất…** | **Ctrl+Shift+E** |
 | **Đóng** | **Ctrl+W** |
 | **Tìm lệnh…** | **Ctrl+K**, **Ctrl+Shift+P** |

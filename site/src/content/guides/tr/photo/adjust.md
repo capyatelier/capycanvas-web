@@ -47,9 +47,9 @@ Seçim, **Gölgeler/Parlak alanlar** katmanının maskesi olur. Yalnızca kaya d
 
 ## 5. Çizimi kaydedin
 
-**Dosya > Kaydet** komutunu seçin veya **Ctrl+S** tuşlarına basın. Açılmış bir
-fotoğrafın ilk kaydı, **Farklı kaydet…** gibi bir klasör ve ad ister. `.capy`
-dosyası özgün fotoğrafı, katmanları, maskeleri ve filtre katmanlarını tutar
+**Dosya > Kaydet** komutunu seçin veya **Ctrl+S** tuşlarına basın. İlk kayıtta dosya
+seçiciden yeni `.capy` dosyası için bir klasör ve ad seçin. `.capy` dosyasında özgün
+fotoğraf, katmanlar, maskeler ve filtreler saklanır
 ([Açma ve kaydetme](/tr/docs/files/open-save/)).
 
 ## 6. JPEG dışa aktarın

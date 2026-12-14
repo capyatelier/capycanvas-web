@@ -187,7 +187,7 @@ Pressione a tecla de novo para passar à próxima ferramenta da família.
 | **Abrir…** | **Ctrl+O** |
 | **Importar imagem como camada…** | **Ctrl+Shift+O** |
 | **Salvar** | **Ctrl+S** |
-| **Salvar como…** | **Ctrl+Shift+S** |
+| **Salvar uma cópia…** (desenho em **Desenhos**) ou **Salvar como…** (foto ou arquivo `.capy` aberto com **Arquivo > Abrir…**) | **Ctrl+Shift+S** |
 | **Exportar…** | **Ctrl+Shift+E** |
 | **Fechar** | **Ctrl+W** |
 | **Buscar comandos…** | **Ctrl+K**, **Ctrl+Shift+P** |

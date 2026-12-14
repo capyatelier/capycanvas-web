@@ -184,7 +184,7 @@ Ailedeki sonraki araç için tuşa yeniden basın.
 | **Aç…** | **Ctrl+O** |
 | **Görüntüyü katman olarak içe aktar…** | **Ctrl+Shift+O** |
 | **Kaydet** | **Ctrl+S** |
-| **Farklı kaydet…** | **Ctrl+Shift+S** |
+| **Kopyasını Kaydet…** (**Çizimler** bölümündeki çizim) veya **Farklı kaydet…** (**Dosya > Aç…** ile açılan fotoğraf veya `.capy` dosyası) | **Ctrl+Shift+S** |
 | **Dışa aktar…** | **Ctrl+Shift+E** |
 | **Kapat** | **Ctrl+W** |
 | **Komutlarda ara…** | **Ctrl+K**, **Ctrl+Shift+P** |

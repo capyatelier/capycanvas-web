@@ -192,7 +192,7 @@ Premi di nuovo il tasto per lo strumento successivo della famiglia.
 | **Apri…** | **Ctrl+O** |
 | **Importa immagine come livello…** | **Ctrl+Maiusc+O** |
 | **Salva** | **Ctrl+S** |
-| **Salva con nome…** | **Ctrl+Maiusc+S** |
+| **Salva una copia…** (disegno in **Disegni**) o **Salva con nome…** (foto o file `.capy` aperto con **File > Apri…**) | **Ctrl+Maiusc+S** |
 | **Esporta…** | **Ctrl+Maiusc+E** |
 | **Chiudi** | **Ctrl+W** |
 | **Cerca comandi…** | **Ctrl+K**, **Ctrl+Maiusc+P** |

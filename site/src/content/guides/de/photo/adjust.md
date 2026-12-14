@@ -47,10 +47,9 @@ Die Auswahl wird zur Maske der Ebene **Tiefen/Lichter**. Nur der Felsen ändert 
 
 ## 5. Zeichnung speichern
 
-Wählen Sie **Datei > Speichern** oder drücken Sie **Strg+S**. Beim ersten
-Speichern eines geöffneten Fotos werden Sie wie bei **Speichern unter…** nach
-einem Ordner und einem Namen gefragt. Die `.capy`-Datei behält das
-Originalfoto, die Ebenen, die Masken und die Filterebenen
+Wählen Sie **Datei > Speichern** oder drücken Sie **Strg+S**. Wählen Sie beim ersten
+Speichern im Dateidialog einen Ordner und einen Namen für die neue `.capy`-Datei. Die
+`.capy`-Datei enthält das Originalfoto, die Ebenen, die Masken und die Filter
 ([Öffnen und Speichern](/de/docs/files/open-save/)).
 
 ## 6. JPEG exportieren

@@ -7,8 +7,6 @@ related: ["files/new", "files/export", "transform/move-transform", "start/undo"]
 Bu sayfadaki komutlar **Dosya** menüsündedir. Eskiz'de bu menüyü başlık
 çubuğundaki **Ana menü** üzerinden açın.
 
-![Dosya menüsü.](shot:files/file-menu)
-
 ## Çizim veya fotoğraf açma
 
 `.capy` çizimlerini ve OpenEXR, TIFF, PNG, WebP, BMP, JPEG, GIF, HEIF ve AVIF biçimindeki fotoğrafları açabilirsiniz. Her biri kendi sekmesinde açılır.
@@ -33,7 +31,7 @@ Raporda kayıtlı bir görüntü varsa çizimin üzerinde görmek için **Karş�
 
 ## Fotoğraflar
 
-Fotoğraf, dosyanın adını taşıyan bir boya katmanıyla yeni bir çizim olarak açılır. Çizim, fotoğrafın orijinal boyutunu, renk profilini ve varsayılan olarak bit derinliğini korur. Çizimi kaydetmek bir `.capy` dosyası oluşturur ve kaynak görüntünün üzerine yazmaz.
+Fotoğraf, dosyanın adını taşıyan bir boya katmanıyla yeni bir çizim olarak açılır. Çizim, fotoğrafın orijinal boyutunu, renk profilini ve varsayılan olarak bit derinliğini korur.
 
 - Hareketli bir GIF veya WebP dosyasının ilk karesi açılır.
 - Fotoğrafın her kenarı en fazla 32768 piksel olabilir.
@@ -60,24 +58,40 @@ olabilir.
 
 ## Kaydetme
 
-Çizimi tüm katmanlarıyla bir `.capy` dosyası olarak kaydedebilirsiniz.
-
 Aşağıdakilerden birini yapın:
 
 - **Dosya > Kaydet** komutunu seçin.
 - **Ctrl+S** tuşlarına basın.
 - Boya ve Fotoğraf'ta Komutlar çubuğunda **Kaydet** düğmesini seçin.
 
-İlk kaydetme konum sorar; sonraki kaydetmeler aynı dosyayı kullanır. Kaydedilen sekmede dosya adı ● işareti olmadan görünür.
+### Çizimler’e kaydetme
 
-Firefox ve Safari'de çizim, ancak **Dosyayı indir** iletişim kutusunda önce
-**İndir**, sonra **Dosya kaydedildi** düğmesini seçtiğinizde kaydedilmiş sayılır.
+Şu çizimler **Çizimler** bölümüne kaydedilir.
+
+- Yeni çizimler.
+- **Çizimler** bölümünde **İçe aktar** ile içe aktarılan fotoğraflar ve diğer dosyalar.
+- **Dosya > Aç…** ile açılan Photoshop, Clip Studio ve Procreate dosyaları.
+
+Ayrı bir `.capy` dosyası oluşturmak için **Dosya > Kopyasını Kaydet…** komutunu seçin.
+Sonraki kayıtlar yine **Çizimler** bölümüne yapılır.
+
+### Diskten açılan dosyaları kaydetme
+
+- **Dosya > Aç…** ile açılan bir fotoğrafı ilk kez kaydederken **Kaydet**, yeni `.capy` dosyası için
+  klasör ve ad ister. Sonraki kayıtlar bu `.capy` dosyasını günceller. Özgün fotoğraf dosyası olduğu
+  gibi kalır.
+- Açık bir `.capy` dosyasında **Kaydet** o dosyayı günceller.
+
+Başka bir `.capy` dosyasına kaydetmek için **Dosya > Farklı kaydet…** komutunu seçin. Dosya
+seçiciden kaydederseniz **Kaydet** daha sonra yeni dosyayı günceller.
+
+![Dosya menüsü.](shot:files/file-menu)
+
+Web düzenleyicisinde Chrome ve Edge, ilk kayıtta açık bir `.capy` dosyasını değiştirmek
+için izin isteyebilir. İzin verdikten sonra **Kaydet** dosyayı doğrudan günceller. Firefox
+ve Safari’de **Kaydet** bir kopya indirir.
 
 ![İptal, İndir ve Dosya kaydedildi düğmelerini içeren Dosyayı indir iletişim kutusu.](shot:files/download-file)
-
-**Dosya > Farklı kaydet…** (**Ctrl+Shift+S**) her zaman konum sorar ve sonraki
-kaydetmeler yeni dosyaya gider. Dosya, açtığınızdan veya kaydettiğinizden beri
-diskte değiştiyse **Kaydet** de konum sorar.
 
 Kırpma veya dönüştürme açıkken **Kaydet** kullanılamaz.
 
@@ -87,7 +101,11 @@ Kırpma veya dönüştürme açıkken **Kaydet** kullanılamaz.
 
 ## Yalnızca görüntülenebilen çizimler
 
-Desteklenmeyen yeni bir biçimdeki veya hasarlı bir dosya dahil {appName} uygulamasının düzenleyemediği `.capy` dosyası sekme yerine iletişim kutusunda açılır. **Copy Original File…** dosyanın bir kopyasını, **Export Preview Image…** ise çizimin önizlemesini PNG olarak kaydeder.
+Desteklenmeyen yeni bir biçimdeki veya hasarlı bir dosya dahil {appName} uygulamasının düzenleyemediği `.capy` dosyası sekme yerine iletişim kutusunda açılır.
+
+Özgün `.capy` dosyası için **Copy Original File…**, PNG önizlemesi için
+**Export Preview Image…** düğmesini seçin. Web düzenleyicisinde her düğme bir indirme
+başlatır.
 
 ## Çizim sekmeleri
 

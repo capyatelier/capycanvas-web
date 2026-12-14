@@ -7,8 +7,6 @@ related: ["files/new", "files/export", "transform/move-transform", "start/undo"]
 Los comandos de esta página están en el menú **Archivo**. En Boceto, ábrelo desde
 **Menú principal** en la barra de título.
 
-![El menú Archivo.](shot:files/file-menu)
-
 ## Abrir un dibujo o una foto
 
 Puedes abrir dibujos `.capy` y fotos en formato OpenEXR, TIFF, PNG, WebP, BMP, JPEG, GIF, HEIF y AVIF. Cada uno se abre en su propia pestaña.
@@ -33,7 +31,7 @@ Consulta [qué capas y efectos cambian al importar](/es/known-gaps/).
 
 ## Fotos
 
-Una foto se abre como un dibujo nuevo con una capa de pintura que lleva el nombre del archivo. El dibujo conserva el tamaño original de la foto, su perfil de color y, de forma predeterminada, su profundidad de bits. Guardar el dibujo crea un archivo `.capy` y nunca sobrescribe la imagen original.
+Una foto se abre como un dibujo nuevo con una capa de pintura que lleva el nombre del archivo. El dibujo conserva el tamaño original de la foto, su perfil de color y, de forma predeterminada, su profundidad de bits.
 
 - De un GIF o un WebP animado se abre el primer fotograma.
 - Una foto puede medir hasta 32768 píxeles por lado.
@@ -61,24 +59,40 @@ hasta 512 MiB.
 
 ## Guardar
 
-Puedes guardar el dibujo con todas sus capas como archivo `.capy`.
-
 Haz una de las siguientes acciones:
 
 - Elige **Archivo > Guardar**.
 - Pulsa **Ctrl+S**.
 - En Pintura y Foto, selecciona **Guardar** en la barra de comandos.
 
-El primer guardado pide una ubicación; los siguientes usan el mismo archivo. La pestaña guardada muestra el nombre del archivo sin la marca ●.
+### Guardar en Dibujos
 
-En Firefox y Safari, el dibujo solo cuenta como guardado después de seleccionar
-**Descargar** y luego **Archivo guardado** en el diálogo **Descargar archivo**.
+Estos dibujos se guardan en **Dibujos**.
+
+- Dibujos nuevos.
+- Fotos y otros archivos que traes con **Importar** en **Dibujos**.
+- Archivos de Photoshop, Clip Studio y Procreate abiertos con **Archivo > Abrir…**.
+
+Elige **Archivo > Guardar una copia…** para crear un archivo `.capy` aparte. Cuando vuelvas
+a guardar, el dibujo se guardará en **Dibujos**.
+
+### Guardar archivos abiertos desde el disco
+
+- Si abres una foto con **Archivo > Abrir…**, la primera vez que uses **Guardar** se te pedirá una
+  carpeta y un nombre para un archivo `.capy` nuevo. Los guardados siguientes actualizan ese archivo
+  `.capy`. El archivo de la foto original queda intacto.
+- Si abres un archivo `.capy`, **Guardar** actualiza ese archivo.
+
+Elige **Archivo > Guardar como…** para guardar en otro archivo `.capy`. Si guardas con el
+selector de archivos, **Guardar** actualizará el archivo nuevo.
+
+![El menú Archivo.](shot:files/file-menu)
+
+En el editor web, Chrome y Edge pueden pedirte permiso para modificar un archivo `.capy`
+abierto la primera vez que lo guardas. Si das permiso, **Guardar** actualiza el archivo
+directamente. En Firefox y Safari, **Guardar** descarga una copia.
 
 ![El diálogo Descargar archivo con Cancelar, Descargar y Archivo guardado.](shot:files/download-file)
-
-**Archivo > Guardar como…** (**Ctrl+Mayús+S**) siempre pide una ubicación, y lo
-que guardes después va al archivo nuevo. **Guardar** también pide una ubicación si
-el archivo cambió en el disco desde que lo abriste o lo guardaste.
 
 **Guardar** no está disponible mientras hay un recorte o una transformación en curso.
 
@@ -88,7 +102,11 @@ Un archivo `.capy` conserva cada capa con su máscara y ajustes, las imágenes d
 
 ## Dibujos de solo lectura
 
-Un archivo `.capy` que {appName} no puede editar, incluido un archivo de un formato más nuevo no compatible o un archivo dañado, se abre en un diálogo en lugar de una pestaña. **Copy Original File…** guarda una copia del archivo y **Export Preview Image…** guarda la vista previa del dibujo como PNG.
+Un archivo `.capy` que {appName} no puede editar, incluido un archivo de un formato más nuevo no compatible o un archivo dañado, se abre en un diálogo en lugar de una pestaña.
+
+Selecciona **Copy Original File…** para guardar el archivo `.capy` original o
+**Export Preview Image…** para guardar la vista previa en PNG. En el editor web, cada botón
+inicia una descarga.
 
 ## Pestañas de dibujo
 

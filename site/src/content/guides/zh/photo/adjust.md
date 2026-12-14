@@ -37,7 +37,7 @@ related: ["filters/how-filters-apply", "filters/tone", "selections/working", "fi
 
 ## 5. 保存画作
 
-选择**文件 > 保存**，或按 **Ctrl+S**。打开的照片第一次保存时，会像**另存为…** 一样询问文件夹和名称。`.capy` 文件会保留原始照片、图层、蒙版和滤镜图层（[打开和保存](/zh/docs/files/open-save/)）。
+选择**文件 > 保存**，或按 **Ctrl+S**。第一次保存时，为新的 `.capy` 文件选择文件夹并输入文件名。`.capy` 文件会保留原始照片、图层、蒙版和滤镜（[打开和保存](/zh/docs/files/open-save/)）。
 
 ## 6. 导出 JPEG
 

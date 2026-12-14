@@ -7,8 +7,6 @@ related: ["files/new", "files/export", "transform/move-transform", "start/undo"]
 Les commandes de cette page se trouvent dans le menu **Fichier**. Dans Croquis,
 ouvrez-le depuis **Menu principal** dans la barre de titre.
 
-![Le menu Fichier.](shot:files/file-menu)
-
 ## Ouvrir un dessin ou une photo
 
 Vous pouvez ouvrir les dessins `.capy` et les photos aux formats OpenEXR, TIFF, PNG, WebP, BMP, JPEG, GIF, HEIF et AVIF. Chaque fichier s’ouvre dans son propre onglet.
@@ -33,7 +31,7 @@ Voir [quels calques et effets changent à l’importation](/fr/known-gaps/).
 
 ## Photos
 
-Une photo s'ouvre sous la forme d'un nouveau dessin avec un calque de peinture nommé d'après le fichier. Le dessin conserve la taille d'origine de la photo, son profil de couleur et, par défaut, sa profondeur de bits. L'enregistrement du dessin crée un fichier `.capy` et n'écrase jamais l'image source.
+Une photo s'ouvre sous la forme d'un nouveau dessin avec un calque de peinture nommé d'après le fichier. Le dessin conserve la taille d'origine de la photo, son profil de couleur et, par défaut, sa profondeur de bits.
 
 - Un GIF ou un WebP animé ouvre sa première image.
 - Une photo peut mesurer jusqu’à 32 768 pixels de côté.
@@ -61,26 +59,42 @@ peser jusqu’à 512 Mio.
 
 ## Enregistrer
 
-Vous pouvez enregistrer le dessin avec tous ses calques dans un fichier `.capy`.
-
 Effectuez l’une des opérations suivantes :
 
 - Choisissez **Fichier > Enregistrer**.
 - Appuyez sur **Ctrl+S**.
 - Dans Peinture et Photo, sélectionnez **Enregistrer** dans la barre d’outils Commandes.
 
-Le premier enregistrement demande un emplacement ; les suivants utilisent le même fichier. L’onglet enregistré affiche le nom du fichier sans la marque ●.
+### Enregistrement dans Dessins
 
-Dans Firefox et Safari, le dessin n’est considéré comme enregistré qu’une fois que vous avez
-sélectionné **Télécharger**, puis **Fichier enregistré** dans la boîte de dialogue
-**Télécharger le fichier**.
+Ces dessins sont enregistrés dans **Dessins**.
+
+- Les nouveaux dessins.
+- Les photos et autres fichiers importés avec **Importer** dans **Dessins**.
+- Les fichiers Photoshop, Clip Studio et Procreate ouverts avec **Fichier > Ouvrir…**.
+
+Choisissez **Fichier > Enregistrer une copie…** pour créer un fichier `.capy` séparé. Les
+enregistrements suivants se font toujours dans **Dessins**.
+
+### Enregistrement des fichiers ouverts depuis le disque
+
+- Pour une photo ouverte avec **Fichier > Ouvrir…**, le premier enregistrement vous demande un dossier
+  et un nom pour un nouveau fichier `.capy`. Les enregistrements suivants mettent à jour ce fichier
+  `.capy`. Le fichier de la photo d’origine reste intact.
+- Pour un fichier `.capy` ouvert, **Enregistrer** met à jour ce fichier.
+
+Choisissez **Fichier > Enregistrer sous…** pour enregistrer dans un autre fichier `.capy`.
+Si vous passez par le sélecteur de fichiers, **Enregistrer** met ensuite à jour le nouveau
+fichier.
+
+![Le menu Fichier.](shot:files/file-menu)
+
+Dans l’éditeur web, Chrome et Edge peuvent demander l’autorisation de modifier un fichier
+`.capy` ouvert au premier enregistrement. Une fois l’autorisation accordée, **Enregistrer**
+met à jour le fichier directement. Dans Firefox et Safari, **Enregistrer** télécharge une
+copie.
 
 ![La boîte de dialogue Télécharger le fichier avec Annuler, Télécharger et Fichier enregistré.](shot:files/download-file)
-
-**Fichier > Enregistrer sous…** (**Ctrl+Maj+S**) demande toujours un
-emplacement, et les enregistrements suivants vont dans le nouveau fichier.
-**Enregistrer** en demande un aussi si le fichier a changé sur le disque depuis
-que vous l’avez ouvert ou enregistré.
 
 **Enregistrer** n’est pas disponible pendant un recadrage ou une transformation.
 
@@ -90,7 +104,11 @@ Un fichier `.capy` conserve chaque calque avec son masque et ses réglages, les 
 
 ## Dessins en lecture seule
 
-Un fichier `.capy` que {appName} ne peut pas modifier, notamment un fichier d’un format plus récent non pris en charge ou un fichier endommagé, s’ouvre dans une boîte de dialogue plutôt que dans un onglet. **Copy Original File…** enregistre une copie du fichier et **Export Preview Image…** enregistre l’aperçu du dessin au format PNG.
+Un fichier `.capy` que {appName} ne peut pas modifier, notamment un fichier d’un format plus récent non pris en charge ou un fichier endommagé, s’ouvre dans une boîte de dialogue plutôt que dans un onglet.
+
+Sélectionnez **Copy Original File…** pour obtenir le fichier `.capy` d’origine ou
+**Export Preview Image…** pour obtenir son aperçu au format PNG. Dans l’éditeur web, chaque
+bouton lance un téléchargement.
 
 ## Onglets des dessins
 

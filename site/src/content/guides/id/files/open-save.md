@@ -7,8 +7,6 @@ related: ["files/new", "files/export", "transform/move-transform", "start/undo"]
 Perintah di halaman ini ada di menu **Berkas**. Di Sketsa, buka menu ini dari
 **Menu Utama** di bilah judul.
 
-![Menu Berkas.](shot:files/file-menu)
-
 ## Membuka gambar atau foto
 
 Anda dapat membuka gambar `.capy` serta foto berformat OpenEXR, TIFF, PNG, WebP, BMP,
@@ -34,7 +32,7 @@ Lihat [lapisan dan efek yang berubah saat diimpor](/id/known-gaps/).
 
 ## Foto
 
-Foto terbuka sebagai gambar baru dengan lapisan lukis yang dinamai sesuai file. Gambar mempertahankan ukuran asli foto, profil warna, dan, secara default, kedalaman bit. Menyimpan gambar membuat file `.capy` dan tidak pernah menimpa gambar sumber.
+Foto terbuka sebagai gambar baru dengan lapisan lukis yang dinamai sesuai file. Gambar mempertahankan ukuran asli foto, profil warna, dan, secara default, kedalaman bit.
 
 - GIF atau WebP animasi hanya membuka bingkai pertamanya.
 - Foto dapat berukuran hingga 32768 piksel di setiap sisi.
@@ -61,25 +59,40 @@ Anda tidak dapat mengimpor berkas `.capy`. Di editor web, ukuran gambar maksimal
 
 ## Menyimpan
 
-Anda dapat menyimpan gambar beserta semua lapisannya sebagai berkas `.capy`.
-
 Lakukan salah satu langkah berikut:
 
 - Pilih **Berkas > Simpan**.
 - Tekan **Ctrl+S**.
 - Di Lukis dan Foto, pilih **Simpan** di bilah alat Perintah.
 
-Penyimpanan pertama menanyakan lokasi, dan penyimpanan berikutnya menulis ke berkas yang
-sama. Setelah disimpan, tab menampilkan nama berkas tanpa tanda ●.
+### Menyimpan ke Gambar
 
-Di Firefox dan Safari, gambar dianggap tersimpan hanya setelah Anda memilih **Unduh**
-lalu **Berkas disimpan** di dialog **Unduh berkas**.
+Gambar berikut disimpan di **Gambar**.
+
+- Gambar baru.
+- Foto dan berkas lain yang dimasukkan lewat **Impor** di **Gambar**.
+- Berkas Photoshop, Clip Studio, dan Procreate yang dibuka lewat **Berkas > Buka…**.
+
+Pilih **Berkas > Simpan Salinan…** untuk membuat berkas `.capy` terpisah. Penyimpanan
+berikutnya tetap masuk ke **Gambar**.
+
+### Menyimpan berkas yang dibuka dari disk
+
+- Untuk foto yang dibuka dengan **Berkas > Buka…**, **Simpan** pertama kali meminta folder dan nama
+  untuk berkas `.capy` baru. Penyimpanan berikutnya memperbarui berkas `.capy` itu. Berkas foto asli
+  tetap utuh.
+- Jika Anda membuka berkas `.capy`, **Simpan** memperbarui berkas tersebut.
+
+Pilih **Berkas > Simpan Sebagai…** untuk menyimpan ke berkas `.capy` lain. Jika Anda
+menyimpan lewat pemilih berkas, **Simpan** selanjutnya memperbarui berkas baru.
+
+![Menu Berkas.](shot:files/file-menu)
+
+Di editor web, Chrome dan Edge dapat meminta izin untuk mengubah berkas `.capy` yang dibuka
+saat pertama kali Anda menyimpannya. Setelah Anda memberi izin, **Simpan** langsung
+memperbarui berkas. Di Firefox dan Safari, **Simpan** mengunduh salinan.
 
 ![Dialog Unduh berkas dengan Batal, Unduh, dan Berkas disimpan.](shot:files/download-file)
-
-**Berkas > Simpan Sebagai…** (**Ctrl+Shift+S**) selalu menanyakan lokasi, dan
-penyimpanan berikutnya masuk ke berkas baru itu. **Simpan** juga menanyakan lokasi jika
-berkas di disk berubah sejak Anda membuka atau menyimpannya.
 
 **Simpan** tidak tersedia selama pemangkasan atau transformasi sedang terbuka.
 
@@ -89,7 +102,11 @@ File `.capy` menyimpan setiap lapisan dengan mask dan pengaturannya, gambar sumb
 
 ## Gambar hanya-lihat
 
-File `.capy` yang tidak dapat disunting {appName}, termasuk file berformat lebih baru yang tidak didukung atau file rusak, terbuka dalam dialog, bukan tab. **Copy Original File…** menyimpan salinan file, dan **Export Preview Image…** menyimpan pratinjau gambar sebagai PNG.
+File `.capy` yang tidak dapat disunting {appName}, termasuk file berformat lebih baru yang tidak didukung atau file rusak, terbuka dalam dialog, bukan tab.
+
+Pilih **Copy Original File…** untuk menyimpan berkas `.capy` asli atau
+**Export Preview Image…** untuk menyimpan pratinjaunya sebagai PNG. Di editor web,
+masing-masing tombol memulai unduhan.
 
 ## Tab gambar
 

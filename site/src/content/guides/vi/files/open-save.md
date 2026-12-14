@@ -7,8 +7,6 @@ related: ["files/new", "files/export", "transform/move-transform", "start/undo"]
 Các lệnh trên trang này nằm trong trình đơn **Tệp**. Trong Phác thảo, mở trình đơn
 này từ **Trình đơn chính** trên thanh tiêu đề.
 
-![Trình đơn Tệp.](shot:files/file-menu)
-
 ## Mở bản vẽ hoặc ảnh
 
 Bạn có thể mở bản vẽ `.capy` và ảnh ở định dạng OpenEXR, TIFF, PNG, WebP, BMP, JPEG, GIF, HEIF và AVIF. Mỗi tệp mở trong thẻ riêng.
@@ -33,7 +31,7 @@ Xem [những lớp và hiệu ứng thay đổi khi nhập](/vi/known-gaps/).
 
 ## Ảnh
 
-Ảnh mở thành bản vẽ mới với một lớp vẽ được đặt tên theo tệp. Bản vẽ giữ nguyên kích thước gốc, hồ sơ màu và, theo mặc định, độ sâu bit của ảnh. Lưu bản vẽ tạo tệp `.capy` và không ghi đè ảnh nguồn.
+Ảnh mở thành bản vẽ mới với một lớp vẽ được đặt tên theo tệp. Bản vẽ giữ nguyên kích thước gốc, hồ sơ màu và, theo mặc định, độ sâu bit của ảnh.
 
 - Ảnh GIF hoặc WebP động chỉ mở khung hình đầu tiên.
 - Mỗi cạnh của ảnh có thể dài tối đa 32768 pixel.
@@ -61,24 +59,39 @@ Không thể nhập tệp `.capy`. Trong trình chỉnh sửa web, mỗi ảnh c
 
 ## Lưu
 
-Bạn có thể lưu bản vẽ cùng toàn bộ các lớp thành tệp `.capy`.
-
 Thực hiện một trong các cách sau:
 
 - Chọn **Tệp > Lưu**.
 - Nhấn **Ctrl+S**.
 - Trong Vẽ và Ảnh, chọn **Lưu** trên Thanh lệnh.
 
-Lần lưu đầu hỏi vị trí; các lần sau dùng cùng tệp. Thẻ đã lưu hiện tên tệp không có dấu ●.
+### Lưu vào Bản vẽ
 
-Trong Firefox và Safari, bản vẽ chỉ được tính là đã lưu sau khi bạn chọn
-**Tải xuống** rồi chọn **Đã lưu tệp** trong hộp thoại **Tải tệp xuống**.
+Các bản vẽ sau được lưu trong **Bản vẽ**.
+
+- Bản vẽ mới.
+- Ảnh và các tệp khác được nhập bằng **Nhập** trong **Bản vẽ**.
+- Tệp Photoshop, Clip Studio và Procreate mở bằng **Tệp > Mở…**.
+
+Chọn **Tệp > Lưu bản sao…** để tạo một tệp `.capy` riêng. Những lần lưu sau vẫn lưu vào
+**Bản vẽ**.
+
+### Lưu tệp đã mở từ ổ đĩa
+
+- Khi mở ảnh bằng **Tệp > Mở…**, lần đầu dùng **Lưu** bạn sẽ được hỏi thư mục và tên cho tệp `.capy`
+  mới. Những lần lưu sau cập nhật tệp `.capy` đó. Tệp ảnh gốc vẫn nguyên vẹn.
+- Với tệp `.capy` đã mở, **Lưu** cập nhật tệp đó.
+
+Chọn **Tệp > Lưu thành…** để lưu sang tệp `.capy` khác. Nếu bạn lưu qua hộp thoại chọn tệp,
+**Lưu** sẽ cập nhật tệp mới trong những lần sau.
+
+![Trình đơn Tệp.](shot:files/file-menu)
+
+Trong trình chỉnh sửa web, Chrome và Edge có thể hỏi quyền sửa tệp `.capy` đã mở vào lần
+lưu đầu tiên. Sau khi bạn cấp quyền, **Lưu** cập nhật trực tiếp tệp. Trong Firefox và
+Safari, **Lưu** tải xuống một bản sao.
 
 ![Hộp thoại Tải tệp xuống với Hủy, Tải xuống và Đã lưu tệp.](shot:files/download-file)
-
-**Tệp > Lưu thành…** (**Ctrl+Shift+S**) luôn hỏi vị trí lưu, và các lần lưu sau ghi
-vào tệp mới. **Lưu** cũng hỏi vị trí nếu tệp trên ổ đĩa đã thay đổi kể từ khi bạn mở
-hoặc lưu.
 
 Không dùng được **Lưu** khi đang mở thao tác cắt xén hoặc biến đổi.
 
@@ -88,7 +101,10 @@ Tệp `.capy` giữ mọi lớp cùng mặt nạ và thiết lập, ảnh nguồ
 
 ## Bản vẽ chỉ xem
 
-Tệp `.capy` mà {appName} không thể sửa, gồm tệp ở định dạng mới chưa hỗ trợ hoặc tệp hỏng, mở trong hộp thoại thay vì thẻ. **Copy Original File…** lưu bản sao của tệp và **Export Preview Image…** lưu ảnh xem trước của bản vẽ thành PNG.
+Tệp `.capy` mà {appName} không thể sửa, gồm tệp ở định dạng mới chưa hỗ trợ hoặc tệp hỏng, mở trong hộp thoại thay vì thẻ.
+
+Chọn **Copy Original File…** để lưu tệp `.capy` gốc hoặc **Export Preview Image…** để lưu
+ảnh xem trước dưới dạng PNG. Trong trình chỉnh sửa web, mỗi nút bắt đầu tải xuống một tệp.
 
 ## Thẻ bản vẽ
 

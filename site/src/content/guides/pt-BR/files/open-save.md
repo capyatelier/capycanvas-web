@@ -7,8 +7,6 @@ related: ["files/new", "files/export", "transform/move-transform", "start/undo"]
 Os comandos desta página ficam no menu **Arquivo**. Em Esboço, abra-o pelo
 **Menu principal** na barra de título.
 
-![O menu Arquivo.](shot:files/file-menu)
-
 ## Abrir um desenho ou uma foto
 
 Você pode abrir desenhos `.capy` e fotos nos formatos OpenEXR, TIFF, PNG, WebP, BMP, JPEG, GIF, HEIF e AVIF. Cada um abre em sua própria aba.
@@ -33,7 +31,7 @@ Veja [quais camadas e efeitos mudam na importação](/pt-BR/known-gaps/).
 
 ## Fotos
 
-Uma foto é aberta como um novo desenho com uma camada de pintura com o nome do arquivo. O desenho mantém o tamanho original da foto, o perfil de cores e, por padrão, a profundidade de bits. Salvar o desenho cria um arquivo `.capy` e nunca substitui a imagem de origem.
+Uma foto é aberta como um novo desenho com uma camada de pintura com o nome do arquivo. O desenho mantém o tamanho original da foto, o perfil de cores e, por padrão, a profundidade de bits.
 
 - Um GIF ou WebP animado abre no primeiro quadro.
 - Uma foto pode ter até 32768 pixels de cada lado.
@@ -60,24 +58,40 @@ Não é possível importar um arquivo `.capy`. No editor web, uma imagem pode te
 
 ## Salvar
 
-Você pode salvar o desenho com todas as camadas como arquivo `.capy`.
-
 Faça uma das seguintes ações:
 
 - Escolha **Arquivo > Salvar**.
 - Pressione **Ctrl+S**.
 - Em Pintura e Foto, selecione **Salvar** na barra de ferramentas Comandos.
 
-O primeiro salvamento solicita um local; os seguintes usam o mesmo arquivo. A aba salva mostra o nome do arquivo sem a marca ●.
+### Salvar em Desenhos
 
-No Firefox e no Safari, o desenho só conta como salvo depois que você seleciona
-**Baixar** e depois **Arquivo salvo** na caixa de diálogo **Baixar arquivo**.
+Estes desenhos são salvos em **Desenhos**.
+
+- Desenhos novos.
+- Fotos e outros arquivos trazidos com **Importar** em **Desenhos**.
+- Arquivos do Photoshop, Clip Studio e Procreate abertos com **Arquivo > Abrir…**.
+
+Escolha **Arquivo > Salvar uma cópia…** para criar um arquivo `.capy` separado. Os próximos
+salvamentos continuam em **Desenhos**.
+
+### Salvar arquivos abertos do disco
+
+- Se você abrir uma foto com **Arquivo > Abrir…**, **Salvar** pede uma pasta e um nome para um novo
+  arquivo `.capy` na primeira vez. Os próximos salvamentos atualizam esse `.capy`. O arquivo da foto
+  original fica intacto.
+- Em um arquivo `.capy` aberto, **Salvar** atualiza o arquivo que você abriu.
+
+Escolha **Arquivo > Salvar como…** para salvar em outro arquivo `.capy`. Se você salvar
+pelo seletor de arquivos, **Salvar** passa a atualizar o novo arquivo.
+
+![O menu Arquivo.](shot:files/file-menu)
+
+No editor web, o Chrome e o Edge podem pedir permissão para alterar um arquivo `.capy`
+aberto na primeira vez que você salvar. Depois de permitir, **Salvar** atualiza o arquivo
+diretamente. No Firefox e no Safari, **Salvar** baixa uma cópia.
 
 ![A caixa de diálogo Baixar arquivo com Cancelar, Baixar e Arquivo salvo.](shot:files/download-file)
-
-**Arquivo > Salvar como…** (**Ctrl+Shift+S**) sempre pede um local, e os
-salvamentos seguintes vão para o novo arquivo. **Salvar** também pede um local se
-o arquivo mudou no disco depois que você o abriu ou salvou.
 
 **Salvar** não está disponível enquanto um recorte ou uma transformação está aberto.
 
@@ -87,7 +101,11 @@ Um arquivo `.capy` mantém cada camada com sua máscara e ajustes, as imagens de
 
 ## Desenhos somente para visualização
 
-Um arquivo `.capy` que {appName} não pode editar, incluindo um arquivo de um formato mais recente incompatível ou um arquivo danificado, abre em um diálogo em vez de uma aba. **Copy Original File…** salva uma cópia do arquivo e **Export Preview Image…** salva a prévia do desenho como PNG.
+Um arquivo `.capy` que {appName} não pode editar, incluindo um arquivo de um formato mais recente incompatível ou um arquivo danificado, abre em um diálogo em vez de uma aba.
+
+Selecione **Copy Original File…** para salvar o arquivo `.capy` original ou
+**Export Preview Image…** para salvar a prévia em PNG. No editor web, cada botão inicia um
+download.
 
 ## Abas de desenho
 

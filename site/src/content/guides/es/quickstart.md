@@ -54,16 +54,9 @@ Elige **Archivo > Nuevo…** para abrir el diálogo [Nuevo dibujo](/es/docs/file
 
 ## Guardar el dibujo
 
-![El menú Archivo con Nuevo…, Abrir…, Guardar, Guardar como… y Exportar….](shot:files/file-menu)
-
-Para guardar el dibujo con todas sus capas:
-
-1. Elige **Archivo > Guardar** o pulsa **Ctrl+S**.
-2. Elige una carpeta y un nombre. El nombre propuesto es «Sin título.capy».
-
-A partir de ahí, la barra de título muestra el nombre del archivo. En Firefox y
-Safari, el dibujo solo cuenta como guardado después de seleccionar **Descargar** y
-luego **Archivo guardado** en el diálogo **Descargar archivo**.
+Elige **Archivo > Guardar** o pulsa **Ctrl+S** para guardar el dibujo nuevo en **Dibujos**.
+Para crear un archivo `.capy` aparte, elige **Archivo > Guardar una copia…**. Consulta
+[Abrir y guardar](/es/docs/files/open-save/).
 
 ## Exportar un PNG
 

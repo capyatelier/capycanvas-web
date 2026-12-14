@@ -46,10 +46,9 @@ Seleksi menjadi mask lapisan **Bayangan/Sorotan**. Hanya batu yang berubah.
 
 ## 5. Simpan gambar
 
-Pilih **Berkas > Simpan**, atau tekan **Ctrl+S**. Penyimpanan pertama foto yang dibuka
-meminta folder dan nama, sama seperti **Simpan Sebagai…**. Berkas `.capy` menyimpan
-foto asli, lapisan, mask, dan lapisan filter
-([Membuka dan menyimpan](/id/docs/files/open-save/)).
+Pilih **Berkas > Simpan** atau tekan **Ctrl+S**. Saat pertama kali menyimpan, pilih folder
+dan nama untuk berkas `.capy` baru di pemilih berkas. Berkas `.capy` menyimpan foto asli,
+lapisan, masker, dan filter ([Membuka dan menyimpan](/id/docs/files/open-save/)).
 
 ## 6. Ekspor JPEG
 

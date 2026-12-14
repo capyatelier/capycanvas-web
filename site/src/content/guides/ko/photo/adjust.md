@@ -43,9 +43,8 @@ related: ["filters/how-filters-apply", "filters/tone", "selections/working", "fi
 
 ## 5. 그림 저장하기
 
-**파일 > 저장**을 선택하거나 **Ctrl+S** 키를 누릅니다. 연 사진을 처음 저장할 때는
-**다른 이름으로 저장…** 명령과 마찬가지로 폴더와 이름을 묻습니다. `.capy` 파일에는 원본
-사진, 레이어, 마스크, 필터 레이어가 보관됩니다([열기와 저장](/ko/docs/files/open-save/)).
+**파일 > 저장**을 선택하거나 **Ctrl+S**를 누릅니다. 처음 저장할 때는 새 `.capy` 파일의 폴더와 이름을 지정합니다. `.capy` 파일에는 원본
+사진, 레이어, 마스크, 필터가 보존됩니다([열기와 저장](/ko/docs/files/open-save/)).
 
 ## 6. JPEG 내보내기
 

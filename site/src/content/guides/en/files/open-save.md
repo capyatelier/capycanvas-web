@@ -7,8 +7,6 @@ related: ["files/new", "files/export", "transform/move-transform", "start/undo"]
 The commands on this page are in the **File** menu. In Sketch, open it from
 **Main Menu** in the title bar.
 
-![The File menu.](shot:files/file-menu)
-
 ## Opening a drawing or photo
 
 Files open in separate tabs.
@@ -37,7 +35,7 @@ See [which layers and effects change on import](/known-gaps/).
 
 ## Photos
 
-A photo opens as a new drawing with a Paint layer named after the file. The drawing keeps the photo's original size, color profile and, by default, bit depth. Saving the drawing creates a `.capy` file and never overwrites the source image.
+A photo opens as a new drawing with a Paint layer named after the file. The drawing keeps the photo's original size, color profile and, by default, bit depth.
 
 - An animated GIF or WebP opens its first frame.
 - A photo can be up to 32768 pixels on each side.
@@ -66,25 +64,39 @@ You can't import a `.capy` file. In the web editor, an image can be up to 512 Mi
 
 ## Saving
 
-You can save the drawing with all its layers as a `.capy` file.
-
 Do one of the following:
 
 - Choose **File > Save**.
 - Press **Ctrl+S**.
 - In Paint and Photo, select **Save** in the Commands toolbar.
 
-The first save asks for a location; later saves use the same file.
-The saved tab shows the file name without the ● mark.
+### Saving in Drawings
 
-In Firefox and Safari, the drawing counts as saved only after you select
-**Download** and then **File saved** in the **Download file** dialog.
+These drawings save in **Drawings**.
+
+- New drawings.
+- Photos and other files brought in with **Import** in **Drawings**.
+- Photoshop, Clip Studio, and Procreate files opened with **File > Open…**.
+
+Choose **File > Save a Copy…** to make a separate `.capy` file. Later saves go to
+**Drawings**.
+
+### Saving files opened from disk
+
+- For a photo opened with **File > Open…**, the first **Save** asks for a folder and name for a new
+  `.capy` file. Later saves update the `.capy` file. The source photo stays intact.
+- For an opened `.capy` file, **Save** updates the file you opened.
+
+Choose **File > Save As…** to save to a different `.capy` file. If you save through a file
+picker, **Save** then updates the new file.
+
+![The File menu.](shot:files/file-menu)
+
+On the web, Chrome and Edge can ask for permission to change an opened `.capy` file the
+first time you save. With permission, **Save** updates the file directly. In Firefox and
+Safari, **Save** downloads a copy.
 
 ![The Download file dialog with Cancel, Download and File saved.](shot:files/download-file)
-
-**File > Save As…** (**Ctrl+Shift+S**) always asks for a location, and later
-saves go to the new file. **Save** also asks for one if the file changed on disk
-since you opened or saved it.
 
 **Save** isn't available while a crop or a transform is open.
 
@@ -98,8 +110,10 @@ active selection.
 ## View-only drawings
 
 A `.capy` file that {appName} can't edit, including a file from an unsupported newer format or a damaged file, opens in a
-dialog instead of a tab. **Copy Original File…** saves a copy of the file, and
-**Export Preview Image…** saves the drawing's preview as a PNG.
+dialog instead of a tab.
+
+Select **Copy Original File…** for the original `.capy` file or **Export Preview Image…**
+for a PNG of its preview. On the web, each button starts a download.
 
 ## Drawing tabs
 

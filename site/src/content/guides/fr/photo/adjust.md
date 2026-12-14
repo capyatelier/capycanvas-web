@@ -47,10 +47,10 @@ La sélection devient le masque du calque **Tons foncés/Tons clairs**. Seule la
 
 ## 5. Enregistrer le dessin
 
-Choisissez **Fichier > Enregistrer**, ou appuyez sur **Ctrl+S**. Le premier
-enregistrement d’une photo ouverte demande un dossier et un nom, comme
-**Enregistrer sous…**. Le fichier `.capy` conserve la photo d’origine, les calques,
-les masques et les calques de filtre ([Ouvrir et enregistrer](/fr/docs/files/open-save/)).
+Choisissez **Fichier > Enregistrer** ou appuyez sur **Ctrl+S**. Au premier enregistrement,
+choisissez un dossier et un nom pour le nouveau fichier `.capy` dans le sélecteur de
+fichiers. Le fichier `.capy` conserve la photo d’origine, les calques, les masques et les
+filtres ([Ouvrir et enregistrer](/fr/docs/files/open-save/)).
 
 ## 6. Exporter un JPEG
 

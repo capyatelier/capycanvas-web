@@ -180,7 +180,7 @@ for the next tool in the family.
 | **Open…** | **Ctrl+O** |
 | **Import Image as Layer…** | **Ctrl+Shift+O** |
 | **Save** | **Ctrl+S** |
-| **Save As…** | **Ctrl+Shift+S** |
+| **Save a Copy…** (drawing in **Drawings**) or **Save As…** (photo or `.capy` file opened with **File > Open…**) | **Ctrl+Shift+S** |
 | **Export…** | **Ctrl+Shift+E** |
 | **Close** | **Ctrl+W** |
 | **Search Commands…** | **Ctrl+K**, **Ctrl+Shift+P** |
