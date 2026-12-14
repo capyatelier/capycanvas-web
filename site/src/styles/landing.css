@@ -59,12 +59,16 @@
 .stage-media figure.on img { animation: landing-push 8s linear both; }
 .stage-media figure.clip img { animation: none; }
 .stage-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
-.stage-media [data-playing] video { opacity: 1; }
+.stage-media video[data-playing] { opacity: 1; }
 .stage-media::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(to top, #000000d1, #00000070 45%, #0000); pointer-events: none; }
 .stage-info { position: absolute; inset: auto 0 0; z-index: 1; padding: clamp(16px, 2.2vw, 30px); }
 .stage-info[hidden] { display: none; }
 .stage-info h3 { margin-bottom: 12px; font-size: clamp(20px, 1.9vw, 26px); font-weight: 650; line-height: 1.25; color: #fff; text-shadow: 0 1px 12px #0008; }
 .stage-info .chips { gap: 6px; }
+.chips li:has(> button) { padding: 0; }
+.chips button { all: unset; display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: var(--control-radius); cursor: pointer; }
+.chips button[aria-pressed="true"] { background: #fff; color: #111; }
+.chips button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .studio .chips li { background: #ffffff26; color: #fff; box-shadow: none; backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); }
 .stage-tabs { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: 6px; }
 .stage-tabs button { position: relative; overflow: hidden; flex: none; min-height: 40px; padding: 0 18px; border: 0; border-radius: var(--control-radius); background: #ffffff1a; color: #ffffffd9; font: inherit; font-size: 15px; font-weight: 600; text-align: start; white-space: nowrap; cursor: pointer; }

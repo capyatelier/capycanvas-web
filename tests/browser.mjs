@@ -94,13 +94,24 @@ try {
   await b.navigate(host.url+'/?lang=en'); await b.settle();
   await b.until("document.querySelector('.reel').hasAttribute('data-playing')&&document.querySelector('.reel video').currentSrc.endsWith('/assets/demos/en/paint-dark.webm')&&document.querySelector('.reel video').currentTime>.05", 20000); checks++;
   const tabs = "[...document.querySelectorAll('.stage-tabs [role=tab]')]";
-  const watercolor = "document.querySelector('.stage-media .clip video')";
-  check(await b.evaluate(`!${watercolor}.getAttribute('src')`),'The watercolor clip waits until its section is on screen');
+  const parts = "[...document.querySelectorAll('.stage-media .clip video')]";
+  const picks = "[...document.querySelectorAll('#engine-watercolor [data-chip]')]";
+  check(await b.evaluate(`${parts}.length===7&&${parts}.every(clip=>!clip.getAttribute('src'))`),'The watercolor clips wait until their section is on screen');
   await b.evaluate("document.getElementById('brushes').scrollIntoView()");
-  await b.until(`${watercolor}.parentElement.hasAttribute('data-playing')&&${watercolor}.currentSrc.endsWith('/assets/landing/watercolor.webm')&&${watercolor}.currentTime>.05`, 20000); checks++;
-  check(await b.evaluate(`Math.abs(parseFloat(getComputedStyle(${tabs}[0].querySelector('i')).animationDuration)-${watercolor}.duration)<.01`),'The watercolor tab fills its bar over the length of the clip');
-  await b.evaluate(`${watercolor}.currentTime=${watercolor}.duration-.2`);
-  await b.until(`${tabs}[1].getAttribute('aria-selected')==='true'&&${watercolor}.paused`, 5000); checks++;
+  await b.until(`${parts}[0].hasAttribute('data-playing')&&${parts}[0].currentSrc.endsWith('/assets/landing/watercolor.webm')&&${parts}[0].currentTime>.05`, 20000); checks++;
+  check(await b.evaluate(`Math.abs(parseFloat(getComputedStyle(${tabs}[0].querySelector('i')).animationDuration)-${parts}[0].duration)<.01`),'The watercolor tab fills its bar over the length of the clip');
+  for (let n = 0; n < 7; n++) {
+    await b.until(`${parts}[${n}].duration>0`, 20000); checks++;
+    await b.evaluate(`${parts}[${n}].currentTime=${parts}[${n}].duration-.2`);
+    if (n < 6) await b.until(`${picks}[${n + 1}].getAttribute('aria-pressed')==='true'&&${picks}.filter(chip=>chip.getAttribute('aria-pressed')==='true').length===1&&${parts}[${n + 1}].hasAttribute('data-playing')&&${parts}.filter(clip=>clip.hasAttribute('data-playing')).length===1&&${parts}[${n}].paused`, 10000);
+    else await b.until(`${tabs}[1].getAttribute('aria-selected')==='true'&&${parts}.every(clip=>clip.paused)`, 5000);
+    checks++;
+  }
+  await b.evaluate(`${tabs}[0].click()`);
+  await b.evaluate(`${picks}[3].click()`);
+  await b.until(`${parts}[3].hasAttribute('data-playing')&&!${parts}[3].paused&&${parts}[3].currentTime<1&&${picks}[3].getAttribute('aria-pressed')==='true'&&document.querySelector('.studio-grid').classList.contains('held')`, 10000); checks++;
+  await b.evaluate(`${parts}[3].currentTime=${parts}[3].duration-.2`);
+  await b.until(`${parts}[3].currentTime<1&&!${parts}[3].paused&&${picks}[3].getAttribute('aria-pressed')==='true'`, 5000); checks++;
   await b.evaluate(`${tabs}[3].click()`);
   await b.evaluate('scrollTo(0, 0)');
   check(await b.evaluate(`${tabs}[3].getAttribute('aria-selected')==='true'&&!document.getElementById(${tabs}[3].getAttribute('aria-controls')).hidden&&document.querySelectorAll('.stage-info:not([hidden])').length===1&&document.querySelectorAll('.stage-media figure.on').length===1&&[...document.querySelectorAll('.stage-media figure')].indexOf(document.querySelector('.stage-media figure.on'))===3&&document.querySelector('.studio-grid').classList.contains('held')`),'Choosing a brush category shows it and stops the slideshow');

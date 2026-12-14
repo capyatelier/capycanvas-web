@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir, stat } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { docsUI } from '../site/src/data/docs-ui.mjs';
@@ -90,7 +91,11 @@ for(const locale of Object.keys(languages)) {
       assert.ok(html.includes(`src="/assets/${capture('showcase/paint',locale,'dark').file}"`), 'The hero poster shows the editor in the page language');
       assert.ok(html.includes(`data-src="/assets/demos/${locale}/paint-dark.webm"`), 'The hero reel plays the demo in the page language');
       assert.match(html,/<video muted loop playsinline preload="none"/,'The hero video loads only when played and stays silent');
-      assert.ok(html.includes('<figure data-frame class="on clip"><img src="/assets/landing/watercolor.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"><video muted playsinline preload="none" data-src="/assets/landing/watercolor.webm"></video></figure>'), 'The Watercolor tab paints its clip over a still of the finished drop');
+      const watercolorClips=['watercolor','watercolor-broad-wash','watercolor-glaze','watercolor-lifting','watercolor-clear-water','watercolor-dry-brush','watercolor-rigger'];
+      assert.ok(html.includes(`<figure data-frame class="on clip"><img src="/assets/landing/watercolor.webp" width="1600" height="900" alt="" loading="lazy" decoding="async">${watercolorClips.map(clip=>`<video muted playsinline preload="none" data-src="/assets/landing/${clip}.webm" data-poster="/assets/landing/${clip}.webp"></video>`).join('')}</figure>`), 'The Watercolor tab paints a clip for each chip over a still of the finished drop');
+      const watercolorChips=[...html.match(/id="engine-watercolor"[\s\S]*?<\/ul>/)[0].matchAll(/<button type="button" data-chip aria-pressed="(true|false)">/g)].map(([,pressed])=>pressed);
+      assert.deepEqual(watercolorChips,watercolorClips.map((_,n)=>String(n===0)),'Each Watercolor chip picks its clip, starting with the first');
+      for(const clip of watercolorClips) for(const type of ['webm','webp']) assert.ok(existsSync(new URL(`../site/public/assets/landing/${clip}.${type}`,import.meta.url)),`${clip}.${type} is published`);
       for(const text of [t.hero.text,t.hero.platforms,...t.engines.title,t.speed.title,t.speed.caption,t.compat.title,t.compat.text,...t.compat.note.split('{gaps}'),t.workspace.title,t.free.title,t.free.budget]) assert.ok(html.includes(escapeText(text)),`Home shows "${text}"`);
       for(const item of Object.values(t.engines.items)) for(const text of [item.label,item.title,...item.chips]) assert.ok(html.includes(escapeText(text)),`Home shows brush engine text "${text}"`);
       for(const item of Object.values(t.workspace.items)) for(const text of [item.label,item.title,item.text]) assert.ok(html.includes(escapeText(text)),`Home shows workspace text "${text}"`);

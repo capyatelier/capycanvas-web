@@ -20,7 +20,9 @@ const sizes: Record<string, [number, number]> = {
   'speed-dark': [1800, 600], speed: [1800, 600], 'tool-bubbles': [1800, 600], 'vector-layers': [1800, 600],
 };
 const picture = (name: string) => ({ src: `/assets/landing/${name}.webp`, width: sizes[name][0], height: sizes[name][1] });
-const clips: Partial<Record<string, string>> = { watercolor: '/assets/landing/watercolor.webm' };
+const clips: Partial<Record<string, string[]>> = {
+  watercolor: ['watercolor', 'watercolor-broad-wash', 'watercolor-glaze', 'watercolor-lifting', 'watercolor-clear-water', 'watercolor-dry-brush', 'watercolor-rigger'],
+};
 const engines = [
   ['watercolor', 'watercolor'], ['blending', 'blenders'], ['graphite', 'sketch-light'], ['inking', 'art-train'], ['vector', 'vector-layers'],
   ['brushes', 'dry-media'], ['liquify', 'paint-dark'], ['effects', 'photo-dark'], ['retouching', 'art-terrarium'], ['hdr', 'speed-dark'],
@@ -65,11 +67,11 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
         </div>
         <div class="stage">
           <div class="stage-media" aria-hidden="true">
-            {engines.map(([key, image], index) => <figure data-frame class:list={{ on: index === 0, clip: !!clips[key] }}><img {...picture(image)} alt="" loading="lazy" decoding="async" />{clips[key] && <video muted playsinline preload="none" data-src={clips[key]}></video>}</figure>)}
+            {engines.map(([key, image], index) => <figure data-frame class:list={{ on: index === 0, clip: !!clips[key] }}><img {...picture(image)} alt="" loading="lazy" decoding="async" />{clips[key]?.map(clip => <video muted playsinline preload="none" data-src={`/assets/landing/${clip}.webm`} data-poster={`/assets/landing/${clip}.webp`}></video>)}</figure>)}
           </div>
           {engines.map(([key], index) => <div class="stage-info" role="tabpanel" id={`engine-${key}`} aria-labelledby={`engine-tab-${key}`} tabindex="0" hidden={index !== 0}>
             <h3>{t.engines.items[key].title}</h3>
-            <ul class="chips">{t.engines.items[key].chips.map(chip => <li>{chip}</li>)}</ul>
+            <ul class="chips">{t.engines.items[key].chips.map((chip, n) => <li>{clips[key] ? <button type="button" data-chip aria-pressed={n === 0 ? 'true' : 'false'}>{chip}</button> : chip}</li>)}</ul>
           </div>)}
         </div>
       </div>
@@ -183,27 +185,41 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
   for (const root of document.querySelectorAll<HTMLElement>('[data-tabs]')) {
     const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"], [data-tab]')];
     const frames = [...root.querySelectorAll<HTMLElement>('[data-frame]')];
-    const clips = frames.map(frame => frame.querySelector('video'));
+    const parts = frames.map(frame => [...frame.querySelectorAll('video')]);
+    const picks = tabs.map(tab => [...(document.getElementById(tab.getAttribute('aria-controls') ?? '')?.querySelectorAll<HTMLButtonElement>('[data-chip]') ?? [])]);
     const strip = tabs[0].parentElement!;
     const orient = () => { if (strip.hasAttribute('aria-orientation')) strip.setAttribute('aria-orientation', getComputedStyle(strip).flexDirection === 'column' ? 'vertical' : 'horizontal'); };
     orient();
     window.addEventListener('resize', orient);
     const isTab = tabs[0].getAttribute('role') === 'tab';
     let current = 0;
+    let part = 0;
     let visible = false;
     let timer: number | undefined;
-    const refused = new Set<number>();
-    const playable = (n: number) => !!clips[n] && !saveData && !clips[n]!.error && !refused.has(n);
-    const play = () => clips.forEach((clip, n) => {
-      if (!clip) return;
-      if (n !== current || !visible || document.hidden || reduced.matches || !playable(n)) { clip.pause(); return; }
+    const refused = new Set<HTMLVideoElement>();
+    const active = (n: number) => parts[n][n === current ? part : 0];
+    const playable = (n: number) => !!active(n) && !saveData && !active(n).error && !refused.has(active(n));
+    const play = () => parts.forEach((clips, n) => clips.forEach(clip => {
+      if (n !== current || clip !== active(n) || !visible || document.hidden || reduced.matches || !playable(n)) { clip.pause(); return; }
       if (!clip.getAttribute('src')) clip.src = clip.dataset.src!;
-      clip.play().catch(error => { if (error.name === 'NotAllowedError') { refused.add(n); run(); } });
-    });
+      clip.play().catch(error => { if (error.name === 'NotAllowedError') { refused.add(clip); run(); } });
+    }));
+    const still = () => {
+      const clip = active(current);
+      const img = frames[current].querySelector('img');
+      if (clip && img && !playable(current)) img.src = clip.dataset.poster!;
+    };
+    const pick = (index: number) => {
+      part = index;
+      picks[current].forEach((chip, n) => chip.setAttribute('aria-pressed', String(n === index)));
+      if (active(current)?.getAttribute('src')) active(current).currentTime = 0;
+      still();
+      play();
+    };
     const fill = () => {
       const bar = tabs[current].querySelector<HTMLElement>('i');
       if (!bar) return;
-      const clip = playable(current) && clips[current]!.duration ? clips[current]! : null;
+      const clip = playable(current) && active(current).duration ? active(current) : null;
       bar.style.animation = 'none';
       void bar.offsetWidth;
       bar.style.animation = '';
@@ -222,12 +238,12 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
         } else tab.setAttribute('aria-pressed', String(on));
       });
       frames.forEach((frame, n) => frame.classList.toggle('on', n === index));
-      if (clips[index]?.getAttribute('src')) clips[index]!.currentTime = 0;
-      play();
+      pick(0);
       if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: tabs[index].offsetLeft - strip.offsetLeft - 16, behavior: reduced.matches ? 'auto' : 'smooth' });
       if (focus) tabs[index].focus();
     };
     root.addEventListener('focusin', event => { if ((event.target as HTMLElement).matches(':focus-visible')) hold(); });
+    picks.forEach(chips => chips.forEach((chip, index) => chip.addEventListener('click', () => { hold(); pick(index); fill(); })));
     tabs.forEach((tab, index) => {
       tab.addEventListener('click', () => { hold(); select(index); });
       if (isTab) tab.addEventListener('keydown', event => {
@@ -249,11 +265,19 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
       if (!playable(current)) timer = window.setTimeout(next, 7000);
     };
     const next = () => { select((current + 1) % tabs.length); run(); };
-    clips.forEach((clip, n) => {
-      clip?.addEventListener('playing', () => { frames[n].setAttribute('data-playing', ''); if (n === current) fill(); });
-      clip?.addEventListener('error', () => { frames[n].removeAttribute('data-playing'); if (n === current) run(); });
-      clip?.addEventListener('ended', () => { if (n !== current) return; if (root.classList.contains('held')) play(); else next(); });
-    });
+    parts.forEach((clips, n) => clips.forEach(clip => {
+      clip.addEventListener('playing', () => {
+        clips.forEach(other => other.toggleAttribute('data-playing', other === clip));
+        if (clip === active(current)) fill();
+      });
+      clip.addEventListener('error', () => { clip.removeAttribute('data-playing'); if (clip === active(current)) run(); });
+      clip.addEventListener('ended', () => {
+        if (clip !== active(current)) return;
+        if (root.classList.contains('held')) play();
+        else if (part < clips.length - 1) { pick(part + 1); fill(); }
+        else next();
+      });
+    }));
     new IntersectionObserver(([entry]) => { visible = entry.intersectionRatio >= .35; run(); }, { threshold: [0, .35] }).observe(root);
     document.addEventListener('visibilitychange', run);
     reduced.addEventListener('change', () => { if (reduced.matches) hold(); play(); });
