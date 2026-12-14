@@ -27,7 +27,7 @@ export const landingContent = brandTranslations({
       },
     },
     speed: {
-      title: 'Accelerated by desktop and mobile GPUs',
+      title: 'Accelerated for desktop and mobile GPUs',
       text: '{appName} runs on the GPU, so even massive brushes draw instantly.',
       caption: 'A 10,000-pixel brush on a gigapixel image',
       validated: 'Validated on',
