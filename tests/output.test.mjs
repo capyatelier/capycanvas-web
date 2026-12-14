@@ -91,7 +91,7 @@ for(const locale of Object.keys(languages)) {
       assert.ok(html.includes(`src="/assets/${capture('showcase/paint',locale,'dark').file}"`), 'The hero poster shows the editor in the page language');
       assert.ok(html.includes(`data-src="/assets/demos/${locale}/paint-dark.webm"`), 'The hero reel plays the demo in the page language');
       assert.match(html,/<video muted loop playsinline preload="none"/,'The hero video loads only when played and stays silent');
-      const watercolorClips=['watercolor','watercolor-broad-wash','watercolor-glaze','watercolor-lifting','watercolor-clear-water','watercolor-dry-brush','watercolor-rigger'];
+      const watercolorClips=['watercolor','watercolor-clear-water','watercolor-broad-wash','watercolor-glaze','watercolor-lifting','watercolor-dry-brush','watercolor-rigger'];
       assert.ok(html.includes(`<figure data-frame class="on clip"><img src="/assets/landing/watercolor.webp" width="1600" height="900" alt="" loading="lazy" decoding="async">${watercolorClips.map(clip=>`<video muted playsinline preload="none" data-src="/assets/landing/${clip}.webm" data-poster="/assets/landing/${clip}.webp"></video>`).join('')}</figure>`), 'The Watercolor tab paints a clip for each chip over a still of the finished drop');
       const watercolorChips=[...html.match(/id="engine-watercolor"[\s\S]*?<\/ul>/)[0].matchAll(/<button type="button" data-chip aria-pressed="(true|false)">/g)].map(([,pressed])=>pressed);
       assert.deepEqual(watercolorChips,watercolorClips.map((_,n)=>String(n===0)),'Each Watercolor chip picks its clip, starting with the first');

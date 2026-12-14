@@ -21,7 +21,7 @@ const sizes: Record<string, [number, number]> = {
 };
 const picture = (name: string) => ({ src: `/assets/landing/${name}.webp`, width: sizes[name][0], height: sizes[name][1] });
 const clips: Partial<Record<string, string[]>> = {
-  watercolor: ['watercolor', 'watercolor-broad-wash', 'watercolor-glaze', 'watercolor-lifting', 'watercolor-clear-water', 'watercolor-dry-brush', 'watercolor-rigger'],
+  watercolor: ['watercolor', 'watercolor-clear-water', 'watercolor-broad-wash', 'watercolor-glaze', 'watercolor-lifting', 'watercolor-dry-brush', 'watercolor-rigger'],
 };
 const engines = [
   ['watercolor', 'watercolor'], ['blending', 'blenders'], ['graphite', 'sketch-light'], ['inking', 'art-train'], ['vector', 'vector-layers'],
@@ -161,7 +161,9 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
 </main>
 <script>
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  const saveData = connection?.saveData;
+  const ahead = () => !saveData && !['slow-2g', '2g', '3g'].includes(connection?.effectiveType ?? '');
 
   const reel = document.querySelector<HTMLElement>('[data-reel]');
   const overReel = document.querySelector<HTMLElement>('.over-reel');
@@ -192,6 +194,8 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
     orient();
     window.addEventListener('resize', orient);
     const isTab = tabs[0].getAttribute('role') === 'tab';
+    const tour = picks.some(chips => chips.length > 0);
+    let deep = false;
     let current = 0;
     let part = 0;
     let visible = false;
@@ -204,6 +208,12 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
       if (!clip.getAttribute('src')) clip.src = clip.dataset.src!;
       clip.play().catch(error => { if (error.name === 'NotAllowedError') { refused.add(clip); run(); } });
     }));
+    const upcoming = () => deep && part < parts[current].length - 1 ? parts[current][part + 1] : parts[(current + 1) % tabs.length]?.[0];
+    const warm = (clip?: HTMLVideoElement) => {
+      if (!clip || clip.getAttribute('src') || !ahead() || reduced.matches) return;
+      clip.preload = 'auto';
+      clip.src = clip.dataset.src!;
+    };
     const still = () => {
       const clip = active(current);
       const img = frames[current].querySelector('img');
@@ -227,6 +237,10 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
       bar.style.animationDelay = clip ? `${-clip.currentTime}s` : '';
     };
     const hold = () => { window.clearTimeout(timer); timer = undefined; root.classList.add('held'); };
+    const choose = (event: MouseEvent) => {
+      if (tour && event.detail > 0) { deep = true; root.classList.remove('held'); }
+      else hold();
+    };
     const select = (index: number, focus = false) => {
       current = index;
       tabs.forEach((tab, n) => {
@@ -243,9 +257,12 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
       if (focus) tabs[index].focus();
     };
     root.addEventListener('focusin', event => { if ((event.target as HTMLElement).matches(':focus-visible')) hold(); });
-    picks.forEach(chips => chips.forEach((chip, index) => chip.addEventListener('click', () => { hold(); pick(index); fill(); })));
+    picks.forEach((chips, n) => chips.forEach((chip, index) => {
+      chip.addEventListener('click', event => { choose(event); pick(index); run(); });
+      chip.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') warm(parts[n][index]); });
+    }));
     tabs.forEach((tab, index) => {
-      tab.addEventListener('click', () => { hold(); select(index); });
+      tab.addEventListener('click', event => { choose(event); select(index); run(); });
       if (isTab) tab.addEventListener('keydown', event => {
         const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
         const target = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : step ? (index + step + tabs.length) % tabs.length : -1;
@@ -269,12 +286,14 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
       clip.addEventListener('playing', () => {
         clips.forEach(other => other.toggleAttribute('data-playing', other === clip));
         if (clip === active(current)) fill();
+        if (clip === active(current) && clip.readyState >= HTMLMediaElement.HAVE_ENOUGH_DATA) warm(upcoming());
       });
+      clip.addEventListener('canplaythrough', () => { if (clip === active(current) && !clip.paused) warm(upcoming()); });
       clip.addEventListener('error', () => { clip.removeAttribute('data-playing'); if (clip === active(current)) run(); });
       clip.addEventListener('ended', () => {
         if (clip !== active(current)) return;
         if (root.classList.contains('held')) play();
-        else if (part < clips.length - 1) { pick(part + 1); fill(); }
+        else if (deep && part < clips.length - 1) { pick(part + 1); fill(); }
         else next();
       });
     }));

@@ -9,14 +9,14 @@
  "watercolor-broad-wash": {
   "app": "v1.1.0-1755-g0b259db4d1",
   "build": "1cd01d93e752fe9a",
-  "scene": "tools/tour-video/scenes/watercolor/2-broad-wash.py",
+  "scene": "tools/tour-video/scenes/watercolor/3-broad-wash.py",
   "scene_sha256": "522a748d9c60139ab22198387839779ca45e06a4d3feef7680e70685e28fafbb",
   "set": {}
  },
  "watercolor-clear-water": {
   "app": "v1.1.0-1755-g0b259db4d1",
   "build": "1cd01d93e752fe9a",
-  "scene": "tools/tour-video/scenes/watercolor/5-clear-water.py",
+  "scene": "tools/tour-video/scenes/watercolor/2-clear-water.py",
   "scene_sha256": "b7126a621f939fe3a7f65669af05750405eacdd082b272d05f8b037c6516ace9",
   "set": {}
  },
@@ -24,20 +24,20 @@
   "app": "v1.1.0-1755-g0b259db4d1",
   "build": "1cd01d93e752fe9a",
   "scene": "tools/tour-video/scenes/watercolor/6-dry-brush.py",
-  "scene_sha256": "159adedc4f43b52f76d3a49dd91cfbf4fb5511d4995301b029556e7427496a5e",
+  "scene_sha256": "5cdf7a7fc7194c4e8f07f5bacf0366eeb4da9ea2e82a534edf0cd87be467b51d",
   "set": {}
  },
  "watercolor-glaze": {
   "app": "v1.1.0-1755-g0b259db4d1",
   "build": "1cd01d93e752fe9a",
-  "scene": "tools/tour-video/scenes/watercolor/3-glaze.py",
+  "scene": "tools/tour-video/scenes/watercolor/4-glaze.py",
   "scene_sha256": "2ec589a7120b56aac5a19ab27446ffe0d235b02f4199e759daf0a39e32fb9c8a",
   "set": {}
  },
  "watercolor-lifting": {
   "app": "v1.1.0-1755-g0b259db4d1",
   "build": "1cd01d93e752fe9a",
-  "scene": "tools/tour-video/scenes/watercolor/4-lifting.py",
+  "scene": "tools/tour-video/scenes/watercolor/5-lifting.py",
   "scene_sha256": "1d476810ed3637c7ca817d42bfcb863d70f559ac37e87799481516c990126aab",
   "set": {}
  },

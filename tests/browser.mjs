@@ -97,17 +97,33 @@ try {
   const parts = "[...document.querySelectorAll('.stage-media .clip video')]";
   const picks = "[...document.querySelectorAll('#engine-watercolor [data-chip]')]";
   check(await b.evaluate(`${parts}.length===7&&${parts}.every(clip=>!clip.getAttribute('src'))`),'The watercolor clips wait until their section is on screen');
+  check(await b.evaluate(`${parts}.every(clip=>clip.preload==='none')`),'The watercolor clips start with nothing preloaded');
   check(await b.evaluate(`${picks}.every(chip=>{const button=chip.getBoundingClientRect(),pill=chip.parentElement.getBoundingClientRect();return Math.abs(button.width-pill.width)<1&&Math.abs(button.height-pill.height)<1;})`),'Each watercolor chip button fills its chip');
+  check(await b.evaluate(`(()=>{const plain=getComputedStyle(document.querySelector('#engine-blending .chips li'));return ${picks}.every(chip=>{const look=getComputedStyle(chip),behind=getComputedStyle(chip.parentElement);return look.getPropertyValue('corner-shape')===plain.getPropertyValue('corner-shape')&&look.borderRadius===plain.borderRadius&&behind.backgroundColor==='rgba(0, 0, 0, 0)'&&/background-color/.test(look.transitionProperty);});})()`),'Each watercolor chip has the same corners as the other chips, nothing behind it, and eases its colour');
   await b.evaluate("document.getElementById('brushes').scrollIntoView()");
   await b.until(`${parts}[0].hasAttribute('data-playing')&&${parts}[0].currentSrc.endsWith('/assets/landing/watercolor.webm')&&${parts}[0].currentTime>.05`, 20000); checks++;
   check(await b.evaluate(`Math.abs(parseFloat(getComputedStyle(${tabs}[0].querySelector('i')).animationDuration)-${parts}[0].duration)<.01`),'The watercolor tab fills its bar over the length of the clip');
-  for (let n = 0; n < 7; n++) {
-    await b.until(`${parts}[${n}].duration>0`, 20000); checks++;
-    await b.evaluate(`${parts}[${n}].currentTime=${parts}[${n}].duration-.2`);
-    if (n < 6) await b.until(`${picks}[${n + 1}].getAttribute('aria-pressed')==='true'&&${picks}.filter(chip=>chip.getAttribute('aria-pressed')==='true').length===1&&${parts}[${n + 1}].hasAttribute('data-playing')&&${parts}.filter(clip=>clip.hasAttribute('data-playing')).length===1&&${parts}[${n}].paused`, 10000);
-    else await b.until(`${tabs}[1].getAttribute('aria-selected')==='true'&&${parts}.every(clip=>clip.paused)`, 5000);
-    checks++;
-  }
+  await b.until(`${parts}[0].duration>0`, 20000); checks++;
+  await b.evaluate(`${parts}[0].currentTime=${parts}[0].duration-.2`);
+  await b.until(`${tabs}[1].getAttribute('aria-selected')==='true'&&${parts}.every(clip=>clip.paused)&&${parts}.slice(1).every(clip=>!clip.getAttribute('src'))`, 5000); checks++;
+  const tap = async element => {
+    const [x, y] = JSON.parse(await b.evaluate(`JSON.stringify((r=>[r.x+r.width/2,r.y+r.height/2])(${element}.getBoundingClientRect()))`));
+    for (const type of ['mousePressed', 'mouseReleased']) await b.call('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
+  };
+  const finish = async n => { await b.until(`${parts}[${n}].duration>0`, 20000); checks++; await b.evaluate(`${parts}[${n}].currentTime=${parts}[${n}].duration-.2`); };
+  const playing = n => `${picks}[${n}].getAttribute('aria-pressed')==='true'&&${picks}.filter(chip=>chip.getAttribute('aria-pressed')==='true').length===1&&${parts}[${n}].hasAttribute('data-playing')&&${parts}.filter(clip=>clip.hasAttribute('data-playing')).length===1&&!document.querySelector('.studio-grid').classList.contains('held')`;
+  await tap(`${tabs}[0]`);
+  await b.until(`${tabs}[0].getAttribute('aria-selected')==='true'&&${playing(0)}`, 10000); checks++;
+  await finish(0);
+  await b.until(`${playing(1)}&&${parts}[0].paused`, 10000); checks++;
+  await tap(`${picks}[5]`);
+  await b.until(`${playing(5)}&&${parts}[5].currentTime<1`, 10000); checks++;
+  await b.until(`!!${parts}[6].getAttribute('src')`, 10000); checks++;
+  check(await b.evaluate(`[3,4].every(n=>!${parts}[n].getAttribute('src'))`),'The stage fetches only the clip that plays next, not the whole tab');
+  await finish(5);
+  await b.until(`${playing(6)}&&${parts}[5].paused`, 10000); checks++;
+  await finish(6);
+  await b.until(`${tabs}[1].getAttribute('aria-selected')==='true'&&${parts}.every(clip=>clip.paused)&&!document.querySelector('.studio-grid').classList.contains('held')`, 5000); checks++;
   await b.evaluate(`${tabs}[0].click()`);
   await b.evaluate(`${picks}[3].click()`);
   await b.until(`${parts}[3].hasAttribute('data-playing')&&!${parts}[3].paused&&${parts}[3].currentTime<1&&${picks}[3].getAttribute('aria-pressed')==='true'&&document.querySelector('.studio-grid').classList.contains('held')`, 10000); checks++;

@@ -8,7 +8,12 @@ they come.
 ## What a tab shows
 
 - Each brush engine tab has a row of chips, and each chip gets its own clip. The
-  first chip's clip is the tab's opening video.
+  first chip's clip is the tab's opening video. Until a visitor clicks
+  anything, autoplay shows only that clip and moves on to the next tab. Once
+  they click a tab or a chip, it plays every chip's clip in turn from there,
+  then the next tab's, and so on. The stage fetches only the clip that plays
+  next (or one the mouse rests on), never with Data Saver or on 2G or 3G, so
+  keep each clip small: they are not preloaded as a set.
 - The chips are a tour of the engine's best brushes and techniques, picked from a
   painter's point of view: what would they want to see it do? They aren't a list
   of settings or every preset in the app. Watercolor started with settings (Wet
@@ -24,10 +29,10 @@ Watercolor, for reference:
 | Chip | What it proves | Preset |
 |---|---|---|
 | Wet-in-wet | Paint runs into a wet wash and blooms to its edge | Round Wash, Charger |
+| Clear Water | Colour spreads only where the paper is wet | Clear Water, then Charger |
 | Broad Wash | A big, soft, mottled wash with no stroke marks | Broad Wash (`Mop`) |
 | Glaze | A clear layer over dry paint mixes optically | Round Wash, then Glaze |
 | Lifting Brush | Light can be taken back out of a damp wash | Broad Wash, then Lifting Brush |
-| Clear Water | Colour spreads only where the paper is wet | Clear Water, then Charger |
 | Dry Brush | A dry brush skips over the paper grain | Dry Brush |
 | Rigger | One long stroke that tapers to a hair | Rigger |
 
@@ -231,6 +236,12 @@ Watercolor, December 2026:
 - Dry Brush: three straight drags "looks terrible"; later "too boring". What
   passed: a scumble held down over overlapping rows, its pressure easing and
   catching again so the paint breaks up and returns, then one sienna sweep.
+  Later: the sweep a bit larger, so more of it overlaps the scumble.
+- Order: Clear Water moved up to follow Wet-in-wet.
+- The chips: the selected chip must have the same shape as the others, and
+  chips need proper hover and press transitions. Autoplay: tabs first, then
+  every chip once a visitor clicks; load clips in priority order as the
+  visitor moves, never all at once, "especially on phone connection".
 - Rigger: twigs at even steps and angles: "too robotic". Later: each twig must
   vary its pressure, direction and speed so it has texture and is never smooth
   and straight, "and ensure our rules catch this going forward": that is the
@@ -258,3 +269,15 @@ Blending, December 2026:
   impressive, Crystal is also cool. Start by finding the set of blenders that
   really stand out. At least one clip must show real paint mixing, and its chip
   name must say so.
+- On the wet-paint survey: Mixing Brush at a light touch "looks ugly", and the
+  survey colours were rejected for every blender: pick colours suited to what
+  each clip shows. To show real paint mixing, mix yellow and blue, "which
+  everyone knows"; that clip waits for pigment mixing in the app, since Oklab
+  mixes yellow and blue to grey. Natural Blender is the subtle gradient: a fade
+  to white or light grey, worked in circles, the way a hand works. Bristle
+  Blender works in short back-and-forth strokes across a border between
+  distinct colours, so its texture shows and the colours don't blend into mush.
+  Blending Knife pulls diagonals that lean the same way at very different
+  angles and lengths, with some arcs, for a pattern. Loaded Oil squiggles:
+  each stroke travels roughly with the grain of the strokes under it and swings
+  across it.

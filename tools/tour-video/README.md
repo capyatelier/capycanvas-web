@@ -16,7 +16,7 @@ with numpy and Pillow, and ffmpeg with libvpx-vp9. Work files go to
 `TOUR_VIDEO_WORK` (default `/mnt/localssd/tour-video`).
 
 1. Each tab has a folder of scenes, one per chip, numbered in chip order:
-   `scenes/watercolor/2-broad-wash.py`. Copy the nearest one. A scene sets `TAB`
+   `scenes/watercolor/3-broad-wash.py`. Copy the nearest one. A scene sets `TAB`
    (the tab's key in `site/src/data/landing-content.mjs`), `CLIP` (the file name
    the site plays), `CHIP` (the brush or technique), `SHOWS` (one sentence on
    what the clip proves, shown to the owner), `PLAN` (every value you'll tune) and
