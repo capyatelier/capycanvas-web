@@ -110,9 +110,10 @@ Blenders, smudges, liquify and retouching need paint to work on. Lay it before
 what follows.
 
 - The starting paint is laid on purpose, the way a painter sets up what they
-  are about to blend: two colours meeting along a seam to be softened, hatching
-  to be smoothed into a tone, bands of colour to be swirled, dabs of paint for a
-  knife to spread. Pick that set-up first, the way each Watercolor clip had one
+  are about to blend. Most often that is a gradient or shape built from visible
+  line strokes, which the blender smooths while keeping some of their texture;
+  or two colours meeting along a seam, hatching to be smoothed into a tone,
+  bands of colour to be swirled. Pick that set-up first, the way each Watercolor clip had one
   intended shape. Random crossing strokes have no intent ("random lines is not
   going to cut it").
 - It passes the same bar as any picture: loose, abstract and lopsided, in
@@ -128,7 +129,13 @@ what follows.
 
 ## How to work
 
-1. Propose the chips and a one-line idea per clip, and get the owner's yes.
+1. Survey the engine before choosing. Put every preset of the tab on the same
+   start, side by side, and look at which ones really stand out: the survey
+   scenes in `surveys/` do this (`surveys/blenders.py` puts four blenders on
+   each frame; run `make.py peek surveys/blenders.py --set group=N`, and the
+   last path it prints is the finished frame at full size). Try two motions, as
+   one motion can be unfair to some presets. Show the owner the survey with the
+   proposed chips and a one-line idea per clip, and get a yes.
 2. Draft straight in the engine with `make.py render`. Don't mock clips up as
    sketches: they never look like the engine's paint, and paint is what the
    owner judges.
@@ -176,14 +183,24 @@ what follows.
   grain, pinches and skips where the paper shows through.
 - Waiting for a wash to dry doesn't change how a glaze or Clear Water takes in
   this engine; `s.wait()` is only for pacing.
-- Blending, from test sheets in December 2026: Loaded Oil lays soft clouds, too
-  fuzzy to blend. Bristle Paintbrush lays crisp, glossy impasto, Mixing Brush
-  strong colour with a firm edge, and Chalk crisp grain. Smudge, Soft Blender,
-  Blending Knife and Bristle Blender read best over broad Bristle Paintbrush
-  strokes (250 px), and Blending Stump and Tissue over Chalk. Narrow strokes
-  under a blender look timid. Color Mixer turns everything it touches into one
-  flat colour, and Wet Blender turns it to mud. Yellow and blue mix to slate
-  grey, not green; a crimson brush through yellow picks up a clear orange.
+- Blending, from the blender survey in December 2026 (a gradient of chalk
+  lines, each blender across and along the bands): Tissue smooths the colour
+  but keeps the chalk grain; Grainy Blender gives a smooth blend with paper
+  grain, like a wash; Texture-Keeping Blender keeps the line texture under the
+  blended colour, subtle at phone size; Blending Knife scrapes strokes flat into
+  oil with ridges, best in long pulls; Bristle Blender pulls colours together
+  in bristle streaks; Marbling curls them into swirls; Crystal Blender breaks
+  them into facets; Dither Blender turns them into an ordered pixel dither.
+  Soft Blender, Blur and Natural Blender all give the same clean gradient;
+  Smudge and Blending Stump the same streaky one. Color Mixer turns everything
+  into one flat colour, Wet Blender stops blending almost as soon as the stroke
+  starts, and Comb Blender, Sharpen and Hue Blender show little on a gradient.
+  Soft Blender's rounding of a form only reads with `blender.rate` near 12.
+- Paint brushes: Mixing Brush picks up the colour it crosses (crimson through
+  yellow turns orange) and blends under a light touch; Bristle Paintbrush lays
+  dark streaks inside its colour, which the owner found ugly; Loaded Oil and
+  Opaque Gouache lay soft-edged paint. Mixing is Oklab, so yellow and blue mix
+  to grey; pick colour pairs that mix to something clean.
 
 ## The owner's verdicts
 
@@ -230,3 +247,10 @@ Blending, December 2026:
   are trying to blend, pick an intentional shape for each clip as for
   Watercolor, and think about what motion blending follows. The blenders were
   "poor and unimpressive" and "basically all the same". Start from scratch.
+- Then: blending usually starts from a gradient or shape already built with
+  line strokes, smoothed into a gradient while keeping some texture. Show some
+  traditional blenders that carry the stamp texture, watercolor-like textured
+  blenders (like Clip Studio's textured blending), some of the physical paint
+  blenders, and some of the exotic effect blenders: Dither is the most
+  impressive, Crystal is also cool. Start by finding the set of blenders that
+  really stand out.

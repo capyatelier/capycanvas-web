@@ -20,7 +20,9 @@ with numpy and Pillow, and ffmpeg with libvpx-vp9. Work files go to
    (the tab's key in `site/src/data/landing-content.mjs`), `CLIP` (the file name
    the site plays), `CHIP` (the brush or technique), `SHOWS` (one sentence on
    what the clip proves, shown to the owner), `PLAN` (every value you'll tune) and
-   `build(plan, mask)`, which returns a `Scene`.
+   `build(plan, mask)`, which returns a `Scene`. `surveys/` holds scenes that put
+   many presets side by side on the same start, for choosing a tab's chips;
+   they are never installed.
 2. `python3 tools/tour-video/make.py render tools/tour-video/scenes/watercolor/*.py --note "what changed"`
    renders each scene into `$TOUR_VIDEO_WORK/<CLIP>`, about 30 seconds each when
    a GPU is free. Try a value with `--set relief=80`, and keep a variant apart
