@@ -440,3 +440,7 @@ Blending, December 2026:
   aggressively, with intent and slightly erratic timing, moving around like the
   watercolor drops; iterate until it looks cool. The turn check was wrong to
   flag a scribble: a hand slows, however briefly, where it changes direction.
+- Fifth drafts: the owner judged every generated motion still bad ("your motion
+  is terrible") and records the Blending clips by hand: they draw the starting
+  picture, start the app's stroke recording, paint the motion and send the
+  recording, and the video plays that recording through the engine.

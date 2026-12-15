@@ -1,4 +1,5 @@
 import math
+from pathlib import Path
 
 import numpy as np
 
@@ -170,6 +171,31 @@ class Scene:
                 'until_s': round(self.finished_s() + 1 / capture_fps, 4), 'strokes': self.strokes}
 
 
+class Recording:
+    def __init__(self, path, lead_s=0.4, loop_s=None):
+        self.path, self.lead_s, self.loop_s = Path(path).resolve(), lead_s, loop_s
+        self.strokes, self.masked_from, self.rolls_s, self.contacts = [], None, 0.0, None
+
+    def measured(self, summary):
+        width, height = summary['canvas']['width_px'], summary['canvas']['height_px']
+        if (width, height) != (1920, 1080):
+            raise SystemExit(f'{self.path.name}: the drawing is {width} × {height}; record on a 1920 × 1080 drawing')
+        self.contacts = summary['contacts']
+        if self.loop_s is None:
+            self.loop_s = max(7.0, math.ceil((self.painting_ends() + LAST_HOLD_S + LEAD_S) * 2) / 2)
+        return self
+
+    def painting_ends(self):
+        return max(c['end_s'] for c in self.contacts)
+
+    def finished_s(self):
+        return self.rolls_s + self.loop_s - LEAD_S
+
+    def json(self, capture_fps=30):
+        data = {'recording': str(self.path), 'lead_s': self.lead_s, 'frames_per_second': 60, 'capture_fps': capture_fps}
+        return data if self.contacts is None else {**data, 'until_s': round(self.finished_s() + 1 / capture_fps, 4)}
+
+
 def late(scene):
     ends, finished = scene.painting_ends() - scene.rolls_s, scene.finished_s() - scene.rolls_s
     if ends > finished - LAST_HOLD_S:
@@ -219,7 +245,7 @@ def liveliness(pressure, s):
 
 def check(scene):
     rows, problems = [], []
-    for i, st in enumerate(scene['strokes']):
+    for i, st in enumerate(scene.get('strokes', [])):
         a = np.array(st['samples'])
         xy = a[:, 1:3]
         velocity = np.gradient(xy, axis=0) * HZ

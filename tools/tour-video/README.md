@@ -63,6 +63,23 @@ with numpy and Pillow, and ffmpeg with libvpx-vp9. Work files go to
   `make.py` then renders the strokes before that point and builds the scene again.
   `follow_edge(mask, centre, points, inset)` moves points onto the painted edge.
 
+## Recorded scenes
+
+A painter can record the clip by hand in the app instead. Open a 1920 × 1080
+drawing and paint the starting picture. Then choose **Diagnostics → Start stroke
+recording**, paint the motion, choose **Stop stroke recording** and save the
+`.capystrokes` file. Undo, new layers and selections made during a take don't
+replay; to retry, undo back to the starting picture and record again.
+
+- `Recording(path, lead_s=0.4, loop_s=None)`: returned by `build(plan, mask)` in
+  place of a `Scene`. The clip opens on the picture captured at Start and plays
+  the recorded input through the engine as it arrived, `lead_s` after the clip
+  starts. The loop stretches past 7 seconds when the take is longer.
+- The app must be a build that records format 5 (`CAPYPEN5`). Older recordings
+  have no starting picture.
+- `make.py` skips the motion checks for recorded scenes, but still checks the
+  framing.
+
 ## How a hand moves
 
 The owner rejected anything that looked drawn by a machine. `Hand.stroke` builds

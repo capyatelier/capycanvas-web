@@ -24,7 +24,7 @@ HOLD_S = 0.15
 PHONE_X = (240, 1680)
 CAPTION_Y = 648
 sys.path.insert(0, str(KIT))
-from motion import LEAD_S, check, late  # noqa: E402
+from motion import LEAD_S, Recording, check, late  # noqa: E402
 FADE_S = LEAD_S - HOLD_S
 
 
@@ -42,7 +42,8 @@ def bench():
 def replay(scene, tool):
     binary, _, build, gpus = tool
     text = json.dumps(scene, sort_keys=True)
-    out = WORK / 'cache' / hashlib.sha256((text + build + gpus).encode()).hexdigest()[:20]
+    recorded = hashlib.sha256(Path(scene['recording']).read_bytes()).hexdigest() if 'recording' in scene else ''
+    out = WORK / 'cache' / hashlib.sha256((text + recorded + build + gpus).encode()).hexdigest()[:20]
     if not out.exists():
         partial = out.with_name(f'{out.name}.{os.getpid()}')
         shutil.rmtree(partial, ignore_errors=True)
@@ -91,6 +92,9 @@ def framing(mask):
 
 def build(module, plan, tool):
     scene = module.build(plan, None)
+    if isinstance(scene, Recording):
+        out = replay({**scene.json(), 'capture_fps': None, 'until_s': 0.0, 'snapshots_s': []}, tool)
+        return scene.measured(json.loads((out / 'recording.json').read_text()))
     if scene.masked_from is not None and scene.masked_from < len(scene.strokes):
         before = scene.strokes[:scene.masked_from]
         at = round(scene.strokes[scene.masked_from]['start_s'] - 0.05, 3)
