@@ -202,18 +202,21 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
     let visible = false;
     let timer: number | undefined;
     const refused = new Set<HTMLVideoElement>();
+    const paintingStarts = .5;
     const active = (n: number) => parts[n][n === current ? part : 0];
     const playable = (n: number) => !!active(n) && !saveData && !active(n).error && !refused.has(active(n));
     const play = () => parts.forEach((clips, n) => clips.forEach(clip => {
       if (n !== current || clip !== active(n) || !visible || document.hidden || reduced.matches || !playable(n)) { clip.pause(); return; }
-      if (!clip.getAttribute('src')) clip.src = clip.dataset.src!;
+      if (!clip.getAttribute('src')) load(clip);
       clip.play().catch(error => { if (error.name === 'NotAllowedError') { refused.add(clip); run(); } });
     }));
     const upcoming = () => deep && part < parts[current].length - 1 ? parts[current][part + 1] : parts[(current + 1) % tabs.length]?.[0];
+    const cue = (clip: HTMLVideoElement) => { if (Math.abs(clip.currentTime - paintingStarts) > .05) clip.currentTime = paintingStarts; };
+    const load = (clip: HTMLVideoElement) => { clip.src = clip.dataset.src!; cue(clip); };
     const warm = (clip?: HTMLVideoElement) => {
       if (!clip || !ahead() || reduced.matches) return;
-      if (!clip.getAttribute('src')) { clip.preload = 'auto'; clip.src = clip.dataset.src!; }
-      else if (clip.paused && clip.currentTime && clip !== active(current)) clip.currentTime = 0;
+      if (!clip.getAttribute('src')) { clip.preload = 'auto'; load(clip); }
+      else if (clip.paused && clip !== active(current)) cue(clip);
     };
     const show = (n: number) => {
       const clip = active(n);
@@ -228,7 +231,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
       part = index;
       picks[current].forEach((chip, n) => chip.setAttribute('aria-pressed', String(n === index)));
       const clip = active(current);
-      if (clip?.getAttribute('src') && clip.currentTime) clip.currentTime = 0;
+      if (clip?.getAttribute('src')) cue(clip);
       still();
       show(current);
       play();

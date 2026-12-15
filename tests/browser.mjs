@@ -106,10 +106,10 @@ try {
   await b.until(`${parts}[0].hasAttribute('data-shown')&&${parts}[0].currentSrc.endsWith('/assets/landing/watercolor.webm')&&${parts}[0].currentTime>.05`, 20000); checks++;
   check(await b.evaluate(`Math.abs(parseFloat(getComputedStyle(${tabs}[0].querySelector('i')).animationDuration)-${parts}[0].duration)<.01`),'The watercolor tab fills its bar over the length of the clip');
   await b.until(`${parts}[0].duration>0&&${blend}.readyState>=2&&${blend}.hasAttribute('data-shown')`, 20000); checks++;
-  await b.evaluate(`(()=>{const frame=document.querySelectorAll('.stage-media figure')[1];new MutationObserver((_,watch)=>{if(!frame.classList.contains('on'))return;window.blendOpened=${blend}.hasAttribute('data-shown')&&${blend}.readyState>=2&&${blend}.currentTime===0;watch.disconnect();}).observe(frame,{attributes:true,attributeFilter:['class']});})()`);
+  await b.evaluate(`(()=>{const frame=document.querySelectorAll('.stage-media figure')[1];new MutationObserver((_,watch)=>{if(!frame.classList.contains('on'))return;window.blendOpened=${blend}.hasAttribute('data-shown')&&${blend}.readyState>=2&&Math.abs(${blend}.currentTime-.5)<.05;watch.disconnect();}).observe(frame,{attributes:true,attributeFilter:['class']});})()`);
   await b.evaluate(`${parts}[0].currentTime=${parts}[0].duration-.2`);
   await b.until(`${tabs}[1].getAttribute('aria-selected')==='true'&&${parts}.every(clip=>clip.paused)&&${parts}.slice(1).every(clip=>!clip.getAttribute('src'))`, 5000); checks++;
-  check(await b.evaluate('window.blendOpened===true'),'The next tab opens on its clip\'s first frame, already loaded, not on its still image');
+  check(await b.evaluate('window.blendOpened===true'),'The next tab opens on its clip at blank paper, already loaded, not on its still image');
   const tap = async element => {
     const [x, y] = JSON.parse(await b.evaluate(`JSON.stringify((r=>[r.x+r.width/2,r.y+r.height/2])(${element}.getBoundingClientRect()))`));
     for (const type of ['mousePressed', 'mouseReleased']) await b.call('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
@@ -124,8 +124,10 @@ try {
   await b.until(`${playing(5)}&&${parts}[5].currentTime<1`, 10000); checks++;
   await b.until(`!!${parts}[6].getAttribute('src')`, 10000); checks++;
   check(await b.evaluate(`[3,4].every(n=>!${parts}[n].getAttribute('src'))`),'The stage fetches only the clip that plays next, not the whole tab');
+  await b.evaluate(`new MutationObserver((_,watch)=>{if(!${parts}[6].hasAttribute('data-shown'))return;window.rigger=[${parts}[6].currentTime,${parts}[6].readyState];watch.disconnect();}).observe(${parts}[6],{attributes:true,attributeFilter:['data-shown']})`);
   await finish(5);
   await b.until(`${playing(6)}&&${parts}[5].paused`, 10000); checks++;
+  check(await b.evaluate('window.rigger[0]>.45&&window.rigger[0]<.7&&window.rigger[1]>=2'),'A chip that follows another opens its clip at blank paper, not on its finished painting');
   await finish(6);
   await b.until(`${tabs}[1].getAttribute('aria-selected')==='true'&&${parts}.every(clip=>clip.paused)&&!document.querySelector('.studio-grid').classList.contains('held')`, 5000); checks++;
   await b.until(`${blend}.hasAttribute('data-shown')&&${blend}.currentSrc.endsWith('/assets/landing/blending-bristle-blender.webm')&&${blend}.currentTime>.05`, 20000); checks++;
