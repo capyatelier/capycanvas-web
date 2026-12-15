@@ -39,10 +39,10 @@ with numpy and Pillow, and ffmpeg with libvpx-vp9. Work files go to
 6. Once the owner approves, `make.py install <clip> [<clip> …]` copies each WebM
    and poster into `site/public/assets/landing/` and records its pen input in
    `approved.json`. Wire new clips into `Home.astro`, then run the site checks in
-   the main README. A clip opens on its finished painting and fades to blank paper
-   by `LEAD_S` (0.5 s), so it loops seamlessly; when it follows another chip or
-   tab, the stage starts it at `paintingStarts` in `Home.astro` instead. Keep the
-   two equal.
+   the main README. A clip starts on its starting picture, blank paper or a
+   blending clip's laid paint, and paints at once. It then holds its finished
+   painting and fades back to its starting picture over its last `FADE_S`
+   (0.35 s), so it loops seamlessly and the next chip starts without a still.
 
 ## Scenes
 

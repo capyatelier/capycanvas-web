@@ -119,17 +119,15 @@ def cut(files, loop_s, webm, poster):
                            '-c:v', 'libvpx-vp9', '-crf', '30', '-b:v', '1400k', '-deadline', 'good', '-cpu-used', '2', '-row-mt', '1', '-g', '9999',
                            '-pix_fmt', 'yuv420p', '-an', webm], stdin=subprocess.PIPE)
     put = lambda image: ff.stdin.write(np.clip(image, 0, 255).round().astype(np.uint8).tobytes())
-    for _ in range(round(HOLD_S * FPS)):
-        put(finished)
     fade = round(FADE_S * FPS)
+    for path in painting:
+        put(rgb(path))
+    for _ in range(round(loop_s * FPS) - fade - len(painting)):
+        put(finished)
     for k in range(1, fade + 1):
         a = k / fade
         a = a * a * (3 - 2 * a)
         put(finished * (1 - a) + blank * a)
-    for path in painting:
-        put(rgb(path))
-    for _ in range(round(loop_s * FPS) - round(HOLD_S * FPS) - fade - len(painting)):
-        put(finished)
     ff.stdin.close()
     if ff.wait():
         raise SystemExit('ffmpeg failed')

@@ -444,3 +444,7 @@ Blending, December 2026:
   is terrible") and records the Blending clips by hand: they draw the starting
   picture, start the app's stroke recording, paint the motion and send the
   recording, and the video plays that recording through the engine.
+- Stage handoffs: the owner saw a still at every chip change in Watercolor ("it
+  is showing the still"). Each clip opened on 0.5 s of its finished painting,
+  which looked like the poster. Clips now start on their starting picture and
+  paint at once, and the finished hold and its fade come at the end.
