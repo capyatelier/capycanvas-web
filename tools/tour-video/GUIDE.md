@@ -339,3 +339,20 @@ Blending, December 2026:
   Blending Knife pushing paint into some interesting shape; Crystal Blender over
   abstract fluid shapes; Dither Blender over straighter, hard-edged shapes and
   forms, as in video game art. Paint mixing doesn't wait for new features.
+- First drafts of the rest of the tab: Dither Blender approved, and installed
+  after Bristle Blender. Crystal Blender: maybe concentric thick coloured
+  circles, to be more interesting. Paint mixing "looks terrible": both its laid
+  strokes and its blender are flat, uninteresting brushes. It wants a textured
+  stamp paint brush for the strokes and a stamp-based blender with the same
+  texture. As a demo, redo Bristle Blender and Paint mixing with two imported
+  textured stamp paint brushes, one for each. Natural Blender is a paint mixer,
+  not for dry media: replaced by Tissue over a greyscale scribble from a tilted
+  pencil at various pressures. The owner's sample has broad, grainy graphite
+  strokes from near-black to pale grey and a thin loop from the upright point,
+  with Tissue melting part of it into a soft grey haze that keeps the grain.
+  Blending Knife only made one smear: start with larger paint and don't keep
+  moving the same smear. Grainy Blender "is terrible": replaced by Painterly
+  Blender, starting from an unblended sky with a few cloud blobs in G-Pen and
+  turning it into a smooth, fluffy sky with side-to-side arcs. The order is now
+  Bristle Blender, Dither Blender, Paint mixing, Tissue, Blending Knife,
+  Painterly Blender, Crystal Blender.

@@ -98,7 +98,7 @@ try {
   const parts = "[...document.querySelectorAll('.stage-media figure')[0].querySelectorAll('video')]";
   const blend = "document.querySelectorAll('.stage-media figure')[1].querySelector('video')";
   const picks = "[...document.querySelectorAll('#engine-watercolor [data-chip]')]";
-  check(await b.evaluate(`${parts}.length===7&&${clips}.length===8&&${clips}.every(clip=>!clip.getAttribute('src'))`),'The brush clips wait until their section is on screen');
+  check(await b.evaluate(`${parts}.length===7&&${clips}.length===9&&${clips}.every(clip=>!clip.getAttribute('src'))`),'The brush clips wait until their section is on screen');
   check(await b.evaluate(`${clips}.every(clip=>clip.preload==='none')`),'The brush clips start with nothing preloaded');
   check(await b.evaluate(`${picks}.every(chip=>{const button=chip.getBoundingClientRect(),pill=chip.parentElement.getBoundingClientRect();return Math.abs(button.width-pill.width)<1&&Math.abs(button.height-pill.height)<1;})`),'Each watercolor chip button fills its chip');
   check(await b.evaluate(`(()=>{const plain=getComputedStyle(document.querySelector('#engine-graphite .chips li'));return ${picks}.every(chip=>{const look=getComputedStyle(chip),behind=getComputedStyle(chip.parentElement);return look.getPropertyValue('corner-shape')===plain.getPropertyValue('corner-shape')&&look.borderRadius===plain.borderRadius&&behind.backgroundColor==='rgba(0, 0, 0, 0)'&&/background-color/.test(look.transitionProperty);});})()`),'Each watercolor chip has the same corners as the other chips, nothing behind it, and eases its colour');
