@@ -206,10 +206,18 @@ what follows.
   Soft Blender's rounding of a form only reads with `blender.rate` near 12.
 - Paint brushes: Mixing Brush picks up the colour it crosses (crimson through
   yellow turns orange) and blends under a light touch; Bristle Paintbrush lays
-  dark streaks inside its colour, which the owner found ugly; Loaded Oil and
-  Opaque Gouache lay soft-edged paint. Blenders and wet brushes mix in Oklab unless
-  `wet_mix.mix_space` is `Paint`, the app's pigment mixing; pick colour pairs that mix
-  to something clean.
+  dark streaks inside its colour, which the owner found ugly; Loaded Oil lays
+  soft-edged paint. Opaque Gouache lays broad, opaque strokes with ragged, blunt
+  ends and mixes in `Paint`, the app's pigment mixing. Its stroke edge softens as
+  it grows: above about 250 px the edge is about 13 px wide. Other blenders and
+  wet brushes mix in Oklab unless `wet_mix.mix_space` is `Paint`; pick colour
+  pairs that mix to something clean.
+- Paper texture shows only in `render`'s frames: `peek` snapshots leave out the
+  paper's lighting, so judge a texture such as `canvas` in a render. At
+  `relief` 100 the canvas weave reads at display size, on the bare paper and
+  through the paint. Over `canvas`, a blender at its preset paper grain (depth
+  1.0) leaves rows of single-pixel specks along the weave in the blend; set
+  `grain.depth` to 0.35.
 - Brushed Ink lays a bold stroke with dry bristle tracks, and its width follows the
   pressure. Ease the pressure to almost nothing over the last third and lift while
   still moving (`exit`) for a dry, pointed end; a stroke that ends at full pressure
@@ -302,3 +310,10 @@ Blending, December 2026:
   but longer hatches and a bigger brush so the blend is more obvious, and "colors
   that are less ugly". Redone at 190 px with longer hatches, in violet over
   turquoise, which mix to blue at the seam.
+- Bristle Blender in violet over turquoise, laid with Brushed Ink: better, but
+  the laid strokes want a nicer paint brush. A gouache "looks best": broad,
+  opaque bodies with ragged, blunt ends. The app's Opaque Gouache was redrawn as
+  our own stamp brush with that look, and the clip lays its strokes with it on
+  "a canvas texture with canvas color paper". The owner added: "make sure the
+  blend goes across most of the seam". The hatches now run along nearly all of
+  it, with one run going back through the middle.
