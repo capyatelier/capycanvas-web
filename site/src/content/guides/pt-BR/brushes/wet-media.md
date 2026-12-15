@@ -14,7 +14,7 @@ Você pode definir como os pincéis úmidos e de mistura lidam com a tinta no pa
 **Mistura** aparece nos pincéis de tinta a óleo, em **Guache opaco**, nos
 pincéis de aquarela e em todos os misturadores. **Captação média**,
 **Persistência** e **Recarga por pressão** aparecem só nos pincéis de tinta a
-óleo, em **Guache opaco**, **Misturador úmido** e **Misturador de cores**.
+óleo, em **Misturador úmido** e **Misturador de cores**.
 
 ### Carga de tinta
 

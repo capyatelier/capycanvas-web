@@ -15,8 +15,7 @@ cités dans sa section.
 **Mélange** apparaît sur les pinceaux de peinture à l’huile, **Gouache opaque**,
 les pinceaux aquarelle et tous les mélangeurs. **Prélèvement moyenné**,
 **Persistance** et **Recharge à la pression** n’apparaissent que sur les pinceaux
-de peinture à l’huile, **Gouache opaque**, **Mélangeur humide** et **Mélangeur de
-couleurs**.
+de peinture à l’huile, **Mélangeur humide** et **Mélangeur de couleurs**.
 
 ### Charge de peinture
 

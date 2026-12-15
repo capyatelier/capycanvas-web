@@ -13,7 +13,7 @@ nhóm chỉ xuất hiện ở những cọ được nêu trong phần của nhó
 
 **Hòa màu** xuất hiện ở các cọ sơn dầu, **Màu bột đục**, các cọ màu nước và mọi cọ
 hòa màu. **Lấy màu trung bình**, **Độ bền màu** và **Nạp màu theo lực** chỉ xuất hiện
-ở các cọ sơn dầu, **Màu bột đục**, **Hòa màu ướt** và **Trộn màu**.
+ở các cọ sơn dầu, **Hòa màu ướt** và **Trộn màu**.
 
 ### Lượng màu
 

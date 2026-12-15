@@ -14,7 +14,7 @@ görünür.
 
 **Karıştırma**; yağlı boya fırçalarında, **Opak guaj**, suluboya fırçalarında ve
 her karıştırıcıda görünür. **Ortalama alma**, **Kalıcılık** ve
-**Baskıyla doldurma** yalnızca yağlı boya fırçalarında, **Opak guaj**,
+**Baskıyla doldurma** yalnızca yağlı boya fırçalarında,
 **Islak karıştırıcı** ve **Renk karıştırıcı** fırçalarında görünür.
 
 ### Boya yükü

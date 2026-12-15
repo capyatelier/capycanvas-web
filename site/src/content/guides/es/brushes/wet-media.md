@@ -14,7 +14,7 @@ Puedes definir cómo manejan la pintura los pinceles húmedos y de mezcla en el 
 **Mezcla** aparece en los pinceles de pintura al óleo, **Gouache opaco**, los
 pinceles de acuarela y todos los mezcladores. **Recogida promediada**,
 **Persistencia** y **Recarga por presión** aparecen solo en los pinceles de pintura
-al óleo, **Gouache opaco**, **Mezclador húmedo** y **Mezclador de color**.
+al óleo, **Mezclador húmedo** y **Mezclador de color**.
 
 ### Carga de pintura
 

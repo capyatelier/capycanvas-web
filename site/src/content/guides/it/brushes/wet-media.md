@@ -15,7 +15,7 @@ sezione.
 **Mescolanza** compare sui pennelli a olio, su **Gouache coprente**, sui
 pennelli ad acquerello e su ogni sfumino. **Prelievo mediato**,
 **Persistenza** e **Ricarica con pressione** compaiono solo sui pennelli a olio,
-su **Gouache coprente**, **Sfumino bagnato** e **Miscelatore di colori**.
+su **Sfumino bagnato** e **Miscelatore di colori**.
 
 ### Carica di colore
 

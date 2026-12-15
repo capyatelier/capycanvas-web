@@ -13,7 +13,7 @@ Setiap grup hanya muncul pada kuas yang disebutkan di bagiannya.
 
 **Pencampuran** muncul pada kuas cat minyak, **Gouache Pekat**, kuas cat air, dan
 setiap pembaur. **Pengambilan rata-rata**, **Ketahanan**, dan
-**Isi ulang dengan tekanan** hanya muncul pada kuas cat minyak, **Gouache Pekat**,
+**Isi ulang dengan tekanan** hanya muncul pada kuas cat minyak,
 **Pembaur Basah**, dan **Pencampur Warna**.
 
 ### Muatan cat

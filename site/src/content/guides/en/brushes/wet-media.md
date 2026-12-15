@@ -13,8 +13,8 @@ Each group appears only on the brushes named in its section.
 
 **Mixing** appears on the oil paint brushes, **Opaque Gouache**, the watercolor
 brushes and every blender. **Average pickup**, **Persistence** and
-**Pressure refill** appear only on the oil paint brushes, **Opaque Gouache**,
-**Wet Blender** and **Color Mixer**.
+**Pressure refill** appear only on the oil paint brushes, **Wet Blender** and
+**Color Mixer**.
 
 ### Paint load
 

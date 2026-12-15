@@ -14,8 +14,8 @@ genannt sind.
 
 **Mischen** erscheint bei den Ölfarbenpinseln, **Deckende Gouache**, den
 Aquarellpinseln und jedem Mischpinsel. **Gemittelte Aufnahme**, **Beständigkeit**
-und **Nachladen bei Druck** erscheinen nur bei den Ölfarbenpinseln, **Deckende
-Gouache**, **Nasser Mischpinsel** und **Farbmischer**.
+und **Nachladen bei Druck** erscheinen nur bei den Ölfarbenpinseln, **Nasser
+Mischpinsel** und **Farbmischer**.
 
 ### Farbauftrag
 
