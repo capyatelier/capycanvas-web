@@ -8,6 +8,14 @@ CREAM = dict(paper='cold_press', tint=[0.946, 0.92, 0.855], relief=50, paper_see
 BLEED = {'water_load': 1.0, 'transport.wet_flow': 1.0, 'transport.distance': 96.0}
 
 
+def srgb(code):
+    return [int(code[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+
+
+def linear(code):
+    return [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in srgb(code)]
+
+
 def steady(level, wobble=0.08):
     return lambda u, x, y: level * (1 + wobble * math.sin(9 * u))
 

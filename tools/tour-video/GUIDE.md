@@ -203,6 +203,17 @@ what follows.
   On wet paint (`surveys/paint-mixing.py`), Mixing Brush at a light touch mixes
   the strokes into new colours as real paint does, with brush marks; Natural
   Blender gives the same mixes smoothly; Color Mixer flattens them to mud.
+- With `wet_mix.mix_space` Paint (`surveys/paint-mix-blenders.py`, yellow
+  gouache over blue), Natural Blender, Soft Blender and Blending Stump mix the
+  seam into a smooth green band and Smudge into streaky green swirls; Wet and
+  Painterly Blender leave a thin dark line, Color Mixer olive mud, and Blending
+  Knife pushes one colour over the other. Soft Blender at 210 px in loose
+  circles opens the widest green.
+- Dither Blender at its own `reach` only roughens the borders. At
+  `blender.reach` 0.25 and `blender.cell_size` 14 it pulls each neighbouring
+  band's colour into a pixel dither that reads at phone size. Crystal Blender
+  at its own `scale` and `reach` only roughens edges; at `blender.scale` 0.55
+  and `blender.reach` 0.2 it breaks paint into stained-glass facets.
   Soft Blender's rounding of a form only reads with `blender.rate` near 12.
 - Paint brushes: Mixing Brush picks up the colour it crosses (crimson through
   yellow turns orange) and blends under a light touch; Bristle Paintbrush lays
@@ -320,3 +331,11 @@ Blending, December 2026:
 - Bristle Blender in Opaque Gouache on toned canvas, blended along the seam:
   approved, and installed on its own as the Blending tab's only chip until the
   rest of the tab's clips pass.
+- The rest of the tab: Bristle Blender, Dither Blender, Paint mixing, Natural
+  Blender, Blending Knife, Grainy Blender and Crystal Blender, in that order;
+  Tissue and Loaded Oil are dropped. Crystal or Dither goes early. Pick colours,
+  shapes and paper suited to each example: Paint mixing in yellow and blue that
+  come out green, with both colours already on the page before they're mixed;
+  Blending Knife pushing paint into some interesting shape; Crystal Blender over
+  abstract fluid shapes; Dither Blender over straighter, hard-edged shapes and
+  forms, as in video game art. Paint mixing doesn't wait for new features.
