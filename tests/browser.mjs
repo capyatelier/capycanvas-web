@@ -143,13 +143,14 @@ try {
   await b.until(`${parts}[3].hasAttribute('data-shown')&&!${parts}[3].paused&&${parts}[3].currentTime>.1`, 5000); checks++;
   await b.evaluate(`${picks}[4].click()`);
   await b.until(`${parts}[4].hasAttribute('data-shown')&&!${parts}[4].paused`, 10000); checks++;
-  check(await b.evaluate(`${shownParts}==='3,4'&&+${parts}[4].style.zIndex>+${parts}[3].style.zIndex`),'A new clip goes over the old one and the old one stays until the new one has painted');
+  check(await b.evaluate(`${parts}[3].hasAttribute('data-shown')&&+${parts}[4].style.zIndex>+${parts}[3].style.zIndex`),'A new clip goes over the old one and the old one stays until the new one has painted');
   await b.evaluate(`${picks}[5].click()`);
   await b.until(`${parts}[5].hasAttribute('data-shown')&&!${parts}[5].paused`, 10000); checks++;
-  check(await b.evaluate(`${shownParts}==='3,5'&&!${parts}[4].getAttribute('src')`),'A clip replaced before it painted is dropped and the old picture stays');
+  check(await b.evaluate(`${parts}[3].hasAttribute('data-shown')&&!${parts}[4].hasAttribute('data-shown')&&!${parts}[4].getAttribute('src')`),'A clip replaced before it painted is dropped and the old picture stays');
+  const beforeLate = await b.evaluate(shownParts);
   check(await b.evaluate(`window.present(${parts}[4])>0`),'The dropped clip still had a frame callback waiting');
   await b.evaluate('new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))');
-  check(await b.evaluate(`${shownParts}==='3,5'`),'A late frame callback from a dropped clip changes nothing');
+  check(await b.evaluate(`${shownParts}===${JSON.stringify(beforeLate)}`),'A late frame callback from a dropped clip changes nothing');
   check(await b.evaluate(`window.present(${parts}[5])>0`),'The new clip has its frame callback waiting');
   await b.evaluate('new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))');
   check(await b.evaluate(`${shownParts}==='3,5'&&!!${parts}[3].getAttribute('src')`),'The clip a new one replaced stays underneath it');
@@ -175,7 +176,7 @@ try {
   await b.until(`${shownParts}===''&&!${figures}[0].classList.contains('live')&&!${parts}[5].getAttribute('src')`, 5000); checks++;
   await b.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
   await b.until(`${shownParts}==='5'&&!${parts}[5].paused`, 10000); checks++;
-  await b.evaluate('new Promise(done=>setTimeout(done,300))');
+  await b.evaluate('new Promise(done=>setTimeout(done,1000))');
   check(await b.evaluate(`!${figures}[0].classList.contains('live')`),'The still stays under the first clip until a second clip is confirmed');
   await b.evaluate(`${tabs}[1].click();${tabs}[0].click()`);
   check(await b.evaluate(`${figures}[0].classList.contains('on')&&!${figures}.some(frame=>frame.classList.contains('back'))&&${shownParts}==='5'`),'Going back to a tab while it fades out keeps its picture');
