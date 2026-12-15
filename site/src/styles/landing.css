@@ -59,7 +59,7 @@
 .stage-media figure.on img { animation: landing-push 8s linear both; }
 .stage-media figure.clip img { animation: none; }
 .stage-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
-.stage-media video[data-playing] { opacity: 1; }
+.stage-media video[data-shown] { opacity: 1; }
 .stage-media::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(to top, #000000d1, #00000070 45%, #0000); pointer-events: none; }
 .stage-info { position: absolute; inset: auto 0 0; z-index: 1; padding: clamp(16px, 2.2vw, 30px); }
 .stage-info[hidden] { display: none; }

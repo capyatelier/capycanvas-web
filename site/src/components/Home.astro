@@ -211,9 +211,13 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
     }));
     const upcoming = () => deep && part < parts[current].length - 1 ? parts[current][part + 1] : parts[(current + 1) % tabs.length]?.[0];
     const warm = (clip?: HTMLVideoElement) => {
-      if (!clip || clip.getAttribute('src') || !ahead() || reduced.matches) return;
-      clip.preload = 'auto';
-      clip.src = clip.dataset.src!;
+      if (!clip || !ahead() || reduced.matches) return;
+      if (!clip.getAttribute('src')) { clip.preload = 'auto'; clip.src = clip.dataset.src!; }
+      else if (clip.paused && clip.currentTime && clip !== active(current)) clip.currentTime = 0;
+    };
+    const show = (n: number) => {
+      const clip = active(n);
+      if (clip && playable(n) && clip.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && !clip.seeking) parts[n].forEach(other => other.toggleAttribute('data-shown', other === clip));
     };
     const still = () => {
       const clip = active(current);
@@ -223,8 +227,10 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
     const pick = (index: number) => {
       part = index;
       picks[current].forEach((chip, n) => chip.setAttribute('aria-pressed', String(n === index)));
-      if (active(current)?.getAttribute('src')) active(current).currentTime = 0;
+      const clip = active(current);
+      if (clip?.getAttribute('src') && clip.currentTime) clip.currentTime = 0;
       still();
+      show(current);
       play();
     };
     const fill = () => {
@@ -284,13 +290,14 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
     };
     const next = () => { select((current + 1) % tabs.length); run(); };
     parts.forEach((clips, n) => clips.forEach(clip => {
+      for (const type of ['loadeddata', 'seeked']) clip.addEventListener(type, () => { if (clip === active(n)) show(n); });
       clip.addEventListener('playing', () => {
-        clips.forEach(other => other.toggleAttribute('data-playing', other === clip));
+        if (clip === active(n)) show(n);
         if (clip === active(current)) fill();
         if (clip === active(current) && clip.readyState >= HTMLMediaElement.HAVE_ENOUGH_DATA) warm(upcoming());
       });
       clip.addEventListener('canplaythrough', () => { if (clip === active(current) && !clip.paused) warm(upcoming()); });
-      clip.addEventListener('error', () => { clip.removeAttribute('data-playing'); if (clip === active(current)) run(); });
+      clip.addEventListener('error', () => { clip.removeAttribute('data-shown'); if (clip === active(current)) run(); });
       clip.addEventListener('ended', () => {
         if (clip !== active(current)) return;
         if (root.classList.contains('held')) play();
@@ -298,7 +305,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
         else next();
       });
     }));
-    new IntersectionObserver(([entry]) => { visible = entry.intersectionRatio >= .35; run(); }, { threshold: [0, .35] }).observe(root);
+    new IntersectionObserver(([entry]) => { visible = entry.intersectionRatio >= .35; if (entry.isIntersecting) warm(active(current)); run(); }, { threshold: [0, .35] }).observe(root);
     document.addEventListener('visibilitychange', run);
     reduced.addEventListener('change', () => { if (reduced.matches) hold(); play(); });
     if (reduced.matches) hold();
