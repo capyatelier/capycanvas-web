@@ -89,7 +89,13 @@ The rules in the README's "How a hand moves" apply. The owner added:
   most of the six seconds.
 - **Nothing straight and nothing evenly repeated.** Vary spacing, angles,
   lengths and speed. A rigger branch with twigs alternating at even steps and one
-  angle was "too robotic".
+  angle was "too robotic". Vary the rhythm too: a quick burst of short strokes,
+  a lift and a pause, then a long, slow pull. Knife pulls that changed only
+  where each started and which way it pointed, at one spacing and one length,
+  were robotic.
+- **Match the owner's sample.** When the owner gives a picture to copy, look at
+  it at full size and match its density, lean, line width, tip shape and range
+  from heavy to light. Put your finished frame beside it before anyone sees it.
 - **Paint the way a painter would**: one gesture per colour, reload, go again.
 - **Every line has texture.** A painter presses and eases, speeds up and slows,
   and turns at knots, so a twig or a lift is never one smooth, even pass.
@@ -102,6 +108,19 @@ The rules in the README's "How a hand moves" apply. The owner added:
   Pressure switched on and off by a noise map lays dabs and dots no hand could
   ("physically impossible"). `make.py` flags a pressure swing deeper than 0.35
   that reverses within 0.1 s, and any stroke faster than 4500 px/s.
+- **Every pass speeds up and slows down.** Think how a painter moves a brush
+  back and forth: it leaves a turn slowly, gathers speed through the middle of
+  the pass and nearly stops before it turns back, and each pass lands at a
+  slightly different angle and length. A pass at one even speed is "too
+  robotic". A scribble slows at each reversal, however briefly, so its tip can
+  be as sharp as a hairpin: "scribble back and forth is a valid motion".
+  `marks.hairpins` draws an upright scribble and `marks.sweeps` side-to-side
+  passes, both with a brief near-stop at every tip; `marks.zigzag`, `gesture`
+  and `work` lay out rounded runs along a line.
+- **Lift between runs.** Break back-and-forth work into runs of a few passes.
+  Each run lands light, ends in a flick, and the next starts a little further on
+  at a new angle (`marks.lifts`). Start and end a run mid-pass, never with a
+  hook.
 - **Start light and build.** A stroke that starts at full pressure leaves a
   dense blob that reads as a head.
 - **A loop traces an outline.** Back-and-forth loops lift or lay paint only
@@ -165,6 +184,14 @@ what follows.
 
 ## Engine notes
 
+- Look at a brush's own stroke at full size before you pick it. Our textured
+  flats and the loaded oil show a dotted grid. An imported dry bristle brush
+  run in Wet, with charge 0.55 and no dilution, lays broken paint: bristle
+  ridges with paper between them and ragged ends. Full charge fills it in
+  solid, and 0.3 is too dry to read as paint. The same brush in Smudge, with no
+  paint, `mix_space` Paint, pull 0.95 and spacing 0.05, drags those ridges of
+  one colour into the next: a stamp blender with the paint's own texture.
+  Bristle Blender over that paint smears it into soft flames instead.
 - Paint spreads only while a stroke is moving, never after the pen lifts. To
   show a bleed, move slowly through the wet area.
 - Broad Wash (`Mop`) melts back-and-forth passes into one soft, mottled patch.
@@ -231,8 +258,8 @@ what follows.
   `wet_mix.charge` 0 a Wet pass does nothing.
 - A textured stamp brush shows its grain only with `execution` Wet and
   `grain.depth` 1.0. Dry execution softens it to a faint wash.
-- A spiral or ring stroke needs its tightest radius above about 16 px to pass
-  the 110° within 30 px rule. Fill a ring's hole with a straight dab across it,
+- A spiral or ring stroke that keeps its speed needs its tightest radius above
+  about 16 px to pass the 110° within 30 px rule. Fill a ring's hole with a straight dab across it,
   not a tighter spiral.
 - Imported brushes that point at stock shape and grain images from the app they
   came from don't carry those images, so they import with a stand-in tip and
@@ -390,3 +417,26 @@ Blending, December 2026:
   Blender works two circles of different sizes, each with a quick spiral or
   circular motion that stays mostly inside it, with smaller cells on the
   smaller circle.
+- Third drafts were "too robotic, and doesn't match my instructions". Check
+  every draft yourself before asking for a review. Paint mixing, Blending Knife
+  and Bristle Blender need a better brush, one that actually looks like a brush
+  when you pick it. Revise all the motion to be non-robotic, the approved clips
+  included. Painterly Blender's motion is constant: think how a painter moves a
+  brush back and forth in real life, with the speed and angle that takes,
+  acceleration curves and lifts.
+- Fourth drafts: Tissue was still "straight lines with perfectly circular
+  curves" and had to mimic the sample. Painterly Blender looked like a mess: its
+  back-and-forth strokes should be easy, not going in weird directions. Blending
+  Knife was robotic, with the same spacing and distance between strokes. Crystal
+  Blender is OK. Dither Blender wants more strokes and more interest than one
+  constant motion. Now that Bristle Blender mixes paint, it merges with Paint
+  mixing as Pigment Mixing: yellow and blue, a larger Bristle Blender, a much
+  larger blending region with deeper strokes, fast back and forth with a lift
+  after each mini stroke of slightly varying length and some pauses (blend one
+  area quickly, lift and pause, continue), then at the end put the brush down,
+  swirl a bit and flick along the seam. Mix aggressively, so the original seam
+  is no longer visible. Marbling takes the free chip: larger overlapping,
+  slightly imperfect hand-drawn shapes, then the Marbling brush used
+  aggressively, with intent and slightly erratic timing, moving around like the
+  watercolor drops; iterate until it looks cool. The turn check was wrong to
+  flag a scribble: a hand slows, however briefly, where it changes direction.

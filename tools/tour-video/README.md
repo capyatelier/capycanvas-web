@@ -72,8 +72,11 @@ most of this in; keep the rest in mind when you write paths.
   tips from pressure within that stroke, never from a separate one.
 - A natural motion comes from speed, never from wobble: start from rest, slow into
   turns, and let each movement reach its own top speed. Don't add jitter to a path.
-- Change direction smoothly. Turn reversals into arcs. `make.py` flags turns faster
-  than 1800° a second or sharper than 110° within 30 px.
+- Slow down to change direction. A scribble or a back-and-forth pass nearly
+  stops at each reversal, so its tip can be as sharp as a hairpin; a corner
+  taken at speed is an arc. `make.py` flags turns faster than 1800° a second or
+  sharper than 110° within 30 px, except where the pen has slowed below a
+  quarter of its top speed.
 - Keep pressure and speed alive along a stroke. `make.py` flags a stroke of 300 px
   or more with fewer than 1.5 swells of pressure or speed every 400 px of its
   middle.

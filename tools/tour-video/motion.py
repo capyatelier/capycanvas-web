@@ -7,6 +7,7 @@ LEAD_S = 0.5
 LAST_HOLD_S = 0.5
 ABRUPT_DEG_PER_S = 1800
 SHARPEST_DEG_PER_30PX = 110
+REVERSAL_SPEED = 0.25
 SWELLS_PER_400PX = 1.5
 PRESS_SWING = 0.35
 PRESS_SWING_S = 0.1
@@ -45,18 +46,20 @@ def distinct(path):
     return path[np.concatenate([[True], seg > 1e-6])]
 
 
-def movements(s, heading, speed, r, exit=None):
-    h_back = np.interp(s - 25, s, heading)
-    h_ahead = np.interp(s + 25, s, heading)
-    turn = np.abs(h_ahead - h_back)
-    peaks = [i for i in range(1, len(s) - 1) if turn[i] > 0.6 and turn[i] >= turn[i - 1] and turn[i] >= turn[i + 1]]
-    joints = []
-    for i in sorted(peaks, key=lambda i: -turn[i]):
-        if s[i] > 40 and s[-1] - s[i] > 40 and all(abs(s[i] - s[j]) > 70 for j in joints):
-            joints.append(i)
-    joints.sort()
-    bounds = [0.0] + [s[i] for i in joints] + [s[-1]]
-    ease = [float(np.clip(1 - turn[i] / math.pi, 0.16, 0.92) ** 0.9) for i in joints]
+def movements(s, heading, speed, r, exit=None, reversals=None):
+    if reversals is None:
+        h_back = np.interp(s - 25, s, heading)
+        h_ahead = np.interp(s + 25, s, heading)
+        turn = np.abs(h_ahead - h_back)
+        peaks = [i for i in range(1, len(s) - 1) if turn[i] > 0.6 and turn[i] >= turn[i - 1] and turn[i] >= turn[i + 1]]
+        joints = []
+        for i in sorted(peaks, key=lambda i: -turn[i]):
+            if s[i] > 40 and s[-1] - s[i] > 40 and all(abs(s[i] - s[j]) > 70 for j in joints):
+                joints.append(i)
+        joints.sort()
+        reversals = [(s[i] / s[-1], float(np.clip(1 - turn[i] / math.pi, 0.16, 0.92) ** 0.9)) for i in joints]
+    bounds = [0.0] + [u * s[-1] for u, _ in reversals] + [s[-1]]
+    ease = [e for _, e in reversals]
     peak = [speed * math.exp(r.normal(0, 0.11)) * float(np.clip(((b - a) / 300) ** 0.2, 0.72, 1.08)) for a, b in zip(bounds, bounds[1:])]
     at = [speed * r.uniform(0.02, 0.06)] + [e * min(p, q) for e, p, q in zip(ease, peak, peak[1:])] + [peak[-1] * (exit if exit is not None else r.uniform(0.08, 0.45))]
     v = np.empty_like(s)
@@ -75,7 +78,7 @@ class Hand:
         self.rng = np.random.default_rng(seed)
         self.law_radius, self.omega, self.tilt = law_radius, omega, tilt
 
-    def stroke(self, path, speed, pressure, round_px=0.0, exit=None):
+    def stroke(self, path, speed, pressure, round_px=0.0, exit=None, reversals=None):
         r = np.random.default_rng(int(self.rng.integers(1 << 30)))
         path = distinct(np.asarray(path, dtype=float))
         if round_px > 0:
@@ -86,7 +89,7 @@ class Hand:
         heading = np.unwrap(np.arctan2(*np.gradient(path, s, axis=0)[:, ::-1].T))
         curvature = np.abs(np.convolve(np.gradient(heading, s), np.ones(7) / 7, mode='same'))
         bend = np.maximum(curvature, 1e-4)
-        v = np.minimum(movements(s, heading, speed, r, exit), speed * (self.law_radius * bend) ** (-1 / 3))
+        v = np.minimum(movements(s, heading, speed, r, exit, reversals), speed * (self.law_radius * bend) ** (-1 / 3))
         v = np.minimum(v, math.radians(self.omega) / bend)
         v = np.convolve(np.pad(v, 4, mode='edge'), np.ones(9) / 9, mode='valid')
         t = np.concatenate([[0], np.cumsum(seg / np.maximum((v[1:] + v[:-1]) / 2, 1))])
@@ -143,8 +146,8 @@ class Scene:
             self.masked_from = len(self.strokes)
         return self.mask
 
-    def add(self, preset, diameter, colour, path, speed, pressure, gap=0.0, exit=None, **settings):
-        samples = self.hand.stroke(path, speed, pressure, round_px=self.round * diameter, exit=exit)
+    def add(self, preset, diameter, colour, path, speed, pressure, gap=0.0, exit=None, reversals=None, **settings):
+        samples = self.hand.stroke(path, speed, pressure, round_px=self.round * diameter, exit=exit, reversals=reversals)
         brush = {'preset': preset, 'diameter_px': diameter, 'overrides': settings}
         self.strokes.append({'start_s': round(self.t, 4), 'brush': brush, 'color_linear': list(colour), 'samples': samples})
         self.t += samples[-1][0] + self.hand.pause(gap)
@@ -223,9 +226,11 @@ def check(scene):
         speed = np.hypot(*velocity.T)
         heading = np.unwrap(np.arctan2(velocity[:, 1], velocity[:, 0]))
         swing = np.degrees(np.abs(np.gradient(heading)) * HZ)
-        moving = speed > 0.1 * speed.max()
         s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(xy, axis=0).T))])
-        sharpest = max((abs(np.interp(x + 30, s, heading) - np.interp(x, s, heading)) for x in np.arange(0, s[-1] - 30, 3)), default=0)
+        stops = s[speed < REVERSAL_SPEED * speed.max()]
+        reversing = lambda a, b: bool(((stops >= a - 15) & (stops <= b + 15)).any())
+        moving = (speed > 0.1 * speed.max()) & ~np.array([reversing(x, x) for x in s])
+        sharpest = max((abs(np.interp(x + 30, s, heading) - np.interp(x, s, heading)) for x in np.arange(0, s[-1] - 30, 3) if not reversing(x, x + 30)), default=0)
         row = {'stroke': i, 'brush': f"{st['brush']['preset']} {st['brush']['diameter_px']:.0f}px", 'start_s': st['start_s'],
                'seconds': a[-1, 0], 'length_px': s[-1], 'peak_px_s': speed.max(), 'fastest_turn': swing[moving].max() if moving.any() else 0.0,
                'sharpest_30px': math.degrees(sharpest), 'pressure': (a[:, 3].min(), a[:, 3].max()), 'swells': liveliness(a[:, 3], s),

@@ -208,3 +208,148 @@ def sway(points, amp, seed, every=170):
         off = 0.0 if k in (0, len(stops) - 1) else (1 if k % 2 else -1) * amp * r.uniform(0.5, 1.2)
         out.append((np.interp(d, s, base[:, 0]) - off * t[1], np.interp(d, s, base[:, 1]) + off * t[0]))
     return catmull(out)
+
+
+def filleted(points, radius, step=4.0):
+    pts = [np.array(p, dtype=float) for p in points]
+    out = [pts[0]]
+    for a, p, b in zip(pts, pts[1:], pts[2:]):
+        u, v = a - p, b - p
+        lu, lv = float(np.linalg.norm(u)), float(np.linalg.norm(v))
+        u, v = u / lu, v / lv
+        theta = math.acos(max(-1.0, min(1.0, float(u @ v))))
+        if theta > math.pi - 1e-3:
+            out.append(p)
+            continue
+        t = min(radius / math.tan(theta / 2), 0.45 * lu, 0.45 * lv)
+        r = t * math.tan(theta / 2)
+        centre = p + (u + v) / np.linalg.norm(u + v) * (r / math.sin(theta / 2))
+        a1, a2 = [math.atan2(*(q - centre)[::-1]) for q in (p + u * t, p + v * t)]
+        sweep = (a2 - a1 + math.pi) % (2 * math.pi) - math.pi
+        n = max(3, int(abs(sweep) * r / step))
+        out += [centre + r * np.array([math.cos(a1 + sweep * k / n), math.sin(a1 + sweep * k / n)]) for k in range(n + 1)]
+    out.append(pts[-1])
+    dense = []
+    for p, q in zip(out, out[1:]):
+        n = max(1, int(np.linalg.norm(q - p) / step))
+        dense += [tuple(map(float, p + (q - p) * k / n)) for k in range(n)]
+    return dense + [tuple(map(float, out[-1]))]
+
+
+def along(line):
+    pts = np.array(line, dtype=float)
+    seg = np.diff(pts, axis=0)
+    lens = np.hypot(seg[:, 0], seg[:, 1])
+    cum = np.concatenate([[0.0], np.cumsum(lens)])
+
+    def at(s):
+        s = min(max(s, 0.0), cum[-1])
+        i = min(int(np.searchsorted(cum, s, 'right')) - 1, len(seg) - 1)
+        d = seg[i] / lens[i]
+        return pts[i] + d * (s - cum[i]), d
+    return at, float(cum[-1])
+
+
+def zigzag(line, reach, step, seed, tip=(44, 70), back=0.0, sides=(1.0, 1.0), first=1, lean=(0.0, 0.0)):
+    at, length = along(line)
+    r = np.random.default_rng(seed)
+    tips, s, side, way = [], 0.0, first, 1.0
+    while 0.0 <= s <= length:
+        w, h, angle = r.uniform(*tip), r.uniform(*reach) * sides[0 if side > 0 else 1], math.radians(r.uniform(*lean))
+        p, d = at(s)
+        d = way * d
+        across = np.array([-d[1], d[0]]) * way
+        leg = across * math.cos(angle) + d * math.sin(angle)
+        ahead = d * math.cos(angle) - across * math.sin(angle)
+        start = p + leg * side * h / math.cos(angle)
+        tips.append([tuple(map(float, start)), tuple(map(float, start + ahead * w))])
+        if r.random() < back:
+            way = -way
+        s += way * (w + r.uniform(*step))
+        side = -side
+    return tips
+
+
+def circling(cx, cy, radius, turns, seed, wander=0.25, inner=0.35, rate=(0.7, 1.4)):
+    r = np.random.default_rng(seed)
+    size, speed, drift = noise(seed, 1.0), noise(seed + 1, 1.0), noise(seed + 2, 1.0)
+    pts, a, u = [], r.uniform(0, 2 * math.pi), 0.0
+    total = 2 * math.pi * turns
+    while u < total:
+        k = u / total
+        g = radius * (inner + (1 - inner) * (0.5 + 0.5 * size(k * 3.1, 0.4)))
+        ox, oy = radius * wander * drift(k * 2.3, 0.0), radius * wander * drift(0.0, k * 2.3 + 5)
+        pts.append((cx + ox + g * math.cos(a), cy + oy + 0.92 * g * math.sin(a)))
+        da = 0.06 * (rate[0] + (rate[1] - rate[0]) * (0.5 + 0.5 * speed(k * 4.0, 1.0)))
+        a += da
+        u += da
+    return pts
+
+
+def gesture(tips, radius, seed, bow=(0.03, 0.08), arch=(0.0, -1.0), ease=(0.04, 0.14), step=4.0):
+    r = np.random.default_rng(seed)
+    up = np.array(arch, dtype=float)
+    bent, marks = [], []
+    for k, (p0, p1) in enumerate(tips):
+        p0, p1 = np.array(p0, dtype=float), np.array(p1, dtype=float)
+        if bent:
+            a = bent[-1]
+            d = p0 - a
+            n = np.array([-d[1], d[0]]) / np.linalg.norm(d)
+            n = n if n @ up >= 0 else -n
+            bent.append(a + d * r.uniform(0.4, 0.6) + n * r.uniform(*bow) * np.linalg.norm(d))
+        bent += [p0, p1] if len(tips) == 1 else [p1] if k == 0 else [p0] if k == len(tips) - 1 else [p0, p1]
+        if 0 < k < len(tips) - 1 or len(tips) == 1:
+            marks.append((p0 + p1) / 2)
+    path = np.array(filleted(bent, radius, step))
+    s = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(path, axis=0).T))])
+    reversals, i = [], 0
+    for m in marks:
+        d = np.hypot(*(path[i:] - m).T)
+        i += int(np.argmin(d[:max(8, int(len(d) * 0.6))]))
+        reversals.append((float(s[i] / s[-1]), float(r.uniform(*ease))))
+    return [tuple(q) for q in path], reversals
+
+
+def lifts(points, sizes, seed):
+    r = np.random.default_rng(seed)
+    groups, i = [], 0
+    while i < len(points) - 1:
+        n = int(r.integers(sizes[0], sizes[1] + 1))
+        n = len(points) - 1 - i if len(points) - 1 - i - n < 2 else n
+        groups.append(points[i:i + n + 1])
+        i += n
+    return [g for g in groups if len(g) >= 2]
+
+
+def work(s, preset, size, tips, speed, level, seed, groups=(3, 5), radius=24, gap=0.2, exit=(0.3, 0.6), bow=(0.03, 0.08), arch=(0.0, -1.0), swell=0.2, scale=120, file=None, **settings):
+    r = np.random.default_rng(seed)
+    for k, group in enumerate(lifts(tips, groups, seed)):
+        path, rev = gesture(group, radius, seed * 31 + k, bow=bow, arch=arch)
+        s.add(preset, size, [0, 0, 0], path, speed * r.uniform(0.85, 1.15), textured(level, swell, seed * 7 + k, scale), gap * r.uniform(0.7, 1.4),
+              exit=r.uniform(*exit), reversals=rev, **settings)
+        if file:
+            s.strokes[-1]['brush']['file'] = file
+
+
+def hairpins(x0, x1, middle, height, step, seed, lean=(14.0, 24.0), bow=(0.01, 0.05), back=0.12, ease=(0.08, 0.2)):
+    r = np.random.default_rng(seed)
+    tips, x, up, way = [], x0, bool(r.integers(2)), 1.0 if x1 >= x0 else -1.0
+    while (x1 - x) * way >= 0 or len(tips) < 3:
+        y = middle(x) + r.uniform(*height) / 2 * (-1 if up else 1)
+        tips.append(np.array([x + (middle(x) - y) * math.tan(math.radians(r.uniform(*lean))), y]))
+        x += way * r.uniform(*step) * (-0.5 if r.random() < back else 1.0)
+        up = not up
+    bend = r.choice([-1.0, 1.0])
+    points = [tips[0]]
+    for a, b in zip(tips, tips[1:]):
+        points += [(a + b) / 2 + np.array([bend * r.uniform(*bow) * np.linalg.norm(b - a), 0.0]), b]
+    path = catmull(points, per=24)
+    s = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(path, axis=0).T))])
+    reversals = [(float(s[2 * k * 24] / s[-1]), float(r.uniform(*ease))) for k in range(1, len(tips) - 1)]
+    return [tuple(map(float, q)) for q in path], reversals
+
+
+def sweeps(y0, y1, centre, length, step, seed, **settings):
+    path, reversals = hairpins(y0, y1, lambda y: centre, length, step, seed, **settings)
+    return [(x, y) for y, x in path], reversals
