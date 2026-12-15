@@ -94,12 +94,14 @@ try {
   await b.navigate(host.url+'/?lang=en'); await b.settle();
   await b.until("document.querySelector('.reel').hasAttribute('data-playing')&&document.querySelector('.reel video').currentSrc.endsWith('/assets/demos/en/paint-dark.webm')&&document.querySelector('.reel video').currentTime>.05", 20000); checks++;
   const tabs = "[...document.querySelectorAll('.stage-tabs [role=tab]')]";
-  const parts = "[...document.querySelectorAll('.stage-media .clip video')]";
+  const clips = "[...document.querySelectorAll('.stage-media .clip video')]";
+  const parts = "[...document.querySelectorAll('.stage-media figure')[0].querySelectorAll('video')]";
+  const blend = "document.querySelectorAll('.stage-media figure')[1].querySelector('video')";
   const picks = "[...document.querySelectorAll('#engine-watercolor [data-chip]')]";
-  check(await b.evaluate(`${parts}.length===7&&${parts}.every(clip=>!clip.getAttribute('src'))`),'The watercolor clips wait until their section is on screen');
-  check(await b.evaluate(`${parts}.every(clip=>clip.preload==='none')`),'The watercolor clips start with nothing preloaded');
+  check(await b.evaluate(`${parts}.length===7&&${clips}.length===8&&${clips}.every(clip=>!clip.getAttribute('src'))`),'The brush clips wait until their section is on screen');
+  check(await b.evaluate(`${clips}.every(clip=>clip.preload==='none')`),'The brush clips start with nothing preloaded');
   check(await b.evaluate(`${picks}.every(chip=>{const button=chip.getBoundingClientRect(),pill=chip.parentElement.getBoundingClientRect();return Math.abs(button.width-pill.width)<1&&Math.abs(button.height-pill.height)<1;})`),'Each watercolor chip button fills its chip');
-  check(await b.evaluate(`(()=>{const plain=getComputedStyle(document.querySelector('#engine-blending .chips li'));return ${picks}.every(chip=>{const look=getComputedStyle(chip),behind=getComputedStyle(chip.parentElement);return look.getPropertyValue('corner-shape')===plain.getPropertyValue('corner-shape')&&look.borderRadius===plain.borderRadius&&behind.backgroundColor==='rgba(0, 0, 0, 0)'&&/background-color/.test(look.transitionProperty);});})()`),'Each watercolor chip has the same corners as the other chips, nothing behind it, and eases its colour');
+  check(await b.evaluate(`(()=>{const plain=getComputedStyle(document.querySelector('#engine-graphite .chips li'));return ${picks}.every(chip=>{const look=getComputedStyle(chip),behind=getComputedStyle(chip.parentElement);return look.getPropertyValue('corner-shape')===plain.getPropertyValue('corner-shape')&&look.borderRadius===plain.borderRadius&&behind.backgroundColor==='rgba(0, 0, 0, 0)'&&/background-color/.test(look.transitionProperty);});})()`),'Each watercolor chip has the same corners as the other chips, nothing behind it, and eases its colour');
   await b.evaluate("document.getElementById('brushes').scrollIntoView()");
   await b.until(`${parts}[0].hasAttribute('data-playing')&&${parts}[0].currentSrc.endsWith('/assets/landing/watercolor.webm')&&${parts}[0].currentTime>.05`, 20000); checks++;
   check(await b.evaluate(`Math.abs(parseFloat(getComputedStyle(${tabs}[0].querySelector('i')).animationDuration)-${parts}[0].duration)<.01`),'The watercolor tab fills its bar over the length of the clip');
@@ -124,6 +126,7 @@ try {
   await b.until(`${playing(6)}&&${parts}[5].paused`, 10000); checks++;
   await finish(6);
   await b.until(`${tabs}[1].getAttribute('aria-selected')==='true'&&${parts}.every(clip=>clip.paused)&&!document.querySelector('.studio-grid').classList.contains('held')`, 5000); checks++;
+  await b.until(`${blend}.hasAttribute('data-playing')&&${blend}.currentSrc.endsWith('/assets/landing/blending-bristle-blender.webm')&&${blend}.currentTime>.05`, 20000); checks++;
   await b.evaluate(`${tabs}[0].click()`);
   await b.evaluate(`${picks}[3].click()`);
   await b.until(`${parts}[3].hasAttribute('data-playing')&&!${parts}[3].paused&&${parts}[3].currentTime<1&&${picks}[3].getAttribute('aria-pressed')==='true'&&document.querySelector('.studio-grid').classList.contains('held')`, 10000); checks++;

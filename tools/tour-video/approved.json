@@ -1,4 +1,11 @@
 {
+ "blending-bristle-blender": {
+  "app": "v1.1.0-1849-g45e425880d",
+  "build": "5105461fdcb448f0",
+  "scene": "tools/tour-video/scenes/blending/1-bristle-blender.py",
+  "scene_sha256": "7639a68d6024df89673f4147afea697247cc5dff2e68b96961c671c44ec17947",
+  "set": {}
+ },
  "watercolor": {
   "app": "v1.1.0-1754-g6df87470cc",
   "build": "1cd01d93e752fe9a",

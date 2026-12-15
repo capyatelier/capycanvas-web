@@ -15,7 +15,7 @@ export const landingContent = brandTranslations({
       label: 'Brush engines',
       items: {
         watercolor: { label: 'Watercolor', title: 'Live watercolor brushes', chips: ['Wet-in-wet', 'Clear Water', 'Broad Wash', 'Glaze', 'Lifting Brush', 'Dry Brush', 'Rigger'] },
-        blending: { label: 'Blending', title: 'Physical blending', chips: ['Paint load', 'Color pickup', 'Dilution', 'Pressure refill', 'Spectral mixing', 'Blending Stump', 'Tissue', 'Blending Knife'] },
+        blending: { label: 'Blending', title: 'Physical blending', chips: ['Bristle Blender'] },
         graphite: { label: 'Graphite', title: 'Graphite simulation on real paper', chips: ['Pencil', 'Charcoal', 'Chalk', 'Pastel', 'Crayon', 'Tilt shading', '38 papers'] },
         inking: { label: 'Inking', title: 'Inking, lasso fill and flatting', chips: ['Custom taper', 'Smoothing', 'Lasso fill', 'Flat All Areas', 'Enclose and Fill', 'Close gaps', 'Reference layers', '61 MP pages'] },
         vector: { label: 'Vector', title: 'Pressure-sensitive vector art', chips: ['Pressure vectors', 'Shape snapping', 'Live shapes', 'Trim overshoots', 'Edit points', 'Vector fills', 'SVG export'] },
@@ -83,7 +83,7 @@ export const landingContent = brandTranslations({
       label: 'ブラシエンジン',
       items: {
         watercolor: { label: '水彩', title: 'リアルタイム水彩ブラシ', chips: ['にじみ', 'きれいな水', '幅広ウォッシュ', 'グレーズ', 'リフティング筆', 'ドライブラシ', 'ライナー筆'] },
-        blending: { label: '混色', title: '絵の具のように混ざる', chips: ['絵の具の量', '色の取り込み', '希釈', '筆圧で補充', '分光混色', '擦筆', 'ティッシュ', '混色ナイフ'] },
+        blending: { label: '混色', title: '絵の具のように混ざる', chips: ['筆跡混色'] },
         graphite: { label: '鉛筆画', title: '本物の紙に描く鉛筆のタッチを再現', chips: ['鉛筆', '木炭', 'チョーク', 'パステル', 'クレヨン', '傾きで陰影', '38種類の紙'] },
         inking: { label: 'ペン入れ', title: 'ペン入れ、投げなわ塗り、下塗り', chips: ['入り抜きの調整', '手ブレ補正', '投げなわ塗り', 'すべての領域を下塗り', '囲って塗る', '隙間を閉じる', '参照レイヤー', '61 MPの原稿'] },
         vector: { label: 'ベクター', title: '筆圧対応のベクター描画', chips: ['筆圧対応ベクター', '図形にスナップ', 'ライブ図形', 'はみ出した線をカット', '点の編集', 'ベクター塗り', 'SVG書き出し'] },
@@ -140,7 +140,7 @@ export const landingContent = brandTranslations({
       label: '笔刷引擎',
       items: {
         watercolor: { label: '水彩', title: '实时水彩画笔', chips: ['湿画法', '清水', '大面积平涂笔', '罩染', '洗色笔', '干笔', '勾线笔'] },
-        blending: { label: '混色', title: '模拟真实颜料混色', chips: ['载色量', '拾色量', '稀释', '压感补色', '光谱混色', '纸擦笔', '纸巾', '混色刀'] },
+        blending: { label: '混色', title: '模拟真实颜料混色', chips: ['鬃毛混色'] },
         graphite: { label: '石墨', title: '模拟石墨在真实纸张上的笔触', chips: ['铅笔', '炭笔', '粉笔', '色粉', '蜡笔', '倾斜涂阴影', '38 种纸张'] },
         inking: { label: '描线', title: '描线、套索填充和铺底色', chips: ['自定义收笔', '笔画平滑', '套索填充', '平涂所有区域', '围住填充', '闭合间隙', '参考图层', '61 MP 画页'] },
         vector: { label: '矢量', title: '支持笔压的矢量绘画', chips: ['笔压矢量线条', '形状吸附', '实时形状', '修剪出头线', '编辑节点', '矢量填充', '导出 SVG'] },
@@ -197,7 +197,7 @@ export const landingContent = brandTranslations({
       label: '筆刷引擎',
       items: {
         watercolor: { label: '水彩', title: '即時水彩筆刷', chips: ['濕畫法', '清水', '大面積平塗筆', '罩染', '洗色筆', '乾筆', '勾線筆'] },
-        blending: { label: '混色', title: '模擬真實顏料混色', chips: ['載色量', '拾色量', '稀釋', '壓感補色', '光譜混色', '紙擦筆', '紙巾', '混色刀'] },
+        blending: { label: '混色', title: '模擬真實顏料混色', chips: ['鬃毛混色'] },
         graphite: { label: '石墨', title: '模擬石墨在真實紙張上的筆觸', chips: ['鉛筆', '炭筆', '粉筆', '粉彩', '蠟筆', '傾斜描出陰影', '38 種紙張'] },
         inking: { label: '描線', title: '描線、套索填色和鋪底色', chips: ['自訂收筆', '筆畫平滑', '套索填色', '平塗所有區域', '圍住填色', '閉合間隙', '參考圖層', '61 MP 原稿'] },
         vector: { label: '向量', title: '支援筆壓的向量繪圖', chips: ['筆壓向量線條', '圖形貼齊', '即時圖形', '修剪超出的線條', '編輯節點', '向量填色', '匯出 SVG'] },
@@ -254,7 +254,7 @@ export const landingContent = brandTranslations({
       label: '브러시 엔진',
       items: {
         watercolor: { label: '수채', title: '실시간 수채화 브러시', chips: ['번지기', '맑은 물', '넓은 워시 붓', '글레이징', '색 빼기 붓', '드라이 브러시', '세필 리거 붓'] },
-        blending: { label: '혼색', title: '물감처럼 섞이는 색', chips: ['물감량', '색상 흡수', '희석', '필압 보충', '스펙트럼 혼색', '찰필', '티슈', '혼색 나이프'] },
+        blending: { label: '혼색', title: '물감처럼 섞이는 색', chips: ['붓털 혼색'] },
         graphite: { label: '흑연', title: '실제 종이에 그린 듯한 흑연 표현', chips: ['연필', '목탄', '분필', '파스텔', '크레용', '기울여 음영 넣기', '종이 38종'] },
         inking: { label: '펜선', title: '펜선, 올가미 채우기, 밑색', chips: ['획 끝 모양 조절', '선 보정', '올가미 채우기', '모든 영역 밑색 채우기', '둘러싸서 채우기', '틈 닫기', '참조 레이어', '61 MP 원고'] },
         vector: { label: '벡터', title: '필압을 살린 벡터 드로잉', chips: ['필압 벡터', '도형에 맞추기', '라이브 도형', '튀어나온 선 자르기', '점 편집', '벡터 채우기', 'SVG 내보내기'] },
@@ -311,7 +311,7 @@ export const landingContent = brandTranslations({
       label: 'Motores de pinceles',
       items: {
         watercolor: { label: 'Acuarela', title: 'Acuarela en vivo', chips: ['Húmedo sobre húmedo', 'Agua limpia', 'Aguada amplia', 'Veladura', 'Pincel de levantado', 'Pincel seco', 'Delineador largo'] },
-        blending: { label: 'Mezcla', title: 'Mezcla física', chips: ['Carga de pintura', 'Recogida de color', 'Dilución', 'Recarga por presión', 'Mezcla espectral', 'Difumino', 'Pañuelo de papel', 'Espátula de mezcla'] },
+        blending: { label: 'Mezcla', title: 'Mezcla física', chips: ['Mezclador de cerdas'] },
         graphite: { label: 'Grafito', title: 'Grafito simulado sobre papel real', chips: ['Lápiz', 'Carboncillo', 'Tiza', 'Pastel', 'Crayón', 'Sombreado por inclinación', '38 papeles'] },
         inking: { label: 'Entintado', title: 'Tinta, lazo y colores planos', chips: ['Afinado de trazos a medida', 'Suavizado', 'Relleno con lazo', 'Colorear todas las áreas', 'Rodear y rellenar', 'Cerrar huecos', 'Capas de referencia', 'Páginas de 61 MP'] },
         vector: { label: 'Vectorial', title: 'Dibujo vectorial con presión', chips: ['Vectores con presión', 'Ajuste a formas', 'Formas en vivo', 'Recorte de trazos sobrantes', 'Edición de nodos', 'Rellenos vectoriales', 'Exportación a SVG'] },
@@ -368,7 +368,7 @@ export const landingContent = brandTranslations({
       label: 'Motores de pincéis',
       items: {
         watercolor: { label: 'Aquarela', title: 'Aquarela ao vivo', chips: ['Úmido sobre úmido', 'Água limpa', 'Aguada ampla', 'Veladura', 'Pincel de remoção', 'Pincel seco', 'Filete longo'] },
-        blending: { label: 'Mistura', title: 'Mistura física', chips: ['Carga de tinta', 'Captação de cor', 'Diluição', 'Recarga por pressão', 'Mistura espectral', 'Esfuminho', 'Lenço de papel', 'Espátula de mistura'] },
+        blending: { label: 'Mistura', title: 'Mistura física', chips: ['Misturador de cerdas'] },
         graphite: { label: 'Grafite', title: 'Grafite simulado em papel de verdade', chips: ['Lápis', 'Carvão vegetal', 'Giz', 'Pastel', 'Giz de cera', 'Sombreado por inclinação', '38 papéis'] },
         inking: { label: 'Arte-final', title: 'Arte-final, laço e cores planas', chips: ['Afinamento personalizado dos traços', 'Suavização', 'Preencher com laço', 'Preencher todas as áreas', 'Contornar e preencher', 'Fechar lacunas', 'Camadas de referência', 'Páginas de 61 MP'] },
         vector: { label: 'Vetorial', title: 'Desenho vetorial com pressão', chips: ['Vetores com pressão', 'Encaixe em formas', 'Formas ao vivo', 'Corte de pontas sobrando', 'Edição de nós', 'Preenchimento vetorial', 'Exportação em SVG'] },
@@ -425,7 +425,7 @@ export const landingContent = brandTranslations({
       label: 'Mesin kuas',
       items: {
         watercolor: { label: 'Cat air', title: 'Kuas cat air real-time', chips: ['Basah di atas basah', 'Air Jernih', 'Kuas Sapuan Lebar', 'Sapuan Tipis', 'Kuas Angkat Warna', 'Kuas Kering', 'Kuas Rigger'] },
-        blending: { label: 'Pencampuran', title: 'Campuran fisik', chips: ['Muatan cat', 'Pengambilan warna', 'Pengenceran', 'Isi ulang dengan tekanan', 'Pencampuran spektral', 'Stik pembaur kertas', 'Tisu', 'Pisau Pembaur'] },
+        blending: { label: 'Pencampuran', title: 'Campuran fisik', chips: ['Pembaur Bulu Kuas'] },
         graphite: { label: 'Grafit', title: 'Simulasi grafit di atas kertas asli', chips: ['Pensil', 'Arang', 'Kapur', 'Pastel', 'Krayon', 'Arsiran dengan kemiringan', '38 jenis kertas'] },
         inking: { label: 'Penintaan', title: 'Penintaan, laso, warna dasar', chips: ['Ujung goresan sesuai selera', 'Penghalusan', 'Isi laso', 'Warnai Semua Area', 'Lingkari dan Isi', 'Tutup celah', 'Lapisan acuan', 'Halaman 61 MP'] },
         vector: { label: 'Vektor', title: 'Gambar vektor peka tekanan', chips: ['Vektor peka tekanan', 'Jepret ke bentuk', 'Bentuk interaktif', 'Pangkas garis berlebih', 'Edit titik', 'Isian vektor', 'Ekspor SVG'] },
@@ -482,7 +482,7 @@ export const landingContent = brandTranslations({
       label: 'Moteurs de pinceaux',
       items: {
         watercolor: { label: 'Aquarelle', title: 'Aquarelle en direct', chips: ['Humide sur humide', 'Eau claire', 'Lavis large', 'Glacis', 'Pinceau à retrait', 'Pinceau sec', 'Traînard'] },
-        blending: { label: 'Mélange', title: 'Mélange physique', chips: ['Charge de peinture', 'Prélèvement de couleur', 'Dilution', 'Recharge à la pression', 'Mélange spectral', 'Estompe', 'Mouchoir en papier', 'Couteau mélangeur'] },
+        blending: { label: 'Mélange', title: 'Mélange physique', chips: ['Mélangeur à soies'] },
         graphite: { label: 'Graphite', title: 'Simulation du graphite sur du vrai papier', chips: ['Crayon', 'Fusain', 'Craie', 'Pastel', 'Crayon de cire', 'Ombrage par inclinaison', '38 papiers'] },
         inking: { label: 'Encrage', title: 'Encrage, lasso et aplats', chips: ['Effilement personnalisé', 'Lissage', 'Remplissage au lasso', 'Aplats dans toutes les zones', 'Entourer et remplir', 'Fermer les espaces', 'Calques de référence', 'Pages de 61 MP'] },
         vector: { label: 'Vectoriel', title: 'Dessin vectoriel sensible à la pression', chips: ['Vecteurs sensibles à la pression', 'Accrochage aux formes', 'Formes dynamiques', 'Coupe des traits qui dépassent', 'Édition des points', 'Remplissage vectoriel', 'Export SVG'] },
@@ -539,7 +539,7 @@ export const landingContent = brandTranslations({
       label: 'Pinsel-Engines',
       items: {
         watercolor: { label: 'Aquarell', title: 'Aquarell in Echtzeit', chips: ['Nass-in-Nass', 'Klares Wasser', 'Breite Lavur', 'Lasur', 'Auswaschpinsel', 'Trockenpinsel', 'Schlepper'] },
-        blending: { label: 'Mischen', title: 'Physisch mischen', chips: ['Farbauftrag', 'Farbaufnahme', 'Verdünnung', 'Nachladen bei Druck', 'Spektrales Mischen', 'Papierwischer', 'Papiertuch', 'Mischmesser'] },
+        blending: { label: 'Mischen', title: 'Physisch mischen', chips: ['Borsten-Mischpinsel'] },
         graphite: { label: 'Graphit', title: 'Simulierter Graphit auf echtem Papier', chips: ['Bleistift', 'Kohle', 'Kreide', 'Pastell', 'Wachsmalstift', 'Schattieren durch Neigen', '38 Papiere'] },
         inking: { label: 'Tuschen', title: 'Tusche, Lasso und Grundfarben', chips: ['Verjüngung nach Maß', 'Glättung', 'Lassofüllung', 'Alle Bereiche flach füllen', 'Umranden und füllen', 'Lücken schließen', 'Referenzebenen', 'Seiten mit 61 MP'] },
         vector: { label: 'Vektor', title: 'Drucksensitives Vektorzeichnen', chips: ['Drucksensitive Vektoren', 'An Formen einrasten', 'Live-Formen', 'Überstehende Linien kürzen', 'Punkte bearbeiten', 'Vektorfüllungen', 'SVG-Export'] },
@@ -596,7 +596,7 @@ export const landingContent = brandTranslations({
       label: 'Движки кистей',
       items: {
         watercolor: { label: 'Акварель', title: 'Живые акварельные кисти', chips: ['По сырому', 'Чистая вода', 'Широкая заливка', 'Лессировка', 'Кисть для высветления', 'Сухая кисть', 'Лайнер'] },
-        blending: { label: 'Смешивание', title: 'Физика смешивания', chips: ['Набор краски', 'Подбор цвета', 'Разбавление', 'Пополнение нажимом', 'Спектральное смешивание', 'Бумажная растушёвка', 'Салфетка', 'Смешивающий мастихин'] },
+        blending: { label: 'Смешивание', title: 'Физика смешивания', chips: ['Смешивание щетиной'] },
         graphite: { label: 'Графит', title: 'Имитация графита на настоящей бумаге', chips: ['Карандаш', 'Уголь', 'Мел', 'Пастель', 'Восковой мелок', 'Штриховка наклоном', '38 видов бумаги'] },
         inking: { label: 'Обводка', title: 'Обводка, лассо и базовый цвет', chips: ['Настройка сужения штриха', 'Сглаживание', 'Заливка лассо', 'Залить все области', 'Обвести и залить', 'Замыкать зазоры', 'Опорные слои', 'Страницы 61 MP'] },
         vector: { label: 'Вектор', title: 'Векторное рисование с нажимом', chips: ['Векторные линии с нажимом', 'Привязка к фигурам', 'Живые фигуры', 'Обрезка выступающих линий', 'Правка узлов', 'Векторные заливки', 'Экспорт SVG'] },
@@ -653,7 +653,7 @@ export const landingContent = brandTranslations({
       label: 'ระบบแปรง',
       items: {
         watercolor: { label: 'สีน้ำ', title: 'แปรงสีน้ำแบบเรียลไทม์', chips: ['เปียกบนเปียก', 'น้ำเปล่า', 'พู่กันระบายพื้นกว้าง', 'เคลือบสี', 'พู่กันซับสี', 'พู่กันแห้ง', 'พู่กันตัดเส้นยาว'] },
-        blending: { label: 'ผสมสี', title: 'ผสมสีเหมือนสีจริง', chips: ['ปริมาณสี', 'การรับสี', 'การเจือจาง', 'เติมสีตามแรงกด', 'ผสมสีแบบสเปกตรัม', 'แท่งเกลี่ยสี', 'กระดาษทิชชู', 'เกรียงเกลี่ยสี'] },
+        blending: { label: 'ผสมสี', title: 'ผสมสีเหมือนสีจริง', chips: ['เกลี่ยสีขนแปรง'] },
         graphite: { label: 'กราไฟต์', title: 'จำลองกราไฟต์บนกระดาษจริง', chips: ['ดินสอ', 'ถ่านวาดภาพ', 'ชอล์ก', 'สีพาสเทล', 'สีเทียน', 'เอียงปากกาเพื่อลงเงา', 'กระดาษ 38 แบบ'] },
         inking: { label: 'ตัดเส้น', title: 'ตัดเส้น เติมด้วยบ่วง ลงสีพื้น', chips: ['ปรับปลายเส้น', 'ปรับเส้นให้เรียบ', 'เติมสีด้วยบ่วง', 'ลงสีพื้นทุกพื้นที่', 'ล้อมแล้วเติมสี', 'ปิดช่องว่าง', 'เลเยอร์อ้างอิง', 'หน้าขนาด 61 MP'] },
         vector: { label: 'เวกเตอร์', title: 'วาดภาพเวกเตอร์ตามแรงกด', chips: ['เวกเตอร์ตามแรงกด', 'แนบกับรูปทรง', 'รูปทรงแบบสด', 'ตัดเส้นส่วนเกิน', 'แก้ไขจุด', 'เติมสีเวกเตอร์', 'ส่งออก SVG'] },
@@ -710,7 +710,7 @@ export const landingContent = brandTranslations({
       label: 'Bộ máy cọ',
       items: {
         watercolor: { label: 'Màu nước', title: 'Cọ màu nước tức thì', chips: ['Ướt trên ướt', 'Nước sạch', 'Cọ loang nền rộng', 'Lớp phủ màu', 'Cọ nhấc màu', 'Cọ khô', 'Cọ tỉa nét dài'] },
-        blending: { label: 'Pha màu', title: 'Pha màu vật lý', chips: ['Lượng màu', 'Lượng màu lấy', 'Độ pha loãng', 'Nạp màu theo lực', 'Pha màu theo phổ', 'Bút di chì', 'Khăn giấy', 'Dao hòa màu'] },
+        blending: { label: 'Pha màu', title: 'Pha màu vật lý', chips: ['Hòa màu sợi cọ'] },
         graphite: { label: 'Than chì', title: 'Mô phỏng than chì trên giấy thật', chips: ['Bút chì', 'Than vẽ', 'Phấn', 'Phấn tiên', 'Bút sáp màu', 'Đánh bóng bằng độ nghiêng', '38 loại giấy'] },
         inking: { label: 'Đi nét', title: 'Đi nét, tô vùng chọn, tô nền', chips: ['Tùy chỉnh đầu và đuôi nét', 'Làm mượt', 'Tô vùng chọn tự do', 'Tô màu tất cả vùng', 'Khoanh và tô', 'Khép khe hở', 'Lớp tham chiếu', 'Trang 61 MP'] },
         vector: { label: 'Vector', title: 'Vẽ vector theo lực nhấn', chips: ['Vector theo lực nhấn', 'Bắt dính hình', 'Hình dạng động', 'Cắt nét thừa', 'Sửa điểm', 'Tô màu vector', 'Xuất SVG'] },
@@ -767,7 +767,7 @@ export const landingContent = brandTranslations({
       label: 'Fırça motorları',
       items: {
         watercolor: { label: 'Suluboya', title: 'Canlı sulu boya', chips: ['Islak üstüne ıslak', 'Temiz su', 'Geniş yıkama fırçası', 'Lazür', 'Renk açma fırçası', 'Kuru fırça', 'İnce çizgi fırçası'] },
-        blending: { label: 'Karıştırma', title: 'Fiziksel karışım', chips: ['Boya yükü', 'Renk alma', 'Seyreltme', 'Baskıyla doldurma', 'Spektral karıştırma', 'Kâğıt karıştırma kalemi', 'Kâğıt mendil', 'Karıştırma bıçağı'] },
+        blending: { label: 'Karıştırma', title: 'Fiziksel karışım', chips: ['Kıl karıştırıcı'] },
         graphite: { label: 'Grafit', title: 'Gerçek kâğıtta grafit simülasyonu', chips: ['Kurşun kalem', 'Kömür', 'Tebeşir', 'Pastel', 'Mum boya', 'Eğimle gölgeleme', '38 kâğıt'] },
         inking: { label: 'Mürekkepleme', title: 'Mürekkep, kement ve düz renk', chips: ['Özel uç inceltme', 'Yumuşatma', 'Kement dolgusu', 'Tüm Alanları Düz Boya', 'Çevrele ve doldur', 'Boşlukları kapat', 'Referans katmanlar', '61 MP sayfalar'] },
         vector: { label: 'Vektör', title: 'Basınca duyarlı vektör çizimi', chips: ['Basınca duyarlı vektörler', 'Şekle yapışma', 'Canlı şekiller', 'Taşan çizgileri kırpma', 'Nokta düzenleme', 'Vektör dolguları', 'SVG dışa aktarma'] },
@@ -824,7 +824,7 @@ export const landingContent = brandTranslations({
       label: 'Motori di pennelli',
       items: {
         watercolor: { label: 'Acquerello', title: 'Acquerelli dal vivo', chips: ['Bagnato su bagnato', 'Acqua pulita', 'Lavatura ampia', 'Velatura', 'Pennello di schiaritura', 'Pennello asciutto', 'Tiralinee'] },
-        blending: { label: 'Miscelazione', title: 'Miscela fisica', chips: ['Carica di colore', 'Prelievo del colore', 'Diluizione', 'Ricarica con pressione', 'Miscelazione spettrale', 'Sfumino di carta', 'Fazzoletto di carta', 'Spatola per sfumare'] },
+        blending: { label: 'Miscelazione', title: 'Miscela fisica', chips: ['Sfumino a setole'] },
         graphite: { label: 'Grafite', title: 'Grafite simulata su carta vera', chips: ['Matita', 'Carboncino', 'Gesso', 'Pastello', 'Pastello a cera', 'Ombreggiatura inclinando la penna', '38 carte'] },
         inking: { label: 'Inchiostrazione', title: 'Inchiostro, lazo e tinte piatte', chips: ['Assottigliamento su misura', 'Levigatura', 'Riempimento con lazo', 'Colora tutte le aree', 'Racchiudi e riempi', 'Chiudi spazi', 'Livelli di riferimento', 'Tavole da 61 MP'] },
         vector: { label: 'Vettoriale', title: 'Disegno vettoriale a pressione', chips: ['Vettori sensibili alla pressione', 'Aggancio alle forme', 'Forme dinamiche', 'Taglio dei tratti in eccesso', 'Modifica dei punti', 'Riempimenti vettoriali', 'Esportazione SVG'] },

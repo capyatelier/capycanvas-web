@@ -317,3 +317,6 @@ Blending, December 2026:
   "a canvas texture with canvas color paper". The owner added: "make sure the
   blend goes across most of the seam". The hatches now run along nearly all of
   it, with one run going back through the middle.
+- Bristle Blender in Opaque Gouache on toned canvas, blended along the seam:
+  approved, and installed on its own as the Blending tab's only chip until the
+  rest of the tab's clips pass.
