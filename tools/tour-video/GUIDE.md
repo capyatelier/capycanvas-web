@@ -448,3 +448,10 @@ Blending, December 2026:
   is showing the still"). Each clip opened on 0.5 s of its finished painting,
   which looked like the poster. Clips now start on their starting picture and
   paint at once, and the finished hold and its fade come at the end.
+- Stage handoffs, again: "on broad wash to glaze transition, it flashed the blue
+  watercolor droplets". A screen capture showed the still for one frame at every
+  chip change. The incoming clip had not drawn yet when the outgoing one was
+  hidden. The stage now raises the next clip over the one on screen, and hides
+  nothing until a clip confirmed one handoff earlier lies above it. A tab change
+  keeps the last picture as a backdrop until the new tab has painted. Check any
+  stage change with a screencast of a full tour, not with the decoded frame.

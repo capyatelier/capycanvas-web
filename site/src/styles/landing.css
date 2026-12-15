@@ -57,12 +57,16 @@
 .stage-media, .proof { border-radius: var(--frame-radius); }
 .stage-media figure, .proof figure, .tabshow-media figure { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; }
 .stage-media figure.on, .proof figure.on, .tabshow-media figure.on { opacity: 1; }
+.stage-media figure { isolation: isolate; }
+.stage-media figure.back { z-index: 1; opacity: 1; }
+.stage-media figure.on { z-index: 2; }
+.stage-media figure.live img { opacity: 0; }
 .stage-media img, .proof img, .tabshow-media img { width: 100%; height: 100%; object-fit: cover; }
 .stage-media figure.on img { animation: landing-push 8s linear both; }
 .stage-media figure.clip img { animation: none; }
 .stage-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
 .stage-media video[data-shown] { opacity: 1; }
-.stage-media::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(to top, #000000d1, #00000070 45%, #0000); pointer-events: none; }
+.stage-media::after { content: ""; position: absolute; z-index: 3; inset: auto 0 0; height: 40%; background: linear-gradient(to top, #000000d1, #00000070 45%, #0000); pointer-events: none; }
 .stage-info { position: absolute; inset: auto 0 0; z-index: 1; padding: clamp(16px, 2.2vw, 30px); }
 .stage-info[hidden] { display: none; }
 .stage-info h3 { margin-bottom: 12px; font-size: clamp(20px, 1.9vw, 26px); font-weight: 650; line-height: 1.25; color: #fff; text-shadow: 0 1px 12px #0008; }
