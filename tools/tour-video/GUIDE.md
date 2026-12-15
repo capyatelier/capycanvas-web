@@ -223,7 +223,17 @@ what follows.
   `blender.rate` 7 and `wet_mix.pull` 0.8 melts it into a soft grey haze that
   keeps the grain.
 - Any stamp brush blends with its own stamp: `execution` Smudge,
-  `wet_mix.amount_of_paint` 0 and `wet_mix.mix_space` Paint.
+  `wet_mix.amount_of_paint` 0 and `wet_mix.mix_space` Paint. The smudge
+  averages the grain away, so the mixed band comes out smooth. To keep the
+  grain while colours mix, run the brush `execution` Wet with
+  `wet_mix.charge` 0.35, `wet_mix.pull` 0.9 and `grain.placement`
+  CanvasFixed, loaded with the colour on the side each pass starts from. With
+  `wet_mix.charge` 0 a Wet pass does nothing.
+- A textured stamp brush shows its grain only with `execution` Wet and
+  `grain.depth` 1.0. Dry execution softens it to a faint wash.
+- A spiral or ring stroke needs its tightest radius above about 16 px to pass
+  the 110° within 30 px rule. Fill a ring's hole with a straight dab across it,
+  not a tighter spiral.
 - Imported brushes that point at stock shape and grain images from the app they
   came from don't carry those images, so they import with a stand-in tip and
   grain and can't preview their real look.
@@ -369,3 +379,14 @@ Blending, December 2026:
   turning it into a smooth, fluffy sky with side-to-side arcs. The order is now
   Bristle Blender, Dither Blender, Paint mixing, Tissue, Blending Knife,
   Painterly Blender, Crystal Blender.
+- Second drafts: Paint mixing still looks bad, because the paint brush is
+  wrong. Find a downloaded brush with better texture for the demo. Tissue's
+  pencil is too uniform. The owner's before and after samples mix heavy and
+  light, thick and thin marks: near-black broad strokes, mid-grey broad strokes
+  and thin, light, loopy scribbles over them all. The tissue is large and wipes
+  back and forth. Painterly Blender is good, but its starting clouds shouldn't
+  try to look like clouds: just misshapen white blobs, with no shadow. Blending
+  Knife is better, but its paint has the same bad brush as Paint mixing. Crystal
+  Blender works two circles of different sizes, each with a quick spiral or
+  circular motion that stays mostly inside it, with smaller cells on the
+  smaller circle.

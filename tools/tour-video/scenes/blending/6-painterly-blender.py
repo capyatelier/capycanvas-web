@@ -2,18 +2,31 @@ import math
 
 import numpy as np
 
-from marks import linear, passes, spiral, srgb, textured
+from marks import linear, passes, srgb, textured
 from motion import Scene
 
 TAB = 'blending'
 CLIP = 'blending-painterly-blender'
 CHIP = 'Painterly Blender'
-SHOWS = 'An unblended sky inked in hard bands of blue down to a warm horizon, with a few flat cloud blobs, swept side to side in long arcs into a smooth, soft sky with fluffy clouds.'
+SHOWS = 'An unblended sky inked in hard bands of blue down to a warm horizon, with a few misshapen white blobs, swept side to side in long arcs into a smooth, soft sky with fluffy clouds.'
 PLAN = {'line': 'GPen', 'pen': 46, 'row': 34, 'size': 260, 'speed': 1550, 'pressure': 0.8, 'bow': 45,
         'bands': ['#2d5ea8', '#4a82c4', '#77a9d9', '#a9cdea', '#e8dccb'], 'top': 160, 'band': 92, 'left': 360, 'right': 1580,
-        'clouds': [[650, 300, 46], [725, 280, 60], [800, 302, 44], [1110, 420, 50], [1195, 398, 66], [1285, 418, 52], [1360, 432, 38], [500, 505, 36], [560, 495, 44]],
-        'white': '#fbf8f2', 'shade': '#c7c3d4', 'rows': [240, 330, 420, 510, 595], 'sweep': [390, 1560],
+        'blobs': [[720, 295, 105, 48, -0.15], [1230, 405, 120, 58, 0.2], [530, 505, 70, 40, 0.35], [1440, 270, 62, 36, -0.3]],
+        'white': '#fbf8f2', 'rows': [240, 330, 420, 510, 595], 'sweep': [390, 1560],
         'paper': 'drawing_paper', 'tint': '#f6f4ee', 'relief': 40}
+
+
+def blob(cx, cy, rx, ry, turn, seed, turns=1.5, r0=0.7, n=240):
+    r = np.random.default_rng(seed)
+    lumps = [(r.uniform(0.08, 0.15), f, r.uniform(0, 2 * math.pi)) for f in (2, 3)]
+    pts = []
+    for k in range(n + 1):
+        u = k / n
+        a = 2 * math.pi * turns * u
+        g = (r0 + (1 - r0) * u ** 0.8) * (1 + sum(amp * math.sin(f * a + p) for amp, f, p in lumps))
+        x, y = rx * g * math.cos(a), ry * g * math.sin(a)
+        pts.append((cx + x * math.cos(turn) - y * math.sin(turn), cy + x * math.sin(turn) + y * math.cos(turn)))
+    return pts
 
 
 def build(plan, mask):
@@ -28,10 +41,10 @@ def build(plan, mask):
             path = [(ends[0] + (ends[1] - ends[0]) * u, y + 6 * math.sin(u * 5 + j)) for u in np.linspace(0, 1, 8)]
             s.add(plan['line'], pen, linear(colour), path, 1500, lambda u, x, y, p=j: 0.85 * (1 + 0.15 * math.sin(x / 48 + p)), 0.02, exit=0.2)
             j += 1
-    for k, (cx, cy, radius) in enumerate(plan['clouds']):
-        s.add(plan['line'], radius * 1.2, linear(plan['shade']), spiral(cx + 6, cy + radius * 0.35, radius * 0.9, radius * 0.75, 1.2, 30 + k, r0=0.62), 650, lambda u, x, y, p=k: 0.85 * (1 + 0.18 * math.sin(u * 6 * math.pi + p)), 0.05)
-    for k, (cx, cy, radius) in enumerate(plan['clouds']):
-        s.add(plan['line'], radius * 1.3, linear(plan['white']), spiral(cx, cy, radius * 0.85, radius * 0.75, 1.4, 40 + k, r0=0.62), 650, lambda u, x, y, p=k: 0.85 * (1 + 0.18 * math.sin(u * 7 * math.pi + p)), 0.05)
+    for k, (cx, cy, rx, ry, turn) in enumerate(plan['blobs']):
+        s.add(plan['line'], ry * 1.25, linear(plan['white']), blob(cx, cy, rx, ry, turn, 40 + k), 650, lambda u, x, y, p=k: 0.85 * (1 + 0.18 * math.sin(u * 7 * math.pi + p)), 0.05)
+        core = [(cx + rx * 0.45 * v * math.cos(turn), cy + rx * 0.45 * v * math.sin(turn)) for v in np.linspace(-1, 1, 24)]
+        s.add(plan['line'], ry * 1.5, linear(plan['white']), core, 650, lambda u, x, y, p=k: 0.85 * (1 + 0.15 * math.sin(u * 2 * math.pi + p)), 0.05)
     s.roll()
     lo, hi = plan['sweep']
     dome = lambda x: -plan['bow'] * math.sin(math.pi * min(1.0, max(0.0, (x - lo) / (hi - lo))))
