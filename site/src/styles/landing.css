@@ -13,6 +13,7 @@
 .landing img { display: block; max-width: 100%; }
 .landing .band { padding-block: clamp(40px, 7vw, 96px); }
 .landing .surface { background: var(--surface); }
+.landing ~ .site-footer { background: var(--surface); }
 .landing-lead { max-width: 70ch; color: var(--muted); font-size: 18px; }
 .landing .landing-lead { margin-top: clamp(20px, 2.4vw, 32px); }
 .landing-lead a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
