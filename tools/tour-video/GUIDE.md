@@ -214,6 +214,19 @@ what follows.
   band's colour into a pixel dither that reads at phone size. Crystal Blender
   at its own `scale` and `reach` only roughens edges; at `blender.scale` 0.55
   and `blender.reach` 0.2 it breaks paint into stained-glass facets.
+- Blending Knife at its own `character` and `rate` leaves a soft smear. At
+  `blender.character` 0, `hardness` 1.0 and `blender.rate` 40 it scrapes crisp,
+  flat planes with sharp edges. Paint laid with Palette Knife is a soft, fuzzy
+  patch, no use as a ground for it.
+- A tilted pencil is `s.hand.tilt = (16, 262)` before the strokes: Shading
+  Pencil at 84 px then lays broad, grainy graphite. Tissue at 260 px with
+  `blender.rate` 7 and `wet_mix.pull` 0.8 melts it into a soft grey haze that
+  keeps the grain.
+- Any stamp brush blends with its own stamp: `execution` Smudge,
+  `wet_mix.amount_of_paint` 0 and `wet_mix.mix_space` Paint.
+- Imported brushes that point at stock shape and grain images from the app they
+  came from don't carry those images, so they import with a stand-in tip and
+  grain and can't preview their real look.
   Soft Blender's rounding of a form only reads with `blender.rate` near 12.
 - Paint brushes: Mixing Brush picks up the colour it crosses (crimson through
   yellow turns orange) and blends under a light touch; Bristle Paintbrush lays
