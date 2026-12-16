@@ -221,9 +221,8 @@ and store stills free of tool bubbles.
 ## Files demonstration
 
 `capture-files-demo.mjs` records the home page's Files video in the real web app's
-gallery: it opens the three sample folders, imports Green Valley, shows it on the
-canvas, returns to the gallery and clicks Capy Canvas in the sidebar, where the
-loop starts again. `files/gallery.mjs` copies the sample files into the app's
+gallery: it opens the three sample folders, imports Green Valley and ends on the
+open picture. `files/gallery.mjs` copies the sample files into the app's
 browser storage. Build the web app from any app revision with the gallery, then
 record:
 
@@ -245,8 +244,9 @@ To change the video, edit the steps between `stage('gallery')` and `finished`. E
 `hold` is a pause in seconds and each `move` gives the circle's target and travel
 time. `load` waits for a folder's thumbnails and cuts that wait out of the video.
 The script also cuts the wait between the opened picture landing and growing to its
-full size. Keep the length equal to `data-seconds` on the compatibility tabs in
-`Home.astro`, which times the slides beside it. The video ends on its own length.
+full size. `length` is the video's length in seconds, and the recording must last at
+least that long. Keep it equal to `data-seconds` on the compatibility tabs in
+`Home.astro`, which times the slides beside it.
 
 ## Release visual
 

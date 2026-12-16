@@ -13,7 +13,7 @@ assert.ok(process.env.CAPTURE_WEB_APP, 'Set CAPTURE_WEB_APP to a built web app d
 const app = resolve(process.env.CAPTURE_WEB_APP);
 const theme = process.env.DEMO_THEME || 'dark';
 const output = process.env.DEMO_OUTPUT || `artifacts/files-demos/${theme}`;
-const scale = 1.5, width = 1280, height = 720, fps = 30;
+const scale = 1.5, width = 1280, height = 720, fps = 30, length = 12;
 
 await rm(`${output}/frames`, { recursive: true, force: true });
 await mkdir(`${output}/frames`, { recursive: true });
@@ -69,7 +69,7 @@ const sidebar = async name => {
   return within(await b.evaluate(`(()=>{const [r]=${rows};return {x:r.x,y:r.y,width:r.width,height:r.height}})()`), .5, .5);
 };
 const stage = name => { stages.push({ name, at: now() }); console.log(`${now().toFixed(2)} s: ${name}`); };
-const load = async (after = 0) => { const from = now() + after; await hold(2.2); loads.push([from, now()]); };
+const load = async () => { const from = now(); await hold(2.2); loads.push([from, now()]); };
 const pictureChanges = candidates => {
   const size = 160 * 90, input = Buffer.concat(candidates.map(({ file }) => readFileSync(`${output}/${file}`)));
   const pictures = execFileSync('ffmpeg', ['-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'png', '-i', '-', '-vf', 'scale=160:90:flags=area,format=gray', '-fps_mode', 'passthrough', '-f', 'rawvideo', '-'], { input, maxBuffer: 2 ** 28 });
@@ -114,9 +114,9 @@ try {
   stage('gallery'); await hold(.25);
 
   await move(within(await tile(folders.photos.name), .5, .4), .55, -.04); await tap();
-  stage('photos'); await load(); await hold(.45);
+  stage('photos'); await load(); await hold(1.45);
   await move(await sidebar(folders.paintings.name), .5, .04); await tap();
-  stage('paintings'); await load(); await hold(.6);
+  stage('paintings'); await load(); await hold(1.6);
   await move(await sidebar(folders.drawings.name), .28); await tap();
   stage('drawings'); await load(); await hold(.45);
 
@@ -125,13 +125,9 @@ try {
   stage('dialog'); await hold(2.8);
   const confirm = await b.evaluate(`(()=>{const r=[...document.querySelectorAll('.ctk-a11y [aria-label="Import"]')].at(-1).getBoundingClientRect();return [r.x+r.width*.55,r.y+r.height*.55]})()`);
   await move(confirm, .65, .03); await hold(.15); await tap();
-  const gallery = await find(/^Gallery(?:$|[ …(])/);
-  stage('drawing'); await hold(1.78);
-  await move(gallery.center, .7, -.05); await tap();
-  await tile(`${opened.title}, `);
-  stage('returned'); await load(.3); await hold(.5);
-  await move(await sidebar('Capy Canvas'), .35); await tap();
-  stage('folders'); await load(); await hold(.45);
+  await find(/^Gallery(?:$|[ …(])/);
+  stage('drawing'); await hold(1.1);
+  await move([1205, 470], .75, .04); await hold(1);
   const finished = now();
 
   recording = false;
@@ -154,16 +150,17 @@ try {
   let duration = 0;
   frames.forEach((frame, i) => {
     const from = frame.at - started, to = i + 1 < frames.length ? frames[i + 1].at - started : Math.max(finished, from);
-    const length = to - from - cutSeconds(from, to);
-    if (length <= .0005) return;
-    concat.push(`file '${frame.file}'`, `duration ${length.toFixed(6)}`);
-    duration += length;
+    const shown = to - from - cutSeconds(from, to);
+    if (shown <= .0005) return;
+    concat.push(`file '${frame.file}'`, `duration ${shown.toFixed(6)}`);
+    duration += shown;
   });
   concat.push(`file '${frames.at(-1).file}'`);
+  assert.ok(duration >= length, `The recording lasts only ${duration.toFixed(2)} s`);
   await writeFile(`${output}/frames.ffconcat`, concat.join('\n') + '\n');
   const first = frames[0].at - started;
   const timeline = stages.map(({ name, at }) => ({ name, at, video: Number((at - first - cutSeconds(first, at)).toFixed(3)) }));
-  await writeFile(`${output}/capture.json`, JSON.stringify({ theme, width: 1920, height: 1080, fps, frames: frames.length, duration, cuts, stages: timeline }, null, 2) + '\n');
+  await writeFile(`${output}/capture.json`, JSON.stringify({ theme, width: 1920, height: 1080, fps, frames: frames.length, duration: length, cuts, stages: timeline }, null, 2) + '\n');
   console.log(`Captured ${duration.toFixed(2)} s, ${frames.length} frames, cuts ${JSON.stringify(cuts)}`);
 
   const run = args => new Promise((done, fail) => {
@@ -172,10 +169,8 @@ try {
     child.on('exit', code => code === 0 ? done() : fail(new Error(`ffmpeg exited ${code}`)));
   });
   const opening = `${output}/${frames[0].file}`, video = `${output}/files-${theme}.webm`, poster = `${output}/files-${theme}.webp`;
-  const normalized = `scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1,settb=AVTB,setpts=PTS-STARTPTS`;
-  const filters = `[0:v]fps=${fps},${normalized}[body];[1:v]${normalized}[opening];[body][opening]xfade=transition=fade:duration=0.22:offset=${(duration - .32).toFixed(6)}[video]`;
-  await run(['-f', 'concat', '-safe', '0', '-i', `${output}/frames.ffconcat`, '-loop', '1', '-framerate', String(fps), '-i', opening,
-    '-filter_complex', filters, '-map', '[video]', '-r', String(fps), '-t', String(duration), '-an',
+  const filters = `fps=${fps},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1`;
+  await run(['-f', 'concat', '-safe', '0', '-i', `${output}/frames.ffconcat`, '-vf', filters, '-r', String(fps), '-t', String(length), '-an',
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
     '-c:v', 'libvpx-vp9', '-crf', '30', '-b:v', '1400k', '-deadline', 'good', '-cpu-used', '2', '-row-mt', '1', '-threads', '8', '-g', '9999', video]);
   await run(['-i', opening, '-c:v', 'libwebp', '-quality', '88', poster]);

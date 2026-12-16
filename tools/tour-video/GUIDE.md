@@ -466,5 +466,6 @@ Files video, December 2026 (a recording of the app, not an engine clip; see
 - Give the import box "much more time" so people can read it: 3.8 seconds.
 - Keep the length comparable with the carousel. The compatibility slides now last
   12 seconds, the same as the video.
-- End by returning to the gallery and clicking Capy Canvas in the sidebar, with the
-  circle starting where it ends, so the loop is seamless. Approved.
+- A seamless loop back to the gallery was approved, then dropped: the carousel moves
+  on when a video ends, so end on the open picture. The time went to the first two
+  folders, about two seconds each.
