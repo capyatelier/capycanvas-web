@@ -83,6 +83,10 @@ still matches the first frame of its video.
 - `showcase/spring.png` (an ink drawing), `showcase/house.png` (an oil painting)
   and `showcase/NDF_4717.jpg` (the terrarium photograph at full size) are supplied
   by Capy Atelier for the Sketch, Paint and Photo slides on the homepage.
+- `files/` holds the sample files for the home page's Files video: drawings,
+  paintings and photographs saved in other apps' layered formats. `files.json` sets
+  each gallery folder's name, its files' titles and their order. The first file is
+  the folder's cover. `THIRD_PARTY_NOTICES.md` credits every picture.
 
 Never fake UI: no injected controls, CSS overrides or replaced pixels. Reach every
 state through the app. Wait on app state or events, never on fixed delays.

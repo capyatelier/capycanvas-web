@@ -1,0 +1,131 @@
+{
+  "folders": [
+    {
+      "name": "Clip Studio",
+      "directory": "drawings",
+      "files": [
+        {
+          "file": "green-valley.clip",
+          "title": "Green Valley"
+        },
+        {
+          "file": "spooky-cute-house.clip",
+          "title": "Spooky Cute House"
+        },
+        {
+          "file": "forest-pond.clip",
+          "title": "Forest Pond"
+        },
+        {
+          "file": "scarlet-tree.clip",
+          "title": "Scarlet Tree"
+        },
+        {
+          "file": "river-and-bridge.clip",
+          "title": "River and Bridge"
+        },
+        {
+          "file": "cottage.clip",
+          "title": "Cottage"
+        },
+        {
+          "file": "i-see-stars.clip",
+          "title": "I See Stars"
+        },
+        {
+          "file": "shuttle-launch.clip",
+          "title": "Shuttle Launch"
+        },
+        {
+          "file": "misty-island.clip",
+          "title": "Misty Island"
+        },
+        {
+          "file": "waves.clip",
+          "title": "Waves"
+        }
+      ]
+    },
+    {
+      "name": "Procreate",
+      "directory": "paintings",
+      "files": [
+        {
+          "file": "shower-below-the-summit.procreate",
+          "title": "Below the Summit"
+        },
+        {
+          "file": "young-hare.procreate",
+          "title": "Young Hare"
+        },
+        {
+          "file": "lemons-oranges-rose.procreate",
+          "title": "Lemons and Oranges"
+        },
+        {
+          "file": "plovers.procreate",
+          "title": "Plovers"
+        },
+        {
+          "file": "suprematism.procreate",
+          "title": "Suprematism"
+        },
+        {
+          "file": "wild-strawberries.procreate",
+          "title": "Wild Strawberries"
+        },
+        {
+          "file": "discomedusae.procreate",
+          "title": "Discomedusae"
+        },
+        {
+          "file": "youth.procreate",
+          "title": "Youth"
+        },
+        {
+          "file": "asparagus.procreate",
+          "title": "Asparagus"
+        }
+      ]
+    },
+    {
+      "name": "Photoshop",
+      "directory": "photos",
+      "files": [
+        {
+          "file": "stone-and-fern.psd",
+          "title": "Stone and Fern"
+        },
+        {
+          "file": "tall-planted-tank.psd",
+          "title": "Tall Planted Tank"
+        },
+        {
+          "file": "driftwood-riparium.psd",
+          "title": "Driftwood Riparium"
+        },
+        {
+          "file": "moss-tower.psd",
+          "title": "Moss Tower"
+        },
+        {
+          "file": "leaves-up-close.psd",
+          "title": "Leaves Up Close"
+        },
+        {
+          "file": "moss-tower-corner.psd",
+          "title": "Moss Tower Corner"
+        },
+        {
+          "file": "moss-tower-close-up.psd",
+          "title": "Moss Tower Close-Up"
+        },
+        {
+          "file": "driftwood-riparium-wide.psd",
+          "title": "Driftwood Riparium Wide"
+        }
+      ]
+    }
+  ],
+  "opens": "green-valley.clip"
+}
