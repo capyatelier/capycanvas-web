@@ -455,3 +455,16 @@ Blending, December 2026:
   nothing until a clip confirmed one handoff earlier lies above it. A tab change
   keeps the last picture as a backdrop until the new tab has painted. Check any
   stage change with a screencast of a full tour, not with the decoded frame.
+
+Files video, December 2026 (a recording of the app, not an engine clip; see
+[the capture guide](../../site/scripts/capture/README.md#files-demonstration)):
+
+- The first cut was "unrealistically cramped": use a window about as roomy as a
+  tablet's, with four pictures across.
+- It went back to the top folder before opening each one. Click the next folder
+  straight in the sidebar instead.
+- Give the import box "much more time" so people can read it: 3.8 seconds.
+- Keep the length comparable with the carousel. The compatibility slides now last
+  12 seconds, the same as the video.
+- End by returning to the gallery and clicking Capy Canvas in the sidebar, with the
+  circle starting where it ends, so the loop is seamless. Approved.

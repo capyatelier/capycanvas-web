@@ -226,8 +226,16 @@ try {
   await b.evaluate('new Promise(done=>setTimeout(done,300))');
   await b.evaluate(`${tabs}[1].click()`);
   await b.until(`!${figures}[1].classList.contains('live')&&${figures}[1].querySelector('img').currentSrc.endsWith('/assets/landing/blending-bristle-blender.webp')&&!${figures}.some(frame=>frame.classList.contains('back'))&&!${blend}.getAttribute('src')`, 10000); checks++;
+  const files = "document.querySelector('#compatibility video')";
+  check(await b.evaluate(`!${files}.getAttribute('src')`),'The Files video waits until its section is on screen');
+  await b.evaluate("document.getElementById('compatibility').scrollIntoView()");
+  await b.until(`${files}.hasAttribute('data-shown')&&${files}.currentSrc.endsWith('/assets/landing/files.webm')&&${files}.currentTime>.05`, 20000); checks++;
+  check(await b.evaluate(`Math.abs(parseFloat(getComputedStyle(document.querySelector('.compat-rows [aria-pressed=true] i')).animationDuration)-${files}.duration)<.01`),'The Files row fills its bar over the length of the video');
+  await b.evaluate(`${files}.currentTime=${files}.duration-.2`);
+  await b.until(`document.querySelectorAll('.compat-rows button')[1].getAttribute('aria-pressed')==='true'&&${files}.paused&&getComputedStyle(document.querySelectorAll('.compat-rows button i')[1]).animationDuration==='12s'`, 5000); checks++;
   await b.evaluate("document.querySelectorAll('.compat-rows button')[2].click()");
   check(await b.evaluate("document.querySelectorAll('.compat-rows button')[2].getAttribute('aria-pressed')==='true'&&[...document.querySelectorAll('#compatibility figure')].indexOf(document.querySelector('#compatibility figure.on'))===2"),'Choosing a compatibility row shows its picture');
+  await b.evaluate('scrollTo(0, 0)');
   await b.evaluate("document.querySelectorAll('.tabstrip [role=tab]')[4].click()");
   check(await b.evaluate("!document.getElementById('workspace-gallery').hidden&&document.querySelectorAll('.tabshow-text [role=tabpanel]:not([hidden])').length===1"),'Choosing a workspace tab shows its text');
   await b.until("!document.querySelector('.reel video').paused"); checks++;

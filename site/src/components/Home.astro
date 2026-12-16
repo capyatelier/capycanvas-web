@@ -15,7 +15,7 @@ const sources = import.meta.glob<{ default: ImageMetadata }>('../../public/asset
 const posterSet = (await getImage({ src: sources[`../../public${poster}`].default, widths: [960, 1440, 1920], format: 'webp', quality: 80 })).srcSet.attribute;
 const reelClip = demos.demos.paint.videos.find(video => video.locale === locale && video.theme === 'dark');
 const sizes: Record<string, [number, number]> = {
-  'art-house': [1000, 1000], watercolor: [1600, 900], 'art-terrarium': [1400, 933], 'art-train': [1400, 933], blenders: [1800, 600], 'blending-bristle-blender': [1600, 900], 'blending-dither-blender': [1600, 900], devices: [1800, 600],
+  'art-house': [1000, 1000], watercolor: [1600, 900], 'art-terrarium': [1400, 933], 'art-train': [1400, 933], blenders: [1800, 600], 'blending-bristle-blender': [1600, 900], 'blending-dither-blender': [1600, 900], devices: [1800, 600], files: [1920, 1080],
   'dry-media': [1600, 1112], 'paint-dark': [1600, 900], 'paint-light': [1600, 900], 'photo-dark': [1600, 900], 'sketch-light': [1600, 900],
   'speed-dark': [1800, 600], speed: [1800, 600], 'tool-bubbles': [1800, 600], 'vector-layers': [1800, 600],
 };
@@ -23,6 +23,7 @@ const picture = (name: string) => ({ src: `/assets/landing/${name}.webp`, width:
 const clips: Partial<Record<string, string[]>> = {
   watercolor: ['watercolor', 'watercolor-clear-water', 'watercolor-broad-wash', 'watercolor-glaze', 'watercolor-lifting', 'watercolor-dry-brush', 'watercolor-rigger'],
   blending: ['blending-bristle-blender', 'blending-dither-blender'],
+  files: ['files'],
 };
 const engines = [
   ['watercolor', 'watercolor'], ['blending', 'blending-bristle-blender'], ['graphite', 'sketch-light'], ['inking', 'art-train'], ['vector', 'vector-layers'],
@@ -33,7 +34,7 @@ const devices = {
   mobile: ['iPad Pro', 'iPad Air', 'iPhone 11', 'Samsung Galaxy Tab S7', 'Samsung Galaxy Note10', 'Wacom MovinkPad Pro 14', 'Wacom MovinkPad 11', 'Huion Kamvas Pad 12', 'XP-Pen Magic Note Pad', 'TCL NXTPAPER 14', 'TCL NXTPAPER 11', 'RubensTab T8'],
 };
 const compat = [
-  { id: 'files', image: 'art-train', chips: ['.psd', '.psb', '.clip', '.procreate'], code: true, soon: [] },
+  { id: 'files', image: 'files', chips: ['.psd', '.psb', '.clip', '.procreate'], code: true, soon: [] },
   { id: 'brushes', image: 'dry-media', chips: ['.abr', '.sut', '.sutg', '.brush', '.brushset'], code: true, soon: [] },
   { id: 'controllers', image: 'devices', chips: t.compat.controllerChips, code: false, soon: ['Clip Studio TABMATE', 'TourBox Elite'] },
 ] as const;
@@ -107,9 +108,9 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
         <h2 id="compat-title">{t.compat.title}</h2>
         <p class="landing-lead">{t.compat.text}</p>
       </div>
-      <div class="compat-body" data-tabs>
+      <div class="compat-body" data-tabs data-seconds="12">
         <div class="proof" aria-hidden="true">
-          {compat.map(({ image }, index) => <figure data-frame class:list={{ on: index === 0 }}><img {...picture(image)} alt="" loading="lazy" decoding="async" /></figure>)}
+          {compat.map(({ id, image }, index) => <figure data-frame class:list={{ on: index === 0 }}><img {...picture(image)} alt="" loading="lazy" decoding="async" />{clips[id]?.map(clip => <video muted playsinline preload="none" data-src={`/assets/landing/${clip}.webm`} data-poster={`/assets/landing/${clip}.webp`}></video>)}</figure>)}
         </div>
         <div>
           <div class="compat-rows" role="group" aria-label={t.compat.label}>
@@ -194,6 +195,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
     const orient = () => { if (strip.hasAttribute('aria-orientation')) strip.setAttribute('aria-orientation', getComputedStyle(strip).flexDirection === 'column' ? 'vertical' : 'horizontal'); };
     orient();
     window.addEventListener('resize', orient);
+    const seconds = Number(root.dataset.seconds ?? 7);
     const isTab = tabs[0].getAttribute('role') === 'tab';
     const tour = picks.some(chips => chips.length > 0);
     let deep = false;
@@ -301,7 +303,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
       bar.style.animation = 'none';
       void bar.offsetWidth;
       bar.style.animation = '';
-      bar.style.animationDuration = clip ? `${clip.duration}s` : '';
+      bar.style.animationDuration = `${clip?.duration ?? seconds}s`;
       bar.style.animationDelay = clip ? `${-clip.currentTime}s` : '';
     };
     const run = () => {
@@ -315,7 +317,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
       if (held || reduced.matches || !visible || document.hidden) { root.classList.toggle('paused', !visible || document.hidden); return; }
       root.classList.remove('paused');
       fill();
-      if (!playable(current)) timer = window.setTimeout(advance, 7000);
+      if (!playable(current)) timer = window.setTimeout(advance, seconds * 1000);
     };
     const pick = (index: number) => {
       part = index;

@@ -269,6 +269,10 @@ same Paint, Sketch and Photo videos; store heroes stay static.
 The brush engine tabs on the homepage play short loops of the app engine painting;
 [the tour video guide](tools/tour-video/README.md) covers making and approving them.
 
+The Files video in the homepage's compatibility section is a recording of the web
+app's gallery; [the capture guide](site/scripts/capture/README.md#files-demonstration)
+covers recording and editing it.
+
 Google Play listing assets and the manual publishing workflow are documented in
 [the Google Play listing guide](store/google-play/README.md).
 

@@ -86,7 +86,8 @@ still matches the first frame of its video.
 - `files/` holds the sample files for the home page's Files video: drawings,
   paintings and photographs saved in other apps' layered formats. `files.json` sets
   each gallery folder's name, its files' titles and their order. The first file is
-  the folder's cover. `THIRD_PARTY_NOTICES.md` credits every picture.
+  the folder's cover, and `opens` names the file the video imports.
+  `THIRD_PARTY_NOTICES.md` credits every picture.
 
 Never fake UI: no injected controls, CSS overrides or replaced pixels. Reach every
 state through the app. Wait on app state or events, never on fixed delays.
@@ -216,6 +217,36 @@ reader who opens both pages downloads each video once.
 `SKETCH_DEMO_DIRECTORY`, `PAINT_DEMO_DIRECTORY` and `PHOTO_DEMO_DIRECTORY` select
 other capture sets, so one demo can be republished with the others' approved captures. Keep homepage
 and store stills free of tool bubbles.
+
+## Files demonstration
+
+`capture-files-demo.mjs` records the home page's Files video in the real web app's
+gallery: it opens the three sample folders, imports Green Valley, shows it on the
+canvas, returns to the gallery and clicks Capy Canvas in the sidebar, where the
+loop starts again. `files/gallery.mjs` copies the sample files into the app's
+browser storage. Build the web app from any app revision with the gallery, then
+record:
+
+```sh
+git -C ../capycanvas worktree add --detach /tmp/files-video-app origin/main
+(cd /tmp/files-video-app && bash apps/layer-web-gpu/build.sh "$PWD/../files-video-web" dev-perf)
+CAPTURE_WEB_APP=/tmp/files-video-web npm run capture:demo:files
+cp artifacts/files-demos/dark/files-dark.webm site/public/assets/landing/files.webm
+cp artifacts/files-demos/dark/files-dark.webp site/public/assets/landing/files.webp
+```
+
+`DEMO_THEME=light` records the light version; the home page shows the dark one in
+both themes. `DEMO_OUTPUT` and `DEMO_KEEP_FRAMES` work as they do for the other
+demonstrations, and `capture.json` gives the time of each step. The published
+video came from the development branch of app commit 3e8782055c. Use that commit
+or a later one: earlier revisions flash a dark line across the picture as it opens.
+
+To change the video, edit the steps between `stage('gallery')` and `finished`. Each
+`hold` is a pause in seconds and each `move` gives the circle's target and travel
+time. `load` waits for a folder's thumbnails and cuts that wait out of the video.
+The script also cuts the wait between the opened picture landing and growing to its
+full size. Keep the length equal to `data-seconds` on the compatibility tabs in
+`Home.astro`, which times the slides beside it. The video ends on its own length.
 
 ## Release visual
 
