@@ -127,8 +127,8 @@
 [data-tabs]:not(.held) .tabstrip [aria-selected="true"] i { animation: landing-tabfill 7s linear both; }
 @keyframes landing-tabfill { to { width: calc(100% - 32px); } }
 
+#free h2 + .landing-lead { margin-top: clamp(14px, 2.4vh, 24px); }
 #free .landing-lead + .landing-lead { margin-top: 14px; }
-.free-actions { margin-top: 22px; }
 .free-actions .button:not(.primary) { background: color-mix(in srgb, var(--ink) 10%, transparent); }
 .free-actions .button:not(.primary):hover { background: color-mix(in srgb, var(--ink) 16%, transparent); }
 .free-actions .button:not(.primary):active { background: color-mix(in srgb, var(--ink) 22%, transparent); }
@@ -174,14 +174,15 @@
   .reel { padding-top: var(--header-height, 130px); }
   .reel h1 { font-size: 34px; }
   .reel-text { font-size: 16px; line-height: 1.4; }
-  .reel-actions { margin-top: 18px; }
+  .reel-actions, .free-actions { margin-top: 18px; }
 }
 @media (max-height: 520px) and (min-width: 560px) {
   .reel { min-height: 100svh; padding-top: var(--header-height, 60px); }
   .landing .reel-copy { margin-block: auto; padding-block: 8px 16px; }
   .reel h1 { max-width: 18ch; font-size: clamp(28px, 9vh, 40px); }
   .reel-text { max-width: 52ch; margin-top: 10px !important; font-size: 16px; }
-  .reel-actions { margin-top: 16px; }
+  #free h2 + .landing-lead { margin-top: 10px; }
+  .reel-actions, .free-actions { margin-top: 16px; }
   .reel-platforms { margin-top: 10px !important; font-size: 14px; }
   .reel-cue { display: none; }
 }
