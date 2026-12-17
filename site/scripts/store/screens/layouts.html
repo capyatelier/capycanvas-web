@@ -1,0 +1,50 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Store screenshots</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, "Adwaita Sans", sans-serif; }
+main { position: relative; overflow: hidden; }
+.tablet { width: 1280px; height: 720px; }
+.phone { width: 540px; height: 960px; }
+h1 { position: absolute; z-index: 2; margin: 0; font-size: 60px; font-weight: 800; letter-spacing: -.028em; line-height: 1; white-space: nowrap; }
+.phone h1 { font-size: 56px; }
+.device { position: absolute; padding: 14px; border-radius: 34px; background: #0b0c0e; box-shadow: 0 0 0 1.5px #ffffff2e inset, 0 30px 70px -14px #0009; }
+.phone .device { padding: 9px; border-radius: 56px; }
+.device img { display: block; width: 100%; border-radius: 21px; }
+.phone .device img { border-radius: 47px; }
+.bare { position: absolute; left: 0; display: block; width: 100%; }
+</style>
+<main></main>
+<script type="module">
+const centred = 'left: 0; right: 0; text-align: center;';
+const layouts = {
+  tablet: {
+    paint: { caption: 'Digital Painting', paper: '#2f6a35', ink: '#fff', title: `${centred} top: 26px`, device: 'left: 26px; width: 1228px; top: 104px' },
+    watercolor: { caption: 'Live Watercolor', paper: '#f7f1e4', ink: '#1d2f9a', title: 'left: 56px; top: 34px; font-size: 68px', device: 'left: 112px; width: 1120px; top: 112px; transform: rotate(-3.5deg)' },
+    gallery: { caption: 'Artist Gallery', paper: '#d8452c', ink: '#fff', title: `${centred} bottom: 26px`, device: 'left: 110px; width: 1060px; bottom: 104px' },
+    graphite: { caption: 'Graphite Simulation', paper: '#f6c71e', ink: '#1b1c1f', title: 'left: 60px; top: 32px', device: 'left: 60px; width: 1300px; top: 114px' },
+    zen: { caption: 'Zen Mode', paper: '#cfe5f5', ink: '#0e2c4f', title: `${centred} top: 84px; font-size: 72px`, bare: 'top: 0' },
+    editor: { caption: 'Live Brush Editor', paper: '#1f2350', ink: '#ffb457', title: 'right: 60px; top: 32px', device: 'left: -96px; width: 1316px; top: 114px' },
+    effects: { caption: '57 Live GPU Effects', paper: '#f0527a', ink: '#fff', title: 'right: 52px; bottom: 32px', device: 'left: 20px; width: 1120px; bottom: 136px; transform: rotate(3deg)' },
+    photo: { caption: 'Photo Studio', paper: '#0f1a12', ink: '#d5f08c', title: `${centred} top: 24px; font-size: 56px`, bare: 'top: 104px; border-radius: 26px 26px 0 0' },
+  },
+  phone: {
+    paint: { caption: 'Digital Painting', paper: '#2f6a35', ink: '#fff', title: `${centred} top: 46px`, device: 'left: 28px; width: 484px; top: 136px' },
+    watercolor: { caption: 'Live Watercolor', paper: '#f7f1e4', ink: '#1d2f9a', title: `${centred} top: 40px; font-size: 54px`, device: 'left: 74px; width: 388px; top: 124px; transform: rotate(-4deg)' },
+    gallery: { caption: 'Artist Gallery', paper: '#d8452c', ink: '#fff', title: `${centred} bottom: 52px`, device: 'left: 28px; width: 484px; bottom: 146px' },
+    graphite: { caption: 'Graphite Simulation', paper: '#f6c71e', ink: '#1b1c1f', title: 'left: 30px; top: 54px; font-size: 49px', device: 'left: 30px; width: 560px; top: 146px' },
+    zen: { caption: 'Zen Mode', paper: '#cfe5f5', ink: '#0e2c4f', title: `${centred} top: 150px; font-size: 74px`, bare: 'top: 0' },
+    editor: { caption: 'Live Brush Editor', paper: '#1f2350', ink: '#ffb457', title: `${centred} bottom: 42px`, bare: 'bottom: 134px; border-radius: 0 0 44px 44px' },
+    effects: { caption: '57 Live GPU Effects', paper: '#f0527a', ink: '#fff', title: `${centred} top: 44px; font-size: 49px`, device: 'left: 46px; width: 450px; top: 134px; transform: rotate(5deg)' },
+    photo: { caption: 'Photo Studio', paper: '#0f1a12', ink: '#d5f08c', title: 'right: 34px; top: 54px', device: 'left: -52px; width: 556px; top: 146px' },
+  },
+};
+const [device, scene] = location.search.slice(1).split('-');
+const { caption, paper, ink, title, device: frame, bare } = layouts[device][scene];
+const screen = `${device}-${scene}.png`;
+const main = document.querySelector('main');
+main.className = device;
+main.style.cssText = `background: ${paper}; color: ${ink}`;
+main.innerHTML = `<h1 style="${title}">${caption}</h1>` + (frame ? `<div class="device" style="${frame}"><img src="${screen}" alt=""></div>` : `<img class="bare" style="${bare}" src="${screen}" alt="">`);
+</script>

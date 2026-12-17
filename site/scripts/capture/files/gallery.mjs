@@ -1,4 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
@@ -8,18 +9,22 @@ export const displayName = item => `${item.title}${extension(item.file)}`;
 
 const blank = '<!doctype html><meta charset="utf-8"><title>Seed</title>';
 
-export async function seedGallery(browser, host, site) {
+const samples = library.folders.map(({ name, directory, files }) => ({
+  name, files: files.map(item => ({ name: displayName(item), path: `${directory}/${item.file}` })),
+}));
+
+export async function seedGallery(browser, host, site, folders = samples) {
   await writeFile(`${site}/seed.html`, blank);
   await browser.navigate(`${host.url}/seed.html`);
   await browser.evaluate(`navigator.storage.getDirectory().then(root=>root.removeEntry('capy-gallery',{recursive:true})).catch(error=>{if(error.name!=='NotFoundError')throw error;})`);
-  for (const folder of [...library.folders].reverse()) {
+  for (const folder of [...folders].reverse()) {
     for (const item of [...folder.files].reverse()) {
-      const data = (await readFile(`${root}${folder.directory}/${item.file}`)).toString('base64');
+      const data = (await readFile(resolve(root, item.path))).toString('base64');
       await browser.evaluate(`(async()=>{
         const bytes=Uint8Array.from(atob(${JSON.stringify(data)}),c=>c.charCodeAt(0));
         const base=await (await navigator.storage.getDirectory()).getDirectoryHandle('capy-gallery',{create:true});
         const folder=await base.getDirectoryHandle(${JSON.stringify(folder.name)},{create:true});
-        const file=await folder.getFileHandle(${JSON.stringify(displayName(item))},{create:true});
+        const file=await folder.getFileHandle(${JSON.stringify(item.name)},{create:true});
         const stream=await file.createWritable();await stream.write(bytes);await stream.close();
         await new Promise(r=>setTimeout(r,20));
       })()`);

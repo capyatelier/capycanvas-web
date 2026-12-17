@@ -72,6 +72,13 @@ account responses, reviewer details or absolute workstation paths. To retain
 reviewed packs across machines, use private build artifacts; only intentionally
 published website imagery belongs in `site/public/store/`.
 
+## The next screenshot set
+
+The eight captioned screenshots planned for the next release, for tablets and phones,
+are captured and composed by the scripts in
+[`site/scripts/store/screens/`](../site/scripts/store/screens/README.md). They replace
+the set in `google-play/` once the final captures are approved.
+
 ## Google Play
 
 The existing publisher supports selected generated localizations, with optional
