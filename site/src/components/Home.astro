@@ -38,7 +38,7 @@ const compat = [
   { id: 'brushes', image: 'dry-media', chips: ['.abr', '.sut', '.sutg', '.brush', '.brushset'], code: true, soon: [] },
   { id: 'controllers', image: 'devices', chips: t.compat.controllerChips, code: false, soon: ['Clip Studio TABMATE', 'TourBox Elite'] },
 ] as const;
-const workspace = [['zen', 'tool-bubbles'], ['devices', 'devices'], ['workspaces', 'paint-dark'], ['hotkeys', 'paint-light'], ['gallery', 'speed']] as const;
+const workspace = [['zen', 'tool-bubbles'], ['devices', 'devices'], ['toolbars', 'paint-dark'], ['workspaces', 'photo-dark'], ['hotkeys', 'paint-light'], ['gallery', 'speed']] as const;
 const [codeBefore, codeAfter] = t.free.code.split('{github}');
 ---
 <main id="main" class="landing">

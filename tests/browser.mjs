@@ -60,7 +60,7 @@ try {
     }
     if(page==='download') check(await b.evaluate("[...document.querySelectorAll('.pick .button,.platform .button')].filter(button=>button.getClientRects().length).every(button=>{const s=getComputedStyle(button),icon=button.querySelector('svg'),start=parseFloat(s.paddingInlineStart),end=parseFloat(s.paddingInlineEnd);return icon?end-start===8&&parseFloat(s.gap)===8:start===end})"),'Download icons use a smaller leading inset without changing label gaps or text-only buttons');
     if(page==='documentation') {
-      check(await b.evaluate(`(()=>{const cards=[...document.querySelectorAll('.docs-tour a')];return cards.length===16&&cards.every(card=>{const image=card.querySelector('img').getBoundingClientRect();return image.width>100&&Math.abs(image.width/image.height-1.6)<.02})&&document.querySelectorAll('.docs-manual a').length===${docTopicCount}&&document.querySelector('.docs-search input').getBoundingClientRect().width>200})()`),`Docs home shows the tour, search and full manual ${label}`);
+      check(await b.evaluate(`(()=>{const cards=[...document.querySelectorAll('.docs-tour a')];return cards.length===17&&cards.every(card=>{const image=card.querySelector('img').getBoundingClientRect();return image.width>100&&Math.abs(image.width/image.height-1.6)<.02})&&document.querySelectorAll('.docs-manual a').length===${docTopicCount}&&document.querySelector('.docs-search input').getBoundingClientRect().width>200})()`),`Docs home shows the tour, search and full manual ${label}`);
     }
     if((width===1440&&locale==='en')||(width===390&&(locale==='en'||theme==='dark'))) await b.screenshot(`artifacts/review/${name.replace('/','-')}${width}-${theme}-${locale}-${page}.png`,true);
     report.push(label);
@@ -236,7 +236,7 @@ try {
   await b.evaluate("document.querySelectorAll('.compat-rows button')[2].click()");
   check(await b.evaluate("document.querySelectorAll('.compat-rows button')[2].getAttribute('aria-pressed')==='true'&&[...document.querySelectorAll('#compatibility figure')].indexOf(document.querySelector('#compatibility figure.on'))===2"),'Choosing a compatibility row shows its picture');
   await b.evaluate('scrollTo(0, 0)');
-  await b.evaluate("document.querySelectorAll('.tabstrip [role=tab]')[4].click()");
+  await b.evaluate("document.getElementById('workspace-tab-gallery').click()");
   check(await b.evaluate("!document.getElementById('workspace-gallery').hidden&&document.querySelectorAll('.tabshow-text [role=tabpanel]:not([hidden])').length===1"),'Choosing a workspace tab shows its text');
   await b.until("!document.querySelector('.reel video').paused"); checks++;
   check(await b.evaluate("!document.querySelector('.reel button')"),'The hero video plays without a pause button');

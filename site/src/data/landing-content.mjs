@@ -51,7 +51,8 @@ export const landingContent = brandTranslations({
       items: {
         zen: { label: 'Zen mode', title: 'Just you and the canvas', text: 'Click the capybara to remove all distractions and make the interface disappear.' },
         devices: { label: 'On the go', title: 'Start on your phone and finish on your computer', text: 'Open your drawings from iCloud Drive or any synced folder. The mobile app has exactly the same features as desktop.' },
-        workspaces: { label: 'Workspaces', title: 'Rearrange as much as you like', text: 'Every panel and button can be moved. Export your workspace to use it on your other devices.' },
+        toolbars: { label: 'Toolbars', title: 'Put any button anywhere', text: 'Want to add a flip canvas button to the title bar? No problem.' },
+        workspaces: { label: 'Workspaces', title: 'One layout for sketching, another for values', text: 'Sketch in Zen mode, then check your values with Histogram and Waveform.' },
         hotkeys: { label: 'Hotkeys', title: 'Anything can be a hotkey', text: 'Use the shortcuts you know from Photoshop, Clip Studio, Procreate, Krita, GIMP or Affinity, or map your own to pen buttons and gamepads.' },
         gallery: { label: 'Gallery', title: 'A file manager made for artwork', text: 'Browse and organize your creations from Capy, Procreate, Photoshop, and Clip Studio from a single app.' },
       },
@@ -108,7 +109,8 @@ export const landingContent = brandTranslations({
       items: {
         zen: { label: '集中モード', title: '描くことだけに集中', text: 'カピバラをクリックすると画面の操作部が消え、キャンバスだけが残ります。' },
         devices: { label: '外出先でも', title: 'スマホで描き始め、パソコンで仕上げる', text: 'iCloud Driveや同期フォルダーから絵を開けます。モバイル版でも、パソコン版とまったく同じ機能が使えます。' },
-        workspaces: { label: 'ワークスペース', title: '配置は自由自在', text: 'パネルもボタンも移動できます。作業環境を書き出して、他の端末でも使えます。' },
+        toolbars: { label: 'ツールバー', title: '好きな場所に好きなボタンを', text: 'タイトルバーにキャンバスの左右反転ボタンを追加したい？ もちろんできます。' },
+        workspaces: { label: 'ワークスペース', title: '下描き用と明暗確認用のレイアウト', text: '集中モードで下描きし、ヒストグラムと波形で明暗を確認できます。' },
         hotkeys: { label: 'キーボードショートカット', title: 'どの操作にもショートカットを', text: 'Photoshop、Clip Studio、Procreate、Krita、GIMP、Affinityで使い慣れたショートカットを使ったり、ペンのボタンやゲームパッドに好きな操作を割り当てたりできます。' },
         gallery: { label: 'ギャラリー', title: '作品のためのファイル管理', text: '{appName}、Procreate、Photoshop、Clip Studioで作った作品を、ひとつのアプリで見たり整理したりできます。' },
       },
@@ -165,7 +167,8 @@ export const landingContent = brandTranslations({
       items: {
         zen: { label: '专注模式', title: '你和画布', text: '点击水豚，隐藏整个界面，专心画画。' },
         devices: { label: '随时随地', title: '手机起稿，电脑完稿', text: '从 iCloud Drive 或任意同步文件夹打开画作。移动版和电脑版的功能完全一样。' },
-        workspaces: { label: '工作区', title: '想怎么摆就怎么摆', text: '每个面板和按钮都可以移动。导出工作区，就能在其他设备上使用。' },
+        toolbars: { label: '工具栏', title: '按钮想放哪儿就放哪儿', text: '想在标题栏加个水平翻转画布的按钮？没问题。' },
+        workspaces: { label: '工作区', title: '草图和明暗，各有一套布局', text: '在专注模式下画草图，再用直方图和波形检查明暗关系。' },
         hotkeys: { label: '键盘快捷键', title: '任何操作都能设快捷键', text: '沿用你在 Photoshop、Clip Studio、Procreate、Krita、GIMP 或 Affinity 中用惯的快捷键，也可以为数位笔按键和游戏手柄自定义快捷操作。' },
         gallery: { label: '图库', title: '为画作而设的文件管理器', text: '在一个应用里浏览和整理你用{appName}、Procreate、Photoshop 和 Clip Studio 创作的作品。' },
       },
@@ -222,7 +225,8 @@ export const landingContent = brandTranslations({
       items: {
         zen: { label: '專注模式', title: '你和畫布', text: '點一下水豚，隱藏整個介面，專心畫畫。' },
         devices: { label: '隨時隨地', title: '手機起稿，電腦完稿', text: '從 iCloud Drive 或任何同步資料夾開啟畫作。行動版和電腦版的功能完全一樣。' },
-        workspaces: { label: '工作區', title: '想怎麼擺就怎麼擺', text: '每個面板和按鈕都能移動。匯出工作區，就能在其他裝置上使用。' },
+        toolbars: { label: '工具列', title: '按鈕想放哪裡就放哪裡', text: '想在標題列加個水平翻轉畫布的按鈕？沒問題。' },
+        workspaces: { label: '工作區', title: '草稿和明暗，各有一套版面配置', text: '在專注模式下畫草稿，再用直方圖和波形檢查明暗。' },
         hotkeys: { label: '鍵盤快捷鍵', title: '任何操作都能設快速鍵', text: '沿用你在 Photoshop、Clip Studio、Procreate、Krita、GIMP 或 Affinity 中用慣的快速鍵，也可以自訂數位筆按鈕和遊戲控制器的操作。' },
         gallery: { label: '圖庫', title: '為畫作設計的檔案管理員', text: '在同一個應用程式裡瀏覽、整理你用{appName}、Procreate、Photoshop 和 Clip Studio 創作的作品。' },
       },
@@ -279,7 +283,8 @@ export const landingContent = brandTranslations({
       items: {
         zen: { label: '집중 모드', title: '나와 캔버스만', text: '카피바라를 클릭하면 인터페이스가 사라져 그림에 집중할 수 있습니다.' },
         devices: { label: '어디서나', title: '폰에서 시작해 컴퓨터에서 마무리', text: 'iCloud Drive나 동기화 폴더에서 그림을 여세요. 모바일 앱에서도 데스크톱 앱과 똑같은 기능을 쓸 수 있습니다.' },
-        workspaces: { label: '작업 영역', title: '원하는 대로 배치', text: '모든 패널과 버튼을 옮길 수 있습니다. 작업 영역을 내보내 다른 기기에서도 쓰세요.' },
+        toolbars: { label: '도구 모음', title: '어떤 버튼이든 원하는 곳에', text: '제목 표시줄에 캔버스를 좌우 반전하는 버튼을 추가하고 싶나요? 문제없습니다.' },
+        workspaces: { label: '작업 영역', title: '스케치용 레이아웃, 명암 확인용 레이아웃', text: '집중 모드에서 스케치한 다음 히스토그램과 파형으로 명암을 확인하세요.' },
         hotkeys: { label: '키보드 단축키', title: '모든 작업에 단축키를', text: 'Photoshop, Clip Studio, Procreate, Krita, GIMP, Affinity에서 익힌 단축키를 쓰거나 펜 버튼과 게임패드에 원하는 기능을 지정하세요.' },
         gallery: { label: '갤러리', title: '그림을 위한 파일 관리자', text: '카피, Procreate, Photoshop, Clip Studio에서 만든 작품을 한 앱에서 둘러보고 정리할 수 있습니다.' },
       },
@@ -336,7 +341,8 @@ export const landingContent = brandTranslations({
       items: {
         zen: { label: 'Modo Zen', title: 'Tú y el lienzo', text: 'Haz clic en el capibara para ocultar la interfaz y quitar las distracciones.' },
         devices: { label: 'Sobre la marcha', title: 'Empieza en el móvil y acaba en el ordenador', text: 'Abre tus dibujos desde iCloud Drive o cualquier carpeta sincronizada. La app móvil tiene exactamente las mismas funciones que la versión de escritorio.' },
-        workspaces: { label: 'Espacios de trabajo', title: 'Colócalo todo a tu gusto', text: 'Mueve cualquier panel o botón. Exporta tu espacio de trabajo para usarlo en tus otros dispositivos.' },
+        toolbars: { label: 'Barras de herramientas', title: 'Pon cualquier botón donde quieras', text: '¿Quieres añadir a la barra de título un botón para voltear el lienzo horizontalmente? Sin problema.' },
+        workspaces: { label: 'Espacios de trabajo', title: 'Una distribución para bocetar, otra para los valores tonales', text: 'Boceta en Modo Zen y luego comprueba los valores tonales con Histograma y Forma de onda.' },
         hotkeys: { label: 'Atajos de teclado', title: 'Atajos para todo', text: 'Usa los atajos que conoces de Photoshop, Clip Studio, Procreate, Krita, GIMP o Affinity, o asigna los tuyos a botones del lápiz y mandos de juego.' },
         gallery: { label: 'Galería', title: 'Archivos para tus obras', text: 'Explora y organiza en una sola app tus creaciones de Capy, Procreate, Photoshop y Clip Studio.' },
       },
@@ -393,7 +399,8 @@ export const landingContent = brandTranslations({
       items: {
         zen: { label: 'Modo Zen', title: 'Só você e a tela', text: 'Clique na capivara para esconder a interface e tirar as distrações de cena.' },
         devices: { label: 'Em qualquer lugar', title: 'Comece no celular e termine no computador', text: 'Abra seus desenhos no iCloud Drive ou em qualquer pasta sincronizada. O app para dispositivos móveis tem exatamente os mesmos recursos que a versão para computador.' },
-        workspaces: { label: 'Áreas de trabalho', title: 'Organize do seu jeito', text: 'Mova qualquer painel ou botão. Exporte seu espaço de trabalho para usar em outros dispositivos.' },
+        toolbars: { label: 'Barras de ferramentas', title: 'Coloque qualquer botão onde quiser', text: 'Quer adicionar à barra de título um botão para inverter a tela na horizontal? Sem problema.' },
+        workspaces: { label: 'Áreas de trabalho', title: 'Um layout para esboçar, outro para os valores tonais', text: 'Faça o esboço no Modo Zen e depois confira os valores tonais com Histograma e Forma de onda.' },
         hotkeys: { label: 'Atalhos de teclado', title: 'Atalhos para tudo', text: 'Use os atalhos que você conhece do Photoshop, Clip Studio, Procreate, Krita, GIMP ou Affinity, ou configure os seus nos botões da caneta e nos controles de jogo.' },
         gallery: { label: 'Galeria', title: 'Arquivos feitos para arte', text: 'Explore e organize suas criações do Capy, do Procreate, do Photoshop e do Clip Studio em um só app.' },
       },
@@ -450,7 +457,8 @@ export const landingContent = brandTranslations({
       items: {
         zen: { label: 'Mode Zen', title: 'Hanya kamu dan kanvas', text: 'Klik kapibara untuk menyembunyikan antarmuka dan menyingkirkan gangguan.' },
         devices: { label: 'Saat bepergian', title: 'Mulai di ponsel, selesaikan di komputer', text: 'Buka gambar dari iCloud Drive atau folder mana pun yang disinkronkan. Aplikasi seluler punya fitur yang persis sama dengan versi desktop.' },
-        workspaces: { label: 'Ruang kerja', title: 'Tata sesukamu', text: 'Semua panel dan tombol bisa dipindah. Ekspor ruang kerja untuk dipakai di perangkat lain.' },
+        toolbars: { label: 'Bilah alat', title: 'Letakkan tombol apa pun di mana saja', text: 'Ingin menambah tombol untuk membalik kanvas secara horizontal di bilah judul? Bisa, kok.' },
+        workspaces: { label: 'Ruang kerja', title: 'Satu tata letak untuk sketsa, satu lagi untuk gelap terang', text: 'Buat sketsa dalam Mode Zen, lalu periksa gelap terang dengan Histogram dan Bentuk gelombang.' },
         hotkeys: { label: 'Pintasan Papan Ketik', title: 'Pintasan untuk apa pun', text: 'Gunakan pintasan yang sudah kamu kenal dari Photoshop, Clip Studio, Procreate, Krita, GIMP, atau Affinity, atau atur sendiri pintasan untuk tombol pena dan gamepad.' },
         gallery: { label: 'Galeri', title: 'Pengelola berkas karya', text: 'Jelajahi dan tata karyamu dari Capy, Procreate, Photoshop, dan Clip Studio dalam satu aplikasi.' },
       },
@@ -507,7 +515,8 @@ export const landingContent = brandTranslations({
       items: {
         zen: { label: 'Mode Zen', title: 'Vous et la toile', text: 'Cliquez sur le capybara pour masquer l’interface et écarter les distractions.' },
         devices: { label: 'En déplacement', title: 'Du téléphone à l’ordinateur', text: 'Ouvrez vos dessins depuis iCloud Drive ou un dossier synchronisé. L’appli mobile offre exactement les mêmes fonctions que la version pour ordinateur.' },
-        workspaces: { label: 'Espaces de travail', title: 'Disposez tout à votre guise', text: 'Déplacez chaque panneau et chaque bouton. Exportez votre espace de travail pour l’utiliser sur vos autres appareils.' },
+        toolbars: { label: 'Barres d’outils', title: 'Placez n’importe quel bouton où vous voulez', text: 'Envie d’ajouter à la barre de titre un bouton pour retourner la toile horizontalement ? Pas de problème.' },
+        workspaces: { label: 'Espaces de travail', title: 'Une disposition pour l’esquisse, une autre pour les valeurs', text: 'Faites une esquisse en Mode Zen, puis vérifiez les valeurs avec Histogramme et Forme d’onde.' },
         hotkeys: { label: 'Raccourcis clavier', title: 'Un raccourci pour tout', text: 'Retrouvez vos raccourcis de Photoshop, Clip Studio, Procreate, Krita, GIMP ou Affinity, ou attribuez les vôtres aux boutons du stylet et aux manettes.' },
         gallery: { label: 'Galerie', title: 'Des fichiers pour vos œuvres', text: 'Parcourez et organisez dans une seule appli vos créations faites avec Capy, Procreate, Photoshop et Clip Studio.' },
       },
@@ -564,7 +573,8 @@ export const landingContent = brandTranslations({
       items: {
         zen: { label: 'Zen-Modus', title: 'Du und die Leinwand', text: 'Klick auf das Wasserschwein, um die Oberfläche auszublenden und Ablenkungen loszuwerden.' },
         devices: { label: 'Unterwegs', title: 'Am Handy anfangen, am Rechner fertig malen', text: 'Öffne Zeichnungen aus iCloud Drive oder einem synchronisierten Ordner. Die mobile App hat genau dieselben Funktionen wie die Version für den Rechner.' },
-        workspaces: { label: 'Arbeitsbereiche', title: 'Ordne alles nach deinem Wunsch', text: 'Jedes Bedienfeld und jede Schaltfläche lassen sich verschieben. Exportiere deinen Arbeitsbereich für deine anderen Geräte.' },
+        toolbars: { label: 'Werkzeugleisten', title: 'Platziere jede Schaltfläche dort, wo du willst', text: 'Möchtest du in der Titelleiste eine Schaltfläche zum horizontalen Spiegeln der Leinwand? Kein Problem.' },
+        workspaces: { label: 'Arbeitsbereiche', title: 'Ein Layout zum Skizzieren, ein anderes für Tonwerte', text: 'Skizziere im Zen-Modus und prüfe dann deine Tonwerte mit Histogramm und Wellenform.' },
         hotkeys: { label: 'Tastenkürzel', title: 'Kürzel für alles', text: 'Nutze vertraute Kürzel aus Photoshop, Clip Studio, Procreate, Krita, GIMP oder Affinity. Eigene Kürzel kannst du Stifttasten und Gamepads zuweisen.' },
         gallery: { label: 'Galerie', title: 'Eine Dateiverwaltung fürs Malen', text: 'In einer App kannst du deine Werke aus Capy, Procreate, Photoshop und Clip Studio durchsehen und sortieren.' },
       },
@@ -621,7 +631,8 @@ export const landingContent = brandTranslations({
       items: {
         zen: { label: 'Режим дзен', title: 'Вы и холст', text: 'Нажмите на капибару, чтобы скрыть интерфейс и сосредоточиться на рисунке.' },
         devices: { label: 'В дороге', title: 'Начните на телефоне, закончите на компьютере', text: 'Открывайте рисунки из iCloud Drive или любой синхронизируемой папки. В мобильном приложении доступны ровно те же функции, что и в версии для компьютера.' },
-        workspaces: { label: 'Рабочие пространства', title: 'Расставьте всё по-своему', text: 'Любую панель и кнопку можно переместить. Экспортируйте рабочее пространство для других устройств.' },
+        toolbars: { label: 'Панели инструментов', title: 'Любая кнопка в любом месте', text: 'Хотите добавить в заголовок кнопку отражения холста по горизонтали? Без проблем.' },
+        workspaces: { label: 'Рабочие пространства', title: 'Одна раскладка для эскиза, другая для работы с тоном', text: 'Делайте набросок в режиме дзен, затем проверяйте тон с помощью панелей «Гистограмма» и «Волновая форма».' },
         hotkeys: { label: 'Сочетания клавиш', title: 'Клавиши для любых команд', text: 'Используйте знакомые сочетания из Photoshop, Clip Studio, Procreate, Krita, GIMP или Affinity. Свои команды можно назначить на кнопки пера и геймпада.' },
         gallery: { label: 'Галерея', title: 'Файлы для художника', text: 'Просматривайте и упорядочивайте свои работы из Капи, Procreate, Photoshop и Clip Studio в одном приложении.' },
       },
@@ -678,7 +689,8 @@ export const landingContent = brandTranslations({
       items: {
         zen: { label: 'โหมดเซน', title: 'มีแค่คุณกับผืนผ้าใบ', text: 'คลิกคาปิบาราเพื่อซ่อนหน้าตาแอปและตัดสิ่งรบกวน' },
         devices: { label: 'ทุกที่', title: 'เริ่มบนมือถือ วาดต่อจนเสร็จบนคอม', text: 'เปิดภาพวาดจาก iCloud Drive หรือโฟลเดอร์ที่ซิงค์ไว้ แอปบนมือถือและแท็บเล็ตมีฟีเจอร์เหมือนกับเวอร์ชันบนคอมทุกอย่าง' },
-        workspaces: { label: 'พื้นที่ทำงาน', title: 'จัดได้ตามใจ', text: 'ย้ายแผงและปุ่มได้ทุกชิ้น ส่งออกพื้นที่ทำงานไปใช้บนอุปกรณ์อื่นได้' },
+        toolbars: { label: 'แถบเครื่องมือ', title: 'วางปุ่มไหนไว้ตรงไหนก็ได้', text: 'อยากเพิ่มปุ่มพลิกผืนผ้าใบตามแนวนอนในแถบชื่อเรื่องไหม ได้เลย' },
+        workspaces: { label: 'พื้นที่ทำงาน', title: 'ผังหนึ่งไว้ร่างภาพ อีกผังไว้ดูค่าน้ำหนัก', text: 'ร่างภาพในโหมดเซน แล้วใช้ฮิสโตแกรมและรูปคลื่นตรวจสอบค่าน้ำหนัก' },
         hotkeys: { label: 'แป้นพิมพ์ลัด', title: 'ทุกคำสั่งมีคีย์ลัดได้', text: 'ใช้คีย์ลัดที่คุ้นเคยจาก Photoshop, Clip Studio, Procreate, Krita, GIMP หรือ Affinity หรือตั้งคำสั่งของคุณเองให้ปุ่มปากกาและเกมแพด' },
         gallery: { label: 'แกลเลอรี', title: 'ตัวจัดการไฟล์สำหรับงานศิลป์', text: 'เปิดดูและจัดระเบียบผลงานของคุณจากคาปิ, Procreate, Photoshop และ Clip Studio ได้ในแอปเดียว' },
       },
@@ -735,7 +747,8 @@ export const landingContent = brandTranslations({
       items: {
         zen: { label: 'Chế độ Zen', title: 'Chỉ bạn và khung vẽ', text: 'Bấm vào capybara để ẩn giao diện và tập trung vào bức vẽ.' },
         devices: { label: 'Vẽ mọi nơi', title: 'Vẽ trên điện thoại, hoàn thiện trên máy tính', text: 'Mở tranh từ iCloud Drive hoặc thư mục đồng bộ bất kỳ. Ứng dụng di động có đầy đủ các tính năng như bản trên máy tính.' },
-        workspaces: { label: 'Không gian làm việc', title: 'Sắp xếp tùy ý', text: 'Di chuyển bất kỳ bảng hay nút nào. Xuất không gian làm việc để dùng trên các thiết bị khác.' },
+        toolbars: { label: 'Thanh công cụ', title: 'Đặt nút nào vào đâu cũng được', text: 'Muốn thêm nút lật ngang khung vẽ vào thanh tiêu đề? Không vấn đề gì.' },
+        workspaces: { label: 'Không gian làm việc', title: 'Một bố cục cho phác thảo, một bố cục cho sắc độ', text: 'Phác thảo trong Chế độ Zen, rồi kiểm tra sắc độ bằng Biểu đồ phân bố và Dạng sóng.' },
         hotkeys: { label: 'Phím tắt', title: 'Phím tắt cho mọi lệnh', text: 'Dùng phím tắt quen thuộc từ Photoshop, Clip Studio, Procreate, Krita, GIMP hoặc Affinity, hay tự gán lệnh cho nút bút và tay cầm chơi game.' },
         gallery: { label: 'Thư viện', title: 'Quản lý tệp dành cho tranh', text: 'Duyệt và sắp xếp các tác phẩm bạn tạo bằng Capy, Procreate, Photoshop và Clip Studio trong cùng một ứng dụng.' },
       },
@@ -792,7 +805,8 @@ export const landingContent = brandTranslations({
       items: {
         zen: { label: 'Zen modu', title: 'Sen ve tuval', text: 'Kapibaraya tıkla, arayüz gizlensin ve dikkatin çizimde kalsın.' },
         devices: { label: 'Yoldayken', title: 'Telefonda başla, bilgisayarda bitir', text: 'Çizimlerini iCloud Drive’dan veya eşitlenen herhangi bir klasörden aç. Mobil uygulama, masaüstü sürümüyle tam olarak aynı özelliklere sahip.' },
-        workspaces: { label: 'Çalışma alanları', title: 'Dilediğin gibi yerleştir', text: 'Her paneli ve düğmeyi taşıyabilirsin. Çalışma alanını dışa aktar, diğer cihazlarında da kullan.' },
+        toolbars: { label: 'Araç çubukları', title: 'İstediğin düğmeyi istediğin yere koy', text: 'Başlık çubuğuna tuvali yatay çeviren bir düğme eklemek ister misin? Sorun değil.' },
+        workspaces: { label: 'Çalışma alanları', title: 'Eskiz için bir düzen, ton değerleri için başka bir düzen', text: 'Zen modunda eskiz yap, ardından Histogram ve Dalga biçimi ile ton değerlerini kontrol et.' },
         hotkeys: { label: 'Klavye kısayolları', title: 'Her işleme bir kısayol', text: 'Photoshop, Clip Studio, Procreate, Krita, GIMP veya Affinity’den bildiğin kısayolları kullan. Kalem düğmelerine ve oyun kumandalarına kendi kısayollarını ata.' },
         gallery: { label: 'Galeri', title: 'Çizimler için dosya yöneticisi', text: 'Capy, Procreate, Photoshop ve Clip Studio’da yaptığın çalışmalara tek bir uygulamada göz at ve hepsini orada düzenli tut.' },
       },
@@ -849,7 +863,8 @@ export const landingContent = brandTranslations({
       items: {
         zen: { label: 'Modalità Zen', title: 'Tu e la tela', text: 'Fai clic sul capibara per nascondere l’interfaccia e togliere le distrazioni.' },
         devices: { label: 'In movimento', title: 'Inizia sul telefono e finisci al computer', text: 'Apri i disegni da iCloud Drive o da una qualsiasi cartella sincronizzata. L’app mobile ha esattamente le stesse funzioni della versione per computer.' },
-        workspaces: { label: 'Aree di lavoro', title: 'Sistema tutto come vuoi', text: 'Puoi spostare ogni pannello e pulsante. Esporta lo spazio di lavoro per usarlo sugli altri dispositivi.' },
+        toolbars: { label: 'Barre strumenti', title: 'Metti qualsiasi pulsante dove vuoi', text: 'Vuoi aggiungere alla barra del titolo un pulsante per riflettere la tela in orizzontale? Nessun problema.' },
+        workspaces: { label: 'Aree di lavoro', title: 'Una disposizione per lo schizzo, un’altra per i valori tonali', text: 'Fai lo schizzo in Modalità Zen, poi controlla i valori tonali con Istogramma e Forma d’onda.' },
         hotkeys: { label: 'Scorciatoie da tastiera', title: 'Scorciatoie per tutto', text: 'Usa le scorciatoie che conosci da Photoshop, Clip Studio, Procreate, Krita, GIMP o Affinity. Puoi anche assegnare i tuoi comandi ai pulsanti della penna e del gamepad.' },
         gallery: { label: 'Galleria', title: 'Un archivio per le tue opere', text: 'Sfoglia e organizza in un’unica app le tue creazioni fatte con Capy, Procreate, Photoshop e Clip Studio.' },
       },

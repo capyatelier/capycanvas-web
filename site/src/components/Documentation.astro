@@ -27,7 +27,8 @@ const tour = [
   ] as const).map(([key, image, slug]) => ({ label: copy.engines.items[key].label, image, ...page(slug) })) },
   { id: 'compat', cards: [{ label: copy.compat.controllers, image: 'devices', ...page('input/pen') }] },
   { id: 'workspace', cards: ([
-    ['zen', 'tool-bubbles', 'customize/zen'], ['devices', 'devices', 'start/device-support'], ['workspaces', 'paint-dark', 'customize/workspaces'],
+    ['zen', 'tool-bubbles', 'customize/zen'], ['devices', 'devices', 'start/device-support'], ['toolbars', 'paint-dark', 'customize/toolbars'],
+    ['workspaces', 'photo-dark', 'customize/workspaces'],
     ['hotkeys', 'paint-light', 'input/keyboard'], ['gallery', 'speed', 'files/open-save'],
   ] as const).map(([key, image, slug]) => ({ label: copy.workspace.items[key].label, image, ...page(slug) })) },
 ] as const;

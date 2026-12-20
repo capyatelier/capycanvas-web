@@ -102,7 +102,7 @@ for(const locale of Object.keys(languages)) {
       for(const item of Object.values(t.engines.items)) for(const text of [item.label,item.title,...item.chips]) assert.ok(html.includes(escapeText(text)),`Home shows brush engine text "${text}"`);
       for(const item of Object.values(t.workspace.items)) for(const text of [item.label,item.title,item.text]) assert.ok(html.includes(escapeText(text)),`Home shows workspace text "${text}"`);
       const tablists=[...html.matchAll(/<div class="(stage-tabs|tabstrip)" role="tablist"[\s\S]*?<\/div>/g)];
-      assert.deepEqual(tablists.map(([list])=>[(list.match(/role="tab" /g)||[]).length,(list.match(/aria-selected="true"/g)||[]).length]),[[10,1],[5,1]],'Each tab list has one chosen tab without JavaScript');
+      assert.deepEqual(tablists.map(([list])=>[(list.match(/role="tab" /g)||[]).length,(list.match(/aria-selected="true"/g)||[]).length]),[[10,1],[6,1]],'Each tab list has one chosen tab without JavaScript');
       for(const [,id] of html.matchAll(/aria-controls="([^"]+)"/g)) assert.match(html,new RegExp(`role="tabpanel" id="${id}"`),`Tab ${id} controls a panel`);
       const devices=html.match(/<div class="device-groups">([\s\S]*?)<\/section>/)[1];
       assert.deepEqual([...devices.matchAll(/<ul class="chips"[^>]*>([\s\S]*?)<\/ul>/g)].map(([,list])=>[...list.matchAll(/<li>([^<]+)<\/li>/g)].map(([,name])=>name)),[
@@ -193,7 +193,7 @@ for(const locale of Object.keys(languages)) {
       assert.ok(index.some(([,,href,headings])=>href===`/${route(locale,'documentation')}drawing/fill/`&&headings.length>3),'Search covers section headings');
       assert.equal((html.match(/class="docs-tour"/g)||[]).length,3,'The tour has the landing page groups');
       const cards=[...html.matchAll(/<ul class="docs-tour">([\s\S]*?)<\/ul>/g)].flatMap(([,list])=>[...list.matchAll(/<a href="([^"]+)"/g)].map(([,href])=>href.replace(`/${route(locale,'documentation')}`,'')));
-      assert.deepEqual(cards,['brushes/wet-media/','drawing/blend-liquify/','brushes/dry-media/','illustration/ink/','layers/vector/','brushes/tip-texture/','drawing/blend-liquify/','filters/artistic-texture/','retouch/dodge-burn/','color-management/hdr/','input/pen/','customize/zen/','start/device-support/','customize/workspaces/','input/keyboard/','files/open-save/'],'Each tour card opens its manual page');
+      assert.deepEqual(cards,['brushes/wet-media/','drawing/blend-liquify/','brushes/dry-media/','illustration/ink/','layers/vector/','brushes/tip-texture/','drawing/blend-liquify/','filters/artistic-texture/','retouch/dodge-burn/','color-management/hdr/','input/pen/','customize/zen/','start/device-support/','customize/toolbars/','customize/workspaces/','input/keyboard/','files/open-save/'],'Each tour card opens its manual page');
       assert.match(html,/<input type="search" role="combobox"[^>]*aria-controls="docs-results" aria-expanded="false"/);
       for(const [,,href,headings] of index){
         const target=await read(href.slice(1)+'index.html');
