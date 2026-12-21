@@ -7,9 +7,9 @@ const oilPaint = [{ command: 'Oil Paint' }, { color: '#8fb558' }];
 const darkGallery = [{ open: 'Green Valley' }, dark, { command: 'Close' }, { gallery: true }, { folder: 'Artwork' }];
 const recentColors = ['#f9c24b', '#7c4cc4', '#0f7f92', '#fa7860', '#171a55', '#4a1f78', '#1d2f9a', '#b8216f'];
 const paintRecentColors = ([x, y]) => [
-  { command: 'New Layer' },
+  { command: 'New layer' },
   ...recentColors.flatMap((hex, i) => [{ color: hex }, { stroke: [x, y + 12 * i, x + 40, y + 12 * i] }]),
-  { command: 'Delete Layer' },
+  { command: 'Delete layer' },
 ];
 const bubble = (target, to) => ({ drag: target, choose: 'top', to });
 const bubbleMenu = item => ({ menu: '^Brush color$', choose: 'largest', rim: true, item });
@@ -62,7 +62,7 @@ export const scenes = {
       ...workspace('Sketch'),
       { command: 'Darker Pencil' },
       ...fit(0),
-      { command: 'Actual pixels' },
+      { command: 'Actual Pixels' },
     ],
     zen: [
       { open: 'Misty Island' },
