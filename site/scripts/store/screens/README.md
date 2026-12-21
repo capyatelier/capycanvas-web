@@ -72,13 +72,14 @@ on the iPad Pro 13-inch and 1320 × 2868 on the iPhone 17 Pro Max.
 On iOS, Enter in a text field is typed as a new line, as the on-screen keyboard sends
 it, and the color steps hide the keyboard before Use Color. Escape doesn't close
 popups on iOS yet, so the tablet `watercolor` and `zen` scenes stop at their bubble
-menus. The app ignores a lasso drawn with a finger, and the iOS simulator has no pen,
-so the tablet `effects` scene shows the filter over the whole picture there.
+menus.
 
 ### The steps
 
 - `scenes.mjs` holds each scene as data. Coordinates are in dp of the screens in
-  `screens` (1280 × 800 and 411 × 891) and are scaled to other screens.
+  `screens` (1280 × 800 and 411 × 891) and are scaled to other screens. A polygon
+  starts on open canvas, away from bars and screen edges: iOS draws it with a finger,
+  and a finger that lands near a bar grabs the bar.
 - `steps.mjs` holds the shared steps (`command`, `menu`, `open`, `color`, `gallery`)
   and expands them into primitives both platforms run.
 - `android.mjs` runs the primitives over adb.

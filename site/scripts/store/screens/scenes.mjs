@@ -86,7 +86,7 @@ export const scenes = {
       { menu: '^Tool Set$', choose: 'smallest', item: 'Collapse column' },
       { tap: '^Filters$', choose: 'top' },
       ...fit(1),
-      ...tryHalftone([[772, 90], [650, 799], [1272, 799], [1272, 90]], [{ tap: '^All filters$' }, { tap: '^Artistic$', choose: 'last' }]),
+      ...tryHalftone([[711, 444.5], [650, 799], [1272, 799], [1272, 90], [772, 90]], [{ tap: '^All filters$' }, { tap: '^Artistic$', choose: 'last' }]),
     ],
     photo: [
       { open: 'Driftwood Riparium' },
@@ -111,7 +111,7 @@ export const scenes = {
       dark,
       ...workspace('Paint'),
       ...fit(3),
-      ...tryHalftone([[272, 150], [176, 887], [407, 887], [407, 150]], [{ tap: '^Filters panel$' }, { tap: '^Artistic$' }]),
+      ...tryHalftone([[224, 518.5], [176, 887], [407, 887], [407, 150], [272, 150]], [{ tap: '^Filters panel$' }, { tap: '^Artistic$' }]),
     ],
     photo: [{ open: 'Driftwood Riparium' }, dark, ...workspace('Photo'), ...fit(3)],
   },
