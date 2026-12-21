@@ -387,7 +387,8 @@ final class CaptureTests: XCTestCase {
                 center = CGPoint(x:frame.midX,y:frame.midY)
             }
             center.y = min(screen.maxY-length/2-1, max(screen.minY+length/2+1, center.y))
-            try touches([path(from:CGPoint(x:center.x,y:center.y+length/2), to:CGPoint(x:center.x,y:center.y-length/2), hold:0,duration:0.3)])
+            let end = CGPoint(x:center.x,y:center.y-length/2)
+            try touches([path(from:CGPoint(x:center.x,y:center.y+length/2), to:end, hold:0,duration:0.5) + [[0.7, Double(end.x), Double(end.y)]]])
             try still(timeout: timeout)
         }
         throw CaptureError(detail: "Couldn't reveal \(regex) after 20 swipes")
