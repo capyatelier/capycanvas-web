@@ -1,0 +1,136 @@
+import assert from 'node:assert/strict';
+import { execFile, spawn } from 'node:child_process';
+import { access, copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseArgs, promisify } from 'node:util';
+import { android } from './android.mjs';
+import { expand, play } from './steps.mjs';
+import { drawings, onlyWhenOpened, scenes, screens } from './scenes.mjs';
+
+const run = promisify(execFile);
+const local = path => fileURLToPath(new URL(path, import.meta.url));
+const { values: options, positionals: chosen } = parseArgs({
+  allowPositionals: true,
+  options: {
+    platform: { type: 'string', default: 'android' }, form: { type: 'string' }, out: { type: 'string', default: 'artifacts/store-screens/screens' },
+    serial: { type: 'string' }, app: { type: 'string', default: 'art.capycanvas.storecapture' }, adb: { type: 'string', default: 'adb' },
+    device: { type: 'string' }, runtime: { type: 'string' }, 'app-repo': { type: 'string' }, 'app-commit': { type: 'string' },
+  },
+});
+const { platform, form } = options;
+const apple = { tablet: { device: 'iPad Pro 13-inch (M5)', size: [1376, 1032] }, phone: { device: 'iPhone 17 Pro Max', size: [440, 956] } };
+assert.ok(['android', 'ios'].includes(platform), 'Pass --platform android or ios');
+assert.ok(scenes[form], `Pass --form ${Object.keys(scenes).join(' or ')}`);
+assert.ok(platform === 'ios' || options.serial, 'Pass --serial with the emulator to use');
+assert.ok(platform === 'ios' || !['art.capycanvas', 'art.capycanvas.editor'].includes(options.app), `${options.app} is a real install: every scene clears the app's data`);
+const output = resolve(options.out);
+const library = JSON.parse(await readFile(local('library.json'), 'utf8'));
+const samples = local('../../capture/files');
+
+const exists = path => access(path).then(() => true, () => false);
+const drawn = (await Promise.all(drawings[form].map(async path => await exists(local(`drawings/${path}.capy`)) && path))).filter(Boolean);
+const titles = new Set([...library.map(([, title]) => title), ...drawn.map(path => path.split('/').at(-1))]);
+const replaced = new Set(drawn.map(path => path.split('/').at(-1)));
+const files = [
+  ...library.map(([path, title]) => replaced.has(title) ? [local(`drawings/${drawn.find(found => found.endsWith(title))}.capy`), `${title}.capy`] : [`${samples}/${path}`, title + path.slice(path.lastIndexOf('.'))]),
+  ...drawn.filter(path => !library.some(([, title]) => path.endsWith(title))).map(path => [local(`drawings/${path}.capy`), `${path.split('/').at(-1)}.capy`]),
+];
+const stem = name => name.slice(0, name.lastIndexOf('.'));
+const folderOf = name => files.filter(([, file]) => !onlyWhenOpened.includes(stem(file)) || scenes[form][name].some(step => step.open === stem(file)));
+const missing = name => scenes[form][name].map(step => step.open).find(title => title && !titles.has(title));
+const names = (chosen.length ? chosen : Object.keys(scenes[form])).filter(name => {
+  if (missing(name)) console.log(`${form}-${name} needs drawings/${form}/${missing(name)}.capy`);
+  return !missing(name);
+});
+await mkdir(output, { recursive: true });
+
+const onAndroid = async () => {
+  const artwork = '/sdcard/Documents/Artwork';
+  const adb = (...args) => run(options.adb, ['-s', options.serial, ...args], { maxBuffer: 64 << 20 });
+  const linkArtwork = [
+    { wait: '^Add folder$|^Select$' },
+    { ifHas: '^Add folder$', else: [{ tapAt: [24, 24] }] },
+    { tap: '^Add folder$' },
+    { tap: '^Documents$' },
+    { tap: '^Artwork$' },
+    { tap: '^USE THIS FOLDER$' },
+    { tap: '^ALLOW$' },
+    { wait: 'file to import' },
+    { still: true },
+  ];
+  const newest = Date.now() - 3600_000;
+  const stamps = new Map(files.map(([, name], index) => [name, new Date(newest - index * 60_000).toISOString().replace(/[-:T]/g, '').slice(0, 12)]));
+  const present = new Set();
+  const fill = async wanted => {
+    const kept = new Set(wanted.map(([, name]) => name));
+    for (const name of [...present].filter(name => !kept.has(name))) {
+      await adb('shell', 'rm', `'${artwork}/${name}'`);
+      present.delete(name);
+    }
+    for (const [from, name] of wanted.filter(([, name]) => !present.has(name))) {
+      await adb('push', from, `${artwork}/${name}`);
+      await adb('shell', 'touch', '-m', '-t', stamps.get(name), `'${artwork}/${name}'`);
+      present.add(name);
+    }
+  };
+  await adb('shell', 'rm', '-rf', artwork);
+  await adb('shell', 'mkdir', '-p', artwork);
+  const device = await android({ serial: options.serial, adb: options.adb, app: options.app });
+  const scale = [device.width / screens[form][0], device.height / screens[form][1]];
+  const failed = [];
+  for (const name of names) {
+    try {
+      await fill(folderOf(name));
+      await adb('shell', 'pm', 'clear', options.app);
+      await device.launch();
+      await play(device, expand(linkArtwork, platform), { shots: output });
+      await play(device, expand(scenes[form][name], platform, scale), { shots: output });
+      await device.shot(`${output}/${form}-${name}.png`);
+      console.log(`${form}-${name}`);
+    } catch (error) {
+      await device.dump(`${output}/${form}-${name}-failure`).catch(() => {});
+      console.error(`${form}-${name}: ${error.message.split('\n')[0]}`);
+      failed.push(name);
+    }
+  }
+  return failed;
+};
+
+const onIos = async () => {
+  const folder = await mkdtemp(join(tmpdir(), 'store-ios-'));
+  try {
+    const scale = apple[form].size.map((size, axis) => size / screens[form][axis]);
+    const batches = Object.values(Object.groupBy(names, name => folderOf(name).map(([, file]) => file).join('\n')));
+    const failed = [];
+    for (const [index, batch] of batches.entries()) {
+      const work = join(folder, String(index));
+      await mkdir(work);
+      await writeFile(join(work, 'files.json'), JSON.stringify(folderOf(batch[0]).map(([file, name]) => ({ file, name }))));
+      await writeFile(join(work, 'scenes.json'), JSON.stringify(Object.fromEntries(batch.map(name => [`${form}-${name}`, expand(scenes[form][name], platform, scale)]))));
+      const args = [
+        '--device', options.device ?? apple[form].device, '--appearance', 'light',
+        '--files', join(work, 'files.json'), '--folder', 'Artwork', '--scenes', join(work, 'scenes.json'), '--out', join(work, 'out'),
+        ...['runtime', 'app-repo', 'app-commit'].flatMap(name => options[name] ? [`--${name}`, options[name]] : []),
+      ];
+      const code = await new Promise(done => spawn(local('ios/capture.sh'), args, { stdio: 'inherit' }).on('close', done));
+      const before = failed.length;
+      for (const name of batch) {
+        const shot = join(work, 'out', `${form}-${name}.png`);
+        if (await exists(shot)) await copyFile(shot, `${output}/${form}-${name}.png`);
+        else {
+          for (const ending of ['png', 'json']) await copyFile(join(work, 'out', `${form}-${name}-failure.${ending}`), `${output}/${form}-${name}-failure.${ending}`).catch(() => {});
+          failed.push(name);
+        }
+      }
+      if (code && failed.length === before) failed.push(`capture.sh exited ${code} on ${batch.join(', ')}`);
+    }
+    return failed;
+  } finally {
+    await rm(folder, { recursive: true });
+  }
+};
+
+const failed = await (platform === 'ios' ? onIos() : onAndroid());
+if (failed.length) throw new Error(`Failed: ${failed.join(', ')}`);

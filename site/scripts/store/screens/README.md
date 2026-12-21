@@ -6,67 +6,128 @@ on both sets.
 
 | | Caption | Scene | Picture |
 |---|---|---|---|
-| 1 | Digital Painting | `paint` | Green Valley in Paint with Loaded Oil |
-| 2 | Live Watercolor | `watercolor` | `painting/watercolor-*.webp` in Zen mode |
-| 3 | Artist Gallery | `gallery` | The files in `library.json` |
-| 4 | Graphite Simulation | `graphite` | The owner's drawing, `painting/graphite.capy` |
+| 1 | Digital Painting | `paint` | Green Valley in Paint with Oil Paint |
+| 2 | Live Watercolor | `watercolor` | The Watercolor drawing in Zen mode, with color bubbles |
+| 3 | Artist Gallery | `gallery` | The files in `library.json` and the drawings below |
+| 4 | Graphite Simulation | `graphite` | The Graphite drawing |
 | 5 | Zen Mode | `zen` | Misty Island |
-| 6 | Live Brush Editor | `editor` | `painting/bristles.json`, painted with Bristle Paintbrush |
+| 6 | Live Brush Editor | `editor` | The Bristles drawing, painted with Bristle Dab |
 | 7 | 57 Live GPU Effects | `effects` | Shuttle Launch, half of it in Halftone |
 | 8 | Photo Studio | `photo` | Driftwood Riparium with Curves |
 
 ## Make them
 
-You need Chrome with hardware WebGPU and, on Linux, Mutter and `dbus-run-session`.
-Build the web app from the release commit, then capture and compose:
+The screens come from the native apps in an Android emulator or an iOS simulator. A
+scene reaches every state through the app's own controls, found in its accessibility
+tree, and waits for the screen to settle before each shot. Never fake UI: no injected
+controls and no edited pixels.
+
+### Android
+
+Use two emulators, both in dark system theme with the demo-mode status bar:
+
+- tablet: 2560 × 1600 at density 320, which is 1280 × 800 dp
+- phone: 1080 × 2340 at density 420, which is 411 × 891 dp
+
+On both, run `adb shell settings put secure show_ime_with_hard_keyboard 0`, so the
+on-screen keyboard doesn't cover dialogs. Build the app under its own ID, because every
+scene clears the app's data, and install it:
 
 ```sh
-git -C ../capycanvas worktree add --detach /tmp/store-app RELEASE_COMMIT
-(cd /tmp/store-app && bash apps/layer-web-gpu/build.sh /tmp/store-web dev-perf)
-CAPTURE_WEB_APP=/tmp/store-web npm run capture:store:screens
-npm run compose:store:screens
+cd ../capycanvas/apps/layer-android
+./gradlew :gpu:assembleDebug -PcapyAbi=x86_64 -PcapyApplicationId=art.capycanvas.storecapture -PcapyAppLabel="Capy Canvas"
+adb -s emulator-5582 install -r gpu/build/outputs/apk/debug/gpu-debug.apk
 ```
 
-The screens go to `artifacts/store-screens/screens/` and the finished pictures to
-`artifacts/store-screens/store/`. `SCREENS_OUTPUT` and `STORE_OUTPUT` choose other
-folders. To redo only some, name them:
-`npm run capture:store:screens -- tablet-effects phone-effects`. A screen that fails
-leaves a picture of the window and a list of its controls beside the others.
+Then capture each form:
 
-- `scenes.mjs` has the steps for each screen, and the window sizes: 16:10 for tablets
-  and 19.5:9 for phones. Keep those shapes, because others make the devices look wrong.
-  Width and height times the scale must come to whole pixels: at 412 × 893 and 2.625,
-  the app sometimes stayed on its launch screen.
-- `layouts.html` has the captions, colors, and the place and tilt of each device.
-  Tablet pictures are 2560 × 1440 and phone pictures 1080 × 1920, for Google Play.
-- `editor.mjs` opens the app with the sample files in its gallery and works it through
-  its own controls, with mouse, touch and pen input. Run one capture at a time on a
-  display: Chrome stops drawing a window that another one covers.
+```sh
+npm run capture:store:screens -- --serial emulator-5582 --form tablet
+npm run capture:store:screens -- --serial emulator-5580 --form phone
+```
+
+Each scene clears the app, copies the sample files into `Documents/Artwork` with
+modification times in list order, links that folder through the system folder picker,
+runs its steps and takes the shot. Name scenes to redo only those:
+`npm run capture:store:screens -- --serial emulator-5582 --form tablet effects`. The
+screens go to `artifacts/store-screens/screens/` (`--out` chooses another folder). A
+scene that fails leaves a picture of the screen and a list of its controls beside the
+others.
+
+### iOS
+
+On an Apple Silicon Mac with Xcode, run the same command with `--platform ios`:
+
+```sh
+npm run capture:store:screens -- --platform ios --form tablet
+```
+
+`ios/capture.sh` builds origin/main for the simulator (`--app-commit` picks another
+commit), creates a new simulator for the batch, links the Artwork folder and runs each
+scene in a fresh app state. `ios/README.md` describes it. iOS shots come out at App
+Store sizes: 2752 × 2064 on the iPad Pro 13-inch and 1320 × 2868 on the iPhone 17 Pro
+Max.
+
+On iOS, hold menus (panel tabs, bubbles, Main Menu) show only their container to
+accessibility, not their items, so the scenes that use `menu` steps can't finish
+there yet.
+
+### The steps
+
+- `scenes.mjs` holds each scene as data. Coordinates are in dp of the screens in
+  `screens` (1280 × 800 and 411 × 891) and are scaled to other screens.
+- `steps.mjs` holds the shared steps (`command`, `menu`, `open`, `color`, `gallery`)
+  and expands them into primitives both platforms run.
+- `android.mjs` runs the primitives over adb.
 
 ## The paintings
 
-`painting/watercolor.py` paints the two watercolors with the app's paint engine from
-the pen input in `painting/strokes.json`, then lifts the paint off the paper. The
-capture drops that paint into a Cold press drawing. Painted live in the browser, the
-paper soaks up the water between brush changes and the swirls come out weaker. Wet
-edges differ a little each time, so keep the approved files unless the design changes.
+`drawings/` holds the drawings the scenes open. Green Valley, Misty Island, Shuttle
+Launch and Driftwood Riparium are the library pictures saved as `.capy`, so they open
+under their own names. The others are painted:
+
+- `painting/watercolor.py` paints the watercolors from the pen input in
+  `painting/strokes.json`.
+- `painting/graphite.py` draws the graphite water drops stroke by stroke, the way a
+  right-handed artist moves a stylus, with pressure, tilt and timing a hand can make.
+- `painting/bristles.py` paints the Bristle Dab sweeps the same way.
+
+Each one is rendered by the app's paint engine and lifted off the paper into a picture:
 
 ```sh
 (cd ../capycanvas && cargo build --locked --release -p layer-bench --bin gpu-bench)
-python3 site/scripts/store/screens/painting/watercolor.py ../capycanvas/target/release/gpu-bench /tmp/watercolor
+python3 site/scripts/store/screens/painting/watercolor.py ../capycanvas/target/release/gpu-bench site/scripts/store/screens/painting
+python3 site/scripts/store/screens/painting/lift.py ../capycanvas/target/release/gpu-bench site/scripts/store/screens/painting/graphite.py site/scripts/store/screens/painting
+python3 site/scripts/store/screens/painting/lift.py ../capycanvas/target/release/gpu-bench site/scripts/store/screens/painting/bristles.py site/scripts/store/screens/painting
 ```
+
+`paint.mjs` drops each picture into a new drawing on its paper in the web app and saves
+it to `drawings/`. It needs Chrome with hardware WebGPU and, on Linux, Mutter and
+`dbus-run-session`:
+
+```sh
+(cd ../capycanvas && bash apps/layer-web-gpu/build.sh /tmp/store-web dev-perf)
+CAPTURE_WEB_APP=/tmp/store-web npm run paint:store:screens -- tablet/Graphite phone/Graphite
+```
+
+Wet edges and grain differ a little each time, so keep the approved pictures unless the
+design changes.
+
+## Compose
+
+```sh
+npm run compose:store:screens
+```
+
+`layouts.html` has the captions, colors, and the place and tilt of each device. Tablet
+pictures are 2560 × 1440 and phone pictures 1080 × 1920, for Google Play. The finished
+pictures go to `artifacts/store-screens/store/`. `SCREENS_OUTPUT` and `STORE_OUTPUT`
+choose other folders.
 
 ## Before the final set
 
-- **Graphite Simulation:** save the owner's drawing as `painting/graphite.capy`. Both
-  captures skip this scene until it's there. Then set the zoom in the two `graphite`
-  scenes so the paper grain shows.
-- **57 Live GPU Effects and Photo Studio:** capture them again after the new effects
-  and curves design lands. Their steps will need changes.
-- **Native apps:** these captures come from the web app, so the gallery says "In this
-  browser". The published set has to come from the Android and iPad apps.
-- **Names:** imported pictures open as "Untitled". Save them under their own names
-  first.
+- **Graphite Simulation:** the owner may replace the Graphite drawing with one of their
+  own.
 - **App Store:** add layouts at 1320 × 2868 for iPhone and 2752 × 2064 for iPad.
 - **Languages:** the captions are new. Translate them into the other 14 languages and
   check that each stays on one line.

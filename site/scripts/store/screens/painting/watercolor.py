@@ -7,7 +7,8 @@ import tempfile
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+
+from lift import lift_from_paper
 
 HERE = Path(__file__).parent
 STROKES = json.loads((HERE / 'strokes.json').read_text())
@@ -167,17 +168,7 @@ def phone():
     return s.scene()
 
 
-def lift_from_paper(painting, bare_corner):
-    rgb = np.asarray(Image.open(painting).convert('RGB')).astype(float) / 255
-    paper = np.median(rgb[bare_corner].reshape(-1, 3), 0)
-    change = rgb - paper
-    alpha = np.where(change < 0, -change / paper, change / (1 - paper)).max(2).clip(0, 1)
-    alpha = np.where(alpha < .012, 0, alpha)[..., None]
-    paint = np.where(alpha > 0, (rgb - paper * (1 - alpha)) / np.maximum(alpha, 1e-4), 0).clip(0, 1)
-    return Image.fromarray((np.dstack([paint, alpha]) * 255).round().astype('uint8'), 'RGBA')
-
-
-SHEETS = {'tablet': (tablet, np.s_[:12, :40]), 'phone': (phone, np.s_[-12:, :40])}
+SHEETS = {'tablet': (tablet, (np.s_[:12, :40],)), 'phone': (phone, (np.s_[-12:, :40],))}
 
 
 def main():
