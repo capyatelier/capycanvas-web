@@ -573,9 +573,8 @@ final class CaptureTests: XCTestCase {
         context = "link-verify-originals"
         let gallery = app.descendants(matching:.any).matching(identifier:"gallery-screen").firstMatch
         try awaitCondition("linked folder \(folder)",timeout:60) { gallery.exists && gallery.label == folder }
-        let labels = files.map { name in
-            (name as NSString).pathExtension.lowercased() == "capy" ? (name as NSString).deletingPathExtension : name
-        }
+        let drawings = files.filter { ($0 as NSString).pathExtension.lowercased() == "capy" }
+        let labels = drawings.map { ($0 as NSString).deletingPathExtension } + files.filter { !drawings.contains($0) }
         try verifyOrderedTiles(labels)
         try tree("linked-folder")
     }
@@ -678,8 +677,10 @@ final class CaptureTests: XCTestCase {
             if let selectAll = try visible("^Select All$") { selectAll.tap() }
             else {
                 for name in files {
+                    if let selectAll = try visible("^Select All$") { selectAll.tap(); break }
                     let stem = (name as NSString).deletingPathExtension
                     try tap("^\(NSRegularExpression.escapedPattern(for: stem))(?:\\.[^,]+)?(?:,.*)?$", timeout: 20)
+                    try still(timeout: 30)
                 }
             }
         }

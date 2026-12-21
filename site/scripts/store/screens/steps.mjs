@@ -46,6 +46,7 @@ const macros = {
       { type: hex.replace('#', '') },
       { key: 'Enter' },
       { still: true },
+      { ifHas: '^Hide keyboard$', then: [{ tap: '^Hide keyboard$' }, { gone: '^Hide keyboard$' }, { still: true }] },
       { tap: '^Use Color$' },
       { gone: '^Use Color$' },
     ];
@@ -57,9 +58,12 @@ const macros = {
   },
 };
 
-const keys = { ios: { Enter: 'return', Escape: 'escape', Tab: 'tab' } };
+const keys = { ios: { Escape: 'escape', Tab: 'tab' } };
+const typedKeys = { ios: { Enter: '\n' } };
 
 const placed = (step, platform, [sx, sy]) => {
+  const typed = typedKeys[platform]?.[step.key];
+  if (typed && !step.modifiers) return { type: typed };
   const at = ([x, y]) => [x * sx, y * sy];
   const line = ([x1, y1, x2, y2]) => [...at([x1, y1]), ...at([x2, y2])];
   return {

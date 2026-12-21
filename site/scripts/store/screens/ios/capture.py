@@ -422,6 +422,11 @@ def capture(args, recipes, samples):
     link_state = None
     try:
         sim("bootstatus", udid, "-b", log=out/"boot.log")
+        if device["productFamily"] == "iPad":
+            for key in ("SBMedusaMultitaskingEnabled", "SBChamoisWindowingEnabled"):
+                sim("spawn", udid, "defaults", "write", "com.apple.springboard", key, "-bool", "false")
+            sim("shutdown", udid)
+            sim("bootstatus", udid, "-b", log=out/"boot.log")
         sim("spawn", udid, "defaults", "write", "NSGlobalDomain", "AppleLanguages", "-array", "en")
         sim("spawn", udid, "defaults", "write", "NSGlobalDomain", "AppleLocale", "-string", "en_US")
         sim("ui", udid, "appearance", args.appearance)

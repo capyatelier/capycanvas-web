@@ -1,8 +1,10 @@
 # iOS store screenshot capture
 
 Run on an Apple Silicon Mac with Xcode, an installed iOS Simulator runtime,
-Python 3.11+ and Rust's aarch64-apple-ios-sim target. The app source must
-contain apps/layer-apple-gpu/bundle.sh. The harness is independent of the app
+Python 3.11+ and Rust's aarch64-apple-ios-sim target. The first cargo on PATH
+must meet the app's rust-version: if mise or Homebrew provides an older Rust,
+put rustup's ~/.cargo/bin first. The app source must contain
+apps/layer-apple-gpu/bundle.sh. The harness is independent of the app
 repository and uses the private development bundle art.capycanvas.storecapture.
 
     ./capture.sh --app-repo ~/code/capycanvas \
@@ -26,8 +28,11 @@ under .build (or --cache-dir). Retain that cache for repeated scenes, or
 remove it when finished. The app worktree is removed after the build.
 
 Each invocation creates, boots and eventually deletes a uniquely named
-simulator. The recipe runs in English in a fresh CAPY_STORAGE_DIR inside the
-simulator app's container. The status bar override is 9:41, Wi-Fi and cellular
+simulator. An iPad simulator is switched to Full Screen Apps (SpringBoard's
+SBMedusaMultitaskingEnabled and SBChamoisWindowingEnabled off) and booted again,
+because in Windowed Apps a drag that starts near a screen corner resizes the app.
+The recipe runs in English in a fresh CAPY_STORAGE_DIR inside the simulator
+app's container. The status bar override is 9:41, Wi-Fi and cellular
 signal full, battery 100%, carrier blank. The app itself may hide the bar.
 
 ## Samples
@@ -35,7 +40,7 @@ signal full, battery 100%, carrier blank. The app itself may hide the bar.
 With --folder-mode import and --files, the harness creates the named folder in the private gallery and
 copies the source files to the simulator app's Files-visible Documents/Capture
 Sources directory. XCTest opens the gallery folder, selects the samples from
-the native document picker and waits for the app's import summary and gallery
+the native document picker (with Select All once the picker offers it) and waits for the app's import summary and gallery
 tiles. Steps begin inside the populated folder. The app performs the format
 conversion and writes the drawings; original sample paths are unchanged.
 The phone setup initiates a harmless contact in the otherwise empty root gallery and logs bounded reattempts only if the gallery remains unchanged after a cold simulator touch. Capy popup leaves may be absent from accessibility; setup uses measured popup positions for Import and Files. The fresh Files keyboard introduction is acknowledged when present. Omit --files for an ordinary fresh app launch. Include only the intended

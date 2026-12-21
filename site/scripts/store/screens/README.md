@@ -64,13 +64,16 @@ npm run capture:store:screens -- --platform ios --form tablet
 
 `ios/capture.sh` builds origin/main for the simulator (`--app-commit` picks another
 commit), creates a new simulator for the batch, links the Artwork folder and runs each
-scene in a fresh app state. `ios/README.md` describes it. iOS shots come out at App
-Store sizes: 2752 × 2064 on the iPad Pro 13-inch and 1320 × 2868 on the iPhone 17 Pro
-Max.
+scene in a fresh app state. A batch with the `gallery` scene must link the folder, so
+the picture shows the import badges; other batches import the files when the link
+fails. `ios/README.md` describes it. iOS shots come out at App Store sizes: 2752 × 2064
+on the iPad Pro 13-inch and 1320 × 2868 on the iPhone 17 Pro Max.
 
-On iOS, hold menus (panel tabs, bubbles, Main Menu) show only their container to
-accessibility, not their items, so the scenes that use `menu` steps can't finish
-there yet.
+On iOS, Enter in a text field is typed as a new line, as the on-screen keyboard sends
+it, and the color steps hide the keyboard before Use Color. Escape doesn't close
+popups on iOS yet, so the tablet `watercolor` and `zen` scenes stop at their bubble
+menus. The app ignores a lasso drawn with a finger, and the iOS simulator has no pen,
+so the tablet `effects` scene shows the filter over the whole picture there.
 
 ### The steps
 

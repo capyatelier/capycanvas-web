@@ -100,10 +100,10 @@ const onAndroid = async () => {
 
 const onIos = async () => {
   const folder = await mkdtemp(join(tmpdir(), 'store-ios-'));
+  const failed = [];
   try {
     const scale = apple[form].size.map((size, axis) => size / screens[form][axis]);
     const batches = Object.values(Object.groupBy(names, name => folderOf(name).map(([, file]) => file).join('\n')));
-    const failed = [];
     for (const [index, batch] of batches.entries()) {
       const work = join(folder, String(index));
       await mkdir(work);
@@ -112,6 +112,7 @@ const onIos = async () => {
       const args = [
         '--device', options.device ?? apple[form].device, '--appearance', 'light',
         '--files', join(work, 'files.json'), '--folder', 'Artwork', '--scenes', join(work, 'scenes.json'), '--out', join(work, 'out'),
+        ...(batch.includes('gallery') ? ['--folder-mode', 'link'] : []),
         ...['runtime', 'app-repo', 'app-commit'].flatMap(name => options[name] ? [`--${name}`, options[name]] : []),
       ];
       const code = await new Promise(done => spawn(local('ios/capture.sh'), args, { stdio: 'inherit' }).on('close', done));
@@ -121,6 +122,7 @@ const onIos = async () => {
         if (await exists(shot)) await copyFile(shot, `${output}/${form}-${name}.png`);
         else {
           for (const ending of ['png', 'json']) await copyFile(join(work, 'out', `${form}-${name}-failure.${ending}`), `${output}/${form}-${name}-failure.${ending}`).catch(() => {});
+          await copyFile(join(work, 'out', 'scenes', `${form}-${name}`, 'failure.txt'), `${output}/${form}-${name}-failure.txt`).catch(() => {});
           failed.push(name);
         }
       }
@@ -128,7 +130,8 @@ const onIos = async () => {
     }
     return failed;
   } finally {
-    await rm(folder, { recursive: true });
+    if (failed.length) console.error(`The runner's logs are in ${folder}`);
+    else await rm(folder, { recursive: true });
   }
 };
 
