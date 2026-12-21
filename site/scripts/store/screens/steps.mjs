@@ -1,4 +1,4 @@
-export const primitives = ['tap', 'tapAt', 'longPress', 'drag', 'polygon', 'stroke', 'swipe', 'key', 'type', 'wait', 'gone', 'reveal', 'still', 'shot', 'tree', 'ifHas'];
+export const primitives = ['tap', 'tapAt', 'tapOutside', 'longPress', 'drag', 'polygon', 'stroke', 'swipe', 'key', 'type', 'wait', 'gone', 'reveal', 'still', 'shot', 'tree', 'ifHas'];
 
 const control = platform => platform === 'ios' ? 'command' : 'control';
 
@@ -18,8 +18,9 @@ const macros = {
   menu: ({ menu: target, item, choose, rim }) => [
     { longPress: target, choose, rim },
     { tap: `^${item}$` },
-    { ifHas: '^Put back$|^Hide .* panel$', then: [{ key: 'Escape' }, { still: true }] },
+    { ifHas: '^Put back$|^Hide .* panel$', then: [{ dismiss: '^Put back$|^Hide .* panel$' }, { still: true }] },
   ],
+  dismiss: ({ dismiss: popup }, platform) => [platform === 'ios' ? { tapOutside: popup } : { key: 'Escape' }],
   gallery: (_, platform) => [
     { ifHas: '^New drawing$', else: [{ ifHas: '^Gallery', then: [{ tap: '^Gallery' }], else: [{ key: 'g', modifiers: [control(platform), 'shift'] }] }] },
     { wait: '^New drawing$' },
@@ -53,15 +54,16 @@ const macros = {
     return [{
       ifHas: '^Edit Color$',
       then: pick,
-      else: [{ tap: '^Brush color$', choose: 'top' }, ...pick, { ifHas: '^Edit Color$', then: [{ key: 'Escape' }, { still: true }] }],
+      else: [{ tap: '^Brush color$', choose: 'top' }, ...pick, { ifHas: '^Edit Color$', then: [{ tap: '^Brush color$', choose: 'top' }, { gone: '^Edit Color$' }, { still: true }] }],
     }];
   },
 };
 
-const keys = { ios: { Escape: 'escape', Tab: 'tab' } };
+const keys = { ios: { Tab: 'tab' } };
 const typedKeys = { ios: { Enter: '\n' } };
 
 const placed = (step, platform, [sx, sy]) => {
+  if (platform === 'ios' && step.key === 'Escape') throw new Error('XCUITest cannot send Escape: close the popup with a dismiss step');
   const typed = typedKeys[platform]?.[step.key];
   if (typed && !step.modifiers) return { type: typed };
   const at = ([x, y]) => [x * sx, y * sy];

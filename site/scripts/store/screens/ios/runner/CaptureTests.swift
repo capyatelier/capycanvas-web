@@ -257,7 +257,7 @@ final class CaptureTests: XCTestCase {
     }
 
     @MainActor private func execute(_ step: [String: Any]) throws {
-        let operators = ["tap", "longPress", "tapAt", "drag", "dragFrom", "swipe", "stroke", "polygon", "reveal", "ifHas", "pinch", "pan", "twoFingerPan", "type", "key", "wait", "gone", "still", "shot", "tree"]
+        let operators = ["tap", "longPress", "tapAt", "tapOutside", "drag", "dragFrom", "swipe", "stroke", "polygon", "reveal", "ifHas", "pinch", "pan", "twoFingerPan", "type", "key", "wait", "gone", "still", "shot", "tree"]
         let selected = operators.filter { step[$0] != nil }
         guard selected.count == 1, let op = selected.first else { throw CaptureError(detail: "Expected exactly one step operator") }
         let timeout = try number(step, "timeout", default: 20)
@@ -271,6 +271,7 @@ final class CaptureTests: XCTestCase {
             let frame = element.frame
             try coordinate(CGPoint(x:frame.midX,y:rim ? frame.minY+5 : frame.midY)).press(forDuration:duration)
         case "tapAt": try coordinate(point(step[op])).tap()
+        case "tapOutside": try tapOutside(string(step, op), timeout: timeout)
         case "drag", "dragFrom":
             let start: CGPoint
             if op == "drag" {
@@ -371,6 +372,36 @@ final class CaptureTests: XCTestCase {
             if contains(try target.snapshot(), ancestors:[screen], siblings:[]) { return true }
         }
         return false
+    }
+
+    @MainActor private func tapOutside(_ regex: String, timeout: Double) throws {
+        let expression = try NSRegularExpression(pattern: regex)
+        let screen = app.frame
+        var popup: CGRect?
+        var controls: [CGRect] = []
+        @MainActor func visit(_ node: any XCUIElementSnapshot, ancestors: [CGRect]) {
+            let frame = node.frame
+            let label = node.label.isEmpty ? node.identifier : node.label
+            if popup == nil, expression.firstMatch(in: label, range: NSRange(label.startIndex..<label.endIndex, in: label)) != nil {
+                popup = ancestors.last { $0.contains(frame) && $0.width < screen.width && $0.height < screen.height } ?? frame
+            }
+            if !frame.isEmpty, frame.width < screen.width || frame.height < screen.height { controls.append(frame) }
+            for child in node.children { visit(child, ancestors: ancestors + [frame]) }
+        }
+        visit(try app.snapshot(), ancestors: [])
+        guard let popup else { throw CaptureError(detail: "No open popup matches \(regex)") }
+        let gap = { (p: CGPoint) -> CGFloat in
+            let dx = max(popup.minX - p.x, 0, p.x - popup.maxX), dy = max(popup.minY - p.y, 0, p.y - popup.maxY)
+            return (dx*dx + dy*dy).squareRoot()
+        }
+        let margin: CGFloat = 48
+        let spots = stride(from: screen.minX + margin, through: screen.maxX - margin, by: 16).flatMap { x in
+            stride(from: screen.minY + margin, through: screen.maxY - margin, by: 16).map { CGPoint(x: x, y: $0) }
+        }
+        guard let spot = spots.filter({ p in gap(p) >= 60 && !controls.contains { $0.insetBy(dx: -24, dy: -24).contains(p) } })
+            .min(by: { gap($0) < gap($1) }) else { throw CaptureError(detail: "No empty canvas outside \(regex)") }
+        try coordinate(spot).tap()
+        try awaitCondition("closed: \(regex)", timeout: timeout) { try self.matches(regex).allSatisfy { !$0.exists } }
     }
 
     @MainActor private func reveal(_ regex: String, near: String?, timeout: Double) throws {
