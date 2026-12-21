@@ -45,8 +45,8 @@ export const scenes = {
     watercolor: [
       { open: 'Watercolor' },
       ...workspace('Sketch'),
-      { command: 'Round Watercolor' },
       ...paintRecentColors([560, 300]),
+      { command: 'Round Watercolor' },
       ...fit(0),
       bubble('^Brush color$', [215, 400]),
       bubbleMenu('Large'),
