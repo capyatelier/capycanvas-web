@@ -289,7 +289,7 @@ def linked_settings(result, folder):
 
 
 def expected_size(device, orientation):
-    expected = {"iPhone 17 Pro Max":[1320,2868], "iPad Pro 13-inch (M5)":[2064,2752],
+    expected = {"iPhone 18 Pro Max":[1320,2868], "iPad Pro 13-inch (M5)":[2064,2752],
                 "iPad Pro 13-inch (M5) (16GB)":[2064,2752]}.get(device["name"])
     return expected[::-1] if expected and orientation == "landscape" else expected
 

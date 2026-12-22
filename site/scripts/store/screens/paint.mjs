@@ -6,14 +6,15 @@ import { openEditor } from './editor.mjs';
 
 const local = path => fileURLToPath(new URL(path, import.meta.url));
 
-const paintings = {
-  'tablet/Watercolor': { width: 2560, height: 1600, paper: 'Cold press', picture: 'painting/watercolor-tablet.webp' },
-  'phone/Watercolor': { width: 1082, height: 2345, paper: 'Cold press', picture: 'painting/watercolor-phone.webp' },
-  'tablet/Graphite': { width: 2560, height: 1600, paper: 'Hot press', picture: 'painting/graphite-tablet.webp' },
-  'phone/Graphite': { width: 1082, height: 2164, paper: 'Hot press', picture: 'painting/graphite-phone.webp' },
-  'tablet/Bristles': { width: 2560, height: 1600, paper: 'Canvas', picture: 'painting/bristles-tablet.webp' },
-  'phone/Bristles': { width: 1082, height: 2345, paper: 'Canvas', picture: 'painting/bristles-phone.webp' },
+const papers = { Watercolor: 'Cold press', Graphite: 'Hot press', Bristles: 'Canvas' };
+const sheets = {
+  tablet: { picture: 'tablet', Watercolor: [2560, 1600], Graphite: [2560, 1600], Bristles: [2560, 1600] },
+  ipad: { picture: 'tablet', Watercolor: [2560, 1920], Graphite: [2752, 2064], Bristles: [2560, 1920] },
+  pixel: { picture: 'phone', Watercolor: [1082, 2414], Graphite: [1082, 2164], Bristles: [1082, 2414] },
+  iphone: { picture: 'phone', Watercolor: [1082, 2351], Graphite: [1082, 2164], Bristles: [1082, 2351] },
 };
+const paintings = Object.fromEntries(Object.entries(sheets).flatMap(([device, { picture, ...sizes }]) => Object.entries(sizes).map(([name, [width, height]]) =>
+  [`${device}/${name}`, { width, height, paper: papers[name], picture: `painting/${name.toLowerCase()}-${picture}.webp` }])));
 
 assert.ok(process.env.CAPTURE_WEB_APP, 'Set CAPTURE_WEB_APP to a built web app directory');
 const app = resolve(process.env.CAPTURE_WEB_APP);

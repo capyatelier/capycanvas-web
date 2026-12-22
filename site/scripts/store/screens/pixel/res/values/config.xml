@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="config_mainBuiltInDisplayCutout" translatable="false">m 689,102 a 49,49 0 0 0 -98,0 49,49 0 0 0 98,0 z
+        @left</string>
+    <string name="config_mainBuiltInDisplayCutoutRectApproximation" translatable="false">m 586,0 h 108.5 v 204 H 586 Z
+        @left</string>
+    <bool name="config_fillMainBuiltInDisplayCutout">true</bool>
+    <dimen name="status_bar_height_portrait">68dp</dimen>
+    <dimen name="status_bar_height_landscape">24dp</dimen>
+    <dimen name="rounded_corner_radius">157px</dimen>
+</resources>

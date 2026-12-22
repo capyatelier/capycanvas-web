@@ -8,7 +8,7 @@ apps/layer-apple-gpu/bundle.sh. The harness is independent of the app
 repository and uses the private development bundle art.capycanvas.storecapture.
 
     ./capture.sh --app-repo ~/code/capycanvas \
-      --app-commit origin/main --device "iPhone 17 Pro Max" --runtime 26.5 \
+      --app-commit origin/main --device "iPhone 18 Pro Max" --runtime 27.0 \
       --appearance dark --orientation portrait \
       --files samples --folder Artwork --folder-mode import --steps steps/first-phone.json \
       --out out/phone

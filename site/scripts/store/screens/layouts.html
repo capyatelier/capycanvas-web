@@ -5,14 +5,12 @@
 * { box-sizing: border-box; }
 body { margin: 0; font-family: Inter, "Adwaita Sans", sans-serif; }
 main { position: relative; overflow: hidden; }
-.tablet { width: 1280px; height: 720px; }
-.phone { width: 540px; height: 960px; }
 h1 { position: absolute; z-index: 2; margin: 0; font-size: 60px; font-weight: 800; letter-spacing: -.028em; line-height: 1; white-space: nowrap; }
 .phone h1 { font-size: 56px; }
 .device { position: absolute; padding: 14px; border-radius: 34px; background: #0b0c0e; box-shadow: 0 0 0 1.5px #ffffff2e inset, 0 30px 70px -14px #0009; }
-.phone .device { padding: 9px; border-radius: 56px; }
+.phone .device { padding: 9px; }
 .device img { display: block; width: 100%; border-radius: 21px; }
-.phone .device img { border-radius: 47px; }
+.camera { position: absolute; left: 50%; background: #000; transform: translateX(-50%); }
 .bare { position: absolute; left: 0; display: block; width: 100%; }
 </style>
 <main></main>
@@ -40,11 +38,24 @@ const layouts = {
     photo: { caption: 'Photo Studio', paper: '#0f1a12', ink: '#d5f08c', title: 'right: 34px; top: 54px', device: 'left: -52px; width: 556px; top: 146px' },
   },
 };
-const [device, scene] = location.search.slice(1).split('-');
+const glass = {
+  android: { corner: 157 / 1280, camera: { top: 53 / 1280, width: 98 / 1280, height: 98 / 1280 } },
+  ios: { corner: 62 / 440, camera: { top: 14 / 440, width: 125 / 440, height: 37 / 440 } },
+};
+const [platform, device, scene] = location.search.slice(1).split('-');
+const box = { tablet: 1280, phone: 540 }[device];
 const { caption, paper, ink, title, device: frame, bare } = layouts[device][scene];
 const screen = `${device}-${scene}.png`;
 const main = document.querySelector('main');
 main.className = device;
-main.style.cssText = `background: ${paper}; color: ${ink}`;
+main.style.cssText = `background: ${paper}; color: ${ink}; width: ${box}px; height: ${innerHeight * box / innerWidth}px; zoom: ${innerWidth / box}`;
 main.innerHTML = `<h1 style="${title}">${caption}</h1>` + (frame ? `<div class="device" style="${frame}"><img src="${screen}" alt=""></div>` : `<img class="bare" style="${bare}" src="${screen}" alt="">`);
+const phone = device === 'phone' && main.querySelector('.device');
+if (phone) {
+  const image = phone.querySelector('img'), rim = parseFloat(getComputedStyle(phone).paddingTop), width = image.offsetWidth;
+  const { corner, camera } = glass[platform], height = width * camera.height;
+  image.style.borderRadius = `${width * corner}px`;
+  phone.style.borderRadius = `${width * corner + rim}px`;
+  phone.insertAdjacentHTML('beforeend', `<div class="camera" style="top: ${rim + width * camera.top}px; width: ${width * camera.width}px; height: ${height}px; border-radius: ${height / 2}px"></div>`);
+}
 </script>

@@ -24,10 +24,20 @@ controls and no edited pixels.
 
 ### Android
 
-Use two emulators, both in dark system theme with the demo-mode status bar:
+Use two emulators, both in dark system theme. The capture turns on the status bar's demo
+mode, so it shows 9:41 with full signal and battery:
 
 - tablet: 2560 × 1600 at density 320, which is 1280 × 800 dp
-- phone: 1080 × 2340 at density 420, which is 411 × 891 dp
+- phone: a Pixel 11 Pro screen, 1280 × 2856 at density 480, which is 427 × 952 dp
+
+The phone runs the Android 15 Google APIs image (`system-images;android-35;google_apis;x86_64`),
+which allows root, started with `-writable-system`. `pixel/install.sh emulator-5578`
+builds an overlay with the screen of a Pixel 9 Pro, from its configuration in Android's
+public source: the camera hole, the 157 px corners and the 68 dp status bar. The Pixel
+11 Pro has the same panel. The script installs the overlay in the emulator's system and
+restarts it, so the app keeps clear of the hole and follows the corners as it does on
+the phone. The overlay targets SDK 28, because Android checks newer system overlays
+against the framework's list of resources apps may change, and the screen isn't on it.
 
 On both, run `adb shell settings put secure show_ime_with_hard_keyboard 0`, so the
 on-screen keyboard doesn't cover dialogs. Build the app under its own ID, because every
@@ -43,7 +53,7 @@ Then capture each form:
 
 ```sh
 npm run capture:store:screens -- --serial emulator-5582 --form tablet
-npm run capture:store:screens -- --serial emulator-5580 --form phone
+npm run capture:store:screens -- --serial emulator-5578 --form phone
 ```
 
 Each scene clears the app, copies the sample files into `Documents/Artwork` with
@@ -67,7 +77,7 @@ commit), creates a new simulator for the batch, links the Artwork folder and run
 scene in a fresh app state. A batch with the `gallery` scene must link the folder, so
 the picture shows the import badges; other batches import the files when the link
 fails. `ios/README.md` describes it. iOS shots come out at App Store sizes: 2752 × 2064
-on the iPad Pro 13-inch and 1320 × 2868 on the iPhone 17 Pro Max.
+on the iPad Pro 13-inch and 1320 × 2868 on the iPhone 18 Pro Max.
 
 On iOS, Enter in a text field is typed as a new line, as the on-screen keyboard sends
 it, and the color steps hide the keyboard before Use Color. XCUITest can't send
@@ -106,12 +116,14 @@ python3 site/scripts/store/screens/painting/lift.py ../capycanvas/target/release
 ```
 
 `paint.mjs` drops each picture into a new drawing on its paper in the web app and saves
-it to `drawings/`. It needs Chrome with hardware WebGPU and, on Linux, Mutter and
+it to `drawings/`, once for each device: `tablet` (Android tablets), `ipad`, `pixel` and
+`iphone`. Each drawing has the shape of its device's screen, so a fitted drawing fills
+it, and the iPad's graphite covers the screen at actual pixels. It needs Chrome with hardware WebGPU and, on Linux, Mutter and
 `dbus-run-session`:
 
 ```sh
 (cd ../capycanvas && bash apps/layer-web-gpu/build.sh /tmp/store-web dev-perf)
-CAPTURE_WEB_APP=/tmp/store-web npm run paint:store:screens -- tablet/Graphite phone/Graphite
+CAPTURE_WEB_APP=/tmp/store-web npm run paint:store:screens -- tablet/Graphite ipad/Graphite pixel/Graphite iphone/Graphite
 ```
 
 Wet edges and grain differ a little each time, so keep the approved pictures unless the
@@ -124,15 +136,22 @@ npm run compose:store:screens
 ```
 
 `layouts.html` has the captions, colors, and the place and tilt of each device. Tablet
-pictures are 2560 × 1440 and phone pictures 1080 × 1920, for Google Play. The finished
-pictures go to `artifacts/store-screens/store/`. `SCREENS_OUTPUT` and `STORE_OUTPUT`
-choose other folders.
+pictures are 2560 × 1440 and phone pictures 1080 × 1920, for Google Play. With
+`STORE_PLATFORM=ios` it composes the App Store pictures from the iOS screens instead:
+2752 × 2064 for the iPad and 1320 × 2868 for the iPhone, from the same layouts on a
+taller page. The finished pictures go to `artifacts/store-screens/store/`.
+`SCREENS_OUTPUT` and `STORE_OUTPUT` choose other folders.
+
+A phone frame has its phone's screen corners and camera cutout: the Pixel's centred hole
+on Google Play and the iPhone's island on the App Store. A screenshot never shows the
+cutout, because it's part of the hardware, so the frame draws it. The Pixel's corners and
+hole come from its configuration, as in the emulator. The iPhone's corners come from the
+simulator, and the island is 125 × 37 pt, centred on the status bar clock.
 
 ## Before the final set
 
 - **Graphite Simulation:** the owner may replace the Graphite drawing with one of their
   own.
-- **App Store:** add layouts at 1320 × 2868 for iPhone and 2752 × 2064 for iPad.
 - **Languages:** the captions are new. Translate them into the other 14 languages and
   check that each stays on one line.
 - **Credit:** Green Valley, Misty Island and Shuttle Launch are by the Fedora Design

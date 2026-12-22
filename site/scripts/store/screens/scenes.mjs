@@ -24,10 +24,9 @@ const tryHalftone = (corners, showArtistic) => [
 
 export const screens = { tablet: [1280, 800], phone: [411, 891] };
 
-export const drawings = {
-  tablet: ['Green Valley', 'Misty Island', 'Shuttle Launch', 'Driftwood Riparium', 'tablet/Watercolor', 'tablet/Graphite', 'tablet/Bristles'],
-  phone: ['Green Valley', 'Misty Island', 'Shuttle Launch', 'Driftwood Riparium', 'phone/Watercolor', 'phone/Graphite', 'phone/Bristles'],
-};
+export const devices = { android: { tablet: 'tablet', phone: 'pixel' }, ios: { tablet: 'ipad', phone: 'iphone' } };
+
+export const drawings = ['Green Valley', 'Misty Island', 'Shuttle Launch', 'Driftwood Riparium', 'Watercolor', 'Graphite', 'Bristles'];
 
 export const onlyWhenOpened = ['Graphite', 'Bristles'];
 
@@ -100,7 +99,7 @@ export const scenes = {
     ],
   },
   phone: {
-    paint: [{ open: 'Green Valley' }, ...workspace('Paint'), ...oilPaint, ...fit(3)],
+    paint: [{ open: 'Green Valley' }, ...workspace('Paint'), ...oilPaint, ...fit(4)],
     watercolor: [{ open: 'Watercolor' }, { command: 'Round Watercolor' }, ...fit(0), ...zen],
     gallery: [...darkGallery, { reveal: '^Stone and Fern' }],
     graphite: [{ open: 'Graphite' }, { command: 'Darker Pencil' }, ...fit(1)],

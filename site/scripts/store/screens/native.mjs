@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs, promisify } from 'node:util';
 import { android } from './android.mjs';
 import { expand, play } from './steps.mjs';
-import { drawings, onlyWhenOpened, scenes, screens } from './scenes.mjs';
+import { devices, drawings, onlyWhenOpened, scenes, screens } from './scenes.mjs';
 
 const run = promisify(execFile);
 const local = path => fileURLToPath(new URL(path, import.meta.url));
@@ -20,7 +20,7 @@ const { values: options, positionals: chosen } = parseArgs({
   },
 });
 const { platform, form } = options;
-const apple = { tablet: { device: 'iPad Pro 13-inch (M5)', size: [1376, 1032] }, phone: { device: 'iPhone 17 Pro Max', size: [440, 956] } };
+const apple = { tablet: { device: 'iPad Pro 13-inch (M5)', size: [1376, 1032] }, phone: { device: 'iPhone 18 Pro Max', size: [440, 956] } };
 assert.ok(['android', 'ios'].includes(platform), 'Pass --platform android or ios');
 assert.ok(scenes[form], `Pass --form ${Object.keys(scenes).join(' or ')}`);
 assert.ok(platform === 'ios' || options.serial, 'Pass --serial with the emulator to use');
@@ -30,7 +30,9 @@ const library = JSON.parse(await readFile(local('library.json'), 'utf8'));
 const samples = local('../../capture/files');
 
 const exists = path => access(path).then(() => true, () => false);
-const drawn = (await Promise.all(drawings[form].map(async path => await exists(local(`drawings/${path}.capy`)) && path))).filter(Boolean);
+const shelf = devices[platform][form];
+const drawingPath = title => library.some(([, name]) => name === title) ? title : `${shelf}/${title}`;
+const drawn = (await Promise.all(drawings.map(drawingPath).map(async path => await exists(local(`drawings/${path}.capy`)) && path))).filter(Boolean);
 const titles = new Set([...library.map(([, title]) => title), ...drawn.map(path => path.split('/').at(-1))]);
 const replaced = new Set(drawn.map(path => path.split('/').at(-1)));
 const files = [
@@ -41,7 +43,7 @@ const stem = name => name.slice(0, name.lastIndexOf('.'));
 const folderOf = name => files.filter(([, file]) => !onlyWhenOpened.includes(stem(file)) || scenes[form][name].some(step => step.open === stem(file)));
 const missing = name => scenes[form][name].map(step => step.open).find(title => title && !titles.has(title));
 const names = (chosen.length ? chosen : Object.keys(scenes[form])).filter(name => {
-  if (missing(name)) console.log(`${form}-${name} needs drawings/${form}/${missing(name)}.capy`);
+  if (missing(name)) console.log(`${form}-${name} needs drawings/${shelf}/${missing(name)}.capy`);
   return !missing(name);
 });
 await mkdir(output, { recursive: true });
@@ -51,7 +53,7 @@ const onAndroid = async () => {
   const adb = (...args) => run(options.adb, ['-s', options.serial, ...args], { maxBuffer: 64 << 20 });
   const linkArtwork = [
     { wait: '^Add folder$|^Select$' },
-    { ifHas: '^Add folder$', else: [{ tapAt: [24, 24] }] },
+    { ifHas: '^Add folder$', else: [{ tap: '^Capy Canvas$', choose: 'smallest' }] },
     { tap: '^Add folder$' },
     { tap: '^Documents$' },
     { tap: '^Artwork$' },
@@ -77,6 +79,11 @@ const onAndroid = async () => {
   };
   await adb('shell', 'rm', '-rf', artwork);
   await adb('shell', 'mkdir', '-p', artwork);
+  const demo = { enter: {}, clock: { hhmm: '0941' }, battery: { level: 100, plugged: false }, network: { wifi: 'show', level: 4, fully: true }, notifications: { visible: false } };
+  await adb('shell', 'settings', 'put', 'global', 'sysui_demo_allowed', '1');
+  for (const [command, extras] of Object.entries(demo)) {
+    await adb('shell', 'am', 'broadcast', '-a', 'com.android.systemui.demo', '-e', 'command', command, ...Object.entries(extras).flatMap(([key, value]) => ['-e', key, String(value)]));
+  }
   const device = await android({ serial: options.serial, adb: options.adb, app: options.app });
   const scale = [device.width / screens[form][0], device.height / screens[form][1]];
   const failed = [];
