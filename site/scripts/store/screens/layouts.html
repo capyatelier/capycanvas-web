@@ -32,7 +32,7 @@ const layouts = {
     watercolor: { caption: 'Live Watercolor', paper: '#f7f1e4', ink: '#1d2f9a', title: `${centred} top: 40px; font-size: 54px`, device: 'left: 74px; width: 388px; top: 124px; transform: rotate(-4deg)' },
     gallery: { caption: 'Artist Gallery', paper: '#d8452c', ink: '#fff', title: `${centred} bottom: 52px`, device: 'left: 28px; width: 484px; bottom: 146px' },
     graphite: { caption: 'Pencil on Paper', paper: '#f6c71e', ink: '#1b1c1f', title: 'left: 30px; top: 54px; font-size: 49px', device: 'left: 30px; width: 560px; top: 146px' },
-    zen: { caption: 'Zen Mode', paper: '#cfe5f5', ink: '#0e2c4f', title: `${centred} top: 150px; font-size: 74px`, bare: 'top: 0' },
+    zen: { caption: 'Zen Mode', paper: '#cfe5f5', ink: '#0e2c4f', title: `${centred} top: 330px; font-size: 74px`, bare: 'top: 0' },
     editor: { caption: 'Live Brush Editor', paper: '#1f2350', ink: '#ffb457', title: `${centred} bottom: 44px`, bare: 'top: -96px; clip-path: inset(0 0 272px 0 round 0 0 44px 44px)' },
     effects: { caption: '57 Artistic Effects', paper: '#f0527a', ink: '#fff', title: `${centred} top: 44px; font-size: 49px`, device: 'left: 46px; width: 450px; top: 134px; transform: rotate(5deg)' },
     photo: { caption: 'Photo Studio', paper: '#0f1a12', ink: '#d5f08c', title: 'right: 34px; top: 54px', device: 'left: -52px; width: 556px; top: 146px' },
@@ -50,12 +50,15 @@ const main = document.querySelector('main');
 main.className = device;
 main.style.cssText = `background: ${paper}; color: ${ink}; width: ${box}px; height: ${innerHeight * box / innerWidth}px; zoom: ${innerWidth / box}`;
 main.innerHTML = `<h1 style="${title}">${caption}</h1>` + (frame ? `<div class="device" style="${frame}"><img src="${screen}" alt=""></div>` : `<img class="bare" style="${bare}" src="${screen}" alt="">`);
-const phone = device === 'phone' && main.querySelector('.device');
-if (phone) {
-  const image = phone.querySelector('img'), rim = parseFloat(getComputedStyle(phone).paddingTop), width = image.offsetWidth;
+const shot = device === 'phone' && main.querySelector('img');
+if (shot) {
+  const frame = shot.closest('.device'), width = shot.offsetWidth;
+  const inset = frame ? parseFloat(getComputedStyle(frame).paddingTop) : parseFloat(shot.style.top);
   const { corner, camera } = glass[platform], height = width * camera.height;
-  image.style.borderRadius = `${width * corner}px`;
-  phone.style.borderRadius = `${width * corner + rim}px`;
-  phone.insertAdjacentHTML('beforeend', `<div class="camera" style="top: ${rim + width * camera.top}px; width: ${width * camera.width}px; height: ${height}px; border-radius: ${height / 2}px"></div>`);
+  if (frame) {
+    shot.style.borderRadius = `${width * corner}px`;
+    frame.style.borderRadius = `${width * corner + inset}px`;
+  }
+  (frame || main).insertAdjacentHTML('beforeend', `<div class="camera" style="top: ${inset + width * camera.top}px; width: ${width * camera.width}px; height: ${height}px; border-radius: ${height / 2}px"></div>`);
 }
 </script>
