@@ -9,7 +9,7 @@ on both sets.
 | 1 | Digital Painting | `paint` | Green Valley in Paint with Oil Paint |
 | 2 | Live Watercolor | `watercolor` | The Watercolor drawing in Zen mode, with color bubbles |
 | 3 | Artist Gallery | `gallery` | The files in `library.json` and the drawings below |
-| 4 | Graphite Simulation | `graphite` | The Graphite drawing |
+| 4 | Pencil on Paper | `graphite` | The Graphite drawing |
 | 5 | Zen Mode | `zen` | Misty Island |
 | 6 | Live Brush Editor | `editor` | The Bristles drawing, painted with Bristle Dab |
 | 7 | 57 Artistic Effects | `effects` | Shuttle Launch, half of it in Halftone |
@@ -150,7 +150,7 @@ simulator, and the island is 125 × 37 pt, centred on the status bar clock.
 
 ## Before the final set
 
-- **Graphite Simulation:** the owner may replace the Graphite drawing with one of their
+- **Pencil on Paper:** the owner may replace the Graphite drawing with one of their
   own.
 - **Languages:** the captions are new. Translate them into the other 14 languages and
   check that each stays on one line.
