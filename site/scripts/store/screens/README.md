@@ -87,6 +87,53 @@ it, and the color steps hide the keyboard before Use Color. XCUITest can't send
 Escape, so a `dismiss` step closes a popup on iOS by tapping empty canvas just outside
 it, as a person would; Android presses Escape.
 
+### Linux, Mac and Windows
+
+The desktop shots show the app's window with its own shadow on a transparent
+background: 1000 × 700 on Linux, Flathub's largest size, and 1280 × 800 on the Mac and
+Windows. They run the tablet scenes. Steps under `desktop` run on all three, and a
+desktop taps the folder it opens. Each runner places the window, reads its controls from
+the system's accessibility tree and drives it with the system's own mouse and keyboard
+input. Linux and Windows lift the window and its shadow off a black and a white backdrop
+placed just behind it; the Mac's window capture keeps the shadow.
+
+Linux runs the app in a private headless Mutter session, so it needs no screen and
+starts light whatever the desktop uses. It opens the `linux` drawings, shaped to its
+window:
+
+```sh
+(cd ../capycanvas && cargo build --locked --release -p layer-linux-gpu)
+node site/scripts/store/screens/native.mjs --platform linux --form tablet --binary ../capycanvas/target/release/layer-linux-gpu --app-repo ../capycanvas
+```
+
+The Mac needs a 1440 × 900 point Retina display, and the terminal that runs the batch
+needs Accessibility, Screen Recording and permission to post events. Build the app
+under its own ID, because every scene starts it with fresh storage:
+
+```sh
+(cd ../capycanvas && cargo build --locked --release -p layer-apple-gpu --bin layer-apple-gpu \
+  && sh apps/layer-apple-gpu/bundle.sh macos "$PWD/target/release/layer-apple-gpu" "$PWD/target/store/CapyGPU.app" art.capycanvas.storecapture.mac)
+node site/scripts/store/screens/native.mjs --platform mac --form tablet --binary ../capycanvas/target/store/CapyGPU.app
+```
+
+The app starts with `-AppleInterfaceStyle Light`, so it is light on a Mac in dark mode.
+Clicks and keys go out only while the app's window is in front where they land. The app
+takes drags posted by another program as finger touches, which don't paint, so strokes,
+lasso traces and drags go out as pen-tablet input. Command-A is the menu bar's Select
+All, so a text field is selected with End and Shift-Home.
+
+Windows runs in the signed-in desktop session at 150 % display scaling, from a terminal
+on that desktop rather than over ssh. It opens the `windows` drawings, shaped to its
+window. The driver is compiled with the C# compiler that comes with Windows. Each scene
+first picks Light under Color theme in Preferences, as a painter would, since the app
+otherwise follows the Windows theme. The app's build script puts the photo reader, which
+draws imported files' thumbnails, and the DXC shader compiler beside the app:
+
+```powershell
+pwsh -File ..\capycanvas\tools\windows-vm\build.ps1 -RustProfile dev-perf -OutputDirectory "$env:TEMP\capy-store"
+node site/scripts/store/screens/native.mjs --platform windows --form tablet --binary "$env:TEMP\capy-store\CapyCanvas.exe"
+```
+
 ### The steps
 
 - `scenes.mjs` holds each scene as data. Coordinates are in dp of the screens in
@@ -122,14 +169,14 @@ python3 site/scripts/store/screens/painting/lift.py ../capycanvas/target/release
 ```
 
 `paint.mjs` drops each picture into a new drawing on its paper in the web app and saves
-it to `drawings/`, once for each device: `tablet` (Android tablets), `ipad`, `pixel` and
-`iphone`. Each drawing has the shape of its device's screen, so a fitted drawing fills
-it, and the iPad's graphite covers the screen at actual pixels. It needs Chrome with hardware WebGPU and, on Linux, Mutter and
+it to `drawings/`, once for each device: `tablet` (Android tablets and the Mac), `ipad`,
+`pixel`, `iphone`, `linux` and `windows`. Each drawing has the shape of its device's screen
+or window, so a fitted drawing fills it, and each graphite covers it at actual pixels. It needs Chrome with hardware WebGPU and, on Linux, Mutter and
 `dbus-run-session`:
 
 ```sh
 (cd ../capycanvas && bash apps/layer-web-gpu/build.sh /tmp/store-web dev-perf)
-CAPTURE_WEB_APP=/tmp/store-web npm run paint:store:screens -- tablet/Graphite ipad/Graphite pixel/Graphite iphone/Graphite
+CAPTURE_WEB_APP=/tmp/store-web npm run paint:store:screens -- tablet/Graphite ipad/Graphite pixel/Graphite iphone/Graphite linux/Graphite windows/Graphite
 ```
 
 Wet edges and grain differ a little each time, so keep the approved pictures unless the

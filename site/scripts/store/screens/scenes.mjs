@@ -4,7 +4,7 @@ const fit = zoomIn => [{ command: 'Fit canvas' }, ...Array.from({ length: zoomIn
 const zen = [{ key: 'Tab' }, { gone: '^Main Menu$' }, { still: true }];
 const workspace = name => [{ command: name }, { still: true }];
 const oilPaint = [{ command: 'Oil Paint' }, { color: '#8fb558' }];
-const darkGallery = [{ open: 'Green Valley' }, dark, { command: 'Close' }, { gallery: true }, { folder: 'Artwork' }];
+const darkGallery = [{ open: 'Green Valley' }, dark, { command: 'Close' }, { gallery: true }, { wait: '^Artwork$' }, { still: true }];
 const recentColors = ['#f9c24b', '#7c4cc4', '#0f7f92', '#fa7860', '#171a55', '#4a1f78', '#1d2f9a', '#b8216f'];
 const paintRecentColors = ([x, y]) => [
   { command: 'New layer' },
@@ -24,7 +24,7 @@ const tryHalftone = (corners, showArtistic) => [
 
 export const screens = { tablet: [1280, 800], phone: [411, 891] };
 
-export const devices = { android: { tablet: 'tablet', phone: 'pixel' }, ios: { tablet: 'ipad', phone: 'iphone' } };
+export const devices = { android: { tablet: 'tablet', phone: 'pixel' }, ios: { tablet: 'ipad', phone: 'iphone' }, linux: { tablet: 'linux' }, mac: { tablet: 'tablet' }, windows: { tablet: 'windows' } };
 
 export const drawings = ['Green Valley', 'Misty Island', 'Shuttle Launch', 'Driftwood Riparium', 'Watercolor', 'Graphite', 'Bristles'];
 
@@ -75,6 +75,7 @@ export const scenes = {
     editor: [
       { open: 'Bristles' },
       ...workspace('Sketch'),
+      { desktop: fit(1) },
       { command: 'Bristle Dab' },
       { command: 'Edit Brush…' },
     ],
@@ -95,6 +96,7 @@ export const scenes = {
       { command: 'Curves' },
       { tap: '^Log counts$' },
       ...hide('Properties'),
+      { desktop: fit(0) },
       { android: [...fit(0), { command: 'Hand' }, { stroke: [640, 520, 640, 410] }] },
       { ios: [...fit(1), { command: 'Hand' }, { stroke: [640, 520, 640, 481] }] },
       { command: 'Spot Healing Brush' },

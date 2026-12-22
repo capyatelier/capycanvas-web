@@ -17,14 +17,19 @@ const { values: options, positionals: chosen } = parseArgs({
     platform: { type: 'string', default: 'android' }, form: { type: 'string' }, out: { type: 'string', default: 'artifacts/store-screens/screens' },
     serial: { type: 'string' }, app: { type: 'string', default: 'art.capycanvas.storecapture' }, adb: { type: 'string', default: 'adb' },
     device: { type: 'string' }, runtime: { type: 'string' }, 'app-repo': { type: 'string' }, 'app-commit': { type: 'string' },
+    binary: { type: 'string' },
   },
 });
 const { platform, form } = options;
 const apple = { tablet: { device: 'iPad Pro 13-inch (M5)', size: [1376, 1032] }, phone: { device: 'iPhone 18 Pro Max', size: [440, 956] } };
-assert.ok(['android', 'ios'].includes(platform), 'Pass --platform android or ios');
+assert.ok(['android', 'ios', 'linux', 'mac', 'windows'].includes(platform), 'Pass --platform android, ios, linux, mac or windows');
 assert.ok(scenes[form], `Pass --form ${Object.keys(scenes).join(' or ')}`);
-assert.ok(platform === 'ios' || options.serial, 'Pass --serial with the emulator to use');
-assert.ok(platform === 'ios' || !['art.capycanvas', 'art.capycanvas.editor'].includes(options.app), `${options.app} is a real install: every scene clears the app's data`);
+assert.ok(platform !== 'android' || options.serial, 'Pass --serial with the emulator to use');
+assert.ok(platform !== 'linux' || (options.binary && options['app-repo']), 'Pass --binary with the built layer-linux-gpu and --app-repo with its checkout');
+assert.ok(!['mac', 'windows'].includes(platform) || form === 'tablet', 'Mac and Windows captures use --form tablet');
+assert.ok(platform !== 'mac' || options.binary, 'Pass --binary with the private Mac capture app');
+assert.ok(platform !== 'windows' || options.binary, 'Pass --binary with the Windows app');
+assert.ok(platform !== 'android' || !['art.capycanvas', 'art.capycanvas.editor'].includes(options.app), `${options.app} is a real install: every scene clears the app's data`);
 const output = resolve(options.out);
 const library = JSON.parse(await readFile(local('library.json'), 'utf8'));
 const samples = local('../../capture/files');
@@ -144,5 +149,39 @@ const onIos = async () => {
   }
 };
 
-const failed = await (platform === 'ios' ? onIos() : onAndroid());
+const onLinux = async () => {
+  const window = [1000, 700];
+  const folder = await mkdtemp(join(tmpdir(), 'store-linux-'));
+  const scale = window.map((size, axis) => size / screens[form][axis]);
+  const job = {
+    app: resolve(options.binary), monitor: [2400, 1800], window, folder: 'Artwork', out: output,
+    scenes: names.map(name => ({ name: `${form}-${name}`, files: folderOf(name), steps: expand(scenes[form][name], platform, scale) })),
+  };
+  await writeFile(join(folder, 'job.json'), JSON.stringify(job));
+  const code = await new Promise(done => spawn(local('linux/session.sh'), [], {
+    stdio: 'inherit', env: { ...process.env, APP_REPO: resolve(options['app-repo']), STORE_JOB: join(folder, 'job.json') },
+  }).on('close', done));
+  const failed = JSON.parse(await readFile(join(output, 'failed.json'), 'utf8').catch(() => '[]'));
+  if (code && !failed.length) failed.push(`session.sh exited ${code}`);
+  await rm(folder, { recursive: true });
+  return failed;
+};
+
+const onMac = async () => {
+  const { runMac } = await import('./mac/run.mjs');
+  return runMac({
+    app: resolve(options.binary), out: output,
+    scenes: names.map(name => ({ name: `${form}-${name}`, files: folderOf(name), steps: expand(scenes[form][name], platform) })),
+  });
+};
+
+const onWindows = async () => {
+  const { runWindows } = await import('./windows/run.mjs');
+  return runWindows({
+    app: resolve(options.binary), out: output,
+    scenes: names.map(name => ({ name: `${form}-${name}`, files: folderOf(name), steps: expand(scenes[form][name], platform) })),
+  });
+};
+
+const failed = await ({ ios: onIos, linux: onLinux, mac: onMac, windows: onWindows }[platform] ?? onAndroid)();
 if (failed.length) throw new Error(`Failed: ${failed.join(', ')}`);

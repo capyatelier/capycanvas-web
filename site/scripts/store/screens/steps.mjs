@@ -1,6 +1,8 @@
-export const primitives = ['tap', 'tapAt', 'tapOutside', 'longPress', 'drag', 'polygon', 'stroke', 'swipe', 'key', 'type', 'wait', 'gone', 'reveal', 'still', 'shot', 'tree', 'ifHas'];
+export const primitives = ['tap', 'tapAt', 'tapOutside', 'longPress', 'secondary', 'drag', 'polygon', 'stroke', 'swipe', 'key', 'type', 'wait', 'gone', 'reveal', 'still', 'shot', 'tree', 'ifHas'];
 
-const control = platform => platform === 'ios' ? 'command' : 'control';
+export const desktops = ['linux', 'mac', 'windows'];
+const control = platform => ['ios', 'mac'].includes(platform) ? 'command' : 'control';
+const selectField = platform => platform === 'mac' ? [{ key: 'End' }, { key: 'Home', modifiers: ['shift'] }] : [{ key: 'a', modifiers: [control(platform)] }];
 
 const macros = {
   command: ({ command: name, value }, platform) => [
@@ -11,30 +13,33 @@ const macros = {
     { wait: `^${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$` },
     { still: true },
     { key: 'Enter' },
-    ...(value === undefined ? [] : [{ still: true }, { key: 'a', modifiers: [control(platform)] }, { type: String(value) }, { key: 'Enter' }]),
+    ...(value === undefined ? [] : [{ still: true }, ...selectField(platform), { type: String(value) }, { key: 'Enter' }]),
     { ifHas: '^Close command search$', then: [{ tap: '^Close command search$' }] },
     { still: true },
   ],
-  menu: ({ menu: target, item, choose, rim }) => [
-    { longPress: target, choose, rim },
+  menu: ({ menu: target, item, choose, rim }, platform) => [
+    desktops.includes(platform) ? { secondary: target, choose, rim } : { longPress: target, choose, rim },
     { tap: `^${item}$` },
     { ifHas: '^Put back$|^Hide .* panel$', then: [{ dismiss: '^Put back$|^Hide .* panel$' }, { still: true }] },
   ],
   dismiss: ({ dismiss: popup }, platform) => [platform === 'ios' ? { tapOutside: popup } : { key: 'Escape' }],
   ios: ({ ios: steps }, platform) => platform === 'ios' ? steps : [],
   android: ({ android: steps }, platform) => platform === 'android' ? steps : [],
+  desktop: ({ desktop: steps }, platform) => desktops.includes(platform) ? steps : [],
+  touch: ({ touch: steps }, platform) => desktops.includes(platform) ? [] : steps,
   gallery: (_, platform) => [
     { ifHas: '^New drawing$', else: [{ ifHas: '^Gallery', then: [{ tap: '^Gallery' }], else: [{ key: 'g', modifiers: [control(platform), 'shift'] }] }] },
     { wait: '^New drawing$' },
     { still: true },
   ],
-  folder: ({ folder }) => [
+  folder: ({ folder }, platform) => [
+    ...(desktops.includes(platform) ? [{ tap: `^${folder}$`, choose: 'smallest' }] : []),
     { wait: `^${folder}$` },
     { still: true },
   ],
   open: ({ open: name, folder = 'Artwork' }, platform) => [
     ...macros.gallery({}, platform),
-    ...macros.folder({ folder }),
+    ...macros.folder({ folder }, platform),
     { reveal: `^${name},` },
     { tap: `^${name},` },
     { ifHas: '^Import “', then: [{ tap: '^Import$', choose: 'last' }] },
@@ -45,7 +50,7 @@ const macros = {
     const pick = [
       { tap: '^Edit Color$' },
       { tap: '^Hex$' },
-      { key: 'a', modifiers: [control(platform)] },
+      ...selectField(platform),
       { type: hex.replace('#', '') },
       { key: 'Enter' },
       { still: true },
@@ -98,6 +103,7 @@ export async function play(device, steps, { shots }) {
     else if ('tap' in step) await device.tap(step.tap, { choose: step.choose });
     else if ('tapAt' in step) await device.tap(step.tapAt);
     else if ('longPress' in step) await device.longPress(step.longPress, step);
+    else if ('secondary' in step) await device.secondary(step.secondary, step);
     else if ('drag' in step) await device.drag(step.drag, step);
     else if ('polygon' in step) await device.trace(step.polygon);
     else if ('stroke' in step) await device.stroke(step.stroke);
