@@ -86,7 +86,7 @@ export const scenes = {
       { tap: '^Filters$', choose: 'top' },
       ...fit(1),
       ...tryHalftone([[711, 444.5], [650, 799], [1272, 799], [1272, 90], [772, 90]], [{ tap: '^All filters$' }, { tap: '^Artistic$', choose: 'last' }]),
-      { reveal: '^Crosshatch$', near: artisticFilters },
+      { reveal: '^Crosshatch$', near: '^Brightness to Opacity$' },
     ],
     photo: [
       { open: 'Driftwood Riparium' },
@@ -115,7 +115,7 @@ export const scenes = {
       { command: 'Hand' },
       { stroke: [205, 520, 205, 460] },
       ...tryHalftone([[224, 518.5], [176, 887], [407, 887], [407, 150], [272, 150]], [{ tap: '^Filters panel$' }, { tap: '^Artistic$' }]),
-      { reveal: '^Crosshatch$', near: artisticFilters },
+      { reveal: '^Crosshatch$', near: '^Brightness to Opacity$' },
     ],
     photo: [{ open: 'Driftwood Riparium' }, dark, ...workspace('Photo'), { command: 'Spot Healing Brush' }, ...fit(4)],
   },
