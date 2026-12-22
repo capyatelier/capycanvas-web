@@ -7,7 +7,6 @@ import urllib.parse
 import urllib.request
 
 from listings import write_json
-from assets import captures
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -91,28 +90,10 @@ def metadata_plan(api, app, version, platforms, languages):
     return operations
 
 
-def screenshot_plan(manifest):
-    images = captures(manifest, 'apple')
-    groups = {}
-    for image in images:
-        if image['device'] not in ('mac', 'ipad', 'iphone'):
-            raise ValueError('Expected a native Mac, iPad or iPhone capture')
-        group = groups.setdefault((image['language'], image['device']), [])
-        group.append({k: image[k] for k in ('file', 'width', 'height', 'sha256', 'scene', 'theme')})
-    if any(len(items) > 10 for items in groups.values()):
-        raise ValueError('Apple accepts at most ten screenshots per device size')
-    return {'schema': 1, 'readyForUpload': False,
-            'remaining': 'Resolve live screenshot specifications and draft localizations with apple_assets.py; this local handoff does not validate placement eligibility.',
-            'groups': [{'language': key[0], 'device': key[1], 'images': value} for key, value in sorted(groups.items())]}
-
-
 def main():
     os.umask(0o077)
-    parser = argparse.ArgumentParser(description='Prepare Apple metadata or a native screenshot handoff; never submit for review.')
+    parser = argparse.ArgumentParser(description='Prepare Apple metadata; never submit for review.')
     commands = parser.add_subparsers(dest='command', required=True)
-    screenshots = commands.add_parser('screenshots')
-    screenshots.add_argument('--captures', type=Path, required=True)
-    screenshots.add_argument('--output', type=Path, required=True)
     metadata = commands.add_parser('metadata')
     metadata.add_argument('--listings', type=Path, required=True)
     metadata.add_argument('--app-id', required=True)
@@ -122,9 +103,6 @@ def main():
     metadata.add_argument('--output', type=Path, required=True)
     metadata.add_argument('--apply', action='store_true')
     args = parser.parse_args()
-    if args.command == 'screenshots':
-        write_json(args.output, screenshot_plan(args.captures))
-        return
     if not args.app_id.isdecimal():
         parser.error('App ID must be numeric')
     rows = json.loads(args.listings.read_text(encoding='utf-8'))['languages']

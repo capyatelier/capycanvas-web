@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import shutil
 
-from assets import captures
+from pictures import pictures
 
 
 FIXED = ['Field', 'ID', 'Type (Type)', 'default']
@@ -59,10 +59,10 @@ def prepare(headers, original, languages, images=(), update_text=False):
                     set_cell(field, locale, row[key][index] if index < len(row[key]) else '')
         selected = [image for image in images if image['language'] == row['ui']]
         for index, image in enumerate(selected, 1):
-            filename = f"{locale}-{image['scene']}-{image['theme']}.png"
+            filename = f"{locale}-{image['position']}-{image['scene']}.png"
             copies[filename] = image['path']
             set_cell(f'DesktopScreenshot{index}', locale, 'listing-import/assets/' + filename)
-            set_cell(f'DesktopScreenshotCaption{index}', locale, row['features'][['paint', 'sketch', 'photo'].index(image['scene'])])
+            set_cell(f'DesktopScreenshotCaption{index}', locale, image['caption'])
     for before, after in zip(original, rows):
         for column in headers:
             if before[column] != after[column] and (before['Field'], column) not in changed:
@@ -76,25 +76,24 @@ def main():
     parser.add_argument('--export', type=Path, required=True)
     parser.add_argument('--listings', type=Path, required=True)
     parser.add_argument('--locale', action='append', required=True, help='Windows locale; repeat to select more')
-    parser.add_argument('--captures', type=Path)
-    parser.add_argument('--limit', type=int, default=6, help='Screenshots per selected locale; 1 makes a small test import')
+    parser.add_argument('--pictures', type=Path, help='The windows.json that compose.mjs writes beside the pictures')
+    parser.add_argument('--limit', type=int, default=10, help='Screenshots per selected locale; 1 makes a small test import')
     parser.add_argument('--text', action='store_true', help='Update selected text, feature, keyword and minimum-hardware cells')
     parser.add_argument('--output', type=Path, required=True, help='New parent directory for listing-import/')
     args = parser.parse_args()
-    if not 1 <= args.limit <= 6 or not (args.text or args.captures):
-        parser.error('Choose --text and/or --captures; --limit must be 1–6')
+    if not 1 <= args.limit <= 10 or not (args.text or args.pictures):
+        parser.error('Choose --text and/or --pictures; --limit must be 1–10')
     languages = json.loads(args.listings.read_text(encoding='utf-8'))['languages']
     selected = [r for r in languages if r['windows'] in args.locale]
     if {r['windows'] for r in selected} != set(args.locale):
         parser.error('Unknown locale')
-    images = captures(args.captures, 'windows') if args.captures else []
+    images = pictures(args.pictures, {'windows'}) if args.pictures else []
     ordered = []
     for row in selected:
-        variants = [i for i in images if i['language'] == row['ui']]
-        variants.sort(key=lambda i: (['light', 'dark'].index(i['theme']), ['paint', 'sketch', 'photo'].index(i['scene'])))
-        if args.captures and (len(variants) != 6 or any(i['device'] != 'desktop' for i in variants)):
-            raise ValueError(f"Expected six native desktop captures for {row['ui']}")
-        ordered.extend(variants[:args.limit])
+        chosen = [i for i in images if i['language'] == row['ui']]
+        if args.pictures and not chosen:
+            raise ValueError(f"No pictures for {row['ui']}")
+        ordered.extend(chosen[:args.limit])
     headers, original = read_export(args.export)
     rows, files = prepare(headers, original, selected, ordered, args.text)
     args.output.mkdir(parents=True, exist_ok=False)

@@ -11,29 +11,31 @@ import urllib.parse
 import urllib.request
 
 from apple import Apple, NoRedirect
-from assets import captures
+from pictures import pictures
 from listings import configuration, write_json
 
 
 PLATFORMS = {'mac': 'MAC_APP_STORE', 'ipad': 'IPAD_APP_STORE', 'iphone': 'IPHONE_APP_STORE'}
 PROCESSED = {'PREPARE_FOR_SUBMISSION', 'READY_FOR_REVIEW', 'WAITING_FOR_REVIEW', 'IN_REVIEW', 'ACCEPTED', 'APPROVED'}
-ORDER = {(scene, theme): index for index, (theme, scene) in enumerate(
-    (theme, scene) for theme in ('light', 'dark') for scene in ('paint', 'sketch', 'photo'))}
 
 
 def image_key(image):
-    return image['device'], image['language'], image['scene'], image['theme']
+    return image['device'], image['language'], image['position']
 
 
 def load_images(manifests):
     images = {}
     for manifest in manifests:
-        for item in captures(manifest, 'apple'):
+        for item in pictures(manifest, {'ios', 'mac'}):
             key = image_key(item)
-            if key in images or item['device'] not in PLATFORMS or (item['scene'], item['theme']) not in ORDER:
-                raise ValueError(f'Duplicate or unsupported native capture: {key}')
+            if key in images or item['device'] not in PLATFORMS:
+                raise ValueError(f'Duplicate or unsupported picture: {key}')
             images[key] = item
     return list(images.values())
+
+
+def complete(images):
+    return bool(images) and sorted(i['position'] for i in images) == list(range(1, images[0]['of'] + 1))
 
 
 def specification(reference, image):
@@ -130,7 +132,7 @@ def prepare_image(api, library, image, existing=None, transmit=send_part, pause=
     if resource is None:
         resource = api.request('POST', '/v1/appAssetLibraryImages', {'data': {
             'type': 'appAssetLibraryImages', 'attributes': {
-                'fileName': f"{image['device']}-{image['language']}-{image['scene']}-{image['theme']}.png",
+                'fileName': f"{image['device']}-{image['language']}-{image['position']}-{image['scene']}.png",
                 'fileSize': len(data), 'category': 'APP_SCREENSHOTS_AND_PREVIEWS', 'referenceName': reference_name(image)},
             'relationships': {'assetLibrary': {'data': {'type': 'appAssetLibraries', 'id': library}}}}})['data']
     else:
@@ -208,9 +210,9 @@ def verify_bindings(rows, group):
 
 
 def place_group(api, images, uploaded, replace=False, expected_before=None):
-    images = sorted(images, key=lambda image: ORDER[(image['scene'], image['theme'])])
-    if {(image['scene'], image['theme']) for image in images} != set(ORDER) or len(images) != 6:
-        raise ValueError('Each selected localization/device group needs all six reviewed scene/theme variants')
+    images = sorted(images, key=lambda image: image['position'])
+    if not complete(images):
+        raise ValueError('Each selected localization/device group needs every reviewed picture, in order')
     first = images[0]
     group, localization = first['placement_group'], first['localization_id']
     if any(i['placement_group'] != group or i['localization_id'] != localization or i['version_id'] != first['version_id'] for i in images) or len(images) > first['limit']:
@@ -258,11 +260,11 @@ def place_group(api, images, uploaded, replace=False, expected_before=None):
 
 def main():
     os.umask(0o077)
-    parser = argparse.ArgumentParser(description='Plan or upload native Apple screenshots into editable drafts without submitting review.')
+    parser = argparse.ArgumentParser(description='Plan or upload the composed Apple screenshots into editable drafts without submitting review.')
     parser.add_argument('--app-id', required=True)
     parser.add_argument('--version', required=True)
     parser.add_argument('--manifest', type=Path, action='append', required=True)
-    parser.add_argument('--locale', action='append', help='Apple locale; omit to select all supplied captures')
+    parser.add_argument('--locale', action='append', help='Apple locale; omit to select every supplied picture')
     parser.add_argument('--phase', choices=['images', 'all'], default='all')
     parser.add_argument('--apply', action='store_true')
     parser.add_argument('--replace', action='store_true', help='Replace existing screenshots only in selected groups')
@@ -277,7 +279,7 @@ def main():
         languages = selected
         images = [image for image in images if image['language'] in {row['ui'] for row in languages}]
     if not images:
-        parser.error('No selected captures')
+        parser.error('No selected pictures')
     api = Apple(os.environ['APP_STORE_CONNECT_TOKEN'])
     library, plan = discover(api, args.app_id, args.version, images, languages)
     groups = defaultdict(list)
@@ -287,8 +289,8 @@ def main():
     resources = None
     if args.phase == 'all':
         for key, group in groups.items():
-            if len(group) != 6 or {(i['scene'], i['theme']) for i in group} != set(ORDER):
-                parser.error('Every selected placement group needs all six scene/theme variants; use --phase images for staging only')
+            if not complete(group):
+                parser.error('Every selected placement group needs every reviewed picture; use --phase images for staging only')
             before[key] = placements(api, *key)
             if before[key] and not args.replace:
                 wanted = {reference_name(image) for image in group}

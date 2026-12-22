@@ -53,8 +53,9 @@ and edit result in the `google-play-publish` run artifact.
 
 Capture sources and raw state snapshots remain local artifacts in the app checkout;
 the website's `artifacts/google-play/` holds the complete local upload pack and source copies.
-When replacing images, update their manifest hashes and visually review every
-variant before publishing. Do not include keys, tokens, or API reports here.
+Replace the screenshots with `google-play.mjs stage` (see
+[store release content](../README.md)), which rewrites their manifest hashes, and look at
+every picture again before publishing. Do not include keys, tokens, or API reports here.
 
 Google references: [API setup](https://developers.google.com/android-publisher/getting_started),
 [image slots](https://developers.google.com/android-publisher/api-ref/rest/v3/AppImageType),

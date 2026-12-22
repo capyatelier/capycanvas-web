@@ -22,7 +22,7 @@ def text(nodes, locale):
 
 
 def generate(app_repo):
-    path = Path(app_repo) / 'apps/layer-linux/art.capycanvas.CapyCanvas.metainfo.xml'
+    path = Path(app_repo) / 'apps/layer-linux-gpu/art.capycanvas.CapyCanvas.metainfo.xml'
     source = path.read_bytes()
     component = ET.fromstring(source)
     config = configuration()

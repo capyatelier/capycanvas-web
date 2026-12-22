@@ -98,7 +98,7 @@ is cleaned up even after a failure. The manifest records the resolved SHA,
 build hash, model, runtime, output PNG dimensions and simulator cleanup.
 
 
-## Ordered files, linked galleries and batch scenes (Part 2)
+## Ordered files, linked galleries and batch scenes
 
 Use a directory for --files as before, or pass an ordered JSON file containing
 the source and display filename for each sample. Paths in that file are

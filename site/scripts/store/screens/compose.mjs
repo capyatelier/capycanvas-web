@@ -1,4 +1,5 @@
-import { copyFile, mkdir, readdir, rm } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { copyFile, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { browser } from '../../browser.mjs';
@@ -19,6 +20,10 @@ const sizes = {
 }[platform];
 if (!sizes) throw new Error('Set STORE_PLATFORM to android, ios, mac, windows or linux');
 
+const appRevision = JSON.parse(await readFile(new URL('app.json', import.meta.url), 'utf8')).commit;
+const layouts = await readFile(new URL('layouts.html', import.meta.url));
+const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+const pictures = [];
 const captured = new Set(await readdir(screens));
 const page = `${screens}/layouts.html`;
 await copyFile(fileURLToPath(new URL('layouts.html', import.meta.url)), page);
@@ -33,8 +38,18 @@ try {
       await b.until(`document.body.dataset.ready === 'true'`);
       await b.evaluate('document.fonts.ready');
       await b.settle();
-      await b.screenshot(`${output}/${desktops.includes(platform) ? platform : devices[platform][device]}-${index + 1}-${scene}.png`);
+      const name = desktops.includes(platform) ? platform : devices[platform][device];
+      const file = `${name}-${index + 1}-${scene}.png`;
+      await b.screenshot(`${output}/${file}`);
+      const bytes = await readFile(`${output}/${file}`);
+      pictures.push({
+        form: desktops.includes(platform) ? 'desktop' : device, device: name, position: index + 1, scene, language: 'en',
+        caption: await b.evaluate(`document.querySelector('h1').textContent`), file,
+        width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20), sha256: sha256(bytes),
+      });
     }
   }
 } finally { await b.close(); await host.close(); await rm(page); }
-console.log(output);
+const manifest = `${output}/${platform}.json`;
+await writeFile(manifest, JSON.stringify({ schema: 2, platform, appRevision, layoutsSha256: sha256(layouts), pictures }, null, 2) + '\n');
+console.log(manifest);

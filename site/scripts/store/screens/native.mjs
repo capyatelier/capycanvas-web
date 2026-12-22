@@ -5,8 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs, promisify } from 'node:util';
-import { android } from './android.mjs';
-import { expand, play } from './steps.mjs';
+import { expand } from './steps.mjs';
 import { devices, drawings, onlyWhenOpened, scenes, screens } from './scenes.mjs';
 
 const run = promisify(execFile);
@@ -21,6 +20,7 @@ const { values: options, positionals: chosen } = parseArgs({
   },
 });
 const { platform, form } = options;
+const appCommit = options['app-commit'] ?? JSON.parse(await readFile(local('app.json'), 'utf8')).commit;
 const apple = { tablet: { device: 'iPad Pro 13-inch (M5)', size: [1376, 1032] }, phone: { device: 'iPhone 18 Pro Max', size: [440, 956] } };
 assert.ok(['android', 'ios', 'linux', 'mac', 'windows'].includes(platform), 'Pass --platform android, ios, linux, mac or windows');
 assert.ok(scenes[form], `Pass --form ${Object.keys(scenes).join(' or ')}`);
@@ -54,62 +54,11 @@ const names = (chosen.length ? chosen : Object.keys(scenes[form])).filter(name =
 await mkdir(output, { recursive: true });
 
 const onAndroid = async () => {
-  const artwork = '/sdcard/Documents/Artwork';
-  const appFolder = `/sdcard/Documents/Capy Canvas ${options.app.split('.').at(-1)}`;
-  const adb = (...args) => run(options.adb, ['-s', options.serial, ...args], { maxBuffer: 64 << 20 });
-  const linkArtwork = [
-    { wait: '^Add folder$|^Select$' },
-    { ifHas: '^Add folder$', else: [{ tap: '^Capy Canvas$', choose: 'smallest' }] },
-    { tap: '^Add folder$' },
-    { tap: '^Documents$' },
-    { tap: '^Artwork$' },
-    { tap: '^USE THIS FOLDER$' },
-    { tap: '^ALLOW$' },
-    { wait: 'file to import' },
-    { still: true },
-  ];
-  const newest = Date.now() - 3600_000;
-  const stamps = new Map(files.map(([, name], index) => [name, new Date(newest - index * 60_000).toISOString().replace(/[-:T]/g, '').slice(0, 12)]));
-  const present = new Set();
-  const fill = async wanted => {
-    const kept = new Set(wanted.map(([, name]) => name));
-    for (const name of [...present].filter(name => !kept.has(name))) {
-      await adb('shell', 'rm', `'${artwork}/${name}'`);
-      present.delete(name);
-    }
-    for (const [from, name] of wanted.filter(([, name]) => !present.has(name))) {
-      await adb('push', from, `${artwork}/${name}`);
-      await adb('shell', 'touch', '-m', '-t', stamps.get(name), `'${artwork}/${name}'`);
-      present.add(name);
-    }
-  };
-  await adb('shell', 'rm', '-rf', artwork);
-  await adb('shell', 'mkdir', '-p', artwork);
-  const demo = { exit: {}, enter: {}, clock: { hhmm: '0941' }, battery: { level: 100, plugged: false }, network: { wifi: 'show', level: 4, fully: true }, notifications: { visible: false } };
-  await adb('shell', 'settings', 'put', 'global', 'sysui_demo_allowed', '1');
-  for (const [command, extras] of Object.entries(demo)) {
-    await adb('shell', 'am', 'broadcast', '-a', 'com.android.systemui.demo', '-e', 'command', command, ...Object.entries(extras).flatMap(([key, value]) => ['-e', key, String(value)]));
-  }
-  const device = await android({ serial: options.serial, adb: options.adb, app: options.app });
-  const scale = [device.width / screens[form][0], device.height / screens[form][1]];
-  const failed = [];
-  for (const name of names) {
-    try {
-      await fill(folderOf(name));
-      await adb('shell', 'pm', 'clear', options.app);
-      await adb('shell', `rm -rf '${appFolder}'`);
-      await device.launch();
-      await play(device, expand(linkArtwork, platform), { shots: output });
-      await play(device, expand(scenes[form][name], platform, scale), { shots: output });
-      await device.shot(`${output}/${form}-${name}.png`);
-      console.log(`${form}-${name}`);
-    } catch (error) {
-      await device.dump(`${output}/${form}-${name}-failure`).catch(() => {});
-      console.error(`${form}-${name}: ${error.message.split('\n')[0]}`);
-      failed.push(name);
-    }
-  }
-  return failed;
+  const { runAndroid } = await import('./android/run.mjs');
+  return runAndroid({
+    serial: options.serial, adb: options.adb, app: options.app, screen: screens[form], library: files, out: output,
+    scenes: names.map(name => ({ name: `${form}-${name}`, files: folderOf(name), steps: scenes[form][name] })),
+  });
 };
 
 const onIos = async () => {
@@ -127,7 +76,8 @@ const onIos = async () => {
         '--device', options.device ?? apple[form].device, '--appearance', 'light',
         '--files', join(work, 'files.json'), '--folder', 'Artwork', '--scenes', join(work, 'scenes.json'), '--out', join(work, 'out'),
         ...(batch.includes('gallery') ? ['--folder-mode', 'link'] : []),
-        ...['runtime', 'app-repo', 'app-commit'].flatMap(name => options[name] ? [`--${name}`, options[name]] : []),
+        '--app-commit', appCommit,
+        ...['runtime', 'app-repo'].flatMap(name => options[name] ? [`--${name}`, options[name]] : []),
       ];
       const code = await new Promise(done => spawn(local('ios/capture.sh'), args, { stdio: 'inherit' }).on('close', done));
       const before = failed.length;

@@ -18,7 +18,7 @@ apple = importlib.import_module('apple')
 class StorePreparation(unittest.TestCase):
     def test_appstream_translations_and_aliases_generate_without_english_fallback(self):
         with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / 'apps/layer-linux/art.capycanvas.CapyCanvas.metainfo.xml'
+            path = Path(directory) / 'apps/layer-linux-gpu/art.capycanvas.CapyCanvas.metainfo.xml'
             path.parent.mkdir(parents=True)
             rows = listings.configuration()['locales']
             def translated(tag, value):
@@ -60,11 +60,11 @@ class StorePreparation(unittest.TestCase):
 
     def test_image_only_import_keeps_every_list_row_and_other_locale_asset(self):
         headers, original = self.export()
-        row = {'windows': 'ja-jp', 'ui': 'ja', 'features': ['Painting', 'Sketch', 'Photo']}
-        image = {'language': 'ja', 'scene': 'paint', 'theme': 'light', 'path': Path('fixture.png')}
+        row = {'windows': 'ja-jp', 'ui': 'ja'}
+        image = {'language': 'ja', 'position': 1, 'scene': 'paint', 'caption': 'Painting', 'path': Path('fixture.png')}
         actual, files = windows.prepare(headers, original, [row], [image])
         expected = copy.deepcopy(original)
-        expected[-2]['ja-jp'] = 'listing-import/assets/ja-jp-paint-light.png'
+        expected[-2]['ja-jp'] = 'listing-import/assets/ja-jp-1-paint.png'
         expected[-1]['ja-jp'] = 'Painting'
         self.assertEqual(actual, expected)
         self.assertEqual(len(files), 1)
@@ -104,8 +104,8 @@ class StorePreparation(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Add de-de'):
             windows.prepare(headers, rows, [{'windows': 'de-de'}])
         with self.assertRaisesRegex(ValueError, 'Export lacks'):
-            windows.prepare(headers, rows[:-2], [{'windows': 'ja-jp', 'ui': 'ja', 'features': ['Paint']}],
-                            [{'language': 'ja', 'scene': 'paint', 'theme': 'light', 'path': Path('fixture.png')}])
+            windows.prepare(headers, rows[:-2], [{'windows': 'ja-jp', 'ui': 'ja'}],
+                            [{'language': 'ja', 'position': 1, 'scene': 'paint', 'caption': 'Paint', 'path': Path('fixture.png')}])
 
     def test_apple_plan_discovers_ids_updates_selected_copy_and_ignores_builds(self):
         class API:

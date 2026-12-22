@@ -1,66 +1,81 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { cp, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import test from 'node:test';
 import { PNG } from 'pngjs';
-import { createHash } from 'node:crypto';
-import { catalog, prepare } from '../site/scripts/store/native.mjs';
+import { metainfo, stage as stageFlatpak } from '../site/scripts/store/flatpak.mjs';
+import { loadAssets, loadLocalized, stage } from '../site/scripts/store/google-play.mjs';
+
+const scenes = ['paint', 'watercolor', 'gallery', 'graphite', 'zen', 'editor', 'effects', 'photo'];
 
 test('store preparation regression suite', () => {
   execFileSync('python3', ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_store*.py'], { stdio: 'pipe' });
 });
 
-for (const platform of ['android', 'windows']) test(`native ${platform} catalog removes diagnostic fields and rejects mismatched recipe evidence`, async () => {
-  const root = await mkdtemp(resolve(tmpdir(), 'capy-store-catalog-'));
+async function composed(root, platform = 'android', devices = [['tablet', 640, 360], ['pixel', 360, 640]]) {
+  const pictures = [];
+  for (const [device, width, height] of devices) for (const [index, scene] of scenes.entries()) {
+    const image = new PNG({ width, height, colorType: 2, inputHasAlpha: true });
+    image.data.fill(index * 20);
+    const bytes = PNG.sync.write(image, { colorType: 2 });
+    const file = `${device}-${index + 1}-${scene}.png`;
+    await writeFile(resolve(root, file), bytes);
+    pictures.push({ form: device === 'pixel' ? 'phone' : 'tablet', device, position: index + 1, scene, language: 'en', caption: `${scene} & more`, file, width, height, sha256: createHash('sha256').update(bytes).digest('hex') });
+  }
+  const manifest = resolve(root, `${platform}.json`);
+  await writeFile(manifest, JSON.stringify({ schema: 2, platform, appRevision: 'a'.repeat(40), layoutsSha256: 'b'.repeat(64), pictures }));
+  return manifest;
+}
+
+test('staging replaces every Play screenshot slot with the composed pictures and keeps the icon and feature graphic', async () => {
+  const root = await mkdtemp(resolve(tmpdir(), 'capy-play-stage-'));
   try {
-    const input = resolve(root, 'input');
-    const device = platform === 'windows' ? 'desktop' : 'tablet';
-    const prefix = platform === 'windows' ? resolve(input, 'ja') : resolve(input, device, 'ja');
-    await mkdir(prefix, { recursive: true });
-    const recipe = resolve(root, 'recipe.json'); await writeFile(recipe, '{}');
-    const recipeHash = createHash('sha256').update('{}').digest('hex');
-    const image = new PNG({ width: 8, height: 4 }); image.data.fill(255);
-    if (platform === 'windows') image.data[3] = 0;
-    for (const scene of ['paint', 'sketch', 'photo']) for (const theme of ['light', 'dark']) {
-      const file = resolve(prefix, `${scene}-${theme}`);
-      await writeFile(file + '.png', PNG.sync.write(image));
-      await writeFile(file + (platform === 'windows' ? '-receipt.json' : '.json'), JSON.stringify({ language: 'ja', device_kind: device, scene, theme, canvas_ready: true, brush_ready: true,
-        recipe_sha256: recipeHash, executable_sha256: 'b'.repeat(64), companion_sha256: { 'layer_windows.dll': 'c'.repeat(64), 'capy-photo-reader.exe': 'd'.repeat(64) }, native_adaptation: { histogram: 'native histogram counts readiness' }, fingerprint: 'private-device-detail', snapshot: { privatePath: '/private/profile' } }));
+    const pack = resolve(root, 'pack');
+    await cp(resolve('store/google-play'), pack, { recursive: true });
+    const manifest = await composed(root);
+    const staged = await stage(manifest, pack);
+    assert.equal(staged.screenshots.appRevision, 'a'.repeat(40));
+    for (const folder of ['phone', 'tablet-7-inch', 'tablet-10-inch', 'desktop']) {
+      assert.deepEqual(await readdir(resolve(pack, 'en-US', folder)), scenes.map((scene, index) => `0${index + 1}-${scene}.png`));
     }
-    const options = { input, output: resolve(root, 'public'), recipe, platform, appRevision: 'a'.repeat(40), binarySha256: 'b'.repeat(64), languages: ['ja'], devices: [device] };
-    const manifest = await catalog(options);
-    assert.equal(manifest.captures.length, 6);
-    if (platform === 'windows') assert.equal(manifest.companionSha256['layer_windows.dll'], 'c'.repeat(64));
-    const contents = await readFile(resolve(options.output, 'manifest.json'), 'utf8');
-    assert.ok(!contents.includes('private') && !contents.includes('fingerprint') && !contents.includes(root));
-    const encoded = await readFile(resolve(options.output, manifest.captures[0].file));
-    assert.equal(encoded[25], platform === 'windows' ? 6 : 2);
-    assert.deepEqual(PNG.sync.read(encoded).data, image.data);
-    await writeFile(recipe, '{"changed":true}');
-    await assert.rejects(catalog({ ...options, output: resolve(root, 'invalid') }));
+    const assets = await loadAssets(pack);
+    assert.equal(assets.images.phoneScreenshots.length, 8);
+    assert.equal(assets.images.phoneScreenshots[0].width, 360);
+    assert.equal(assets.images.tenInchScreenshots[7].file, 'en-US/tablet-10-inch/08-photo.png');
+    assert.equal(assets.images.featureGraphic.length, 1);
+    assert.ok(JSON.parse(await readFile(resolve(pack, 'manifest.json'), 'utf8')).featureGraphic.app.revision);
   } finally { await rm(root, { recursive: true, force: true }); }
 });
 
-
-test('native preparation works with new parent directories and refuses to overwrite a prior run', async () => {
-  const parent = resolve('artifacts/store-prep-tests');
-  await mkdir(parent, { recursive: true });
-  const root = await mkdtemp(resolve(parent, 'native-'));
+test('localized Play listings take the pictures for their own language and refuse a broken set', async () => {
+  const root = await mkdtemp(resolve(tmpdir(), 'capy-play-local-'));
   try {
-    const settings = JSON.parse(await readFile(new URL('../store/locales.json', import.meta.url), 'utf8'));
-    const appRepo = resolve(root, 'app');
-    for (const { ui } of settings.locales) {
-      const folder = resolve(appRepo, 'assets/locales', ui);
-      await mkdir(folder, { recursive: true });
-      await writeFile(resolve(folder, 'resources.ftl'), 'resources-histogram-exact = Exact\n');
-    }
-    const output = resolve(root, 'new-parent/store-inputs');
-    const recipe = await prepare(output, appRepo);
-    assert.equal(recipe.scenes.length, 3);
-    assert.ok(recipe.scenes.every(scene => /^[a-f0-9]{64}$/.test(scene.sourceSha256)));
-    await assert.rejects(prepare(output, appRepo), /EEXIST/);
-    assert.equal(JSON.parse(await readFile(resolve(output, 'store-recipe.json'), 'utf8')).scenes.length, 3);
+    const manifest = await composed(root);
+    const listings = resolve(root, 'listings.json');
+    await writeFile(listings, JSON.stringify({ languages: [{ play: 'en-US', ui: 'en', name: 'Capy Canvas', summary: 'Paint.', description: 'Paint and draw.' }] }));
+    const [english] = await loadLocalized(listings, manifest, ['en-US']);
+    assert.deepEqual(english.images.phoneScreenshots.map(i => i.scene), scenes);
+    assert.equal(english.images.sevenInchScreenshots.length, 8);
+    const broken = JSON.parse(await readFile(manifest, 'utf8'));
+    broken.pictures = broken.pictures.filter(i => i.position !== 3);
+    await writeFile(manifest, JSON.stringify(broken));
+    await assert.rejects(loadLocalized(listings, manifest, ['en-US']), /positions must run from 1/);
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+test('the Flatpak pictures go to the site under stable names, listed for the app metainfo in order', async () => {
+  const root = await mkdtemp(resolve(tmpdir(), 'capy-flatpak-'));
+  try {
+    const manifest = await composed(root, 'linux', [['linux', 640, 400]]);
+    const published = await stageFlatpak(manifest, resolve(root, 'site'));
+    assert.deepEqual(await readdir(resolve(root, 'site/store/flatpak/en')), scenes.map((scene, index) => `0${index + 1}-${scene}.png`));
+    assert.equal(published[0].url, 'https://capycanvas.art/store/flatpak/en/01-paint.png');
+    const xml = metainfo(published);
+    assert.equal(xml.match(/<screenshot[ >]/g).length, 8);
+    assert.match(xml, /<screenshot type="default">\n    <caption>paint &amp; more<\/caption>/);
+    await assert.rejects(stageFlatpak(await composed(root), resolve(root, 'site')), /linux/);
   } finally { await rm(root, { recursive: true, force: true }); }
 });

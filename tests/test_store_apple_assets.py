@@ -16,7 +16,7 @@ class AppleAssets(unittest.TestCase):
         self.addCleanup(self.directory.cleanup)
         path = Path(self.directory.name) / 'screenshot.png'
         path.write_bytes(b'reviewed-native-pixels')
-        self.image = dict(path=path, device='iphone', language='ja', scene='paint', theme='light',
+        self.image = dict(path=path, device='iphone', language='ja', scene='paint', position=1, of=8,
                           width=1206, height=2622, sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
                           spec_id='live-spec', placement_group='CURRENT_PHONE_GROUP', localization_id='localized', version_id='draft', limit=10)
 
@@ -83,8 +83,8 @@ class AppleAssets(unittest.TestCase):
 
     def group_fixture(self):
         images, uploaded = [], {}
-        for scene, theme in assets.ORDER:
-            image = dict(self.image, scene=scene, theme=theme, sha256=scene + theme)
+        for position, scene in enumerate(['paint', 'watercolor', 'gallery', 'graphite', 'zen', 'editor', 'effects', 'photo'], 1):
+            image = dict(self.image, scene=scene, position=position, sha256=scene)
             images.append(image); uploaded[image['sha256']] = {'id': 'image-' + image['sha256']}
         records, calls = [], []
         class API:
@@ -116,7 +116,7 @@ class AppleAssets(unittest.TestCase):
 
     def test_partial_or_unreviewed_existing_groups_fail_before_writing(self):
         api, images, uploaded, records, calls = self.group_fixture()
-        with self.assertRaisesRegex(ValueError, 'all six'):
+        with self.assertRaisesRegex(ValueError, 'every reviewed picture'):
             assets.place_group(api, images[:-1], uploaded)
         records.append({'id': 'existing', 'attributes': {'state': 'ACTIVE', 'mediaType': 'IMAGE', 'placementType': 'APP_SCREENSHOT', 'placementGroup': 'CURRENT_PHONE_GROUP'}, 'relationships': {'image': {'data': {'id': 'unrelated'}}}})
         with self.assertRaisesRegex(ValueError, 'Existing screenshots differ'):

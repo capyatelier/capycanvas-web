@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -45,13 +45,35 @@ export async function loadAssets(directory = resolve(root, 'store/google-play'))
   return { listing, images };
 }
 
+const slots = { phoneScreenshots: 'pixel', sevenInchScreenshots: 'tablet', tenInchScreenshots: 'tablet', desktop: 'tablet' };
+
+export async function loadPictures(manifestPath) {
+  const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+  assert.equal(manifest.schema, 2); assert.equal(manifest.platform, 'android');
+  assert.match(manifest.appRevision, /^[a-f0-9]{40}$/);
+  const pictures = [];
+  for (const item of manifest.pictures) {
+    assert.match(item.file, /^[a-zA-Z0-9.-]+\.png$/);
+    const bytes = await readFile(resolve(dirname(manifestPath), item.file));
+    assert.equal(sha256(bytes), item.sha256, `Hash mismatch: ${item.file}`);
+    assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+    const width = bytes.readUInt32BE(16), height = bytes.readUInt32BE(20);
+    assert.deepEqual([width, height], [item.width, item.height]); assert.equal(bytes[25], 2, `Opaque RGB screenshot: ${item.file}`);
+    assert.ok(bytes.length <= 8 * 1024 ** 2 && Math.min(width, height) >= 320 && Math.max(width, height) <= 3840 && Math.max(width, height) <= 2 * Math.min(width, height));
+    pictures.push({ ...item, bytes });
+  }
+  const chosen = (language, device) => {
+    const group = pictures.filter(i => i.language === language && i.device === device).sort((a, b) => a.position - b.position);
+    assert.deepEqual(group.map(i => i.position), group.map((_, index) => index + 1), `${device}/${language}: positions must run from 1`);
+    assert.ok(group.length >= 2 && group.length <= 8, `${device}/${language}: Google Play takes two to eight screenshots`);
+    return group;
+  };
+  return { manifest, chosen };
+}
+
 export async function loadLocalized(listingsPath, manifestPath, locales) {
   const listings = JSON.parse(await readFile(listingsPath, 'utf8')).languages;
-  const manifest = manifestPath ? JSON.parse(await readFile(manifestPath, 'utf8')) : null;
-  if (manifest) {
-    assert.equal(manifest.schema, 1); assert.equal(manifest.platform, 'android');
-    assert.match(manifest.appRevision, /^[a-f0-9]{40}$/); assert.match(manifest.recipeSha256, /^[a-f0-9]{64}$/);
-  }
+  const pictures = manifestPath ? await loadPictures(manifestPath) : null;
   const selected = listings.filter(row => locales.includes(row.play));
   assert.deepEqual(selected.map(r => r.play).sort(), [...new Set(locales)].sort(), 'Unknown Play locale');
   const result = [];
@@ -59,26 +81,30 @@ export async function loadLocalized(listingsPath, manifestPath, locales) {
     const listing = { language: row.play, title: row.name, shortDescription: row.summary, fullDescription: row.description };
     for (const [key, limit] of [['title', 30], ['shortDescription', 80], ['fullDescription', 4000]]) assert.ok([...listing[key]].length > 0 && [...listing[key]].length <= limit);
     const images = {};
-    if (manifest) for (const [type, device] of [['phoneScreenshots', 'phone'], ['sevenInchScreenshots', 'tablet'], ['tenInchScreenshots', 'tablet']]) {
-      const entries = manifest.captures.filter(i => i.language === row.ui && i.device === device);
-      entries.sort((a, b) => ['light', 'dark'].indexOf(a.theme) - ['light', 'dark'].indexOf(b.theme) || ['paint', 'sketch', 'photo'].indexOf(a.scene) - ['paint', 'sketch', 'photo'].indexOf(b.scene));
-      assert.equal(entries.length, 6, `${row.play}/${device}: six native variants required`);
-      assert.equal(new Set(entries.map(i => i.scene + '/' + i.theme)).size, 6);
-      images[type] = [];
-      for (const item of entries) {
-        assert.ok(['paint', 'sketch', 'photo'].includes(item.scene) && ['light', 'dark'].includes(item.theme));
-        assert.match(item.file, /^[a-zA-Z0-9/.-]+\.png$/); assert.ok(!item.file.includes('..') && !item.file.startsWith('/'));
-        const bytes = await readFile(resolve(dirname(manifestPath), item.file));
-        assert.equal(sha256(bytes), item.sha256);
-        assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
-        const width = bytes.readUInt32BE(16), height = bytes.readUInt32BE(20);
-        assert.deepEqual([width, height], [item.width, item.height]); assert.equal(bytes[25], 2);
-        assert.ok(bytes.length <= 8 * 1024 ** 2 && Math.min(width, height) >= 320 && Math.max(width, height) <= 3840 && Math.max(width, height) <= 2 * Math.min(width, height));
-        images[type].push({ ...item, bytes });
-      }
-    }
+    if (pictures) for (const [type, device] of Object.entries(slots).filter(([type]) => type !== 'desktop')) images[type] = pictures.chosen(row.ui, device);
     result.push({ listing, images });
   }
+  return result;
+}
+
+export async function stage(manifestPath, directory = resolve(root, 'store/google-play')) {
+  const { manifest, chosen } = await loadPictures(manifestPath);
+  const pack = JSON.parse(await readFile(resolve(directory, 'manifest.json'), 'utf8'));
+  const kept = pack.assets.filter(item => !Object.keys(slots).some(type => item.file.startsWith(`en-US/${types[type] ?? type}/`)));
+  const assets = [...kept];
+  for (const [type, device] of Object.entries(slots)) {
+    const folder = `en-US/${types[type] ?? type}`;
+    await rm(resolve(directory, folder), { recursive: true, force: true });
+    await mkdir(resolve(directory, folder), { recursive: true });
+    for (const item of chosen('en', device)) {
+      const file = `${folder}/${String(item.position).padStart(2, '0')}-${item.scene}.png`;
+      await writeFile(resolve(directory, file), item.bytes);
+      assets.push({ file, width: item.width, height: item.height, channels: 3, bytes: item.bytes.length, sha256: item.sha256, caption: item.caption });
+    }
+  }
+  const { capturedAt, app, capture, artwork } = pack.featureGraphic ?? pack;
+  const result = { screenshots: { appRevision: manifest.appRevision, layoutsSha256: manifest.layoutsSha256, source: 'site/scripts/store/screens' }, featureGraphic: { capturedAt, app, capture, artwork }, assets };
+  await writeFile(resolve(directory, 'manifest.json'), JSON.stringify(result, null, 2) + '\n');
   return result;
 }
 
@@ -157,12 +183,18 @@ export async function publish(assets, { mode, token, request = fetch, report = a
 }
 
 async function main() {
-  const { values, positionals } = parseArgs({ allowPositionals: true, options: { listings: { type: 'string' }, captures: { type: 'string' }, locale: { type: 'string', multiple: true } } });
+  const { values, positionals } = parseArgs({ allowPositionals: true, options: { listings: { type: 'string' }, pictures: { type: 'string' }, locale: { type: 'string', multiple: true } } });
   const mode = positionals[0] ?? 'check';
-  assert.ok(['check', 'validate', 'publish'].includes(mode), 'Mode must be check, validate, or publish');
-  assert.ok(!values.captures || values.listings, '--captures requires --listings');
+  assert.ok(['check', 'stage', 'validate', 'publish'].includes(mode), 'Mode must be check, stage, validate, or publish');
+  if (mode === 'stage') {
+    assert.ok(values.pictures, 'stage --pictures artifacts/store-screens/store/android.json');
+    await stage(resolve(values.pictures));
+    console.log('Staged the pictures in store/google-play/. Look at every one, then run check and commit.');
+    return;
+  }
+  assert.ok(!values.pictures || values.listings, '--pictures requires --listings');
   assert.ok(!values.listings || values.locale?.length, 'Select --locale explicitly with --listings');
-  const assets = values.listings ? await loadLocalized(resolve(values.listings), values.captures && resolve(values.captures), values.locale) : await loadAssets();
+  const assets = values.listings ? await loadLocalized(resolve(values.listings), values.pictures && resolve(values.pictures), values.locale) : await loadAssets();
   console.log('Checked selected listing text and image integrity. Desktop screenshots require Console upload.');
   if (mode === 'check') return;
   const directory = resolve(root, 'artifacts/google-play-publish');

@@ -2,13 +2,16 @@
 
 Linux software centers show native GTK screenshots of Capy Canvas published at
 `https://capycanvas.art/store/gtk/`. Each homepage scene (Sketch, Paint and Photo)
-is captured in every language the app offers, in light and dark.
+is captured in every language the app offers, in light and dark. The captioned
+pictures from [`screens/`](screens/README.md) replace them once `flatpak.mjs` has
+published them and the app's metainfo lists them (see
+[store release content](../../../store/README.md#flatpak)).
 
 The scenes come from `../capture/showcase-scenes.mjs`, which also stages the
 homepage slides. `gtk.mjs` adapts them for the app's native capture helper: it fits
 the canvas after opening the artwork and scales zoom from the 1920-pixel-wide
-homepage window to the native 1200 × 800 window. At Flathub's suggested 1000 × 700
-the app folds its menus away and hides brush presets.
+homepage window to the native 1200 × 800 window. At 1000 × 700 the app folds its
+menus away and hides brush presets.
 
 ## Capture
 
@@ -75,5 +78,5 @@ report to `artifacts/store-capture/verify.json`.
 The URLs stay the same when the images are refreshed. Software centers cache
 screenshots, so a replacement can take a while to appear.
 
-For native Android/Windows captures, shared listing generation and Apple preparation,
-see [store release content](../../../store/README.md).
+For the store screenshots, listing generation and the store tools, see
+[store release content](../../../store/README.md).
