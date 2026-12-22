@@ -13,7 +13,7 @@ on both sets.
 | 5 | Zen Mode | `zen` | Misty Island |
 | 6 | Live Brush Editor | `editor` | The Bristles drawing, painted with Bristle Dab |
 | 7 | 57 Artistic Effects | `effects` | Shuttle Launch, half of it in Halftone |
-| 8 | Photo Studio | `photo` | Driftwood Riparium with Curves |
+| 8 | Photo Studio | `photo` | Driftwood Riparium with the spot healing brush, and Curves on tablets |
 
 ## Make them
 
@@ -33,15 +33,18 @@ mode, so it shows 9:41 with full signal and battery:
 The phone runs the Android 15 Google APIs image (`system-images;android-35;google_apis;x86_64`),
 which allows root, started with `-writable-system`. `pixel/install.sh emulator-5578`
 builds an overlay with the screen of a Pixel 9 Pro, from its configuration in Android's
-public source: the camera hole, the 157 px corners and the 68 dp status bar. The Pixel
-11 Pro has the same panel. The script installs the overlay in the emulator's system and
+public source: the camera hole, the 157 px corners, the 68 dp status bar and the 70 px
+that keeps the status bar's clock and icons clear of the corners. The Pixel 11 Pro has the
+same panel. The script installs the overlay in the emulator's system and
 restarts it, so the app keeps clear of the hole and follows the corners as it does on
 the phone. The overlay targets SDK 28, because Android checks newer system overlays
 against the framework's list of resources apps may change, and the screen isn't on it.
+Newer images don't work yet: on Android 16 and 17 the emulator's own Vulkan driver crashes
+or turns the app away, so the canvas never starts.
 
 On both, run `adb shell settings put secure show_ime_with_hard_keyboard 0`, so the
 on-screen keyboard doesn't cover dialogs. Build the app under its own ID, because every
-scene clears the app's data, and install it:
+scene clears the app's data and empties its folder in Documents, and install it:
 
 ```sh
 cd ../capycanvas/apps/layer-android
@@ -91,14 +94,17 @@ it, as a person would; Android presses Escape.
   starts on open canvas, away from bars and screen edges: iOS draws it with a finger,
   and a finger that lands near a bar grabs the bar.
 - `steps.mjs` holds the shared steps (`command`, `menu`, `dismiss`, `open`, `color`, `gallery`)
-  and expands them into primitives both platforms run.
+  and expands them into primitives both platforms run. Steps under `ios` or `android` run
+  on that platform only, where the screens differ too much for one step to fit both.
 - `android.mjs` runs the primitives over adb.
 
 ## The paintings
 
 `drawings/` holds the drawings the scenes open. Green Valley, Misty Island, Shuttle
 Launch and Driftwood Riparium are the library pictures saved as `.capy`, so they open
-under their own names. The others are painted:
+under their own names. Driftwood Riparium is saved from the full-size photograph at
+2048 × 1365, so it stays sharp when the phone zooms in to fill its tall screen. The
+others are painted:
 
 - `painting/watercolor.py` paints the watercolors from the pen input in
   `painting/strokes.json`.
@@ -138,15 +144,17 @@ npm run compose:store:screens
 `layouts.html` has the captions, colors, and the place and tilt of each device. Tablet
 pictures are 2560 × 1440 and phone pictures 1080 × 1920, for Google Play. With
 `STORE_PLATFORM=ios` it composes the App Store pictures from the iOS screens instead:
-2752 × 2064 for the iPad and 1320 × 2868 for the iPhone, from the same layouts on a
-taller page. The finished pictures go to `artifacts/store-screens/store/`.
+2752 × 2064 for the iPad and 1320 × 2868 for the iPhone. Those pages are taller, so
+`appStore` in `layouts.html` moves the devices that would otherwise end just short of an
+edge. The finished pictures go to `artifacts/store-screens/store/`.
 `SCREENS_OUTPUT` and `STORE_OUTPUT` choose other folders.
 
 A phone frame has its phone's screen corners and camera cutout: the Pixel's centred hole
 on Google Play and the iPhone's island on the App Store. A screenshot never shows the
 cutout, because it's part of the hardware, so the frame draws it. The Pixel's corners and
 hole come from its configuration, as in the emulator. The iPhone's corners come from the
-simulator, and the island is 125 × 37 pt, centred on the status bar clock.
+simulator, and the island is 125 × 37 pt, centred on the status bar clock. Zen and the
+phone brush editor have no frame, and the camera is drawn on them too.
 
 ## Before the final set
 

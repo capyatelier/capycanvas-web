@@ -8,4 +8,5 @@
     <dimen name="status_bar_height_portrait">68dp</dimen>
     <dimen name="status_bar_height_landscape">24dp</dimen>
     <dimen name="rounded_corner_radius">157px</dimen>
+    <dimen name="rounded_corner_content_padding">70px</dimen>
 </resources>

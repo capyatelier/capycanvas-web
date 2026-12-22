@@ -21,6 +21,8 @@ const macros = {
     { ifHas: '^Put back$|^Hide .* panel$', then: [{ dismiss: '^Put back$|^Hide .* panel$' }, { still: true }] },
   ],
   dismiss: ({ dismiss: popup }, platform) => [platform === 'ios' ? { tapOutside: popup } : { key: 'Escape' }],
+  ios: ({ ios: steps }, platform) => platform === 'ios' ? steps : [],
+  android: ({ android: steps }, platform) => platform === 'android' ? steps : [],
   gallery: (_, platform) => [
     { ifHas: '^New drawing$', else: [{ ifHas: '^Gallery', then: [{ tap: '^Gallery' }], else: [{ key: 'g', modifiers: [control(platform), 'shift'] }] }] },
     { wait: '^New drawing$' },

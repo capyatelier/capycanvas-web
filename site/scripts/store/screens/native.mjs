@@ -50,6 +50,7 @@ await mkdir(output, { recursive: true });
 
 const onAndroid = async () => {
   const artwork = '/sdcard/Documents/Artwork';
+  const appFolder = `/sdcard/Documents/Capy Canvas ${options.app.split('.').at(-1)}`;
   const adb = (...args) => run(options.adb, ['-s', options.serial, ...args], { maxBuffer: 64 << 20 });
   const linkArtwork = [
     { wait: '^Add folder$|^Select$' },
@@ -79,7 +80,7 @@ const onAndroid = async () => {
   };
   await adb('shell', 'rm', '-rf', artwork);
   await adb('shell', 'mkdir', '-p', artwork);
-  const demo = { enter: {}, clock: { hhmm: '0941' }, battery: { level: 100, plugged: false }, network: { wifi: 'show', level: 4, fully: true }, notifications: { visible: false } };
+  const demo = { exit: {}, enter: {}, clock: { hhmm: '0941' }, battery: { level: 100, plugged: false }, network: { wifi: 'show', level: 4, fully: true }, notifications: { visible: false } };
   await adb('shell', 'settings', 'put', 'global', 'sysui_demo_allowed', '1');
   for (const [command, extras] of Object.entries(demo)) {
     await adb('shell', 'am', 'broadcast', '-a', 'com.android.systemui.demo', '-e', 'command', command, ...Object.entries(extras).flatMap(([key, value]) => ['-e', key, String(value)]));
@@ -91,6 +92,7 @@ const onAndroid = async () => {
     try {
       await fill(folderOf(name));
       await adb('shell', 'pm', 'clear', options.app);
+      await adb('shell', `rm -rf '${appFolder}'`);
       await device.launch();
       await play(device, expand(linkArtwork, platform), { shots: output });
       await play(device, expand(scenes[form][name], platform, scale), { shots: output });
