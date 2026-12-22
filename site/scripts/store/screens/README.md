@@ -145,9 +145,8 @@ npm run compose:store:screens
 pictures are 2560 × 1440 and phone pictures 1080 × 1920, for Google Play. With
 `STORE_PLATFORM=ios` it composes the App Store pictures from the iOS screens instead:
 2752 × 2064 for the iPad and 1320 × 2868 for the iPhone. Those pages are taller, so
-`appStore` in `layouts.html` moves the devices that would otherwise end just short of an
-edge or cut through the picture. The tablet photo is cropped where the photograph ends, so
-the workspace grey below it never shows. Each device is drawn on its own layer
+`appStore` in `layouts.html` moves the iPhones that would otherwise end just short of an
+edge or leave an empty band, at the same size as on Google Play. Each device is drawn on its own layer
 (`will-change: transform`), because a large shadow on the page otherwise breaks into
 visible tiles. The finished pictures go to `artifacts/store-screens/store/`.
 `SCREENS_OUTPUT` and `STORE_OUTPUT` choose other folders.
