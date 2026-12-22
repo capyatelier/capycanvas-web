@@ -207,9 +207,8 @@ window's edges from its opaque pixels. Zen and Photo Studio show a bare tablet s
 `desktop` in `layouts.html` places the window for them. A window given both `top` and
 `bottom` is scaled to fit between them as well as across, which keeps all of Photo
 Studio's window on the page, down to the tank at the foot of the photo. The Mac pictures
-are 2560 × 1600, the Microsoft Store's 1920 × 1080 and Flathub's 1920 × 1200. Microsoft
-and Flathub ask for screenshots without added text, and the plain window shots in the
-screens folder meet that.
+are 2560 × 1600, the Microsoft Store's 1920 × 1080 and Flathub's 1920 × 1200. Every
+desktop store gets these captioned pictures, never the plain window shots.
 
 A phone frame has its phone's screen corners and camera cutout: the Pixel's centred hole
 on Google Play and the iPhone's island on the App Store. A screenshot never shows the
