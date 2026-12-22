@@ -1,4 +1,4 @@
-export const primitives = ['tap', 'tapAt', 'tapOutside', 'longPress', 'secondary', 'drag', 'polygon', 'stroke', 'swipe', 'key', 'type', 'wait', 'gone', 'reveal', 'still', 'shot', 'tree', 'ifHas'];
+export const primitives = ['tap', 'tapAt', 'tapOutside', 'longPress', 'secondary', 'drag', 'polygon', 'stroke', 'swipe', 'key', 'type', 'wait', 'gone', 'reveal', 'still', 'shot', 'tree', 'ifHas', 'hideKeyboard'];
 
 export const desktops = ['linux', 'mac', 'windows'];
 const control = platform => ['ios', 'mac'].includes(platform) ? 'command' : 'control';
@@ -14,6 +14,7 @@ const macros = {
     { still: true },
     { key: 'Enter' },
     ...(value === undefined ? [] : [{ still: true }, ...selectField(platform), { type: String(value) }, { key: 'Enter' }]),
+    { still: true },
     { ifHas: '^Close command search$', then: [{ tap: '^Close command search$' }] },
     { still: true },
   ],
@@ -50,11 +51,12 @@ const macros = {
     const pick = [
       { tap: '^Edit Color$' },
       { tap: '^Hex$' },
+      { still: true },
       ...selectField(platform),
       { type: hex.replace('#', '') },
       { key: 'Enter' },
       { still: true },
-      { ifHas: '^Hide keyboard$', then: [{ tap: '^Hide keyboard$' }, { gone: '^Hide keyboard$' }, { still: true }] },
+      platform === 'android' ? { hideKeyboard: true } : { ifHas: '^Hide keyboard$', then: [{ tap: '^Hide keyboard$' }, { gone: '^Hide keyboard$' }, { still: true }] },
       { tap: '^Use Color$' },
       { gone: '^Use Color$' },
     ];
@@ -114,6 +116,7 @@ export async function play(device, steps, { shots }) {
     else if ('gone' in step) await device.gone(step.gone, { timeout: step.timeout ?? 30 });
     else if ('reveal' in step) await device.reveal(step.reveal, step);
     else if ('still' in step) await device.still();
+    else if ('hideKeyboard' in step) await device.hideKeyboard();
     else if ('shot' in step) await device.shot(`${shots}/${step.shot}.png`);
     else if ('tree' in step) await device.dump(`${shots}/${step.tree}`);
   }

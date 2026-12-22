@@ -116,6 +116,13 @@ export async function android({ serial, adb = 'adb', app }) {
   };
   const type = async text => { await shell('input', 'text', `'${text.replace(/'/g, "'\\''").replace(/ /g, '%s')}'`); await pause(.2); };
   const shot = async path => writeFile(path, await exec('screencap', '-p'));
+  const keyboardShown = async () => /mInputShown=true/.test(await shell('dumpsys', 'input_method'));
+  const hideKeyboard = async () => {
+    if (!(await keyboardShown())) return;
+    await key('Back');
+    for (const end = Date.now() + 10000; await keyboardShown(); await pause(.2)) if (Date.now() > end) throw new Error('The keyboard is still showing');
+    await still();
+  };
   const reveal = async (pattern, { near } = {}) => {
     for (let i = 0; i < 20; i++) {
       const found = (await all(pattern)).find(node => node.y >= 0 && node.y + node.h <= height);
@@ -137,5 +144,5 @@ export async function android({ serial, adb = 'adb', app }) {
     await tree();
   };
 
-  return { serial, density, width, height, shell, exec, tree, all, find, gone, has: async pattern => (await all(pattern)).length > 0, tap, longPress, drag, trace, stroke, swipe, key, type, still, shot, reveal, dump, launch };
+  return { serial, density, width, height, shell, exec, tree, all, find, gone, has: async pattern => (await all(pattern)).length > 0, tap, longPress, drag, trace, stroke, swipe, key, type, still, shot, reveal, dump, launch, hideKeyboard };
 }

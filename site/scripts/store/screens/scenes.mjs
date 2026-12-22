@@ -11,7 +11,7 @@ const paintRecentColors = ([x, y]) => [
   ...recentColors.flatMap((hex, i) => [{ color: hex }, { stroke: [x, y + 12 * i, x + 40, y + 12 * i] }]),
   { command: 'Delete layer' },
 ];
-const bubble = (target, to) => ({ drag: target, choose: 'top', to });
+const bubble = (target, to) => ({ drag: target, choose: 'largest', to });
 const bubbleMenu = item => ({ menu: '^Brush color$', choose: 'largest', rim: true, item });
 const artisticFilters = '^Dither Spread$|^Scatter$|^Crystallize$';
 const tryHalftone = (corners, showArtistic) => [
@@ -39,7 +39,8 @@ export const scenes = {
       ...hide('Diagnostics', 'Tool', 'Brush size'),
       ...oilPaint,
       { command: 'Brush size…', value: 70 },
-      ...fit(2),
+      { touch: fit(2) },
+      { desktop: [{ command: 'Fill view' }] },
     ],
     watercolor: [
       { open: 'Watercolor' },
@@ -67,9 +68,9 @@ export const scenes = {
       { open: 'Misty Island' },
       ...workspace('Sketch'),
       { color: '#2f7fd6' },
-      ...fit(1),
       bubble('^Brush color$', [1120, 590]),
       bubbleMenu('Small'),
+      ...fit(1),
       ...zen,
     ],
     editor: [
@@ -85,7 +86,8 @@ export const scenes = {
       ...workspace('Paint'),
       { menu: '^Tool Set$', choose: 'smallest', item: 'Collapse column' },
       { tap: '^Filters$', choose: 'top' },
-      ...fit(1),
+      { touch: fit(1) },
+      { desktop: [{ command: 'Fill view' }] },
       ...tryHalftone([[711, 444.5], [650, 799], [1272, 799], [1272, 90], [772, 90]], [{ tap: '^All filters$' }, { tap: '^Artistic$', choose: 'last' }]),
       { reveal: '^Crosshatch$', near: '^Brightness to Opacity$' },
     ],
@@ -96,8 +98,8 @@ export const scenes = {
       { command: 'Curves' },
       { tap: '^Log counts$' },
       ...hide('Properties'),
-      { desktop: fit(0) },
-      { android: [...fit(0), { command: 'Hand' }, { stroke: [640, 520, 640, 410] }] },
+      { desktop: [{ command: 'Fill view' }] },
+      { android: [{ command: 'Fill view' }, { command: 'Hand' }, { stroke: [640, 600, 640, 430] }] },
       { ios: [...fit(1), { command: 'Hand' }, { stroke: [640, 520, 640, 481] }] },
       { command: 'Spot Healing Brush' },
     ],
@@ -119,6 +121,10 @@ export const scenes = {
       ...tryHalftone([[224, 518.5], [176, 887], [407, 887], [407, 150], [272, 150]], [{ tap: '^Filters panel$' }, { tap: '^Artistic$' }]),
       { reveal: '^Crosshatch$', near: '^Brightness to Opacity$' },
     ],
-    photo: [{ open: 'Driftwood Riparium' }, dark, ...workspace('Photo'), { command: 'Spot Healing Brush' }, ...fit(4)],
+    photo: [
+      { open: 'Driftwood Riparium' }, dark, ...workspace('Photo'), { command: 'Spot Healing Brush' }, ...fit(4), { command: 'Histogram' }, { tap: '^Log counts$' }, { command: 'Curves' },
+      { android: [{ drag: [294.1, 747.8], to: [294.1, 736.9] }, { drag: [117.2, 805.8], to: [117.2, 816.7] }] },
+      { ios: [{ drag: [297.9, 746.9], to: [297.9, 736.2] }, { drag: [112.9, 803.9], to: [112.9, 814.5] }] },
+    ],
   },
 };

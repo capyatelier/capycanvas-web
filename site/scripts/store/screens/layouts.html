@@ -11,7 +11,10 @@ h1 { position: absolute; z-index: 2; margin: 0; font-size: 60px; font-weight: 80
 .phone .device { padding: 9px; }
 .device img { display: block; width: 100%; border-radius: 21px; }
 .camera { position: absolute; left: 50%; background: #000; transform: translateX(-50%); }
-.bare { position: absolute; left: 0; display: block; width: 100%; }
+.bare { position: absolute; left: 0; width: 100%; overflow: hidden; }
+.bare img { display: block; width: 100%; }
+.window { position: absolute; will-change: transform; }
+.window img { position: absolute; max-width: none; }
 </style>
 <main></main>
 <script type="module">
@@ -35,37 +38,72 @@ const layouts = {
     zen: { caption: 'Zen Mode', paper: '#cfe5f5', ink: '#0e2c4f', title: `${centred} top: 330px; font-size: 74px`, bare: 'top: 0' },
     editor: { caption: 'Live Brush Editor', paper: '#1f2350', ink: '#ffb457', title: `${centred} bottom: 44px`, bare: 'top: -96px; clip-path: inset(0 0 307px 0 round 0 0 44px 44px)' },
     effects: { caption: '57 Artistic Effects', paper: '#f0527a', ink: '#fff', title: `${centred} top: 44px; font-size: 49px`, device: 'left: 46px; width: 450px; top: 134px; transform: rotate(5deg)' },
-    photo: { caption: 'Photo Studio', paper: '#0f1a12', ink: '#d5f08c', title: 'right: 34px; top: 54px', device: 'left: -52px; width: 556px; top: 146px' },
+    photo: { caption: 'Photo Studio', paper: '#0f1a12', ink: '#d5f08c', title: `${centred} top: 30px`, bare: 'top: -245px; clip-path: inset(375px 0 0 0 round 44px 44px 0 0)' },
   },
 };
 const appStore = {
   phone: {
     paint: { title: `${centred} top: 32px`, device: 'left: 28px; width: 484px; top: 120px' },
-    watercolor: { title: `${centred} top: 100px; font-size: 54px`, device: 'left: 74px; width: 388px; top: 212px; transform: rotate(-4deg)' },
+    watercolor: { title: `${centred} top: 100px; font-size: 54px`, device: 'left: 60px; width: 420px; top: 200px; transform: rotate(-4deg)' },
     editor: { bare: 'top: -96px; clip-path: inset(0 0 77px 0 round 0 0 44px 44px)' },
+    photo: { title: `${centred} top: 72px`, bare: 'top: 0; clip-path: inset(215px 0 0 0 round 44px 44px 0 0)' },
   },
+};
+const desktop = {
+  zen: { title: `${centred} top: 40px; font-size: 68px`, device: 'left: 64px; width: 1152px; top: 140px' },
+  photo: { device: 'left: 26px; right: 26px; top: 104px; bottom: 0; margin-inline: auto' },
 };
 const glass = {
   android: { corner: 157 / 1280, camera: { top: 53 / 1280, width: 98 / 1280, height: 98 / 1280 } },
   ios: { corner: 62 / 440, camera: { top: 14 / 440, width: 125 / 440, height: 37 / 440 } },
 };
 const [platform, device, scene] = location.search.slice(1).split('-');
+const onDesktop = ['linux', 'mac', 'windows'].includes(platform);
 const box = { tablet: 1280, phone: 540 }[device];
-const { caption, paper, ink, title, device: frame, bare } = { ...layouts[device][scene], ...(platform === 'ios' && appStore[device]?.[scene]) };
+const { caption, paper, ink, title, device: frame, bare } = { ...layouts[device][scene], ...(platform === 'ios' && appStore[device]?.[scene]), ...(onDesktop && desktop[scene]) };
 const screen = `${device}-${scene}.png`;
 const main = document.querySelector('main');
 main.className = device;
 main.style.cssText = `background: ${paper}; color: ${ink}; width: ${box}px; height: ${innerHeight * box / innerWidth}px; zoom: ${innerWidth / box}`;
-main.innerHTML = `<h1 style="${title}">${caption}</h1>` + (frame ? `<div class="device" style="${frame}"><img src="${screen}" alt=""></div>` : `<img class="bare" style="${bare}" src="${screen}" alt="">`);
-const shot = device === 'phone' && main.querySelector('img');
-if (shot) {
-  const frame = shot.closest('.device'), width = shot.offsetWidth;
-  const inset = frame ? parseFloat(getComputedStyle(frame).paddingTop) : parseFloat(shot.style.top);
+const holder = onDesktop ? `window" style="${frame}` : frame ? `device" style="${frame}` : `bare" style="${bare}`;
+main.innerHTML = `<h1 style="${title}">${caption}</h1><div class="${holder}"><img src="${screen}" alt=""></div>`;
+const shot = main.querySelector('img');
+await shot.decode();
+if (onDesktop) placeWindow(shot);
+if (device === 'phone') drawCamera(shot);
+document.body.dataset.ready = 'true';
+
+function opaqueBounds(image) {
+  const { naturalWidth: width, naturalHeight: height } = image;
+  const context = new OffscreenCanvas(width, height).getContext('2d');
+  context.drawImage(image, 0, 0);
+  const pixels = context.getImageData(0, 0, width, height).data;
+  let [left, top, right, bottom] = [width, height, -1, -1];
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (pixels[(y * width + x) * 4 + 3] < 255) continue;
+      left = Math.min(left, x); right = Math.max(right, x);
+      top = Math.min(top, y); bottom = Math.max(bottom, y);
+    }
+  }
+  return { left, top, width: right - left + 1, height: bottom - top + 1 };
+}
+
+function placeWindow(image) {
+  const body = opaqueBounds(image), holder = image.parentElement, room = holder.offsetHeight;
+  const scale = Math.min(holder.offsetWidth / body.width, room ? room / body.height : Infinity);
+  Object.assign(holder.style, { width: `${body.width * scale}px`, height: `${body.height * scale}px` });
+  Object.assign(image.style, { width: `${image.naturalWidth * scale}px`, left: `${-body.left * scale}px`, top: `${-body.top * scale}px` });
+}
+
+function drawCamera(image) {
+  const frame = image.closest('.device'), width = image.offsetWidth;
+  const inset = frame ? parseFloat(getComputedStyle(frame).paddingTop) : 0;
   const { corner, camera } = glass[platform], height = width * camera.height;
   if (frame) {
-    shot.style.borderRadius = `${width * corner}px`;
+    image.style.borderRadius = `${width * corner}px`;
     frame.style.borderRadius = `${width * corner + inset}px`;
   }
-  (frame || main).insertAdjacentHTML('beforeend', `<div class="camera" style="top: ${inset + width * camera.top}px; width: ${width * camera.width}px; height: ${height}px; border-radius: ${height / 2}px"></div>`);
+  image.parentElement.insertAdjacentHTML('beforeend', `<div class="camera" style="top: ${inset + width * camera.top}px; width: ${width * camera.width}px; height: ${height}px; border-radius: ${height / 2}px"></div>`);
 }
 </script>

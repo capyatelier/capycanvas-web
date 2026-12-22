@@ -257,7 +257,7 @@ final class CaptureTests: XCTestCase {
     }
 
     @MainActor private func execute(_ step: [String: Any]) throws {
-        let operators = ["tap", "longPress", "tapAt", "tapOutside", "drag", "dragFrom", "swipe", "stroke", "polygon", "reveal", "ifHas", "pinch", "pan", "twoFingerPan", "type", "key", "wait", "gone", "still", "shot", "tree"]
+        let operators = ["tap", "longPress", "tapAt", "tapOutside", "drag", "swipe", "stroke", "polygon", "reveal", "ifHas", "pinch", "pan", "twoFingerPan", "type", "key", "wait", "gone", "still", "shot", "tree"]
         let selected = operators.filter { step[$0] != nil }
         guard selected.count == 1, let op = selected.first else { throw CaptureError(detail: "Expected exactly one step operator") }
         let timeout = try number(step, "timeout", default: 20)
@@ -272,9 +272,9 @@ final class CaptureTests: XCTestCase {
             try coordinate(CGPoint(x:frame.midX,y:rim ? frame.minY+5 : frame.midY)).press(forDuration:duration)
         case "tapAt": try coordinate(point(step[op])).tap()
         case "tapOutside": try tapOutside(string(step, op), timeout: timeout)
-        case "drag", "dragFrom":
+        case "drag":
             let start: CGPoint
-            if op == "drag" {
+            if step[op] is String {
                 let frame = try find(string(step, op), timeout: timeout, choice: choice, frameTarget: true).frame
                 start = CGPoint(x: frame.midX, y: frame.midY)
             } else { start = try point(step[op]) }

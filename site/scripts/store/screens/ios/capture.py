@@ -136,7 +136,7 @@ def make_run(template, config, out):
     target["EnvironmentVariables"]["CAPTURE_CONFIG"] = json.dumps(config, ensure_ascii=False, separators=(",", ":"))
     target.update(BundleIdentifiersForCrashReportEmphasis=[BUNDLE, RUNNER_BUNDLE],
                   UserAttachmentLifetime="keepAlways", PreferredScreenCaptureFormat="screenshot",
-                  TestTimeoutsEnabled=True, DefaultTestExecutionTimeAllowance=1800)
+                  TestTimeoutsEnabled=True, DefaultTestExecutionTimeAllowance=3600)
     path = out/"Capture.xctestrun"
     path.write_bytes(plistlib.dumps(data))
     return path

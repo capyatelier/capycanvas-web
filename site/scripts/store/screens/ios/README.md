@@ -61,7 +61,7 @@ specific regex.
 | Long press | {"longPress":"^Pencil$","seconds":0.8} |
 | Coordinate tap | {"tapAt":[100,200]} |
 | Drag element | {"drag":"^Layer 1$","to":[200,450],"hold":0.5} |
-| Drag points | {"dragFrom":[100,200],"to":[200,450],"seconds":0.6} |
+| Drag points | {"drag":[100,200],"to":[200,450],"seconds":0.6} |
 | Swipe | {"swipe":[310,105,40,105],"seconds":0.3} |
 | Pinch | {"pinch":[220,420],"scale":1.5} |
 | Two-finger pan | {"pan":[220,420],"to":[250,490],"seconds":0.6} |
@@ -86,6 +86,11 @@ samples consecutive full-screen pixel buffers until they agree for one second. T
 is a deadline. Shot writes a PNG at the native screenshot pixel size (rotated
 to the requested orientation when necessary). Tree produces a JSON array
 including type, typeID, identifier, label, value when provided, screen frame and enabled. Use tapAt for visible controls with missing accessibility labels.
+
+XCTest waits up to 60 seconds for the app to go idle before each action. A
+canvas selection's moving outline keeps the app busy, so while one is showing
+every action takes a minute. Each scene may run for an hour before XCTest
+stops it.
 
 A failing step stops the test, writes failure.png and failure.json when the UI
 is queryable, and preserves the log and XCTest result bundle. The simulator
@@ -168,7 +173,7 @@ bubble groups whose accessibility nodes are not marked hittable.
 ifHas evaluates the current accessibility snapshot and supports nested
 branches. Polygon uses one continuous touch with twelve evenly spaced moves
 per side, approximately 1.2 seconds total. Stroke is a 0.3-second drag with
-no hold. Drag and dragFrom accept hold: 0 for immediate take-out gestures.
+no hold. Drag accepts hold: 0 for immediate take-out gestures.
 Reveal checks the matching frame against screen bounds and makes up to
 twenty upward swipes, settling each before checking again. An accessibility
 frame shortened at an ancestor viewport boundary relative to comparable

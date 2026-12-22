@@ -13,7 +13,7 @@ on both sets.
 | 5 | Zen Mode | `zen` | Misty Island |
 | 6 | Live Brush Editor | `editor` | The Bristles drawing, painted with Bristle Dab |
 | 7 | 57 Artistic Effects | `effects` | Shuttle Launch, half of it in Halftone |
-| 8 | Photo Studio | `photo` | Driftwood Riparium with the spot healing brush, and Curves on tablets |
+| 8 | Photo Studio | `photo` | Driftwood Riparium with the spot healing brush and Curves |
 
 ## Make them
 
@@ -43,8 +43,10 @@ Newer images don't work yet: on Android 16 and 17 the emulator's own Vulkan driv
 or turns the app away, so the canvas never starts.
 
 On both, run `adb shell settings put secure show_ime_with_hard_keyboard 0`, so the
-on-screen keyboard doesn't cover dialogs. Build the app under its own ID, because every
-scene clears the app's data and empties its folder in Documents, and install it:
+on-screen keyboard doesn't cover dialogs. The app still asks for the keyboard when a text
+field takes focus, so the color steps close it with Back before Use Color. Build the app
+under its own ID, because every scene clears the app's data and empties its folder in
+Documents, and install it:
 
 ```sh
 cd ../capycanvas/apps/layer-android
@@ -92,7 +94,8 @@ it, as a person would; Android presses Escape.
 The desktop shots show the app's window with its own shadow on a transparent
 background: 1000 × 700 on Linux, Flathub's largest size, and 1280 × 800 on the Mac and
 Windows. They run the tablet scenes. Steps under `desktop` run on all three, and a
-desktop taps the folder it opens. Each runner places the window, reads its controls from
+desktop taps the folder it opens. Paint, effects and photo use Fill view, so the picture
+reaches every edge of the space between the panels. Each runner places the window, reads its controls from
 the system's accessibility tree and drives it with the system's own mouse and keyboard
 input. Linux and Windows lift the window and its shadow off a black and a white backdrop
 placed just behind it; the Mac's window capture keeps the shadow.
@@ -198,12 +201,24 @@ edge or leave an empty band, at the same size as on Google Play. Each device is 
 visible tiles. The finished pictures go to `artifacts/store-screens/store/`.
 `SCREENS_OUTPUT` and `STORE_OUTPUT` choose other folders.
 
+`STORE_PLATFORM=mac`, `windows` or `linux` composes the desktop shots on the tablet
+layouts, with the window and its own shadow in place of the tablet. The page finds the
+window's edges from its opaque pixels. Zen and Photo Studio show a bare tablet screen, so
+`desktop` in `layouts.html` places the window for them. A window given both `top` and
+`bottom` is scaled to fit between them as well as across, which keeps all of Photo
+Studio's window on the page, down to the tank at the foot of the photo. The Mac pictures
+are 2560 × 1600, the Microsoft Store's 1920 × 1080 and Flathub's 1920 × 1200. Microsoft
+and Flathub ask for screenshots without added text, and the plain window shots in the
+screens folder meet that.
+
 A phone frame has its phone's screen corners and camera cutout: the Pixel's centred hole
 on Google Play and the iPhone's island on the App Store. A screenshot never shows the
 cutout, because it's part of the hardware, so the frame draws it. The Pixel's corners and
 hole come from its configuration, as in the emulator. The iPhone's corners come from the
-simulator, and the island is 125 × 37 pt, centred on the status bar clock. Zen and the
-phone brush editor have no frame, and the camera is drawn on them too.
+simulator, and the island is 125 × 37 pt, centred on the status bar clock. Zen, the
+phone brush editor and Photo Studio have no frame. The camera is drawn on them too, and
+it is cropped with the screen, so Photo Studio, cropped below the status bar, doesn't show
+it.
 
 ## Before the final set
 
