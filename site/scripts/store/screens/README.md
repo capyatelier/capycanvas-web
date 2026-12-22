@@ -12,7 +12,7 @@ on both sets.
 | 4 | Graphite Simulation | `graphite` | The Graphite drawing |
 | 5 | Zen Mode | `zen` | Misty Island |
 | 6 | Live Brush Editor | `editor` | The Bristles drawing, painted with Bristle Dab |
-| 7 | 57 Live GPU Effects | `effects` | Shuttle Launch, half of it in Halftone |
+| 7 | 57 Artistic Effects | `effects` | Shuttle Launch, half of it in Halftone |
 | 8 | Photo Studio | `photo` | Driftwood Riparium with Curves |
 
 ## Make them
