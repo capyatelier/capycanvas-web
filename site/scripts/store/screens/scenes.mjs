@@ -102,6 +102,9 @@ export const scenes = {
       { android: [{ command: 'Fill view' }, { command: 'Hand' }, { stroke: [640, 600, 640, 430] }] },
       { ios: [...fit(1), { command: 'Hand' }, { stroke: [640, 520, 640, 481] }] },
       { command: 'Spot Healing Brush' },
+      { command: 'Save' },
+      { gone: '^• Driftwood Riparium' },
+      { still: true },
     ],
   },
   phone: {
