@@ -288,11 +288,10 @@ it.
 
 ## Before the final set
 
-- **Pencil on Paper:** the owner may replace the Graphite drawing with one of their
-  own.
 - **Languages:** the captions are English. Translating them means new strings in the
   other 14 languages, each checked to stay on one line.
 - **Credit:** the pictures show artwork by the Fedora Design Team, David Revoy and
   others. The Credits page lists every one (`site/src/data/credits.mjs`), and each
   store description ends with a credit line pointing to it. A new picture by someone
-  else goes on that page before it goes in a screenshot.
+  else goes on that page, with a 480-pixel-wide WebP of the original in
+  `site/public/assets/credits/`, before it goes in a screenshot.

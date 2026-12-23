@@ -74,13 +74,15 @@ step.
   own licenses and are excluded from this project's MIT/Apache grants.
 - **Changes.** Each picture is resized (1024 pixels on its long edge at most in
   the Files video; Green Valley 1600) and saved in a layered file format. One store screenshot shows Shuttle Launch with the
-  Halftone filter applied to half of it. Changed versions of CC BY-SA pictures are
-  shared under CC BY-SA 4.0.
+  Halftone filter applied to half of it. Any modified images are CC BY-SA 4.0.
+  The Credits page shows a 480-pixel thumbnail of each original
+  (`site/public/assets/credits/`).
 - **The owner's photos.** The aquarium and terrarium photographs
   (`site/scripts/capture/files/photos/`, `site/scripts/capture/photo/terrarium.jpg`
-  and `site/scripts/capture/showcase/NDF_4717.jpg`) are by Zack Drach.
+  and `site/scripts/capture/showcase/NDF_4717.jpg`) are by Zack Drach and licensed
+  under [CC BY 4.0][by-4], apart from this project's MIT/Apache grants.
 - **Store descriptions** end with a credit line pointing to the Credits page
-  (`credit` in `store/locales.json`).
+  (`credit` in `store/description.json`).
 
 [by-sa-4]: https://creativecommons.org/licenses/by-sa/4.0/
 [by-4]: https://creativecommons.org/licenses/by/4.0/

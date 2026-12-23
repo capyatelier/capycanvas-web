@@ -11,7 +11,7 @@ import { appName, globalBrandAliases } from '../site/src/data/branding.mjs';
 import { homeContent, languageSuggestions } from '../site/src/data/home-content.mjs';
 import { landingContent } from '../site/src/data/landing-content.mjs';
 import { gapGroups, knownGaps } from '../site/src/data/known-gaps.mjs';
-import { creditGroups, credits } from '../site/src/data/credits.mjs';
+import { creditGroups, credits, licenses } from '../site/src/data/credits.mjs';
 import { releasesUrl } from '../site/src/lib/releases.mjs';
 import { capture } from '../site/src/lib/captures.mjs';
 
@@ -128,8 +128,11 @@ for(const locale of Object.keys(languages)) {
       const rows=[...html.matchAll(/<li class="credit"[^>]*>([\s\S]*?)<\/li>/g)].map(([,row])=>row);
       const items=creditGroups.flatMap(group=>group.items);
       assert.equal(rows.length,items.length,'Credits lists every picture');
-      for(const [row,{title,artist,source}] of rows.map((row,i)=>[row,items[i]])) {
+      assert.ok(html.includes(escapeText(t.modified)),'Credits states the license of modified images');
+      for(const [row,{title,image,artist,source,license}] of rows.map((row,i)=>[row,items[i]])) {
         assert.ok(row.includes(escapeText(title))&&row.includes(escapeText(artist)),`Credits names ${title} and its artist`);
+        assert.ok(row.includes(`src="/assets/credits/${image}.webp"`)&&existsSync(new URL(`../site/public/assets/credits/${image}.webp`,import.meta.url)),`Credits shows a thumbnail of ${title}`);
+        assert.ok(license&&row.includes(`href="${escape(licenses[license])}"`),`Credits gives the license of ${title}`);
         if(source) assert.ok(row.includes(`href="${escape(source)}"`),`Credits links ${title} to its source`);
       }
     }

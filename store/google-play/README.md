@@ -1,26 +1,22 @@
 # Google Play listing
 
-`en-US/` contains the listing copy, 512 × 512 icon, 1024 × 500 feature graphic,
-and seven screenshots per layout. `manifest.json` records image integrity and
-capture provenance. Upload screenshots in numbered order.
-
-The native Android screenshots use the same three artworks as the website.
-They were captured on a Wacom MovinkPad Pro 14 with a hardware Vulkan GPU.
-Phone, seven-inch tablet, and desktop layouts use Android resolution and density
-overrides on that tablet; these do not verify other physical hardware or Android
-desktop windowing. Both light and dark themes are included. The feature graphic
-composes the native Paint screenshot with the capybara mark and muted typography.
+`en-US/` contains the English listing text, the 512 × 512 icon, the 1024 × 500 feature
+graphic and the eight captioned store pictures for each slot, in numbered order.
+`manifest.json` records each picture's hash and the app commit it was captured from.
+The text comes from `store/description.json` and the pictures from the store screenshot
+harness (`site/scripts/store/screens/`): phone pictures from the Pixel emulator, the
+rest from the Android tablet emulator.
 
 | Console slot | Directory | Size |
 | --- | --- | --- |
-| Phone | `en-US/phone/` | 1920 × 1080 |
-| 7-inch tablet | `en-US/tablet-7-inch/` | 1920 × 1080 |
+| Phone | `en-US/phone/` | 1080 × 1920 |
+| 7-inch tablet | `en-US/tablet-7-inch/` | 2560 × 1440 |
 | 10-inch tablet | `en-US/tablet-10-inch/` | 2560 × 1440 |
-| Desktop | `en-US/desktop/` | 3840 × 2160 |
+| Desktop | `en-US/desktop/` | 2560 × 1440 |
 
-All screenshots are opaque PNGs under 8 MB. Desktop screenshots require manual
-Console upload because Google's documented image API does not expose that slot.
-No video or verified XR capture is supplied; leave those optional fields empty.
+All pictures are opaque PNGs under 8 MB. Desktop pictures need a manual Console upload,
+because Google's image API has no desktop slot. No video or XR capture is supplied;
+leave those optional fields empty.
 
 ## Publish
 

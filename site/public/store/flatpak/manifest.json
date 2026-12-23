@@ -1,0 +1,78 @@
+{
+  "appRevision": "850dfb9668d2ede8ad235673a41e27ec1bc261af",
+  "layoutsSha256": "242b9a3f18c592845f62f2345063fb5839732945f9b43fa8047534091589fd02",
+  "pictures": [
+    {
+      "file": "en/01-paint.png",
+      "url": "https://capycanvas.art/store/flatpak/en/01-paint.png",
+      "scene": "paint",
+      "caption": "Digital Paint",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "fa98bbc4e9f3d682b287de6c54d2e987edd18d19f31f287eb54574a8bd738612"
+    },
+    {
+      "file": "en/02-watercolor.png",
+      "url": "https://capycanvas.art/store/flatpak/en/02-watercolor.png",
+      "scene": "watercolor",
+      "caption": "Live Watercolor",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "99a5285f810b25c578a740080706d9c39ae1e901a7eebef0c9ef106a91f00f8f"
+    },
+    {
+      "file": "en/03-gallery.png",
+      "url": "https://capycanvas.art/store/flatpak/en/03-gallery.png",
+      "scene": "gallery",
+      "caption": "Artist Gallery",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "b30a875d28468a5f5a91771aa37dd0dadcc4164fba76fdac6befc440e68d3747"
+    },
+    {
+      "file": "en/04-graphite.png",
+      "url": "https://capycanvas.art/store/flatpak/en/04-graphite.png",
+      "scene": "graphite",
+      "caption": "Pencil on Paper",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "03af95e000574ae390b493bd5127d331d65c5cd2519a7aa8b6ed25545d43b07d"
+    },
+    {
+      "file": "en/05-zen.png",
+      "url": "https://capycanvas.art/store/flatpak/en/05-zen.png",
+      "scene": "zen",
+      "caption": "Zen Mode",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "6c1de4d7bc8b8257d2cea10f92f2afeab3610af621de143993120f668ba84275"
+    },
+    {
+      "file": "en/06-editor.png",
+      "url": "https://capycanvas.art/store/flatpak/en/06-editor.png",
+      "scene": "editor",
+      "caption": "Live Brush Editor",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "18b12489279a0907d62f24fad8802d2e6dc18e8827ed3d585b6eadbf62ea6d54"
+    },
+    {
+      "file": "en/07-effects.png",
+      "url": "https://capycanvas.art/store/flatpak/en/07-effects.png",
+      "scene": "effects",
+      "caption": "57 Special Effects",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "5ee3f64afec27e8d58c1a8665ee60259c7b1bcb5adeb70f60ac23169296a6866"
+    },
+    {
+      "file": "en/08-photo.png",
+      "url": "https://capycanvas.art/store/flatpak/en/08-photo.png",
+      "scene": "photo",
+      "caption": "Photo Studio",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "3ec5a764925316869ca454ca5e12c00a623ca762a91d3f4e05af998a255a5025"
+    }
+  ]
+}

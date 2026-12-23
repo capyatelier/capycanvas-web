@@ -1,5 +1,20 @@
-Capy Canvas is free, GPU-accelerated painting and photo editing software. We want to improve upon the ideas of the past, and build something better.
+Capy Canvas is a cross-platform app for sketching, illustration and photography, with a powerful GPU-accelerated painting engine. Its brushes simulate real pencil, ink and paint, and it comes with the tools you need for professional line art and comics. Import Photoshop, Clip Studio and Procreate files with their layers, effects, masks and blend modes. Use all of your favorite brushes from other apps. Best of all, it's 100% free and all of the code is open source.
 
-We want artists to build their own tools. We envision a world where painters build their own brush engine, and photographers write their effect shaders. And while software may be AI generated, the tools should be used by humans. Artists shouldn't have to wait for a software company to decide that your idea is worth building.
+• Live watercolor brushes, plus pencil, charcoal, ink, gouache, oil and airbrush
+• 38 paper textures, color mixing and physical blending
+• Pen pressure and tilt
+• Custom taper and smoothing for clean line art
+• Gap-closing fill, lasso fill and automatic flatting for comics
+• Layers, clipping masks, blend modes and pressure-sensitive vector layers
+• Massive 10,000-pixel brushes and a live brush editor
+• Multi-layer liquify
+• 57 non-destructive effects and adjustments, such as Painterly, Halftone and Crosshatch
+• Frequency separation, dodge and burn, clone and heal tools for photo retouching
+• HDR and wide-gamut color with ICC profiles, print proofing and CMYK export
+• Customizable workspaces for sketching, painting and photo editing
+• Zen mode: click the capybara to make the interface disappear
+• Exactly the same features on mobile and desktop
+• Anything can be a hotkey, with presets from Photoshop, Clip Studio, Procreate, Krita, GIMP and Affinity
+• A file manager made for artwork from Capy Canvas, Procreate, Photoshop and Clip Studio
 
-That is why Capy Canvas is open source and forever free, and we want this to be a community of builders and creatives.
+Thank you to the Fedora Design Team, axo1otl and David Revoy for the artwork in our screenshots. The rest are public domain paintings and our own work, with full credits at capycanvas.art/credits/.

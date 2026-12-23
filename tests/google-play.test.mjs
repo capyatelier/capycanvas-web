@@ -1,13 +1,15 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
+import { copy, description } from '../site/scripts/store/copy.mjs';
 import { loadAssets, publish, types } from '../site/scripts/store/google-play.mjs';
 
 test('the reviewed listing and every platform image pass upload requirements', async () => {
   const assets = await loadAssets();
   assert.equal(assets.listing.title, 'Capy Canvas');
-  assert.equal(assets.images.desktop.length, 7);
-  assert.equal(assets.images.phoneScreenshots.length, 7);
+  assert.equal(assets.listing.shortDescription, copy('en').summary);
+  assert.equal(assets.listing.fullDescription, description('en'));
+  for (const type of ['desktop', 'phoneScreenshots', 'sevenInchScreenshots', 'tenInchScreenshots']) assert.equal(assets.images[type].length, 8, type);
 });
 
 function fixture({ wrongHash = false, rejectValidation = false } = {}) {
