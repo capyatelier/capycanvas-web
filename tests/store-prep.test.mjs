@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { cp, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import test from 'node:test';
@@ -15,15 +15,16 @@ test('store preparation regression suite', () => {
   execFileSync('python3', ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_store*.py'], { stdio: 'pipe' });
 });
 
-async function composed(root, platform = 'android', devices = [['tablet', 640, 360], ['pixel', 360, 640]]) {
+async function composed(root, platform = 'android', devices = [['tablet', 640, 360], ['pixel', 360, 640]], languages = ['en']) {
   const pictures = [];
-  for (const [device, width, height] of devices) for (const [index, scene] of scenes.entries()) {
+  for (const language of languages) for (const [device, width, height] of devices) for (const [index, scene] of scenes.entries()) {
     const image = new PNG({ width, height, colorType: 2, inputHasAlpha: true });
-    image.data.fill(index * 20);
+    image.data.fill(index * 20 + languages.indexOf(language));
     const bytes = PNG.sync.write(image, { colorType: 2 });
-    const file = `${device}-${index + 1}-${scene}.png`;
+    const file = `${language === 'en' ? '' : `${language}/`}${device}-${index + 1}-${scene}.png`;
+    await mkdir(resolve(root, file, '..'), { recursive: true });
     await writeFile(resolve(root, file), bytes);
-    pictures.push({ form: device === 'pixel' ? 'phone' : 'tablet', device, position: index + 1, scene, language: 'en', caption: `${scene} & more`, file, width, height, sha256: createHash('sha256').update(bytes).digest('hex') });
+    pictures.push({ form: device === 'pixel' ? 'phone' : 'tablet', device, position: index + 1, scene, language, caption: `${scene} & more${language === 'en' ? '' : ` ${language}`}`, file, width, height, sha256: createHash('sha256').update(bytes).digest('hex') });
   }
   const manifest = resolve(root, `${platform}.json`);
   await writeFile(manifest, JSON.stringify({ schema: 2, platform, appRevision: 'a'.repeat(40), layoutsSha256: 'b'.repeat(64), pictures }));
@@ -67,16 +68,25 @@ test('localized Play listings take the pictures for their own language and refus
   } finally { await rm(root, { recursive: true, force: true }); }
 });
 
-test('the Flatpak pictures go to the site under stable names, listed for the app metainfo in order', async () => {
+test('the Flatpak pictures go to the site under stable names in every language, with English listed for the app metainfo in order', async () => {
   const root = await mkdtemp(resolve(tmpdir(), 'capy-flatpak-'));
   try {
-    const manifest = await composed(root, 'linux', [['linux', 640, 400]]);
+    const manifest = await composed(root, 'linux', [['linux', 640, 400]], ['en', 'zh-Hans']);
     const published = await stageFlatpak(manifest, resolve(root, 'site'));
-    assert.deepEqual(await readdir(resolve(root, 'site/store/flatpak/en')), scenes.map((scene, index) => `0${index + 1}-${scene}.png`));
+    const names = scenes.map((scene, index) => `0${index + 1}-${scene}.png`);
+    assert.deepEqual(await readdir(resolve(root, 'site/store/flatpak/en')), names);
+    assert.deepEqual(await readdir(resolve(root, 'site/store/flatpak/zh-Hans')), names);
     assert.equal(published[0].url, 'https://capycanvas.art/store/flatpak/en/01-paint.png');
+    assert.equal(published.find(p => p.language === 'zh-Hans').url, 'https://capycanvas.art/store/flatpak/zh-Hans/01-paint.png');
+    assert.notEqual(await readFile(resolve(root, 'site/store/flatpak/zh-Hans/01-paint.png'), 'hex'), await readFile(resolve(root, 'site/store/flatpak/en/01-paint.png'), 'hex'));
     const xml = metainfo(published);
     assert.equal(xml.match(/<screenshot[ >]/g).length, 8);
     assert.match(xml, /<screenshot type="default">\n    <caption>paint &amp; more<\/caption>/);
+    const partial = JSON.parse(await readFile(manifest, 'utf8'));
+    partial.pictures = partial.pictures.filter(p => !(p.language === 'zh-Hans' && p.scene === 'zen'));
+    await writeFile(manifest, JSON.stringify(partial));
+    await assert.rejects(stageFlatpak(manifest, resolve(root, 'site')), /zh-Hans: needs the same scenes as English/);
+    assert.deepEqual(await readdir(resolve(root, 'site/store/flatpak/zh-Hans')), names);
     await assert.rejects(stageFlatpak(await composed(root), resolve(root, 'site')), /linux/);
   } finally { await rm(root, { recursive: true, force: true }); }
 });

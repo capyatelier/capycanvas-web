@@ -1,8 +1,9 @@
 {
-  "appRevision": "850dfb9668d2ede8ad235673a41e27ec1bc261af",
-  "layoutsSha256": "242b9a3f18c592845f62f2345063fb5839732945f9b43fa8047534091589fd02",
+  "appRevision": "d6013ab5d858f484463c433854da71c3609402a6",
+  "layoutsSha256": "8fe8f8f265e39f906fb6c4582a3243986d49a7d1416637d78fe307b2e38737b0",
   "pictures": [
     {
+      "language": "en",
       "file": "en/01-paint.png",
       "url": "https://capycanvas.art/store/flatpak/en/01-paint.png",
       "scene": "paint",
@@ -12,6 +13,7 @@
       "sha256": "fa98bbc4e9f3d682b287de6c54d2e987edd18d19f31f287eb54574a8bd738612"
     },
     {
+      "language": "en",
       "file": "en/02-watercolor.png",
       "url": "https://capycanvas.art/store/flatpak/en/02-watercolor.png",
       "scene": "watercolor",
@@ -21,6 +23,7 @@
       "sha256": "99a5285f810b25c578a740080706d9c39ae1e901a7eebef0c9ef106a91f00f8f"
     },
     {
+      "language": "en",
       "file": "en/03-gallery.png",
       "url": "https://capycanvas.art/store/flatpak/en/03-gallery.png",
       "scene": "gallery",
@@ -30,6 +33,7 @@
       "sha256": "b30a875d28468a5f5a91771aa37dd0dadcc4164fba76fdac6befc440e68d3747"
     },
     {
+      "language": "en",
       "file": "en/04-graphite.png",
       "url": "https://capycanvas.art/store/flatpak/en/04-graphite.png",
       "scene": "graphite",
@@ -39,6 +43,7 @@
       "sha256": "03af95e000574ae390b493bd5127d331d65c5cd2519a7aa8b6ed25545d43b07d"
     },
     {
+      "language": "en",
       "file": "en/05-zen.png",
       "url": "https://capycanvas.art/store/flatpak/en/05-zen.png",
       "scene": "zen",
@@ -48,15 +53,17 @@
       "sha256": "6c1de4d7bc8b8257d2cea10f92f2afeab3610af621de143993120f668ba84275"
     },
     {
+      "language": "en",
       "file": "en/06-editor.png",
       "url": "https://capycanvas.art/store/flatpak/en/06-editor.png",
       "scene": "editor",
       "caption": "Live Brush Editor",
       "width": 1920,
       "height": 1200,
-      "sha256": "18b12489279a0907d62f24fad8802d2e6dc18e8827ed3d585b6eadbf62ea6d54"
+      "sha256": "8e20692ca5818add45be6ec02b03686b4f0c4d558dc78af6b58ba049176605b3"
     },
     {
+      "language": "en",
       "file": "en/07-effects.png",
       "url": "https://capycanvas.art/store/flatpak/en/07-effects.png",
       "scene": "effects",
@@ -66,13 +73,1134 @@
       "sha256": "5ee3f64afec27e8d58c1a8665ee60259c7b1bcb5adeb70f60ac23169296a6866"
     },
     {
+      "language": "en",
       "file": "en/08-photo.png",
       "url": "https://capycanvas.art/store/flatpak/en/08-photo.png",
       "scene": "photo",
       "caption": "Photo Studio",
       "width": 1920,
       "height": 1200,
-      "sha256": "3ec5a764925316869ca454ca5e12c00a623ca762a91d3f4e05af998a255a5025"
+      "sha256": "604a854ddc306e9ad20c4363bb692c42dca45c1dba29b0b79d384f702f421679"
+    },
+    {
+      "language": "ja",
+      "file": "ja/01-paint.png",
+      "url": "https://capycanvas.art/store/flatpak/ja/01-paint.png",
+      "scene": "paint",
+      "caption": "デジタルペイント",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "9dd115a6a081d1b458247cdd5fa4f2fdf998fe638ba942e6129826f85c91a1da"
+    },
+    {
+      "language": "ja",
+      "file": "ja/02-watercolor.png",
+      "url": "https://capycanvas.art/store/flatpak/ja/02-watercolor.png",
+      "scene": "watercolor",
+      "caption": "リアルタイム水彩",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "1223ee217fb887116baecde6625576267980b17cccc1a66d7310d6ca79714ff2"
+    },
+    {
+      "language": "ja",
+      "file": "ja/03-gallery.png",
+      "url": "https://capycanvas.art/store/flatpak/ja/03-gallery.png",
+      "scene": "gallery",
+      "caption": "作品ギャラリー",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "1b4a81a769574aefec4d2e18ae3fa8bcb49df67301c3493330c46339dcd3b888"
+    },
+    {
+      "language": "ja",
+      "file": "ja/04-graphite.png",
+      "url": "https://capycanvas.art/store/flatpak/ja/04-graphite.png",
+      "scene": "graphite",
+      "caption": "紙に描く鉛筆",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "cb47a6ca9baf15b7a83aef8276970dd02ee0c59d60521678946f6a91a19c6696"
+    },
+    {
+      "language": "ja",
+      "file": "ja/05-zen.png",
+      "url": "https://capycanvas.art/store/flatpak/ja/05-zen.png",
+      "scene": "zen",
+      "caption": "集中モード",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "158ac818512a4f4e97ad2ab57c174fbe135d1b829cf4528adfed785824f2379f"
+    },
+    {
+      "language": "ja",
+      "file": "ja/06-editor.png",
+      "url": "https://capycanvas.art/store/flatpak/ja/06-editor.png",
+      "scene": "editor",
+      "caption": "その場でブラシ編集",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "c9cac96aa4c1992e67e3f2b5b25eb192ecd9f166def64320a7d9c804253fca3e"
+    },
+    {
+      "language": "ja",
+      "file": "ja/07-effects.png",
+      "url": "https://capycanvas.art/store/flatpak/ja/07-effects.png",
+      "scene": "effects",
+      "caption": "57種類の特殊効果",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "cfdae30405c144e24a09747d81423851a09cb2923697fc618fdbaeb70d0fced8"
+    },
+    {
+      "language": "ja",
+      "file": "ja/08-photo.png",
+      "url": "https://capycanvas.art/store/flatpak/ja/08-photo.png",
+      "scene": "photo",
+      "caption": "写真編集スタジオ",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "4805c58f829198787a94ec887425c122c4a90ea886ecb47cc7bd06a08c09a03a"
+    },
+    {
+      "language": "zh-Hans",
+      "file": "zh-Hans/01-paint.png",
+      "url": "https://capycanvas.art/store/flatpak/zh-Hans/01-paint.png",
+      "scene": "paint",
+      "caption": "数字绘画",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "c40d008509586b67f1f7c528c062a8bf79a520bfe5fef80adaeb5a1d00a687bb"
+    },
+    {
+      "language": "zh-Hans",
+      "file": "zh-Hans/02-watercolor.png",
+      "url": "https://capycanvas.art/store/flatpak/zh-Hans/02-watercolor.png",
+      "scene": "watercolor",
+      "caption": "实时水彩",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "69a9a6942e31166357190c7d33b089db946e17c8dd3c8a2fbea0df94348c5466"
+    },
+    {
+      "language": "zh-Hans",
+      "file": "zh-Hans/03-gallery.png",
+      "url": "https://capycanvas.art/store/flatpak/zh-Hans/03-gallery.png",
+      "scene": "gallery",
+      "caption": "作品图库",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "27a6f56d64e927c41e2979ad6d44b980cfad61d5a568658b83c3a87b4bfbda80"
+    },
+    {
+      "language": "zh-Hans",
+      "file": "zh-Hans/04-graphite.png",
+      "url": "https://capycanvas.art/store/flatpak/zh-Hans/04-graphite.png",
+      "scene": "graphite",
+      "caption": "纸上铅笔",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "cc4ce5c98821fde0a26cb8bc5706dd018158f9fc194ac56cb61617978bbce0a7"
+    },
+    {
+      "language": "zh-Hans",
+      "file": "zh-Hans/05-zen.png",
+      "url": "https://capycanvas.art/store/flatpak/zh-Hans/05-zen.png",
+      "scene": "zen",
+      "caption": "专注模式",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "f1ced1db8ad67c4d8608c2fe1464384b6e4475740bf9810fbc59c8ed26cab9d3"
+    },
+    {
+      "language": "zh-Hans",
+      "file": "zh-Hans/06-editor.png",
+      "url": "https://capycanvas.art/store/flatpak/zh-Hans/06-editor.png",
+      "scene": "editor",
+      "caption": "实时笔刷编辑器",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "dad58c5220f87c89cec430952e248bdf601ffd8a60d3ad352e4dee7abe33be39"
+    },
+    {
+      "language": "zh-Hans",
+      "file": "zh-Hans/07-effects.png",
+      "url": "https://capycanvas.art/store/flatpak/zh-Hans/07-effects.png",
+      "scene": "effects",
+      "caption": "57 种特效",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "28d6a4a57bf46a07dbfd634c2d6fff9d9c4738475dcd71533ffd6009e5e6a0c8"
+    },
+    {
+      "language": "zh-Hans",
+      "file": "zh-Hans/08-photo.png",
+      "url": "https://capycanvas.art/store/flatpak/zh-Hans/08-photo.png",
+      "scene": "photo",
+      "caption": "照片编辑工作室",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "21ca46e86b7be219ec8dc8f258470b493de7dd90f3fb095248ac6c0782f42ada"
+    },
+    {
+      "language": "zh-Hant",
+      "file": "zh-Hant/01-paint.png",
+      "url": "https://capycanvas.art/store/flatpak/zh-Hant/01-paint.png",
+      "scene": "paint",
+      "caption": "數位繪畫",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "b4ed89d274694c2f84701ba5fd4ed1be47a09c449c80fd5bb25ac0715bc8238e"
+    },
+    {
+      "language": "zh-Hant",
+      "file": "zh-Hant/02-watercolor.png",
+      "url": "https://capycanvas.art/store/flatpak/zh-Hant/02-watercolor.png",
+      "scene": "watercolor",
+      "caption": "即時水彩",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "612786c7ccbc5d171234f6b792b8cc5a942dfab505491e9f4970e47dea52b1ea"
+    },
+    {
+      "language": "zh-Hant",
+      "file": "zh-Hant/03-gallery.png",
+      "url": "https://capycanvas.art/store/flatpak/zh-Hant/03-gallery.png",
+      "scene": "gallery",
+      "caption": "作品圖庫",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "d36f54d5bc57705f496491137a43a62be387b674ff76117ae28a55b44f37b041"
+    },
+    {
+      "language": "zh-Hant",
+      "file": "zh-Hant/04-graphite.png",
+      "url": "https://capycanvas.art/store/flatpak/zh-Hant/04-graphite.png",
+      "scene": "graphite",
+      "caption": "紙上鉛筆",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "b3b939b6f08a26b5f756194e57d42c6588c2de20646d8c3e3671fffa14b26654"
+    },
+    {
+      "language": "zh-Hant",
+      "file": "zh-Hant/05-zen.png",
+      "url": "https://capycanvas.art/store/flatpak/zh-Hant/05-zen.png",
+      "scene": "zen",
+      "caption": "專注模式",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "fb5d5e5cdfd5fad4f3da9389e5cb4e8942cdb02780ef0d197d6b3c7dd636ae56"
+    },
+    {
+      "language": "zh-Hant",
+      "file": "zh-Hant/06-editor.png",
+      "url": "https://capycanvas.art/store/flatpak/zh-Hant/06-editor.png",
+      "scene": "editor",
+      "caption": "即時筆刷編輯器",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "68efc0492084f6789926aa78197c24c0e2cc15f8070f1d4b8a46728692cc9231"
+    },
+    {
+      "language": "zh-Hant",
+      "file": "zh-Hant/07-effects.png",
+      "url": "https://capycanvas.art/store/flatpak/zh-Hant/07-effects.png",
+      "scene": "effects",
+      "caption": "57 種特效",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "ec04da48e1d88751e5ea82e550285b91a16807cddd006322bfe14f273afdeaa8"
+    },
+    {
+      "language": "zh-Hant",
+      "file": "zh-Hant/08-photo.png",
+      "url": "https://capycanvas.art/store/flatpak/zh-Hant/08-photo.png",
+      "scene": "photo",
+      "caption": "相片編輯工作室",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "3844a526d5dbe94b4d6888fc1fbf88b923ed019c3fe624b925e639473c3f84ce"
+    },
+    {
+      "language": "ko",
+      "file": "ko/01-paint.png",
+      "url": "https://capycanvas.art/store/flatpak/ko/01-paint.png",
+      "scene": "paint",
+      "caption": "디지털 페인팅",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "46a946b3f4bce1c9d73d2b29203a7847cf7e8b72cf245e81b56d961efc9bd85c"
+    },
+    {
+      "language": "ko",
+      "file": "ko/02-watercolor.png",
+      "url": "https://capycanvas.art/store/flatpak/ko/02-watercolor.png",
+      "scene": "watercolor",
+      "caption": "실시간 수채화",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "170754b36ab1491c35282b91d74c82eb7b013e221238d1e7613ad2d9dce7ed39"
+    },
+    {
+      "language": "ko",
+      "file": "ko/03-gallery.png",
+      "url": "https://capycanvas.art/store/flatpak/ko/03-gallery.png",
+      "scene": "gallery",
+      "caption": "작품 갤러리",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "316bdddefbf07e55f3119501a38c81244e9e0441f4e7fe6ed2f496d015dc235c"
+    },
+    {
+      "language": "ko",
+      "file": "ko/04-graphite.png",
+      "url": "https://capycanvas.art/store/flatpak/ko/04-graphite.png",
+      "scene": "graphite",
+      "caption": "종이 위의 연필",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "e3ab1c6b52af52112940c5bb3a8399d914e05e6c6930999bd7f9d5ac3817529a"
+    },
+    {
+      "language": "ko",
+      "file": "ko/05-zen.png",
+      "url": "https://capycanvas.art/store/flatpak/ko/05-zen.png",
+      "scene": "zen",
+      "caption": "집중 모드",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "87e64fc3177f218f16f6f7e3f9883e121f9312c040fef461a92e7c08717daf6f"
+    },
+    {
+      "language": "ko",
+      "file": "ko/06-editor.png",
+      "url": "https://capycanvas.art/store/flatpak/ko/06-editor.png",
+      "scene": "editor",
+      "caption": "실시간 브러시 편집기",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "c5ac8bd7d2ccea5a5a60c5444425087fbc29a4d324bb3076bf6dc53bb8193187"
+    },
+    {
+      "language": "ko",
+      "file": "ko/07-effects.png",
+      "url": "https://capycanvas.art/store/flatpak/ko/07-effects.png",
+      "scene": "effects",
+      "caption": "특수 효과 57종",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "ba4c7cb5a0a846cf6843ef6638e9568777418109da45a0fbe3216f8a5266dbc7"
+    },
+    {
+      "language": "ko",
+      "file": "ko/08-photo.png",
+      "url": "https://capycanvas.art/store/flatpak/ko/08-photo.png",
+      "scene": "photo",
+      "caption": "사진 편집 스튜디오",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "aa5ad25e69fe0f7e6eb08fa2aecba9b30f4acc04c9e51fd4a4b15341be5bcdb3"
+    },
+    {
+      "language": "es",
+      "file": "es/01-paint.png",
+      "url": "https://capycanvas.art/store/flatpak/es/01-paint.png",
+      "scene": "paint",
+      "caption": "Pintura digital",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "c4068db48052fde4b8c20b352dc13050b0f0a05197f0702224c05971b6a7d03e"
+    },
+    {
+      "language": "es",
+      "file": "es/02-watercolor.png",
+      "url": "https://capycanvas.art/store/flatpak/es/02-watercolor.png",
+      "scene": "watercolor",
+      "caption": "Acuarela en vivo",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "03ba3d4bc4f3e793a762883b1a929b180d313f4f6794f675f98f24ede0f6f509"
+    },
+    {
+      "language": "es",
+      "file": "es/03-gallery.png",
+      "url": "https://capycanvas.art/store/flatpak/es/03-gallery.png",
+      "scene": "gallery",
+      "caption": "Galería de artista",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "ebe8bc771e2a126b3b2341fb9fa47c4e5a5ac727b394e10f8e15b0b127da2cc5"
+    },
+    {
+      "language": "es",
+      "file": "es/04-graphite.png",
+      "url": "https://capycanvas.art/store/flatpak/es/04-graphite.png",
+      "scene": "graphite",
+      "caption": "Lápiz sobre papel",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "0bc7670a6ad99bc1894920129414dd84d38a0830c85923a40ba33511f9faae85"
+    },
+    {
+      "language": "es",
+      "file": "es/05-zen.png",
+      "url": "https://capycanvas.art/store/flatpak/es/05-zen.png",
+      "scene": "zen",
+      "caption": "Modo Zen",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "153f71c3fbd0baac11bae675c1dc474443e26f183ae8890a132e1b9b6be5e8e2"
+    },
+    {
+      "language": "es",
+      "file": "es/06-editor.png",
+      "url": "https://capycanvas.art/store/flatpak/es/06-editor.png",
+      "scene": "editor",
+      "caption": "Editor de pinceles",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "6e73017048f85a646fcba18bb6c4034115c9ed32b5215f0374271e51eea332ca"
+    },
+    {
+      "language": "es",
+      "file": "es/07-effects.png",
+      "url": "https://capycanvas.art/store/flatpak/es/07-effects.png",
+      "scene": "effects",
+      "caption": "57 efectos especiales",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "be207440eabe57771a2070495eb9a270e3c11088b48fac88658731421166e92e"
+    },
+    {
+      "language": "es",
+      "file": "es/08-photo.png",
+      "url": "https://capycanvas.art/store/flatpak/es/08-photo.png",
+      "scene": "photo",
+      "caption": "Estudio de fotos",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "1edb52629ded90e53ef4d5012258ea3744ad75fffd0d56e26c1457efd5255afa"
+    },
+    {
+      "language": "pt-BR",
+      "file": "pt-BR/01-paint.png",
+      "url": "https://capycanvas.art/store/flatpak/pt-BR/01-paint.png",
+      "scene": "paint",
+      "caption": "Pintura digital",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "ea1c190860e5a00af450f792883917f2bda2eec9e2715725dd111756958a52d3"
+    },
+    {
+      "language": "pt-BR",
+      "file": "pt-BR/02-watercolor.png",
+      "url": "https://capycanvas.art/store/flatpak/pt-BR/02-watercolor.png",
+      "scene": "watercolor",
+      "caption": "Aquarela ao vivo",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "f2f76fc16bf945e2de4f661712a791e191e4999a432bbdce42e11204d06b0318"
+    },
+    {
+      "language": "pt-BR",
+      "file": "pt-BR/03-gallery.png",
+      "url": "https://capycanvas.art/store/flatpak/pt-BR/03-gallery.png",
+      "scene": "gallery",
+      "caption": "Galeria de artista",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "b79bc5cd19c730481f8e70ec6e894524410a762aaf86a21815d1c17f92d2d967"
+    },
+    {
+      "language": "pt-BR",
+      "file": "pt-BR/04-graphite.png",
+      "url": "https://capycanvas.art/store/flatpak/pt-BR/04-graphite.png",
+      "scene": "graphite",
+      "caption": "Lápis sobre papel",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "b9ec222c01a4693eb2b6a4c6bc21dae92817252b3f589a259ce988aefbb4eec8"
+    },
+    {
+      "language": "pt-BR",
+      "file": "pt-BR/05-zen.png",
+      "url": "https://capycanvas.art/store/flatpak/pt-BR/05-zen.png",
+      "scene": "zen",
+      "caption": "Modo Zen",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "153f71c3fbd0baac11bae675c1dc474443e26f183ae8890a132e1b9b6be5e8e2"
+    },
+    {
+      "language": "pt-BR",
+      "file": "pt-BR/06-editor.png",
+      "url": "https://capycanvas.art/store/flatpak/pt-BR/06-editor.png",
+      "scene": "editor",
+      "caption": "Editor de pincéis",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "3d478edf6f048090a04a356ef6afbcb9a719587a1492c031e86b02e68d80ba4e"
+    },
+    {
+      "language": "pt-BR",
+      "file": "pt-BR/07-effects.png",
+      "url": "https://capycanvas.art/store/flatpak/pt-BR/07-effects.png",
+      "scene": "effects",
+      "caption": "57 efeitos especiais",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "87d57a97f142771cc42dd3195b79c8a8fe390a0001b0849dcf180b75b31e638e"
+    },
+    {
+      "language": "pt-BR",
+      "file": "pt-BR/08-photo.png",
+      "url": "https://capycanvas.art/store/flatpak/pt-BR/08-photo.png",
+      "scene": "photo",
+      "caption": "Estúdio de fotos",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "798617acf107defe7c00a5f2973fe8dbf0948da623613547c5f12d54c392f6d9"
+    },
+    {
+      "language": "id",
+      "file": "id/01-paint.png",
+      "url": "https://capycanvas.art/store/flatpak/id/01-paint.png",
+      "scene": "paint",
+      "caption": "Lukisan Digital",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "3e6cec147545dbeeb4826631e4bace91b8206c407a97b94ac158ff606c4e5a9e"
+    },
+    {
+      "language": "id",
+      "file": "id/02-watercolor.png",
+      "url": "https://capycanvas.art/store/flatpak/id/02-watercolor.png",
+      "scene": "watercolor",
+      "caption": "Cat Air Real-Time",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "effb397183dd1b684407b9bb0d3598cebde3a8754fca7a715a97e2740b85e772"
+    },
+    {
+      "language": "id",
+      "file": "id/03-gallery.png",
+      "url": "https://capycanvas.art/store/flatpak/id/03-gallery.png",
+      "scene": "gallery",
+      "caption": "Galeri Seniman",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "c84443f3705fa5469446bacce26fb81cab26c851e892761fd0ba375c3070b048"
+    },
+    {
+      "language": "id",
+      "file": "id/04-graphite.png",
+      "url": "https://capycanvas.art/store/flatpak/id/04-graphite.png",
+      "scene": "graphite",
+      "caption": "Pensil di Atas Kertas",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "19afe45a5f6234e0d279d1daea5232877fe4a146c325cbeccb8805f2d3ba3535"
+    },
+    {
+      "language": "id",
+      "file": "id/05-zen.png",
+      "url": "https://capycanvas.art/store/flatpak/id/05-zen.png",
+      "scene": "zen",
+      "caption": "Mode Zen",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "9fc309556612b06a5b80036d3b09dc6182dea07f87e99e01d4d29b6306555fd3"
+    },
+    {
+      "language": "id",
+      "file": "id/06-editor.png",
+      "url": "https://capycanvas.art/store/flatpak/id/06-editor.png",
+      "scene": "editor",
+      "caption": "Editor Kuas",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "a2154d91f38f03838e0d9dc57b85aa18ee77f40c14da9e99680ddf9018fbdd34"
+    },
+    {
+      "language": "id",
+      "file": "id/07-effects.png",
+      "url": "https://capycanvas.art/store/flatpak/id/07-effects.png",
+      "scene": "effects",
+      "caption": "57 Efek Khusus",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "86714f58be82c93cd916df2056a7db5dddb9fb210702ff1b33a429a3f2aa5c1e"
+    },
+    {
+      "language": "id",
+      "file": "id/08-photo.png",
+      "url": "https://capycanvas.art/store/flatpak/id/08-photo.png",
+      "scene": "photo",
+      "caption": "Studio Foto",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "89a2304495ef6e644bf012a6d973831c5793ee1a32d87f64112b6a1e72b03301"
+    },
+    {
+      "language": "fr",
+      "file": "fr/01-paint.png",
+      "url": "https://capycanvas.art/store/flatpak/fr/01-paint.png",
+      "scene": "paint",
+      "caption": "Art numérique",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "ace14b7e0587021f8cfc69a1fef9d37e5589fa26ef6fa284f1a28a90ce5551db"
+    },
+    {
+      "language": "fr",
+      "file": "fr/02-watercolor.png",
+      "url": "https://capycanvas.art/store/flatpak/fr/02-watercolor.png",
+      "scene": "watercolor",
+      "caption": "Aquarelle en direct",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "e29a3f6eebd076c78b19c18667d25a5168edbc3953f971a00ed007816d7b527b"
+    },
+    {
+      "language": "fr",
+      "file": "fr/03-gallery.png",
+      "url": "https://capycanvas.art/store/flatpak/fr/03-gallery.png",
+      "scene": "gallery",
+      "caption": "Galerie d’artiste",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "813edadc3161a18a7ef393de5aef288c2959c909baa9e32ec7e182f106faa30f"
+    },
+    {
+      "language": "fr",
+      "file": "fr/04-graphite.png",
+      "url": "https://capycanvas.art/store/flatpak/fr/04-graphite.png",
+      "scene": "graphite",
+      "caption": "Crayon sur papier",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "f187830bdcfddb1e68e99c828bdc9a678caba93bfdbe5b0f1a2d9f96db9ef20e"
+    },
+    {
+      "language": "fr",
+      "file": "fr/05-zen.png",
+      "url": "https://capycanvas.art/store/flatpak/fr/05-zen.png",
+      "scene": "zen",
+      "caption": "Mode Zen",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "9fc309556612b06a5b80036d3b09dc6182dea07f87e99e01d4d29b6306555fd3"
+    },
+    {
+      "language": "fr",
+      "file": "fr/06-editor.png",
+      "url": "https://capycanvas.art/store/flatpak/fr/06-editor.png",
+      "scene": "editor",
+      "caption": "Éditeur de pinceau",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "fc763087bc35c38ae31fd5e35afbca5713c03123a80a768700676e450bfd4401"
+    },
+    {
+      "language": "fr",
+      "file": "fr/07-effects.png",
+      "url": "https://capycanvas.art/store/flatpak/fr/07-effects.png",
+      "scene": "effects",
+      "caption": "57 effets spéciaux",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "aebc729bcc712ede15af0fd16cd742e6d228cad116a7c05e7485e08830e4ed0c"
+    },
+    {
+      "language": "fr",
+      "file": "fr/08-photo.png",
+      "url": "https://capycanvas.art/store/flatpak/fr/08-photo.png",
+      "scene": "photo",
+      "caption": "Studio photo",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "b9f6a3a7c028a6483afa756bef5107b3103d4cdb325906f7223fb3447dd07cc4"
+    },
+    {
+      "language": "de",
+      "file": "de/01-paint.png",
+      "url": "https://capycanvas.art/store/flatpak/de/01-paint.png",
+      "scene": "paint",
+      "caption": "Digitales Malen",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "089509261d13ee06bb1235709f3c86085e97e02a234bd2b6e3ad2b4912fe9d19"
+    },
+    {
+      "language": "de",
+      "file": "de/02-watercolor.png",
+      "url": "https://capycanvas.art/store/flatpak/de/02-watercolor.png",
+      "scene": "watercolor",
+      "caption": "Aquarell in Echtzeit",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "fad120d57cc82c3d1c13c8dfcfd8f037fb802db2c1e64f5bef4540fb91e826c8"
+    },
+    {
+      "language": "de",
+      "file": "de/03-gallery.png",
+      "url": "https://capycanvas.art/store/flatpak/de/03-gallery.png",
+      "scene": "gallery",
+      "caption": "Kunstgalerie",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "81957a6caaccb40a74624566b4d7b67348121d6b32acebebc672da3c78c5a329"
+    },
+    {
+      "language": "de",
+      "file": "de/04-graphite.png",
+      "url": "https://capycanvas.art/store/flatpak/de/04-graphite.png",
+      "scene": "graphite",
+      "caption": "Bleistift auf Papier",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "fc6a0d54f625ef0e0807266ecec16f299c513904b12a577a89eb2e442578d049"
+    },
+    {
+      "language": "de",
+      "file": "de/05-zen.png",
+      "url": "https://capycanvas.art/store/flatpak/de/05-zen.png",
+      "scene": "zen",
+      "caption": "Zen-Modus",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "3d568122b4bbb74e9cb725dabbd2effa3f945ea5ba7b2d64c2ed633aab58e08e"
+    },
+    {
+      "language": "de",
+      "file": "de/06-editor.png",
+      "url": "https://capycanvas.art/store/flatpak/de/06-editor.png",
+      "scene": "editor",
+      "caption": "Live-Pinseleditor",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "8ae24b9a190986e4899119bc67b9e75255090b7cdd19bd1d9e1b0c5837a98020"
+    },
+    {
+      "language": "de",
+      "file": "de/07-effects.png",
+      "url": "https://capycanvas.art/store/flatpak/de/07-effects.png",
+      "scene": "effects",
+      "caption": "57 Spezialeffekte",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "b052cce2a808ccc681fd06bfe38443f8b360b174003bd8ffaf5c6c6f3b7bd228"
+    },
+    {
+      "language": "de",
+      "file": "de/08-photo.png",
+      "url": "https://capycanvas.art/store/flatpak/de/08-photo.png",
+      "scene": "photo",
+      "caption": "Fotostudio",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "aee1154364721dca64ccde435abb3ef1eb58b83a07d5b78939610d6806925f2a"
+    },
+    {
+      "language": "ru",
+      "file": "ru/01-paint.png",
+      "url": "https://capycanvas.art/store/flatpak/ru/01-paint.png",
+      "scene": "paint",
+      "caption": "Цифровой арт",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "f461864d9fdc15271fc7e7c6eebb1b4f3e3e08070b9467113f5c7968bbe05f14"
+    },
+    {
+      "language": "ru",
+      "file": "ru/02-watercolor.png",
+      "url": "https://capycanvas.art/store/flatpak/ru/02-watercolor.png",
+      "scene": "watercolor",
+      "caption": "Живая акварель",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "3c4f9aec6e711b38d40eccd4ce4da16b162802fc545fcea32f6687d992e05522"
+    },
+    {
+      "language": "ru",
+      "file": "ru/03-gallery.png",
+      "url": "https://capycanvas.art/store/flatpak/ru/03-gallery.png",
+      "scene": "gallery",
+      "caption": "Галерея работ",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "b4e20c2e2c44ba13ad5cd2fcdfa5be503406969b4a03d42b5bd813f0907aaa7f"
+    },
+    {
+      "language": "ru",
+      "file": "ru/04-graphite.png",
+      "url": "https://capycanvas.art/store/flatpak/ru/04-graphite.png",
+      "scene": "graphite",
+      "caption": "Карандаш и бумага",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "0d42bb74e6c1e4c12b096dffbffae8a094a2159e13aa71e5d8c1ddc2eff71661"
+    },
+    {
+      "language": "ru",
+      "file": "ru/05-zen.png",
+      "url": "https://capycanvas.art/store/flatpak/ru/05-zen.png",
+      "scene": "zen",
+      "caption": "Режим дзен",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "d7e96ce6d9f506be1a98134b3619f3692f884153df72796adddc04610609a2e0"
+    },
+    {
+      "language": "ru",
+      "file": "ru/06-editor.png",
+      "url": "https://capycanvas.art/store/flatpak/ru/06-editor.png",
+      "scene": "editor",
+      "caption": "Редактор кистей",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "1ac406f2d3f19ba5497cd23672fd21ec5554166b94f2ebc0ee3360d38b0d0b04"
+    },
+    {
+      "language": "ru",
+      "file": "ru/07-effects.png",
+      "url": "https://capycanvas.art/store/flatpak/ru/07-effects.png",
+      "scene": "effects",
+      "caption": "57 спецэффектов",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "e9dedf321b056fa731ef88df18e7fd22aeb96c9697217085c815500a49de619b"
+    },
+    {
+      "language": "ru",
+      "file": "ru/08-photo.png",
+      "url": "https://capycanvas.art/store/flatpak/ru/08-photo.png",
+      "scene": "photo",
+      "caption": "Фотостудия",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "1a1dbc2deb3fc0d189f64dae651f4805bb14fc2ed89b3cea5f533ceafabc7599"
+    },
+    {
+      "language": "th",
+      "file": "th/01-paint.png",
+      "url": "https://capycanvas.art/store/flatpak/th/01-paint.png",
+      "scene": "paint",
+      "caption": "ระบายสีดิจิทัล",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "8dee6c8dc84326dd3fd4f7097828b3e8622ab2988c385c097e8608afeeaf14b5"
+    },
+    {
+      "language": "th",
+      "file": "th/02-watercolor.png",
+      "url": "https://capycanvas.art/store/flatpak/th/02-watercolor.png",
+      "scene": "watercolor",
+      "caption": "สีน้ำแบบเรียลไทม์",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "d3412f96c28b9e43a3840423b2dd40078a4eec0a71ae718560cba1f02ee13b0a"
+    },
+    {
+      "language": "th",
+      "file": "th/03-gallery.png",
+      "url": "https://capycanvas.art/store/flatpak/th/03-gallery.png",
+      "scene": "gallery",
+      "caption": "แกลเลอรีศิลปิน",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "c61aa13698e9d0a6193d2c46bb29bfc9f915c84c1fa25504da3d8f4ce117cbdb"
+    },
+    {
+      "language": "th",
+      "file": "th/04-graphite.png",
+      "url": "https://capycanvas.art/store/flatpak/th/04-graphite.png",
+      "scene": "graphite",
+      "caption": "ดินสอบนกระดาษ",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "5eed7a6b9a453a4a05edadc7046115cc2ab552bfa544fa71a0f43e0402fc1a5f"
+    },
+    {
+      "language": "th",
+      "file": "th/05-zen.png",
+      "url": "https://capycanvas.art/store/flatpak/th/05-zen.png",
+      "scene": "zen",
+      "caption": "โหมดเซน",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "6af0ec5cfdfc2ba66c4c3a570f2e62c7b67e581a13ab5b5855dbd6181a190d6f"
+    },
+    {
+      "language": "th",
+      "file": "th/06-editor.png",
+      "url": "https://capycanvas.art/store/flatpak/th/06-editor.png",
+      "scene": "editor",
+      "caption": "แก้ไขแปรงเรียลไทม์",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "adf9facd79ff8c9e5a8cfcdd5ed0bcda54851e18d57bc94979a645ea5d5e3f9c"
+    },
+    {
+      "language": "th",
+      "file": "th/07-effects.png",
+      "url": "https://capycanvas.art/store/flatpak/th/07-effects.png",
+      "scene": "effects",
+      "caption": "เอฟเฟกต์พิเศษ 57 แบบ",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "fdbc07b6ce197c44e7223407c15e659f239ecc9b30faec90640e7e2e31fbddec"
+    },
+    {
+      "language": "th",
+      "file": "th/08-photo.png",
+      "url": "https://capycanvas.art/store/flatpak/th/08-photo.png",
+      "scene": "photo",
+      "caption": "สตูดิโอแต่งภาพ",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "8059aa218efa2017b891abc41f290632c16ba48520be6d36fb96751bd0877a3f"
+    },
+    {
+      "language": "vi",
+      "file": "vi/01-paint.png",
+      "url": "https://capycanvas.art/store/flatpak/vi/01-paint.png",
+      "scene": "paint",
+      "caption": "Vẽ kỹ thuật số",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "73d89cb837bd6178a8b52d1ee1ae9b480584a292cb5e3562be72c8575eec74c1"
+    },
+    {
+      "language": "vi",
+      "file": "vi/02-watercolor.png",
+      "url": "https://capycanvas.art/store/flatpak/vi/02-watercolor.png",
+      "scene": "watercolor",
+      "caption": "Màu nước tức thì",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "0ce995a4c9c264d8519a1961069e411a3d924c4b66ad84a1aaf0fdff12134c03"
+    },
+    {
+      "language": "vi",
+      "file": "vi/03-gallery.png",
+      "url": "https://capycanvas.art/store/flatpak/vi/03-gallery.png",
+      "scene": "gallery",
+      "caption": "Thư viện tranh",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "979c035e5db5fc610c4f354c51eb3fc83afa78b3057f8de0b434572f361aa8d0"
+    },
+    {
+      "language": "vi",
+      "file": "vi/04-graphite.png",
+      "url": "https://capycanvas.art/store/flatpak/vi/04-graphite.png",
+      "scene": "graphite",
+      "caption": "Bút chì trên giấy",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "32e7d75e1ebd38ec889972eaba4a3c9eab62721d290967d011611d93310ffefe"
+    },
+    {
+      "language": "vi",
+      "file": "vi/05-zen.png",
+      "url": "https://capycanvas.art/store/flatpak/vi/05-zen.png",
+      "scene": "zen",
+      "caption": "Chế độ Zen",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "064c6cf5985fa1a848fc57a9d2ba6be94014205ef298b21dea9cd828f357b609"
+    },
+    {
+      "language": "vi",
+      "file": "vi/06-editor.png",
+      "url": "https://capycanvas.art/store/flatpak/vi/06-editor.png",
+      "scene": "editor",
+      "caption": "Chỉnh cọ tức thì",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "e119610e95a694a1b494b044df94195b4534a6280090d44f880cd323d2cafddf"
+    },
+    {
+      "language": "vi",
+      "file": "vi/07-effects.png",
+      "url": "https://capycanvas.art/store/flatpak/vi/07-effects.png",
+      "scene": "effects",
+      "caption": "57 hiệu ứng đặc biệt",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "a0e545b658d6bdd6da310bf1e7e6040da1d36b227da9cc6ec032692079e643fa"
+    },
+    {
+      "language": "vi",
+      "file": "vi/08-photo.png",
+      "url": "https://capycanvas.art/store/flatpak/vi/08-photo.png",
+      "scene": "photo",
+      "caption": "Studio chỉnh ảnh",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "ee3e4a88e23f40563150c770834f6eb173087f96477b9826dd0cc9d4145e8ad9"
+    },
+    {
+      "language": "tr",
+      "file": "tr/01-paint.png",
+      "url": "https://capycanvas.art/store/flatpak/tr/01-paint.png",
+      "scene": "paint",
+      "caption": "Dijital boyama",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "a65705a737be3ac8fea9c371e9634ec95e9bcdfc20f318a80ed3f398b0de948a"
+    },
+    {
+      "language": "tr",
+      "file": "tr/02-watercolor.png",
+      "url": "https://capycanvas.art/store/flatpak/tr/02-watercolor.png",
+      "scene": "watercolor",
+      "caption": "Canlı sulu boya",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "07865ec60b5c6620c1efb95d8f3c6be62c336c0909cd92c37c7438f610c9998f"
+    },
+    {
+      "language": "tr",
+      "file": "tr/03-gallery.png",
+      "url": "https://capycanvas.art/store/flatpak/tr/03-gallery.png",
+      "scene": "gallery",
+      "caption": "Sanatçı galerisi",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "8b179e5ea0e4c17ea64ac650292c50d78455ba1470201311b9e58e1eb09683e2"
+    },
+    {
+      "language": "tr",
+      "file": "tr/04-graphite.png",
+      "url": "https://capycanvas.art/store/flatpak/tr/04-graphite.png",
+      "scene": "graphite",
+      "caption": "Kâğıtta karakalem",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "ff5f2d52ecf2a2667716439f6baa2ab97770f1acb03a521592452efdcb7fbb6c"
+    },
+    {
+      "language": "tr",
+      "file": "tr/05-zen.png",
+      "url": "https://capycanvas.art/store/flatpak/tr/05-zen.png",
+      "scene": "zen",
+      "caption": "Zen modu",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "37606ee99ac500c514fd78f2e6b5b40c818fe020146fa0a68ef4bbdd653db2df"
+    },
+    {
+      "language": "tr",
+      "file": "tr/06-editor.png",
+      "url": "https://capycanvas.art/store/flatpak/tr/06-editor.png",
+      "scene": "editor",
+      "caption": "Fırça düzenleyici",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "aa2d936da08de1d28ea2c58b46f9784411e28f52c5d9e0b8082464f710b571ad"
+    },
+    {
+      "language": "tr",
+      "file": "tr/07-effects.png",
+      "url": "https://capycanvas.art/store/flatpak/tr/07-effects.png",
+      "scene": "effects",
+      "caption": "57 özel efekt",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "1fe69337c626a7771a7967b2ad3797ab29bd3458ba7af6f6798a8270b99b7008"
+    },
+    {
+      "language": "tr",
+      "file": "tr/08-photo.png",
+      "url": "https://capycanvas.art/store/flatpak/tr/08-photo.png",
+      "scene": "photo",
+      "caption": "Fotoğraf stüdyosu",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "c4b02c3f82a668120300d31c937eabf925615babef844ba307bf9590f3e1543f"
+    },
+    {
+      "language": "it",
+      "file": "it/01-paint.png",
+      "url": "https://capycanvas.art/store/flatpak/it/01-paint.png",
+      "scene": "paint",
+      "caption": "Pittura digitale",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "06afd6bde512f579eb9b13c376c4d3372921569d30fecbe6c9dcc298250041c1"
+    },
+    {
+      "language": "it",
+      "file": "it/02-watercolor.png",
+      "url": "https://capycanvas.art/store/flatpak/it/02-watercolor.png",
+      "scene": "watercolor",
+      "caption": "Acquerelli dal vivo",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "351df5d9bf952cd4ce77a5622cdd45476b04132f2059ce9a2998159e14b20b8a"
+    },
+    {
+      "language": "it",
+      "file": "it/03-gallery.png",
+      "url": "https://capycanvas.art/store/flatpak/it/03-gallery.png",
+      "scene": "gallery",
+      "caption": "Galleria d’artista",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "aac4ec734d278452ac9c44bfa70b24418804f8cda937b88f76a076f15f9b558e"
+    },
+    {
+      "language": "it",
+      "file": "it/04-graphite.png",
+      "url": "https://capycanvas.art/store/flatpak/it/04-graphite.png",
+      "scene": "graphite",
+      "caption": "Matita su carta",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "cf392acc6008e113917c64f8a29a2da63cc25270c59085b81efc6faf2ec9b917"
+    },
+    {
+      "language": "it",
+      "file": "it/05-zen.png",
+      "url": "https://capycanvas.art/store/flatpak/it/05-zen.png",
+      "scene": "zen",
+      "caption": "Modalità Zen",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "513cc99c375d007306213b6ef831650d584027663350c4fa0b8151459449a78e"
+    },
+    {
+      "language": "it",
+      "file": "it/06-editor.png",
+      "url": "https://capycanvas.art/store/flatpak/it/06-editor.png",
+      "scene": "editor",
+      "caption": "Editor dei pennelli",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "6e5f313ba1e07245fa3f0c8b046d718c1a5fbaeec9f3d3e6f70b24bedb97629d"
+    },
+    {
+      "language": "it",
+      "file": "it/07-effects.png",
+      "url": "https://capycanvas.art/store/flatpak/it/07-effects.png",
+      "scene": "effects",
+      "caption": "57 effetti speciali",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "597a5664f36694c9facc913f813d4834199e183db06644e8ccd4782e9fcb9dd2"
+    },
+    {
+      "language": "it",
+      "file": "it/08-photo.png",
+      "url": "https://capycanvas.art/store/flatpak/it/08-photo.png",
+      "scene": "photo",
+      "caption": "Studio fotografico",
+      "width": 1920,
+      "height": 1200,
+      "sha256": "aaeca60492db6dd76b7d8b34cb07a2e3bdf559ce17382248952efafeee01c3d2"
     }
   ]
 }

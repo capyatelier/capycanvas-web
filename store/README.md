@@ -169,19 +169,19 @@ Build selection, submission for review and public release remain separate.
 Capy Canvas has its own Flatpak repository, not Flathub. Software centers show the
 pictures the app's AppStream metainfo
 (`apps/layer-linux-gpu/art.capycanvas.CapyCanvas.metainfo.xml` in the app repository)
-links to. Today those are the GTK window pictures in `site/public/store/gtk/` (see
-[software center screenshots](../site/scripts/store/README.md)). To show the captioned
-pictures instead:
+links to. To replace them:
 
 ```sh
 node site/scripts/store/flatpak.mjs stage --pictures artifacts/store-pictures/linux/linux.json
 ```
 
-`stage` replaces `site/public/store/flatpak/` with the pictures, named
-`en/<position>-<scene>.png`, and a `manifest.json`. It prints the metainfo's
-`<description>`, the same text as the other stores in every language, and its
-`<screenshots>` entries. The pictures go live at `https://capycanvas.art/store/flatpak/`
-when the site deploys, and in software centers once the app's metainfo carries both.
+`stage` replaces `site/public/store/flatpak/` with the pictures in every language of the
+manifest, named `<language>/<position>-<scene>.png`, and a `manifest.json`. Every
+language needs the same scenes as English. It prints the metainfo's `<description>`,
+the same text as the other stores in every language, and its English `<screenshots>`
+entries; the app's `tools/build/app_names.py` adds each language's captions and images.
+The pictures go live at `https://capycanvas.art/store/flatpak/` when the site deploys,
+and in software centers once the app's metainfo links to them.
 
 ## Publication boundary
 
