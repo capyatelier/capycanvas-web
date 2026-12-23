@@ -7,8 +7,10 @@ screenshots, their artwork and scenes, listing overrides and reviewed marketing 
 `description.json` holds the store text in every language: the short description
 (`summary`, at most 80 characters, which Google Play shows under the app name), the
 description's opening paragraph (`about`), its bullet list (`features`, also the
-Microsoft Store feature list) and the credit line for the artwork in the screenshots
-(`credit`, where `{url}` becomes the Credits page's address in that language).
+Microsoft Store feature list), the credit line for the artwork in the screenshots
+(`credit`, where `{url}` becomes the Credits page's address in that language) and the
+eight screenshot captions (`captions`, by scene). The app's `store.ftl` files carry the
+same text for the Flatpak metainfo, so change both together.
 `site/scripts/store/copy.mjs` puts them together. Keep it in line with the home page:
 when the home page changes what we say about a feature, change the bullet too, and
 translate every change into all 15 languages.

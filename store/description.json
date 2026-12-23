@@ -22,6 +22,16 @@
         "Anything can be a hotkey, with presets from Photoshop, Clip Studio, Procreate, Krita, GIMP and Affinity",
         "A file manager made for artwork from Capy Canvas, Procreate, Photoshop and Clip Studio"
       ],
+      "captions": {
+        "paint": "Digital Paint",
+        "watercolor": "Live Watercolor",
+        "gallery": "Artist Gallery",
+        "graphite": "Pencil on Paper",
+        "zen": "Zen Mode",
+        "editor": "Live Brush Editor",
+        "effects": "57 Special Effects",
+        "photo": "Photo Studio"
+      },
       "credit": "Thank you to the Fedora Design Team, axo1otl and David Revoy for the artwork in our screenshots. The rest are public domain paintings and our own work, with full credits at {url}."
     },
     "ja": {
@@ -45,6 +55,16 @@
         "どの操作にもショートカットを設定でき、Photoshop、Clip Studio、Procreate、Krita、GIMP、Affinityのプリセットも用意",
         "カピカン、Procreate、Photoshop、Clip Studioの作品のためのファイル管理"
       ],
+      "captions": {
+        "paint": "デジタルペイント",
+        "watercolor": "リアルタイム水彩",
+        "gallery": "作品ギャラリー",
+        "graphite": "紙に描く鉛筆",
+        "zen": "集中モード",
+        "editor": "その場でブラシ編集",
+        "effects": "57種類の特殊効果",
+        "photo": "写真編集スタジオ"
+      },
       "credit": "スクリーンショットで作品を使わせていただいた Fedora Design Team、axo1otl、David Revoy に感謝します。そのほかはパブリックドメインの絵画と、私たち自身の作品です。すべてのクレジットは {url} に載せています。"
     },
     "zh": {
@@ -68,6 +88,16 @@
         "任何操作都能设快捷键，并提供 Photoshop、Clip Studio、Procreate、Krita、GIMP 和 Affinity 预设",
         "为水豚画布、Procreate、Photoshop 和 Clip Studio 画作而设的文件管理器"
       ],
+      "captions": {
+        "paint": "数字绘画",
+        "watercolor": "实时水彩",
+        "gallery": "作品图库",
+        "graphite": "纸上铅笔",
+        "zen": "专注模式",
+        "editor": "实时笔刷编辑器",
+        "effects": "57 种特效",
+        "photo": "照片编辑工作室"
+      },
       "credit": "感谢 Fedora Design Team、axo1otl 和 David Revoy，我们的截图中用到了他们的作品。其余是公有领域的画作和我们自己的作品，完整的致谢名单见 {url}。"
     },
     "zh-Hant": {
@@ -91,6 +121,16 @@
         "任何操作都能設快速鍵，並提供 Photoshop、Clip Studio、Procreate、Krita、GIMP 和 Affinity 預設集",
         "為水豚畫布、Procreate、Photoshop 和 Clip Studio 畫作設計的檔案管理員"
       ],
+      "captions": {
+        "paint": "數位繪畫",
+        "watercolor": "即時水彩",
+        "gallery": "作品圖庫",
+        "graphite": "紙上鉛筆",
+        "zen": "專注模式",
+        "editor": "即時筆刷編輯器",
+        "effects": "57 種特效",
+        "photo": "相片編輯工作室"
+      },
       "credit": "感謝 Fedora Design Team、axo1otl 和 David Revoy，我們的截圖中使用了他們的作品。其餘是公有領域的畫作和我們自己的作品，完整的致謝名單請見 {url}。"
     },
     "ko": {
@@ -114,6 +154,16 @@
         "모든 작업에 단축키를 지정할 수 있고 Photoshop, Clip Studio, Procreate, Krita, GIMP, Affinity 프리셋도 제공",
         "카피 캔버스, Procreate, Photoshop, Clip Studio 그림을 위한 파일 관리자"
       ],
+      "captions": {
+        "paint": "디지털 페인팅",
+        "watercolor": "실시간 수채화",
+        "gallery": "작품 갤러리",
+        "graphite": "종이 위의 연필",
+        "zen": "집중 모드",
+        "editor": "실시간 브러시 편집기",
+        "effects": "특수 효과 57종",
+        "photo": "사진 편집 스튜디오"
+      },
       "credit": "스크린샷에 쓰인 작품을 만든 Fedora Design Team, axo1otl, David Revoy께 감사드립니다. 나머지는 퍼블릭 도메인 그림과 저희가 직접 만든 작품입니다. 전체 크레딧은 {url}에서 볼 수 있습니다."
     },
     "es": {
@@ -137,6 +187,16 @@
         "Atajos para todo, con preajustes de Photoshop, Clip Studio, Procreate, Krita, GIMP y Affinity",
         "Un gestor de archivos para tus obras de Capy Canvas, Procreate, Photoshop y Clip Studio"
       ],
+      "captions": {
+        "paint": "Pintura digital",
+        "watercolor": "Acuarela en vivo",
+        "gallery": "Galería de artista",
+        "graphite": "Lápiz sobre papel",
+        "zen": "Modo Zen",
+        "editor": "Editor de pinceles",
+        "effects": "57 efectos especiales",
+        "photo": "Estudio de fotos"
+      },
       "credit": "Gracias al Fedora Design Team, a axo1otl y a David Revoy por las obras de nuestras capturas. El resto son pinturas de dominio público y obras nuestras. Tienes todos los créditos en {url}."
     },
     "pt-BR": {
@@ -160,6 +220,16 @@
         "Atalhos para tudo, com predefinições do Photoshop, Clip Studio, Procreate, Krita, GIMP e Affinity",
         "Um gerenciador de arquivos feito para artes do Capy Canvas, do Procreate, do Photoshop e do Clip Studio"
       ],
+      "captions": {
+        "paint": "Pintura digital",
+        "watercolor": "Aquarela ao vivo",
+        "gallery": "Galeria de artista",
+        "graphite": "Lápis sobre papel",
+        "zen": "Modo Zen",
+        "editor": "Editor de pincéis",
+        "effects": "57 efeitos especiais",
+        "photo": "Estúdio de fotos"
+      },
       "credit": "Obrigado ao Fedora Design Team, a axo1otl e a David Revoy pelas obras nas nossas capturas de tela. As demais são pinturas em domínio público e trabalhos nossos. Veja todos os créditos em {url}."
     },
     "id": {
@@ -183,6 +253,16 @@
         "Pintasan untuk apa pun, dengan preset dari Photoshop, Clip Studio, Procreate, Krita, GIMP, dan Affinity",
         "Pengelola berkas karya dari Capy Canvas, Procreate, Photoshop, dan Clip Studio"
       ],
+      "captions": {
+        "paint": "Lukisan Digital",
+        "watercolor": "Cat Air Real-Time",
+        "gallery": "Galeri Seniman",
+        "graphite": "Pensil di Atas Kertas",
+        "zen": "Mode Zen",
+        "editor": "Editor Kuas",
+        "effects": "57 Efek Khusus",
+        "photo": "Studio Foto"
+      },
       "credit": "Terima kasih kepada Fedora Design Team, axo1otl, dan David Revoy atas karya di tangkapan layar kami. Sisanya adalah lukisan domain publik dan karya kami sendiri. Kredit lengkapnya ada di {url}."
     },
     "fr": {
@@ -206,6 +286,16 @@
         "Un raccourci pour tout, avec des préréglages de Photoshop, Clip Studio, Procreate, Krita, GIMP et Affinity",
         "Un gestionnaire de fichiers pour vos œuvres Capy Canvas, Procreate, Photoshop et Clip Studio"
       ],
+      "captions": {
+        "paint": "Art numérique",
+        "watercolor": "Aquarelle en direct",
+        "gallery": "Galerie d’artiste",
+        "graphite": "Crayon sur papier",
+        "zen": "Mode Zen",
+        "editor": "Éditeur de pinceau",
+        "effects": "57 effets spéciaux",
+        "photo": "Studio photo"
+      },
       "credit": "Merci à la Fedora Design Team, à axo1otl et à David Revoy pour les œuvres de nos captures d’écran. Les autres sont des peintures du domaine public et nos propres créations. Retrouvez tous les crédits sur {url}."
     },
     "de": {
@@ -229,6 +319,16 @@
         "Kürzel für alles, mit Vorgaben aus Photoshop, Clip Studio, Procreate, Krita, GIMP und Affinity",
         "Eine Dateiverwaltung für Werke aus Capy Canvas, Procreate, Photoshop und Clip Studio"
       ],
+      "captions": {
+        "paint": "Digitales Malen",
+        "watercolor": "Aquarell in Echtzeit",
+        "gallery": "Kunstgalerie",
+        "graphite": "Bleistift auf Papier",
+        "zen": "Zen-Modus",
+        "editor": "Live-Pinseleditor",
+        "effects": "57 Spezialeffekte",
+        "photo": "Fotostudio"
+      },
       "credit": "Danke an das Fedora Design Team, axo1otl und David Revoy für die Werke in unseren Screenshots. Alles andere sind gemeinfreie Gemälde und unsere eigenen Arbeiten. Alle Bildnachweise findest du unter {url}."
     },
     "ru": {
@@ -252,6 +352,16 @@
         "Клавиши для любых команд, с пресетами из Photoshop, Clip Studio, Procreate, Krita, GIMP и Affinity",
         "Файловый менеджер для работ из Капи Канвас, Procreate, Photoshop и Clip Studio"
       ],
+      "captions": {
+        "paint": "Цифровой арт",
+        "watercolor": "Живая акварель",
+        "gallery": "Галерея работ",
+        "graphite": "Карандаш и бумага",
+        "zen": "Режим дзен",
+        "editor": "Редактор кистей",
+        "effects": "57 спецэффектов",
+        "photo": "Фотостудия"
+      },
       "credit": "Спасибо Fedora Design Team, axo1otl и David Revoy за работы на наших скриншотах. Ещё на них есть картины из общественного достояния и то, что мы сделали сами. Полный список авторов и лицензий: {url}."
     },
     "th": {
@@ -275,6 +385,16 @@
         "ทุกคำสั่งมีคีย์ลัดได้ พร้อมพรีเซ็ตจาก Photoshop, Clip Studio, Procreate, Krita, GIMP และ Affinity",
         "ตัวจัดการไฟล์สำหรับงานศิลป์จากคาปิ แคนวาส, Procreate, Photoshop และ Clip Studio"
       ],
+      "captions": {
+        "paint": "ระบายสีดิจิทัล",
+        "watercolor": "สีน้ำแบบเรียลไทม์",
+        "gallery": "แกลเลอรีศิลปิน",
+        "graphite": "ดินสอบนกระดาษ",
+        "zen": "โหมดเซน",
+        "editor": "แก้ไขแปรงเรียลไทม์",
+        "effects": "เอฟเฟกต์พิเศษ 57 แบบ",
+        "photo": "สตูดิโอแต่งภาพ"
+      },
       "credit": "ขอบคุณ Fedora Design Team, axo1otl และ David Revoy สำหรับผลงานในภาพหน้าจอของเรา ภาพที่เหลือเป็นภาพวาดสาธารณสมบัติและผลงานของเราเอง ดูเครดิตทั้งหมดได้ที่ {url}"
     },
     "vi": {
@@ -298,6 +418,16 @@
         "Phím tắt cho mọi lệnh, kèm bộ phím có sẵn của Photoshop, Clip Studio, Procreate, Krita, GIMP và Affinity",
         "Quản lý tệp dành cho tranh từ Capy Canvas, Procreate, Photoshop và Clip Studio"
       ],
+      "captions": {
+        "paint": "Vẽ kỹ thuật số",
+        "watercolor": "Màu nước tức thì",
+        "gallery": "Thư viện tranh",
+        "graphite": "Bút chì trên giấy",
+        "zen": "Chế độ Zen",
+        "editor": "Chỉnh cọ tức thì",
+        "effects": "57 hiệu ứng đặc biệt",
+        "photo": "Studio chỉnh ảnh"
+      },
       "credit": "Cảm ơn Fedora Design Team, axo1otl và David Revoy vì các tác phẩm trong ảnh chụp màn hình của chúng tôi. Phần còn lại là tranh thuộc phạm vi công cộng và tác phẩm của chính chúng tôi. Xem đầy đủ phần ghi công tại {url}."
     },
     "tr": {
@@ -321,6 +451,16 @@
         "Photoshop, Clip Studio, Procreate, Krita, GIMP ve Affinity hazır ayarlarıyla her işleme bir kısayol",
         "Capy Canvas, Procreate, Photoshop ve Clip Studio çizimleri için dosya yöneticisi"
       ],
+      "captions": {
+        "paint": "Dijital boyama",
+        "watercolor": "Canlı sulu boya",
+        "gallery": "Sanatçı galerisi",
+        "graphite": "Kâğıtta karakalem",
+        "zen": "Zen modu",
+        "editor": "Fırça düzenleyici",
+        "effects": "57 özel efekt",
+        "photo": "Fotoğraf stüdyosu"
+      },
       "credit": "Ekran görüntülerimizdeki eserler için Fedora Design Team, axo1otl ve David Revoy’a teşekkür ederiz. Diğerleri kamu malı resimler ve kendi çalışmalarımız. Tam listeyi {url} adresinde bulabilirsin."
     },
     "it": {
@@ -344,6 +484,16 @@
         "Scorciatoie per tutto, con preset di Photoshop, Clip Studio, Procreate, Krita, GIMP e Affinity",
         "Un archivio per le tue opere fatte con Capy Canvas, Procreate, Photoshop e Clip Studio"
       ],
+      "captions": {
+        "paint": "Pittura digitale",
+        "watercolor": "Acquerelli dal vivo",
+        "gallery": "Galleria d’artista",
+        "graphite": "Matita su carta",
+        "zen": "Modalità Zen",
+        "editor": "Editor dei pennelli",
+        "effects": "57 effetti speciali",
+        "photo": "Studio fotografico"
+      },
       "credit": "Grazie al Fedora Design Team, ad axo1otl e a David Revoy per le opere nei nostri screenshot. Le altre sono dipinti di pubblico dominio e lavori nostri. Trovi tutti i crediti su {url}."
     }
   }
