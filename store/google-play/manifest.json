@@ -5,54 +5,8 @@
     "source": "site/scripts/store/screens"
   },
   "featureGraphic": {
-    "capturedAt": "2026-10-07T19:52:54.909Z",
-    "app": {
-      "revision": "520002ba7639804f3487a95ec2e66353716c0663",
-      "apkSha256": "49a1373744953beeebf65256a17e1d3bb3241aa4d79e7f9a865cda1176d8630b",
-      "package": "art.capycanvas.capycanvas3"
-    },
-    "capture": {
-      "platform": "Native Android, hardware Vulkan",
-      "hardware": "Wacom MovinkPad Pro 14",
-      "method": "Android UIAutomation screenshot; display resolution and density overrides for each layout",
-      "limitation": "Phone, seven-inch tablet, and desktop are layout simulations on the Wacom tablet, not captures from those physical device classes. Desktop windowing and XR are unverified.",
-      "profiles": {
-        "phone": {
-          "width": 1920,
-          "height": 1080,
-          "density": 480
-        },
-        "tablet-7-inch": {
-          "width": 1920,
-          "height": 1080,
-          "density": 240
-        },
-        "tablet-10-inch": {
-          "width": 2560,
-          "height": 1440,
-          "density": 240
-        },
-        "desktop": {
-          "width": 3840,
-          "height": 2160,
-          "density": 320
-        }
-      }
-    },
-    "artwork": [
-      {
-        "file": "site/scripts/capture/showcase/spring.png",
-        "sha256": "5f030443fc3396c6a1dd13513e0e1a3284fb1746ad123e08fb2cedea61d8a9b4"
-      },
-      {
-        "file": "site/scripts/capture/showcase/house.png",
-        "sha256": "e512dcd56a9976f81a3867e92460e365ac57617ab1539578622e4c1efcc7a49b"
-      },
-      {
-        "file": "site/scripts/capture/showcase/NDF_4717.jpg",
-        "sha256": "044c44f0886b97a044771b530744a39dec6296d8d44345f7ac52230ddef86b5f"
-      }
-    ]
+    "appRevision": "850dfb9668d2ede8ad235673a41e27ec1bc261af",
+    "source": "The Linux store capture of Green Valley in Paint (site/scripts/store/screens), on the earlier banner's background, capybara, name and tagline"
   },
   "assets": [
     {
@@ -68,8 +22,8 @@
       "width": 1024,
       "height": 500,
       "channels": 3,
-      "bytes": 330478,
-      "sha256": "2e3674f3647b54df47ebc95e39e46bdead48c80424d243fc416d8fbf4b42c08c"
+      "bytes": 272232,
+      "sha256": "3b2158c28ec1331de0e6736575ccf96d10610574c14718b9285dd4451d039b78"
     },
     {
       "file": "en-US/app-name.txt",
