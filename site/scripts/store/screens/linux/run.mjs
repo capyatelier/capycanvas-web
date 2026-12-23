@@ -66,7 +66,7 @@ function linux(pid) {
     return rows;
   };
   const matches = (pattern, node) => new RegExp(pattern, 'i').test(node.label);
-  const all = async pattern => (await tree()).filter(node => node.showing && matches(pattern, node));
+  const all = async pattern => (await tree()).filter(node => node.showing && node.type !== 'tool tip' && matches(pattern, node));
   const find = async (pattern, { timeout = 20, choose = 0 } = {}) => {
     const pick = typeof choose === 'function' ? choose : {
       last: found => found.at(-1),

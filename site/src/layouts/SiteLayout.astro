@@ -5,6 +5,7 @@ import { origin, locales, route, type Locale, type SitePage } from '../lib/site'
 import { capturePair } from '../lib/captures.mjs';
 import { homeContent } from '../data/home-content.mjs';
 import { knownGaps } from '../data/known-gaps.mjs';
+import { credits } from '../data/credits.mjs';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import LanguagePreference from '../components/LanguagePreference.astro';
@@ -12,7 +13,7 @@ import docsStyleUrl from '../styles/documentation.css?url';
 interface Props { locale: Locale; page: SitePage; slug?: string; title?: string; description?: string }
 const { locale, page, slug = '' } = Astro.props;
 const t = content[locale];
-const copy = page === '404' ? { title: t.notFound.title, meta: t.notFound.text } : page === 'gaps' ? knownGaps[locale] : page === 'home' ? undefined : t[page];
+const copy = page === '404' ? { title: t.notFound.title, meta: t.notFound.text } : page === 'gaps' ? knownGaps[locale] : page === 'credits' ? credits[locale] : page === 'home' ? undefined : t[page];
 const name = appName(locale);
 const title = Astro.props.title ? `${Astro.props.title} — ${name}` : copy ? `${copy.title} — ${name}` : homeContent[locale].metaTitle;
 const description = Astro.props.description ?? copy?.meta ?? homeContent[locale].meta;

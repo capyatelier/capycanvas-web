@@ -100,16 +100,15 @@ const onIos = async () => {
 };
 
 const onLinux = async () => {
-  const window = [1000, 700];
+  const window = [1280, 800], monitor = [2880, 1800];
   const folder = await mkdtemp(join(tmpdir(), 'store-linux-'));
-  const scale = window.map((size, axis) => size / screens[form][axis]);
   const job = {
-    app: resolve(options.binary), monitor: [2400, 1800], window, folder: 'Artwork', out: output,
-    scenes: names.map(name => ({ name: `${form}-${name}`, files: folderOf(name), steps: expand(scenes[form][name], platform, scale) })),
+    app: resolve(options.binary), monitor, window, folder: 'Artwork', out: output,
+    scenes: names.map(name => ({ name: `${form}-${name}`, files: folderOf(name), steps: expand(scenes[form][name], platform) })),
   };
   await writeFile(join(folder, 'job.json'), JSON.stringify(job));
   const code = await new Promise(done => spawn(local('linux/session.sh'), [], {
-    stdio: 'inherit', env: { ...process.env, APP_REPO: resolve(options['app-repo']), STORE_JOB: join(folder, 'job.json') },
+    stdio: 'inherit', env: { ...process.env, APP_REPO: resolve(options['app-repo']), STORE_JOB: join(folder, 'job.json'), STORE_MONITOR: monitor.join('x') },
   }).on('close', done));
   const failed = JSON.parse(await readFile(join(output, 'failed.json'), 'utf8').catch(() => '[]'));
   if (code && !failed.length) failed.push(`session.sh exited ${code}`);

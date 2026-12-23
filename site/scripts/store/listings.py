@@ -2,6 +2,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 import xml.etree.ElementTree as ET
 
 
@@ -21,23 +22,26 @@ def text(nodes, locale):
     return list(dict.fromkeys(matches))
 
 
+def store_copy(sites):
+    script = ROOT / 'site/scripts/store/copy.mjs'
+    result = subprocess.run(['node', str(script), *sites], check=True, capture_output=True, encoding='utf-8')
+    return json.loads(result.stdout)
+
+
 def generate(app_repo):
     path = Path(app_repo) / 'apps/layer-linux-gpu/art.capycanvas.CapyCanvas.metainfo.xml'
     source = path.read_bytes()
     component = ET.fromstring(source)
     config = configuration()
     urls = {node.get('type'): node.text.strip() for node in component.findall('url')}
+    store = store_copy([mapping['site'] for mapping in config['locales']])
     languages = []
     for mapping in config['locales']:
         locale = mapping['source']
         name = text(component.findall('name'), locale)[0]
-        summary = text(component.findall('summary'), locale)[0]
-        features = text(component.findall('screenshots/screenshot/caption'), locale)
-        paragraphs = text(component.findall('description/p'), locale)
-        punctuation = '。' if locale in ('ja', 'zh-CN', 'zh-TW') else '.'
-        description = '\n\n'.join([summary.rstrip('.。') + punctuation, *paragraphs, '\n'.join(features)])
-        row = {**mapping, 'name': name, 'summary': summary, 'description': description,
-               'features': features, 'minimumHardware': config['minimumHardware'], 'keywords': text(component.findall('keywords/keyword'), locale),
+        copy = store[mapping['site']]
+        row = {**mapping, 'name': name, 'summary': copy['summary'], 'description': copy['description'], 'features': copy['features'],
+               'minimumHardware': config['minimumHardware'], 'keywords': text(component.findall('keywords/keyword'), locale),
                'homepage': urls['homepage'], 'support': urls['bugtracker'],
                'privacyPolicyUrl': config['privacyPolicyUrl'], 'windowsTitle': config['windowsTitle']}
         for field, limit in [('name', 30), ('summary', 80), ('description', 4000), ('appleSubtitle', 30)]:
@@ -47,7 +51,7 @@ def generate(app_repo):
             raise ValueError(f'{locale}: Apple keywords exceed 100 UTF-8 bytes')
         if len(row['keywords']) > 7 or any(len(v) > 30 for v in row['keywords']):
             raise ValueError(f'{locale}: Windows keyword limits')
-        if len(features) > 20 or any(len(v) > 200 for v in features):
+        if len(row['features']) > 20 or any(len(v) > 200 for v in row['features']):
             raise ValueError(f'{locale}: Windows feature limits')
         languages.append(row)
     for key in ('source', 'ui', 'apple', 'play', 'windows'):
@@ -65,7 +69,7 @@ def write_json(path, value):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Generate store copy from the canonical AppStream translations.')
+    parser = argparse.ArgumentParser(description='Generate store listings from store/description.json, store/locales.json and the AppStream name and keywords.')
     parser.add_argument('--app-repo', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()

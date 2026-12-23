@@ -8,7 +8,7 @@
   --pressed: color-mix(in srgb, var(--ink) 16%, transparent);
   --shadow: 0 2px 8px rgb(0 0 0 / 16%);
   --popover-shadow: 0 6px 20px #0005;
-  --corner-fit: .54;
+  --corner-fit: .7;
   --surface-radius: calc(18px * var(--corner-fit));
   --control-radius: calc(17px * var(--corner-fit));
   --row-radius: calc(17px * var(--corner-fit));
@@ -22,9 +22,9 @@
 @media (prefers-color-scheme: dark) {
   :root { --bg: #333333; --surface: #414141; --raised: #414141; --field: #414141; --ink: #fafafb; --muted: #b9b9bf; --accent: #3584e4; --primary: #2871c8; --accent-hover: #2468bd; --selected: #40546e; --header-selection: #40546e; }
 }
-@supports (corner-shape: squircle) {
+@supports (corner-shape: superellipse(1.585)) {
   :root { --corner-fit: 1; --control-radius: 999px; }
-  :where(body *) { corner-shape: squircle; }
+  :where(body *) { corner-shape: superellipse(1.585); }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.65; }

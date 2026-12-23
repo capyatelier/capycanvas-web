@@ -12,6 +12,7 @@ import Beta from '../components/Beta.astro';
 import Documentation from '../components/Documentation.astro';
 import Privacy from '../components/Privacy.astro';
 import KnownGaps from '../components/KnownGaps.astro';
+import Credits from '../components/Credits.astro';
 import StaticRedirect from '../components/StaticRedirect.astro';
 import { content } from '../data/content.mjs';
 
@@ -38,7 +39,7 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { locale, page, slug, redirect } = Astro.props;
 const entry = !redirect && slug ? await getGuide(locale, slug) : undefined;
 if (!redirect && slug && !entry) throw new Error(`Missing guide ${locale}/${slug}`);
-const PageContent = { home: Home, download: Download, versions: Versions, beta: Beta, documentation: Documentation, privacy: Privacy, gaps: KnownGaps }[page];
+const PageContent = { home: Home, download: Download, versions: Versions, beta: Beta, documentation: Documentation, privacy: Privacy, gaps: KnownGaps, credits: Credits }[page];
 const description = entry?.data.description;
 const target = redirect === true ? route(locale, 'documentation', slug) : redirect ? `${route(locale, 'beta')}#${redirect}` : '';
 const label = redirect === true ? content[locale].nav.documentation : content[locale].beta.title;

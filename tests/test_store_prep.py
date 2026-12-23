@@ -23,17 +23,18 @@ class StorePreparation(unittest.TestCase):
             rows = listings.configuration()['locales']
             def translated(tag, value):
                 return ''.join(f'<{tag} xml:lang="{r["source"].replace("-", "_")}">{value}</{tag}>' for r in rows)
-            body = '<component>' + translated('name', 'Capy Canvas') + translated('summary', 'Draw')
-            body += '<description>' + translated('p', 'Paint and edit photos') + '</description><screenshots>'
-            for value in ('Paint', 'Sketch', 'Photo'):
-                body += '<screenshot>' + translated('caption', value) + '</screenshot>'
-            body += '</screenshots><keywords>' + translated('keyword', 'Art') + '</keywords>'
+            body = '<component>' + translated('name', 'Capy Canvas') + '<keywords>' + translated('keyword', 'Art') + '</keywords>'
             body += '<url type="homepage">https://example.com/</url><url type="bugtracker">https://example.com/help</url></component>'
             path.write_text(body)
             actual = listings.generate(directory)
             self.assertEqual(len(actual['languages']), 15)
             japanese = next(r for r in actual['languages'] if r['source'] == 'ja')
-            self.assertEqual(japanese['description'], 'Draw。\n\nPaint and edit photos\n\nPaint\nSketch\nPhoto')
+            text = json.loads((Path(listings.ROOT) / 'store/description.json').read_text(encoding='utf-8'))['languages']['ja']
+            about, bullets, credit = japanese['description'].split('\n\n')
+            self.assertEqual(about, text['about'])
+            self.assertEqual(bullets.splitlines(), [f'• {feature}' for feature in text['features']])
+            self.assertEqual(credit, text['credit'].replace('{url}', 'capycanvas.art/ja/credits/'))
+            self.assertEqual((japanese['summary'], japanese['features']), (text['summary'], text['features']))
             path.write_text(body.replace('<name xml:lang="ja">Capy Canvas</name>', ''))
             with self.assertRaisesRegex(ValueError, 'Missing AppStream translation'):
                 listings.generate(directory)

@@ -5,13 +5,13 @@ owner approved the design on 17 December 2026 and the current layouts on 22 Dece
 
 | | Caption | Scene | Picture |
 |---|---|---|---|
-| 1 | Digital Painting | `paint` | Green Valley in Paint with Oil Paint |
+| 1 | Digital Paint | `paint` | Green Valley in Paint with Oil Paint |
 | 2 | Live Watercolor | `watercolor` | The Watercolor drawing in Zen mode, with color bubbles |
 | 3 | Artist Gallery | `gallery` | The files in `library.json` and the drawings below |
 | 4 | Pencil on Paper | `graphite` | The Graphite drawing |
 | 5 | Zen Mode | `zen` | Misty Island |
 | 6 | Live Brush Editor | `editor` | The Bristles drawing, painted with Bristle Dab |
-| 7 | 57 Artistic Effects | `effects` | Shuttle Launch, half of it in Halftone |
+| 7 | 57 Special Effects | `effects` | Shuttle Launch, half of it in Halftone |
 | 8 | Photo Studio | `photo` | Driftwood Riparium with the spot healing brush and Curves |
 
 | Store | Platform | Devices | Picture size |
@@ -138,7 +138,7 @@ so a scene that leaves one showing takes a minute a step.
 ### Linux, Mac and Windows
 
 The desktop shots show the app's window with its own shadow on a transparent
-background: 1000 × 700 on Linux, and 1280 × 800 on the Mac and Windows. They run the
+background, 1280 × 800 on all three. They run the
 tablet scenes. Steps under `desktop` run on all three, and a desktop taps the folder it
 opens. Paint, effects and photo use Fill view, so the picture reaches every edge of the
 space between the panels. Each runner places the window, reads its controls from the
@@ -151,8 +151,9 @@ repository there, with its drawings, and run from a terminal open on that deskto
 over ssh.
 
 Linux runs the app in a private headless Mutter session, so it needs no screen and
-starts light whatever the desktop uses. It opens the `linux` drawings, shaped to its
-window:
+starts light whatever the desktop uses, on a 2880 × 1800 monitor at 2× with the window
+in the middle. It opens the `tablet` drawings, like the Mac. The runner never clicks a
+tooltip, so a drag starts on the control the pointer rests on:
 
 ```sh
 (cd ../capycanvas && cargo build --locked --release -p layer-linux-gpu)
@@ -241,15 +242,15 @@ python3 site/scripts/store/screens/painting/lift.py ../capycanvas/target/release
 ```
 
 `paint.mjs` drops each picture into a new drawing on its paper in the web app and saves
-it to `drawings/`, once for each device: `tablet` (Android tablets and the Mac), `ipad`,
-`pixel`, `iphone`, `linux` and `windows`. Each drawing has the shape of its device's
+it to `drawings/`, once for each device: `tablet` (Android tablets, the Mac and Linux),
+`ipad`, `pixel`, `iphone` and `windows`. Each drawing has the shape of its device's
 screen or window, so a fitted drawing fills it, and each graphite covers it at actual
 pixels. It needs Chrome with hardware WebGPU and, on Linux, Mutter and
 `dbus-run-session`:
 
 ```sh
 (cd ../capycanvas && bash apps/layer-web-gpu/build.sh /tmp/store-web dev-perf)
-CAPTURE_WEB_APP=/tmp/store-web npm run paint:store:screens -- tablet/Graphite ipad/Graphite pixel/Graphite iphone/Graphite linux/Graphite windows/Graphite
+CAPTURE_WEB_APP=/tmp/store-web npm run paint:store:screens -- tablet/Graphite ipad/Graphite pixel/Graphite iphone/Graphite windows/Graphite
 ```
 
 Wet edges and grain differ a little each time, so keep the approved pictures unless the
@@ -287,12 +288,11 @@ it.
 
 ## Before the final set
 
-- **Effects caption:** the next round renames "57 Artistic Effects" to "57 Special
-  Effects", in both `effects` layouts and the table above.
 - **Pencil on Paper:** the owner may replace the Graphite drawing with one of their
   own.
 - **Languages:** the captions are English. Translating them means new strings in the
   other 14 languages, each checked to stay on one line.
 - **Credit:** the pictures show artwork by the Fedora Design Team, David Revoy and
-  others under CC licenses. [`THIRD_PARTY_NOTICES.md`](../../../../THIRD_PARTY_NOTICES.md)
-  covers every picture; the store descriptions need a credit too.
+  others. The Credits page lists every one (`site/src/data/credits.mjs`), and each
+  store description ends with a credit line pointing to it. A new picture by someone
+  else goes on that page before it goes in a screenshot.

@@ -35,7 +35,7 @@ export LAYER_NATIVE_TEST_TIMEOUT_MS=${STORE_TIMEOUT_MS:-3600000}
 export STORE_RUN=$run STORE_NODE=${STORE_NODE:-$(command -v node)}
 mkdir "$LAYER_NATIVE_INPUT_DIR" "$LAYER_NATIVE_CAPTURE_DIR"
 unset DISPLAY
-mutter --headless --wayland --no-x11 --virtual-monitor="${STORE_MONITOR:-2400x1800}@60" \
+mutter --headless --wayland --no-x11 --virtual-monitor="$STORE_MONITOR@60" \
     --wayland-display="$WAYLAND_DISPLAY" >"$run/mutter.log" 2>&1 &
 compositor=$!
 pipewire >"$run/pipewire.log" 2>&1 &

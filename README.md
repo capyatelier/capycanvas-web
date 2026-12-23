@@ -207,8 +207,10 @@ localized assets.
 The Beta program at `/download/beta/` links to TestFlight and the Google Play test.
 The old beta URLs redirect to their corresponding sections in every locale.
 
-Controls follow the editor's style: the 18px surface and 12px control radii become
-squircles where the browser supports `corner-shape`, menus keep round 10px corners,
+Controls follow the editor's style: the 18px surface and 12px control radii take the
+app's x³ superellipse corners (`superellipse(1.585)`, since 2^1.585 = 3) where the
+browser supports `corner-shape`, and elsewhere a round corner at 0.7 of the radius,
+which cuts as deep at 45°. Menus keep round 10px corners,
 controls are 34px tall, and the selection colors and 8%/16% hover and pressed tints
 come from the editor's theme (`apps/layer-web/style.css` in capyatelier/capycanvas).
 

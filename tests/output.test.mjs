@@ -11,12 +11,13 @@ import { appName, globalBrandAliases } from '../site/src/data/branding.mjs';
 import { homeContent, languageSuggestions } from '../site/src/data/home-content.mjs';
 import { landingContent } from '../site/src/data/landing-content.mjs';
 import { gapGroups, knownGaps } from '../site/src/data/known-gaps.mjs';
+import { creditGroups, credits } from '../site/src/data/credits.mjs';
 import { releasesUrl } from '../site/src/lib/releases.mjs';
 import { capture } from '../site/src/lib/captures.mjs';
 
 const root=resolve(process.env.SITE_OUTPUT || 'docs');
 const read=path=>readFile(join(root,path),'utf8');
-const pages=['home','download','versions','beta','documentation','privacy','gaps'];
+const pages=['home','download','versions','beta','documentation','privacy','gaps','credits'];
 const escape=text=>text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const escapeText=text=>escape(text).replaceAll("'",'&#39;');
 const lead=t=>escapeText(t.intro).replace('{feedback}',`<a href="https://github.com/capyatelier/capycanvas/issues">${escapeText(t.feedback)}</a>`);
@@ -30,6 +31,7 @@ for(const locale of Object.keys(languages)) {
     assert.deepEqual(shape(homeContent[locale]),shape(homeContent.en));
     assert.deepEqual(shape(landingContent[locale]),shape(landingContent.en));
     assert.deepEqual(shape(knownGaps[locale]),shape(knownGaps.en));
+    assert.deepEqual(shape(credits[locale]),shape(credits.en));
     assert.ok(landingContent[locale].compat.note.includes('{gaps}'),'The compatibility note links the known gaps');
     assert.ok(knownGaps[locale].report.includes('{issue}'),'The known gaps page links to a new GitHub issue');
     assert.ok(languageSuggestions[locale]);
@@ -62,7 +64,7 @@ for(const locale of Object.keys(languages)) {
     assert.equal(new Set(ids).size,ids.length,'Component IDs are unique');
     assert.match(html,/href="https:\/\/editor\.capycanvas\.art\/"/);
     assert.match(html,/data-language="en"/); assert.match(html,/data-language="ja"/); assert.match(html,/data-language="zh"/); assert.match(html,/data-language="ko"/);
-    assert.ok(html.includes(page==='gaps'?knownGaps[locale].title:content[locale][page].title));
+    assert.ok(html.includes(page==='gaps'?knownGaps[locale].title:page==='credits'?credits[locale].title:content[locale][page].title));
     assert.doesNotMatch(html,/<hr(?:\s|>)/);
     assert.doesNotMatch(html,/undefined|\[object Object\]|lorem ipsum/i);
     assert.doesNotMatch(html,/\bTODO\b/);
@@ -117,6 +119,20 @@ for(const locale of Object.keys(languages)) {
     }
     assert.doesNotMatch(html,/github\.com\/babymastodon\//,'Pages link to the capyatelier repositories');
     if(page==='home') assert.ok(html.includes(`<a href="/${route(locale,'gaps')}">${escapeText(landingContent[locale].compat.gaps)}</a>`),'The compatibility note links to the known gaps page');
+    assert.ok(html.includes(`<a href="/${route(locale,'credits')}"`),'Every page links to the credits from the footer');
+    if(page==='credits') {
+      const t=credits[locale];
+      assert.match(html,new RegExp(`<h1[^>]*>${escapeText(t.title)}</h1>`));
+      assert.ok(html.includes(`<title>${escape(t.title)} — ${appName(locale)}</title>`));
+      assert.ok(html.includes(`<meta name="description" content="${escape(t.meta)}">`));
+      const rows=[...html.matchAll(/<li class="credit"[^>]*>([\s\S]*?)<\/li>/g)].map(([,row])=>row);
+      const items=creditGroups.flatMap(group=>group.items);
+      assert.equal(rows.length,items.length,'Credits lists every picture');
+      for(const [row,{title,artist,source}] of rows.map((row,i)=>[row,items[i]])) {
+        assert.ok(row.includes(escapeText(title))&&row.includes(escapeText(artist)),`Credits names ${title} and its artist`);
+        if(source) assert.ok(row.includes(`href="${escape(source)}"`),`Credits links ${title} to its source`);
+      }
+    }
     if(page==='gaps') {
       const t=knownGaps[locale];
       assert.match(html,new RegExp(`<h1[^>]*>${escapeText(t.title)}</h1>`));

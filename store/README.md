@@ -4,11 +4,20 @@ Screenshot and listing tools live in `site/scripts/store/`. The app repository o
 package builds, signing and binary delivery. This repository owns the store
 screenshots, their artwork and scenes, listing overrides and reviewed marketing assets.
 
-`locales.json` contains store locale mappings, Apple subtitles and Windows title
-and hardware requirements. Shared names, descriptions, keywords and screenshot
-captions come from the app's AppStream metadata; do not maintain translated
-copies here. Generated listings and composed pictures stay in ignored `artifacts/`
-until a store tool stages them.
+`description.json` holds the store text in every language: the short description
+(`summary`, at most 80 characters, which Google Play shows under the app name), the
+description's opening paragraph (`about`), its bullet list (`features`, also the
+Microsoft Store feature list) and the credit line for the artwork in the screenshots
+(`credit`, where `{url}` becomes the Credits page's address in that language).
+`site/scripts/store/copy.mjs` puts them together. Keep it in line with the home page:
+when the home page changes what we say about a feature, change the bullet too, and
+translate every change into all 15 languages.
+
+`locales.json` maps each language to its store locale codes and the site's, and holds
+the Apple subtitle (at most 30 characters) and the Windows title and hardware
+requirements. App names and keywords come from the app's AppStream metadata.
+Generated listings and composed pictures stay in ignored `artifacts/` until a store
+tool stages them.
 
 ## Generate listing copy
 
@@ -167,12 +176,10 @@ node site/scripts/store/flatpak.mjs stage --pictures artifacts/store-pictures/li
 ```
 
 `stage` replaces `site/public/store/flatpak/` with the pictures, named
-`en/<position>-<scene>.png`, and a `manifest.json`, and prints the `<screenshots>`
-entries for the metainfo. They go live at `https://capycanvas.art/store/flatpak/` when
-the site deploys, and in software centers when the app's metainfo lists them.
-`listings.py` reads the metainfo's screenshot captions as each store description's
-feature list, in every language, so change those captions together with the listing
-copy.
+`en/<position>-<scene>.png`, and a `manifest.json`. It prints the metainfo's
+`<description>`, the same text as the other stores in every language, and its
+`<screenshots>` entries. The pictures go live at `https://capycanvas.art/store/flatpak/`
+when the site deploys, and in software centers once the app's metainfo carries both.
 
 ## Publication boundary
 

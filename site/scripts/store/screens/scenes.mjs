@@ -24,7 +24,7 @@ const tryHalftone = (corners, showArtistic) => [
 
 export const screens = { tablet: [1280, 800], phone: [411, 891] };
 
-export const devices = { android: { tablet: 'tablet', phone: 'pixel' }, ios: { tablet: 'ipad', phone: 'iphone' }, linux: { tablet: 'linux' }, mac: { tablet: 'tablet' }, windows: { tablet: 'windows' } };
+export const devices = { android: { tablet: 'tablet', phone: 'pixel' }, ios: { tablet: 'ipad', phone: 'iphone' }, linux: { tablet: 'tablet' }, mac: { tablet: 'tablet' }, windows: { tablet: 'windows' } };
 
 export const drawings = ['Green Valley', 'Misty Island', 'Shuttle Launch', 'Driftwood Riparium', 'Watercolor', 'Graphite', 'Bristles'];
 

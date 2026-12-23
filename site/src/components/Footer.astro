@@ -1,5 +1,6 @@
 ---
 import { content } from '../data/content.mjs';
+import { credits } from '../data/credits.mjs';
 import { route, type Locale, type SitePage } from '../lib/site';
 interface Props { locale: Locale; page: SitePage }
 const { locale, page } = Astro.props;
@@ -8,4 +9,5 @@ const t = content[locale];
 <footer class="site-footer">
   <span>{t.footer.madeBy}</span>
   <a href={route(locale, 'privacy')} aria-current={page === 'privacy' ? 'page' : undefined}>{t.nav.privacy}</a>
+  <a href={route(locale, 'credits')} aria-current={page === 'credits' ? 'page' : undefined}>{credits[locale].title}</a>
 </footer>

@@ -4,6 +4,7 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { appstream } from './copy.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 export const directory = 'store/flatpak';
@@ -50,7 +51,7 @@ async function main() {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: { pictures: { type: 'string' } } });
   assert.ok(positionals[0] === 'stage' && values.pictures, 'stage --pictures artifacts/store-screens/store/linux.json');
   const published = await stage(resolve(values.pictures));
-  console.log(`Staged ${published.length} pictures in site/public/${directory}/. The app's metainfo lists them as:\n`);
-  console.log(metainfo(published));
+  console.log(`Staged ${published.length} pictures in site/public/${directory}/. The app's metainfo takes this description and these screenshots:\n`);
+  console.log(`${appstream()}\n${metainfo(published)}`);
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch(error => { console.error(error.message); process.exitCode = 1; });

@@ -65,7 +65,7 @@ try {
     if((width===1440&&locale==='en')||(width===390&&(locale==='en'||theme==='dark'))) await b.screenshot(`artifacts/review/${name.replace('/','-')}${width}-${theme}-${locale}-${page}.png`,true);
     report.push(label);
   }};
-  await layouts(host,['home','download','versions','beta','documentation','privacy','gaps']);
+  await layouts(host,['home','download','versions','beta','documentation','privacy','gaps','credits']);
   const releaseHost=await serve(0,await buildReleaseSite('releases'));
   try {
     await layouts(releaseHost,['download','versions'],'releases/');

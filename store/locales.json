@@ -5,6 +5,7 @@
   "locales": [
     {
       "source": "en",
+      "site": "en",
       "ui": "en",
       "apple": "en-US",
       "play": "en-US",
@@ -13,6 +14,7 @@
     },
     {
       "source": "ja",
+      "site": "ja",
       "ui": "ja",
       "apple": "ja",
       "play": "ja-JP",
@@ -21,6 +23,7 @@
     },
     {
       "source": "zh-CN",
+      "site": "zh",
       "ui": "zh-Hans",
       "apple": "zh-Hans",
       "play": "zh-CN",
@@ -29,6 +32,7 @@
     },
     {
       "source": "zh-TW",
+      "site": "zh-Hant",
       "ui": "zh-Hant",
       "apple": "zh-Hant",
       "play": "zh-TW",
@@ -37,6 +41,7 @@
     },
     {
       "source": "ko",
+      "site": "ko",
       "ui": "ko",
       "apple": "ko",
       "play": "ko-KR",
@@ -45,6 +50,7 @@
     },
     {
       "source": "es",
+      "site": "es",
       "ui": "es",
       "apple": "es-ES",
       "play": "es-ES",
@@ -53,6 +59,7 @@
     },
     {
       "source": "pt-BR",
+      "site": "pt-BR",
       "ui": "pt-BR",
       "apple": "pt-BR",
       "play": "pt-BR",
@@ -61,6 +68,7 @@
     },
     {
       "source": "id",
+      "site": "id",
       "ui": "id",
       "apple": "id",
       "play": "id",
@@ -69,6 +77,7 @@
     },
     {
       "source": "fr",
+      "site": "fr",
       "ui": "fr",
       "apple": "fr-FR",
       "play": "fr-FR",
@@ -77,6 +86,7 @@
     },
     {
       "source": "de",
+      "site": "de",
       "ui": "de",
       "apple": "de-DE",
       "play": "de-DE",
@@ -85,6 +95,7 @@
     },
     {
       "source": "ru",
+      "site": "ru",
       "ui": "ru",
       "apple": "ru",
       "play": "ru-RU",
@@ -93,6 +104,7 @@
     },
     {
       "source": "th",
+      "site": "th",
       "ui": "th",
       "apple": "th",
       "play": "th",
@@ -101,6 +113,7 @@
     },
     {
       "source": "vi",
+      "site": "vi",
       "ui": "vi",
       "apple": "vi",
       "play": "vi",
@@ -109,6 +122,7 @@
     },
     {
       "source": "tr",
+      "site": "tr",
       "ui": "tr",
       "apple": "tr",
       "play": "tr-TR",
@@ -117,6 +131,7 @@
     },
     {
       "source": "it",
+      "site": "it",
       "ui": "it",
       "apple": "it",
       "play": "it-IT",

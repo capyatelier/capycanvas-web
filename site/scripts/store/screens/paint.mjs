@@ -12,7 +12,6 @@ const sheets = {
   ipad: { picture: 'tablet', Watercolor: [2560, 1920], Graphite: [2752, 2064], Bristles: [2560, 1920] },
   pixel: { picture: 'phone', Watercolor: [1082, 2414], Graphite: [1082, 2164], Bristles: [1082, 2414] },
   iphone: { picture: 'phone', Watercolor: [1082, 2351], Graphite: [1082, 2164], Bristles: [1082, 2351] },
-  linux: { picture: 'tablet', Watercolor: [2000, 1400], Graphite: [2000, 1400], Bristles: [2000, 1400] },
   windows: { picture: 'tablet', Graphite: [1920, 1200] },
 };
 const paintings = Object.fromEntries(Object.entries(sheets).flatMap(([device, { picture, ...sizes }]) => Object.entries(sizes).map(([name, [width, height]]) =>

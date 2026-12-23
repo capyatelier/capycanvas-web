@@ -87,7 +87,7 @@ still matches the first frame of its video.
   paintings and photographs saved in other apps' layered formats. `files.json` sets
   each gallery folder's name, its files' titles and their order. The first file is
   the folder's cover, and `opens` names the file the video imports.
-  `THIRD_PARTY_NOTICES.md` credits every picture.
+  The Credits page (`site/src/data/credits.mjs`) credits every picture.
 
 Never fake UI: no injected controls, CSS overrides or replaced pixels. Reach every
 state through the app. Wait on app state or events, never on fixed delays.
