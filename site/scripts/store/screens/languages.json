@@ -1,0 +1,237 @@
+{
+  "schema": 1,
+  "appCommit": "a6ab1510ceabb512e68b160822c4229a7c865ab1",
+  "order": [
+    "en",
+    "ja",
+    "zh-Hans",
+    "zh-Hant",
+    "ko",
+    "es",
+    "pt-BR",
+    "id",
+    "fr",
+    "de",
+    "ru",
+    "th",
+    "vi",
+    "tr",
+    "it"
+  ],
+  "markers": {
+    "en": [
+      [
+        "Drawing workspace"
+      ],
+      [
+        "Main Menu"
+      ],
+      [
+        "New drawing"
+      ],
+      [
+        "Gallery"
+      ]
+    ],
+    "ja": [
+      [
+        "描画用ワークスペース"
+      ],
+      [
+        "メインメニュー"
+      ],
+      [
+        "新規作品",
+        "新規作成"
+      ],
+      [
+        "ギャラリー"
+      ]
+    ],
+    "zh-Hans": [
+      [
+        "绘画工作区"
+      ],
+      [
+        "主菜单"
+      ],
+      [
+        "新建绘画",
+        "新建画作"
+      ],
+      [
+        "图库"
+      ]
+    ],
+    "zh-Hant": [
+      [
+        "繪畫工作區"
+      ],
+      [
+        "主選單"
+      ],
+      [
+        "新建繪畫",
+        "新增畫作"
+      ],
+      [
+        "圖庫"
+      ]
+    ],
+    "ko": [
+      [
+        "그림 작업 영역"
+      ],
+      [
+        "주 메뉴"
+      ],
+      [
+        "새 그림"
+      ],
+      [
+        "갤러리"
+      ]
+    ],
+    "es": [
+      [
+        "Espacio de trabajo de dibujo"
+      ],
+      [
+        "Menú principal"
+      ],
+      [
+        "Dibujo nuevo",
+        "Nuevo dibujo"
+      ],
+      [
+        "Galería"
+      ]
+    ],
+    "pt-BR": [
+      [
+        "Área de trabalho do desenho"
+      ],
+      [
+        "Menu principal"
+      ],
+      [
+        "Novo desenho"
+      ],
+      [
+        "Galeria"
+      ]
+    ],
+    "id": [
+      [
+        "Ruang kerja gambar"
+      ],
+      [
+        "Menu Utama"
+      ],
+      [
+        "Gambar baru"
+      ],
+      [
+        "Galeri"
+      ]
+    ],
+    "fr": [
+      [
+        "Espace de dessin"
+      ],
+      [
+        "Menu principal"
+      ],
+      [
+        "Nouveau dessin"
+      ],
+      [
+        "Galerie"
+      ]
+    ],
+    "de": [
+      [
+        "Zeichenarbeitsbereich"
+      ],
+      [
+        "Hauptmenü"
+      ],
+      [
+        "Neue Zeichnung"
+      ],
+      [
+        "Galerie"
+      ]
+    ],
+    "ru": [
+      [
+        "Рабочее пространство для рисования"
+      ],
+      [
+        "Главное меню"
+      ],
+      [
+        "Новый рисунок"
+      ],
+      [
+        "Галерея"
+      ]
+    ],
+    "th": [
+      [
+        "พื้นที่ทำงานวาดภาพ"
+      ],
+      [
+        "เมนูหลัก"
+      ],
+      [
+        "ภาพวาดใหม่"
+      ],
+      [
+        "แกลเลอรี"
+      ]
+    ],
+    "vi": [
+      [
+        "Không gian làm việc của bản vẽ"
+      ],
+      [
+        "Trình đơn chính"
+      ],
+      [
+        "Bản vẽ mới"
+      ],
+      [
+        "Thư viện"
+      ]
+    ],
+    "tr": [
+      [
+        "Çizim çalışma alanı"
+      ],
+      [
+        "Ana menü"
+      ],
+      [
+        "Yeni çizim"
+      ],
+      [
+        "Galeri"
+      ]
+    ],
+    "it": [
+      [
+        "Area di lavoro del disegno"
+      ],
+      [
+        "Menu principale"
+      ],
+      [
+        "Nuovo disegno"
+      ],
+      [
+        "Galleria"
+      ]
+    ]
+  }
+}

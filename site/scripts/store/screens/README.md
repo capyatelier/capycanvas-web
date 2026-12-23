@@ -31,13 +31,15 @@ through the app, and wait on the app's state or events, never on fixed delays.
 
 1. **Pick the app commit.** `app.json` names the app commit every platform captures.
    Small pixel changes keep landing on the app's main, so one round uses one commit.
-   To move it, write the new full commit there and rebuild every platform.
-2. **Build and capture each platform** as below, each into its own screens folder.
+   To move it, write the new full commit there, rebuild `languages.json` (see
+   Languages) and rebuild every platform.
+2. **Build and capture each platform** as below, each into its own screens folder,
+   with `--languages all` for every app language.
    Run one Android emulator at a time on a workstation, and stop it when its batch
    ends: several at once ran the GPU out of memory and crashed the machine.
-3. **Compose each platform** (see Compose). Each run writes the pictures and
-   `<platform>.json`, which lists every picture with its caption, size, hash and app
-   commit.
+3. **Compose each platform and language** (see Compose). Each run writes the pictures
+   and `<platform>.json`, which lists every picture with its language, caption, size,
+   hash and app commit.
 4. **Look at every picture at full size**, against the last approved round: the same
    framing and zoom, the painting filling the space it should, no grey bands at an
    edge, no selection outline left on the canvas, no open menus but the ones a scene
@@ -153,10 +155,12 @@ over ssh.
 Linux runs the app in a private headless Mutter session, so it needs no screen and
 starts light whatever the desktop uses, on a 2880 × 1800 monitor at 2× with the window
 in the middle. It opens the `tablet` drawings, like the Mac. The runner never clicks a
-tooltip, so a drag starts on the control the pointer rests on:
+tooltip, so a drag starts on the control the pointer rests on. The photo reader, which
+draws imported files' thumbnails, is built beside the app; without it the gallery shows
+placeholders for `.procreate` and `.clip` files:
 
 ```sh
-(cd ../capycanvas && cargo build --locked --release -p layer-linux-gpu)
+(cd ../capycanvas && cargo build --locked --release -p layer-linux-gpu && cargo build --locked --release -p layer-linux-common --bin capy-photo-reader)
 node site/scripts/store/screens/native.mjs --platform linux --form tablet --binary ../capycanvas/target/release/layer-linux-gpu \
   --app-repo ../capycanvas --out artifacts/store-screens/linux
 ```
@@ -180,15 +184,39 @@ with End and Shift-Home; once `app.json` is past it, `selectField` in `steps.mjs
 Command-A there too.
 
 Windows runs at 150 % display scaling. It opens the `windows` drawings, shaped to its
-window. The driver is compiled with the C# compiler that comes with Windows. Each scene
-first picks Light under Color theme in Preferences, as a painter would, since the app
-otherwise follows the Windows theme. The app's build script puts the photo reader, which
-draws imported files' thumbnails, and the DXC shader compiler beside the app; without
-them imported files have no thumbnails, the histogram fails and brush previews are blank:
+window. Its runner skips tooltips too: a tooltip is bigger than its button, so a drag
+from the largest match would start on the canvas. The driver is compiled with the C#
+compiler that comes with Windows. Each scene first picks Light under Color theme in
+Preferences, as a painter would, since the app otherwise follows the Windows theme.
+The app's build script puts the photo reader, which draws imported files' thumbnails,
+and the DXC shader compiler beside the app; without them imported files have no
+thumbnails, the histogram fails and brush previews are blank:
 
 ```powershell
 pwsh -File ..\capycanvas\tools\windows-vm\build.ps1 -RustProfile dev-perf -OutputDirectory "$env:TEMP\capy-store"
 node site/scripts/store/screens/native.mjs --platform windows --form tablet --binary "$env:TEMP\capy-store\CapyCanvas.exe" --out artifacts\store-screens\windows
+```
+
+### Languages
+
+`--languages all`, or a list such as `--languages ja,de`, shoots each scene in the
+app's other languages without replaying it. The runners start the app with
+`CAPY_CAPTURE_LANGUAGE_KEY=1`, which Android takes as the `capy_capture_language_key`
+launch extra. With it, Ctrl+Alt+Shift+L, or Command-Option-Shift-L on Apple, shows the
+next language at once. Once a scene is posed in English, its steps press that key once
+for each language in the app's order. After each press they wait for that language's
+name for the drawing workspace, the main menu, New drawing or the gallery, then for a
+still screen, and take the shot. The last press brings back English for the scene's
+own shot. English shots go in the screens folder, and each other language's in a
+folder named for its tag, such as `ja/`. The key needs app commit 689ba941ad or later,
+and phones need a6ab1510ce or later: before it the app's glyph atlas filled up during
+the cycle on a phone's dense screen, and the last languages lost letters.
+
+`languages.json` holds the app's language order and those names in each language. After
+moving `app.json`, rebuild it from the app checkout:
+
+```sh
+node site/scripts/store/screens/languages.mjs --app-repo ../capycanvas
 ```
 
 ### The steps
@@ -262,7 +290,20 @@ design changes.
 STORE_PLATFORM=android SCREENS_OUTPUT=artifacts/store-screens/android STORE_OUTPUT=artifacts/store-pictures/android npm run compose:store:screens
 ```
 
-`STORE_PLATFORM` is `android`, `ios`, `mac`, `windows` or `linux`. `layouts.html` has the
+Compose each language into the same `STORE_OUTPUT`, with `STORE_LANGUAGE` set to the app
+language and `SCREENS_OUTPUT` to its folder:
+
+```sh
+for language in ja zh-Hans zh-Hant ko es pt-BR id fr de ru th vi tr it; do
+  STORE_PLATFORM=android STORE_LANGUAGE=$language SCREENS_OUTPUT=artifacts/store-screens/android/$language \
+    STORE_OUTPUT=artifacts/store-pictures/android npm run compose:store:screens
+done
+```
+
+`STORE_PLATFORM` is `android`, `ios`, `mac`, `windows` or `linux`. Each language's
+captions come from `store/description.json`. Pictures go in a folder per language, and
+`<platform>.json` keeps the other languages' entries when one is composed again; it
+refuses pictures from another app commit or layout. `layouts.html` has the English
 captions, colors, and the place and tilt of each device. The App Store pages are taller,
 so `appStore` in `layouts.html` moves the iPhones that would otherwise end just short of
 an edge or leave an empty band, at the same size as on Google Play. Each device is drawn
@@ -288,8 +329,6 @@ it.
 
 ## Before the final set
 
-- **Languages:** the captions are English. Translating them means new strings in the
-  other 14 languages, each checked to stay on one line.
 - **Credit:** the pictures show artwork by the Fedora Design Team, David Revoy and
   others. The Credits page lists every one (`site/src/data/credits.mjs`), and each
   store description ends with a credit line pointing to it. A new picture by someone

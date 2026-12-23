@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
-import { access, copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { access, copyFile, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs, promisify } from 'node:util';
+import { appLanguages, chosenLanguages, languageCycle, languageShot } from './languages.mjs';
 import { expand } from './steps.mjs';
 import { devices, drawings, onlyWhenOpened, scenes, screens } from './scenes.mjs';
 
@@ -16,10 +17,13 @@ const { values: options, positionals: chosen } = parseArgs({
     platform: { type: 'string', default: 'android' }, form: { type: 'string' }, out: { type: 'string', default: 'artifacts/store-screens/screens' },
     serial: { type: 'string' }, app: { type: 'string', default: 'art.capycanvas.storecapture' }, adb: { type: 'string', default: 'adb' },
     device: { type: 'string' }, runtime: { type: 'string' }, 'app-repo': { type: 'string' }, 'app-commit': { type: 'string' },
-    binary: { type: 'string' },
+    binary: { type: 'string' }, languages: { type: 'string', default: 'en' },
   },
 });
 const { platform, form } = options;
+const table = await appLanguages();
+const translations = chosenLanguages(table, options.languages).filter(language => language !== table.order[0]);
+const recipe = name => [...scenes[form][name], ...(translations.length ? languageCycle(table, `${form}-${name}`, translations) : [])];
 const appCommit = options['app-commit'] ?? JSON.parse(await readFile(local('app.json'), 'utf8')).commit;
 const apple = { tablet: { device: 'iPad Pro 13-inch (M5)', size: [1376, 1032] }, phone: { device: 'iPhone 18 Pro Max', size: [440, 956] } };
 assert.ok(['android', 'ios', 'linux', 'mac', 'windows'].includes(platform), 'Pass --platform android, ios, linux, mac or windows');
@@ -57,7 +61,7 @@ const onAndroid = async () => {
   const { runAndroid } = await import('./android/run.mjs');
   return runAndroid({
     serial: options.serial, adb: options.adb, app: options.app, screen: screens[form], library: files, out: output,
-    scenes: names.map(name => ({ name: `${form}-${name}`, files: folderOf(name), steps: scenes[form][name] })),
+    scenes: names.map(name => ({ name: `${form}-${name}`, files: folderOf(name), steps: recipe(name) })),
   });
 };
 
@@ -71,7 +75,7 @@ const onIos = async () => {
       const work = join(folder, String(index));
       await mkdir(work);
       await writeFile(join(work, 'files.json'), JSON.stringify(folderOf(batch[0]).map(([file, name]) => ({ file, name }))));
-      await writeFile(join(work, 'scenes.json'), JSON.stringify(Object.fromEntries(batch.map(name => [`${form}-${name}`, expand(scenes[form][name], platform, scale)]))));
+      await writeFile(join(work, 'scenes.json'), JSON.stringify(Object.fromEntries(batch.map(name => [`${form}-${name}`, expand(recipe(name), platform, scale)]))));
       const args = [
         '--device', options.device ?? apple[form].device, '--appearance', 'light',
         '--files', join(work, 'files.json'), '--folder', 'Artwork', '--scenes', join(work, 'scenes.json'), '--out', join(work, 'out'),
@@ -83,7 +87,10 @@ const onIos = async () => {
       const before = failed.length;
       for (const name of batch) {
         const shot = join(work, 'out', `${form}-${name}.png`);
-        if (await exists(shot)) await copyFile(shot, `${output}/${form}-${name}.png`);
+        if (await exists(shot)) {
+          await copyFile(shot, `${output}/${form}-${name}.png`);
+          for (const language of translations) await copyFile(join(work, 'out', 'scenes', `${form}-${name}`, `${languageShot(`${form}-${name}`, language)}.png`), `${output}/${languageShot(`${form}-${name}`, language)}.png`);
+        }
         else {
           for (const ending of ['png', 'json']) await copyFile(join(work, 'out', `${form}-${name}-failure.${ending}`), `${output}/${form}-${name}-failure.${ending}`).catch(() => {});
           await copyFile(join(work, 'out', 'scenes', `${form}-${name}`, 'failure.txt'), `${output}/${form}-${name}-failure.txt`).catch(() => {});
@@ -104,7 +111,7 @@ const onLinux = async () => {
   const folder = await mkdtemp(join(tmpdir(), 'store-linux-'));
   const job = {
     app: resolve(options.binary), monitor, window, folder: 'Artwork', out: output,
-    scenes: names.map(name => ({ name: `${form}-${name}`, files: folderOf(name), steps: expand(scenes[form][name], platform) })),
+    scenes: names.map(name => ({ name: `${form}-${name}`, files: folderOf(name), steps: expand(recipe(name), platform) })),
   };
   await writeFile(join(folder, 'job.json'), JSON.stringify(job));
   const code = await new Promise(done => spawn(local('linux/session.sh'), [], {
@@ -120,7 +127,7 @@ const onMac = async () => {
   const { runMac } = await import('./mac/run.mjs');
   return runMac({
     app: resolve(options.binary), out: output,
-    scenes: names.map(name => ({ name: `${form}-${name}`, files: folderOf(name), steps: expand(scenes[form][name], platform) })),
+    scenes: names.map(name => ({ name: `${form}-${name}`, files: folderOf(name), steps: expand(recipe(name), platform) })),
   });
 };
 
@@ -128,9 +135,16 @@ const onWindows = async () => {
   const { runWindows } = await import('./windows/run.mjs');
   return runWindows({
     app: resolve(options.binary), out: output,
-    scenes: names.map(name => ({ name: `${form}-${name}`, files: folderOf(name), steps: expand(scenes[form][name], platform) })),
+    scenes: names.map(name => ({ name: `${form}-${name}`, files: folderOf(name), steps: expand(recipe(name), platform) })),
   });
 };
 
 const failed = await ({ ios: onIos, linux: onLinux, mac: onMac, windows: onWindows }[platform] ?? onAndroid)();
+for (const language of translations) {
+  await mkdir(`${output}/${language}`, { recursive: true });
+  for (const name of names) {
+    const shot = `${output}/${languageShot(`${form}-${name}`, language)}.png`;
+    if (await exists(shot)) await rename(shot, `${output}/${language}/${form}-${name}.png`);
+  }
+}
 if (failed.length) throw new Error(`Failed: ${failed.join(', ')}`);

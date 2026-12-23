@@ -306,7 +306,7 @@ def attempt(args, udid, container, template, orientation, steps, samples, mode, 
     xctestrun = make_run(template, config, out)
     rc = 1
     try:
-        launch_env = dict(ENV, SIMCTL_CHILD_CAPY_STORAGE_DIR=str(storage))
+        launch_env = dict(ENV, SIMCTL_CHILD_CAPY_STORAGE_DIR=str(storage), SIMCTL_CHILD_CAPY_CAPTURE_LANGUAGE_KEY="1")
         sim("launch", "--terminate-running-process", udid, BUNDLE, "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
             env=launch_env, log=out/"launch.log")
         print(f"Running {mode} capture recipe (log: {out/'test.log'})", flush=True)

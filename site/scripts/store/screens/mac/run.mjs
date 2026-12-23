@@ -6,6 +6,7 @@ import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
+import { captureEnvironment } from '../languages.mjs';
 import { play } from '../steps.mjs';
 
 const execute = promisify(execFile);
@@ -227,7 +228,7 @@ export async function runMac(job) {
       let device;
       try {
         await stock(storage, files);
-        app = spawn(binary, ['-AppleInterfaceStyle', 'Light'], { env: { ...process.env, CAPY_STORAGE_DIR: storage }, stdio: ['ignore', 'inherit', 'inherit'] });
+        app = spawn(binary, ['-AppleInterfaceStyle', 'Light'], { env: { ...process.env, ...captureEnvironment, CAPY_STORAGE_DIR: storage }, stdio: ['ignore', 'inherit', 'inherit'] });
         await once(app, 'spawn');
         device = mac(app.pid, bridge.ask, storage);
         await ready(app, bridge.ask);

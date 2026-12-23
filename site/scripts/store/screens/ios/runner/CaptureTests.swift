@@ -76,7 +76,7 @@ final class CaptureTests: XCTestCase {
         app = XCUIApplication(bundleIdentifier: try string(config, "bundle"))
         orientation = try string(config, "orientation") == "landscape" ? .landscapeLeft : .portrait
         XCUIDevice.shared.orientation = orientation
-        app.launchEnvironment = ["CAPY_STORAGE_DIR": try string(config, "storage")]
+        app.launchEnvironment = ["CAPY_STORAGE_DIR": try string(config, "storage"), "CAPY_CAPTURE_LANGUAGE_KEY": "1"]
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         addTeardownBlock { [weak self] in
             await MainActor.run {
@@ -330,7 +330,7 @@ final class CaptureTests: XCTestCase {
             if let eventError { throw eventError }
         case "key":
             let key = try string(step, op)
-            let names: [String: XCUIElement.KeyModifierFlags] = ["command":.command,"shift":.shift,"option":.option,"control":.control,"function":.function,"capsLock":.capsLock]
+            let names: [String: XCUIElement.KeyModifierFlags] = ["command":.command,"shift":.shift,"option":.option,"alt":.option,"control":.control,"function":.function,"capsLock":.capsLock]
             var flags: XCUIElement.KeyModifierFlags = []
             for name in step["modifiers"] as? [String] ?? [] {
                 guard let flag = names[name] else { throw CaptureError(detail: "Unknown key modifier: \(name)") }

@@ -53,7 +53,7 @@ export async function loadPictures(manifestPath) {
   assert.match(manifest.appRevision, /^[a-f0-9]{40}$/);
   const pictures = [];
   for (const item of manifest.pictures) {
-    assert.match(item.file, /^[a-zA-Z0-9.-]+\.png$/);
+    assert.match(item.file, /^(?:[a-zA-Z0-9-]+\/)?[a-zA-Z0-9.-]+\.png$/);
     const bytes = await readFile(resolve(dirname(manifestPath), item.file));
     assert.equal(sha256(bytes), item.sha256, `Hash mismatch: ${item.file}`);
     assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');

@@ -4,6 +4,7 @@ import { createInterface } from 'node:readline';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
+import { captureEnvironment } from '../languages.mjs';
 import { play } from '../steps.mjs';
 
 const execute = promisify(execFile);
@@ -161,7 +162,7 @@ function linux(pid) {
 }
 
 const launch = async storage => {
-  const app = spawn(job.app, [`--window-size=${width}x${height}`], { env: { ...process.env, CAPY_STORAGE_DIR: storage }, stdio: ['ignore', 'inherit', 'inherit'] });
+  const app = spawn(job.app, [`--window-size=${width}x${height}`], { env: { ...process.env, ...captureEnvironment, CAPY_STORAGE_DIR: storage }, stdio: ['ignore', 'inherit', 'inherit'] });
   for (const end = Date.now() + 30_000; Date.now() < end; await pause(.3)) {
     const { found, rows } = await ask({ pid: app.pid });
     if (found && rows.length > 5) return app;

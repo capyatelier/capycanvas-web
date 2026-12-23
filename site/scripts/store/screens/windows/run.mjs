@@ -6,6 +6,7 @@ import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
+import { captureEnvironment } from '../languages.mjs';
 import { play } from '../steps.mjs';
 
 const execute = promisify(execFile);
@@ -50,7 +51,7 @@ export function windows(pid, ask) {
     if (!found) throw new Error('The app has no accessibility window');
     return rows;
   };
-  const all = async pattern => (await tree()).filter(node => node.showing && new RegExp(pattern, 'i').test(node.label));
+  const all = async pattern => (await tree()).filter(node => node.showing && node.type !== 'ToolTip' && new RegExp(pattern, 'i').test(node.label));
   const find = async (pattern, { timeout = 20, choose = 0 } = {}) => {
     const pick = typeof choose === 'function' ? choose : {
       last: found => found.at(-1),
@@ -210,7 +211,7 @@ export async function runWindows(job) {
       let device;
       try {
         await stock(storage, files);
-        app = spawn(job.app, [], { env: { ...process.env, CAPY_STORAGE_DIR: storage }, stdio: ['ignore', 'inherit', 'inherit'] });
+        app = spawn(job.app, [], { env: { ...process.env, ...captureEnvironment, CAPY_STORAGE_DIR: storage }, stdio: ['ignore', 'inherit', 'inherit'] });
         await once(app, 'spawn');
         device = windows(app.pid, bridge.ask);
         await ready(app, bridge.ask);

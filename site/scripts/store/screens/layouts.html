@@ -57,7 +57,10 @@ const glass = {
   android: { corner: 157 / 1280, camera: { top: 53 / 1280, width: 98 / 1280, height: 98 / 1280 } },
   ios: { corner: 62 / 440, camera: { top: 14 / 440, width: 125 / 440, height: 37 / 440 } },
 };
-const [platform, device, scene] = location.search.slice(1).split('-');
+const [picture, ...options] = location.search.slice(1).split('&');
+const [platform, device, scene] = picture.split('-');
+const chosen = Object.fromEntries(options.map(option => option.split('=').map(decodeURIComponent)));
+document.documentElement.lang = chosen.lang ?? 'en';
 const onDesktop = ['linux', 'mac', 'windows'].includes(platform);
 const box = { tablet: 1280, phone: 540 }[device];
 const { caption, paper, ink, title, device: frame, bare } = { ...layouts[device][scene], ...(platform === 'ios' && appStore[device]?.[scene]), ...(onDesktop && desktop[scene]) };
@@ -66,7 +69,8 @@ const main = document.querySelector('main');
 main.className = device;
 main.style.cssText = `background: ${paper}; color: ${ink}; width: ${box}px; height: ${innerHeight * box / innerWidth}px; zoom: ${innerWidth / box}`;
 const holder = onDesktop ? `window" style="${frame}` : frame ? `device" style="${frame}` : `bare" style="${bare}`;
-main.innerHTML = `<h1 style="${title}">${caption}</h1><div class="${holder}"><img src="${screen}" alt=""></div>`;
+main.innerHTML = `<h1 style="${title}"></h1><div class="${holder}"><img src="${screen}" alt=""></div>`;
+main.querySelector('h1').textContent = chosen.caption ?? caption;
 const shot = main.querySelector('img');
 await shot.decode();
 if (onDesktop) placeWindow(shot);

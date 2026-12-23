@@ -147,7 +147,7 @@ func uncovered(_ pid: pid_t, _ point: CGPoint) throws {
 }
 
 func focused(_ pid: pid_t) throws {
-    func holder() -> pid_t? {
+    func focusedApplication() -> pid_t? {
         var value: CFTypeRef?
         guard AXUIElementCopyAttributeValue(AXUIElementCreateSystemWide(), kAXFocusedApplicationAttribute as CFString, &value) == .success,
               let app = value, CFGetTypeID(app) == AXUIElementGetTypeID() else { return nil }
@@ -155,11 +155,20 @@ func focused(_ pid: pid_t) throws {
         AXUIElementGetPid(app as! AXUIElement, &owner)
         return owner
     }
+    func frontWindowOwner() -> pid_t? {
+        let windows = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []
+        return windows.first { $0[kCGWindowLayer as String] as? Int == 0 }?[kCGWindowOwnerPID as String] as? pid_t
+    }
+    func holder() -> pid_t? { focusedApplication() ?? frontWindowOwner() }
     for _ in 0..<20 where holder() != pid {
         NSRunningApplication(processIdentifier: pid)?.activate()
         Thread.sleep(forTimeInterval: 0.1)
     }
-    guard holder() == pid else { throw DriverError("Another app has the keyboard") }
+    let current = holder()
+    guard current == pid else {
+        let name = current.flatMap { NSRunningApplication(processIdentifier: $0)?.localizedName } ?? "no app"
+        throw DriverError("Another app has the keyboard: \(name)")
+    }
 }
 
 func desktop(_ point: [Double], _ frame: CGRect, outside: Bool = false) throws -> CGPoint {

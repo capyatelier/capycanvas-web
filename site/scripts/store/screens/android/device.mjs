@@ -139,7 +139,7 @@ export async function android({ serial, adb = 'adb', app }) {
   };
   const launch = async () => {
     await shell('am', 'force-stop', app);
-    await shell('monkey', '-p', app, '-c', 'android.intent.category.LAUNCHER', '1');
+    await shell('am', 'start', '-a', 'android.intent.action.MAIN', '-c', 'android.intent.category.LAUNCHER', '-n', `${app}/art.capycanvas.gpu.GpuActivity`, '--ez', 'capy_capture_language_key', 'true');
     await find('.', { timeout: 60, choose: found => found.find(node => node.package === app) });
     await tree();
   };
