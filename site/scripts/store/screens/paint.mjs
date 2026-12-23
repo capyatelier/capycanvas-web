@@ -14,8 +14,9 @@ const sheets = {
   iphone: { picture: 'phone', Watercolor: [1082, 2351], Graphite: [1082, 2164], Bristles: [1082, 2351] },
   windows: { picture: 'tablet', Graphite: [1920, 1200] },
 };
+const paintedForEachDevice = ['Watercolor'];
 const paintings = Object.fromEntries(Object.entries(sheets).flatMap(([device, { picture, ...sizes }]) => Object.entries(sizes).map(([name, [width, height]]) =>
-  [`${device}/${name}`, { width, height, paper: papers[name], picture: `painting/${name.toLowerCase()}-${picture}.webp` }])));
+  [`${device}/${name}`, { width, height, paper: papers[name], picture: `painting/${name.toLowerCase()}-${paintedForEachDevice.includes(name) ? device : picture}.webp` }])));
 
 assert.ok(process.env.CAPTURE_WEB_APP, 'Set CAPTURE_WEB_APP to a built web app directory');
 const app = resolve(process.env.CAPTURE_WEB_APP);

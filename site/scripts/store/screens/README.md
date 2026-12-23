@@ -272,9 +272,10 @@ python3 site/scripts/store/screens/painting/lift.py ../capycanvas/target/release
 `paint.mjs` drops each picture into a new drawing on its paper in the web app and saves
 it to `drawings/`, once for each device: `tablet` (Android tablets, the Mac and Linux),
 `ipad`, `pixel`, `iphone` and `windows`. Each drawing has the shape of its device's
-screen or window, so a fitted drawing fills it, and each graphite covers it at actual
-pixels. It needs Chrome with hardware WebGPU and, on Linux, Mutter and
-`dbus-run-session`:
+screen or window, so a fitted drawing fills it. The watercolor is painted in the
+tablet, iPad, Pixel and iPhone shapes, spreading the same strokes down the taller
+screens, and each graphite covers its drawing at actual pixels. It needs Chrome with hardware WebGPU
+and, on Linux, Mutter and `dbus-run-session`:
 
 ```sh
 (cd ../capycanvas && bash apps/layer-web-gpu/build.sh /tmp/store-web dev-perf)
@@ -282,7 +283,8 @@ CAPTURE_WEB_APP=/tmp/store-web npm run paint:store:screens -- tablet/Graphite ip
 ```
 
 Wet edges and grain differ a little each time, so keep the approved pictures unless the
-design changes.
+design changes, and repaint only the devices that change with `--device`, such as
+`--device ipad --device iphone`.
 
 ## Compose
 

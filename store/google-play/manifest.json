@@ -1,7 +1,7 @@
 {
   "screenshots": {
-    "appRevision": "850dfb9668d2ede8ad235673a41e27ec1bc261af",
-    "layoutsSha256": "242b9a3f18c592845f62f2345063fb5839732945f9b43fa8047534091589fd02",
+    "appRevision": "a6ab1510ceabb512e68b160822c4229a7c865ab1",
+    "layoutsSha256": "8fe8f8f265e39f906fb6c4582a3243986d49a7d1416637d78fe307b2e38737b0",
     "source": "site/scripts/store/screens"
   },
   "featureGraphic": {
@@ -54,8 +54,8 @@
       "width": 1080,
       "height": 1920,
       "channels": 3,
-      "bytes": 1795356,
-      "sha256": "e36b40c2098e9f9d60aadf46ad4aa994f65bb03d932ce2d908cf64655ae7a59e",
+      "bytes": 1828991,
+      "sha256": "cc4246eb169cda8dac0ba29793db33588c3370647e501169e035984f7b070d40",
       "caption": "Live Watercolor"
     },
     {
@@ -99,8 +99,8 @@
       "width": 1080,
       "height": 1920,
       "channels": 3,
-      "bytes": 1094242,
-      "sha256": "72c2a8876973a5a94c535a2dd31c124ca137ae61f4d27bda4a1a66b41915b4c1",
+      "bytes": 1092226,
+      "sha256": "f4c2adadb7d1a8035533e51af88c5b7ec33b9708c3c3258d9f24276cb56d5a2a",
       "caption": "57 Special Effects"
     },
     {
@@ -108,8 +108,8 @@
       "width": 1080,
       "height": 1920,
       "channels": 3,
-      "bytes": 1647070,
-      "sha256": "cae0ea7081dc656922c5e4cca2e0750ccd5ac8f13adeed30b78a42cfbfb18148",
+      "bytes": 1647064,
+      "sha256": "efdeedfeeda372bf7f45c9a5d08aa74be22548f82cc6962adaef2f3f097bae9b",
       "caption": "Photo Studio"
     },
     {
@@ -117,8 +117,8 @@
       "width": 2560,
       "height": 1440,
       "channels": 3,
-      "bytes": 1917402,
-      "sha256": "d6d5367077e3aca887d7a99b340e38620779fe9c619a451783a59af24796e19f",
+      "bytes": 1917089,
+      "sha256": "45b41e74e5769c4cc48445dd3a232dc4abef2f44a06a0ba367caa0bba377d039",
       "caption": "Digital Paint"
     },
     {
@@ -126,8 +126,8 @@
       "width": 2560,
       "height": 1440,
       "channels": 3,
-      "bytes": 3668991,
-      "sha256": "a99d36ccab3740dba01f1860d2dde8f315649745411e28e0d8c9688c19631467",
+      "bytes": 3674872,
+      "sha256": "9a503414c14f2dc3162933b4ba2e03cca915e40eb667fe45803b52684b90cdf0",
       "caption": "Live Watercolor"
     },
     {
@@ -135,8 +135,8 @@
       "width": 2560,
       "height": 1440,
       "channels": 3,
-      "bytes": 1430880,
-      "sha256": "9fe34f1a70c58a5ebb05f3cd59ead9b759231f76b1e2031bba757e20c63cd9d1",
+      "bytes": 1463761,
+      "sha256": "d2da1619cb79deb8d57b4266d0b1da0a917e866d50c716edce5c2ab67281edc8",
       "caption": "Artist Gallery"
     },
     {
@@ -162,8 +162,8 @@
       "width": 2560,
       "height": 1440,
       "channels": 3,
-      "bytes": 2940151,
-      "sha256": "ecca80409ab545ac9a09c885dfda8de696ac70f35dda7949e2ae2d943d9eef0d",
+      "bytes": 2938440,
+      "sha256": "f33058bd22792a15052a39df550ce7664373a2f675460fead165e90b441ae062",
       "caption": "Live Brush Editor"
     },
     {
@@ -171,8 +171,8 @@
       "width": 2560,
       "height": 1440,
       "channels": 3,
-      "bytes": 2037361,
-      "sha256": "28fa07fc81ecd9577e8ee5d0e586975559109bf04159d266baae63a792e90adc",
+      "bytes": 2044441,
+      "sha256": "9be20d655ac665df7c92931c8a35a766a266ebc14568b33f8c54184e8441e664",
       "caption": "57 Special Effects"
     },
     {
@@ -180,8 +180,8 @@
       "width": 2560,
       "height": 1440,
       "channels": 3,
-      "bytes": 1786475,
-      "sha256": "4bf19ccacdce7b9ed166839d4460931a88666f356b7d02404d360af17d54c66d",
+      "bytes": 1785841,
+      "sha256": "fa9e4b5e0241b4d4f8297f8990a7c26de217235f0f94b8c435733537fbb65f89",
       "caption": "Photo Studio"
     },
     {
@@ -189,8 +189,8 @@
       "width": 2560,
       "height": 1440,
       "channels": 3,
-      "bytes": 1917402,
-      "sha256": "d6d5367077e3aca887d7a99b340e38620779fe9c619a451783a59af24796e19f",
+      "bytes": 1917089,
+      "sha256": "45b41e74e5769c4cc48445dd3a232dc4abef2f44a06a0ba367caa0bba377d039",
       "caption": "Digital Paint"
     },
     {
@@ -198,8 +198,8 @@
       "width": 2560,
       "height": 1440,
       "channels": 3,
-      "bytes": 3668991,
-      "sha256": "a99d36ccab3740dba01f1860d2dde8f315649745411e28e0d8c9688c19631467",
+      "bytes": 3674872,
+      "sha256": "9a503414c14f2dc3162933b4ba2e03cca915e40eb667fe45803b52684b90cdf0",
       "caption": "Live Watercolor"
     },
     {
@@ -207,8 +207,8 @@
       "width": 2560,
       "height": 1440,
       "channels": 3,
-      "bytes": 1430880,
-      "sha256": "9fe34f1a70c58a5ebb05f3cd59ead9b759231f76b1e2031bba757e20c63cd9d1",
+      "bytes": 1463761,
+      "sha256": "d2da1619cb79deb8d57b4266d0b1da0a917e866d50c716edce5c2ab67281edc8",
       "caption": "Artist Gallery"
     },
     {
@@ -234,8 +234,8 @@
       "width": 2560,
       "height": 1440,
       "channels": 3,
-      "bytes": 2940151,
-      "sha256": "ecca80409ab545ac9a09c885dfda8de696ac70f35dda7949e2ae2d943d9eef0d",
+      "bytes": 2938440,
+      "sha256": "f33058bd22792a15052a39df550ce7664373a2f675460fead165e90b441ae062",
       "caption": "Live Brush Editor"
     },
     {
@@ -243,8 +243,8 @@
       "width": 2560,
       "height": 1440,
       "channels": 3,
-      "bytes": 2037361,
-      "sha256": "28fa07fc81ecd9577e8ee5d0e586975559109bf04159d266baae63a792e90adc",
+      "bytes": 2044441,
+      "sha256": "9be20d655ac665df7c92931c8a35a766a266ebc14568b33f8c54184e8441e664",
       "caption": "57 Special Effects"
     },
     {
@@ -252,8 +252,8 @@
       "width": 2560,
       "height": 1440,
       "channels": 3,
-      "bytes": 1786475,
-      "sha256": "4bf19ccacdce7b9ed166839d4460931a88666f356b7d02404d360af17d54c66d",
+      "bytes": 1785841,
+      "sha256": "fa9e4b5e0241b4d4f8297f8990a7c26de217235f0f94b8c435733537fbb65f89",
       "caption": "Photo Studio"
     },
     {
@@ -261,8 +261,8 @@
       "width": 2560,
       "height": 1440,
       "channels": 3,
-      "bytes": 1917402,
-      "sha256": "d6d5367077e3aca887d7a99b340e38620779fe9c619a451783a59af24796e19f",
+      "bytes": 1917089,
+      "sha256": "45b41e74e5769c4cc48445dd3a232dc4abef2f44a06a0ba367caa0bba377d039",
       "caption": "Digital Paint"
     },
     {
@@ -270,8 +270,8 @@
       "width": 2560,
       "height": 1440,
       "channels": 3,
-      "bytes": 3668991,
-      "sha256": "a99d36ccab3740dba01f1860d2dde8f315649745411e28e0d8c9688c19631467",
+      "bytes": 3674872,
+      "sha256": "9a503414c14f2dc3162933b4ba2e03cca915e40eb667fe45803b52684b90cdf0",
       "caption": "Live Watercolor"
     },
     {
@@ -279,8 +279,8 @@
       "width": 2560,
       "height": 1440,
       "channels": 3,
-      "bytes": 1430880,
-      "sha256": "9fe34f1a70c58a5ebb05f3cd59ead9b759231f76b1e2031bba757e20c63cd9d1",
+      "bytes": 1463761,
+      "sha256": "d2da1619cb79deb8d57b4266d0b1da0a917e866d50c716edce5c2ab67281edc8",
       "caption": "Artist Gallery"
     },
     {
@@ -306,8 +306,8 @@
       "width": 2560,
       "height": 1440,
       "channels": 3,
-      "bytes": 2940151,
-      "sha256": "ecca80409ab545ac9a09c885dfda8de696ac70f35dda7949e2ae2d943d9eef0d",
+      "bytes": 2938440,
+      "sha256": "f33058bd22792a15052a39df550ce7664373a2f675460fead165e90b441ae062",
       "caption": "Live Brush Editor"
     },
     {
@@ -315,8 +315,8 @@
       "width": 2560,
       "height": 1440,
       "channels": 3,
-      "bytes": 2037361,
-      "sha256": "28fa07fc81ecd9577e8ee5d0e586975559109bf04159d266baae63a792e90adc",
+      "bytes": 2044441,
+      "sha256": "9be20d655ac665df7c92931c8a35a766a266ebc14568b33f8c54184e8441e664",
       "caption": "57 Special Effects"
     },
     {
@@ -324,8 +324,8 @@
       "width": 2560,
       "height": 1440,
       "channels": 3,
-      "bytes": 1786475,
-      "sha256": "4bf19ccacdce7b9ed166839d4460931a88666f356b7d02404d360af17d54c66d",
+      "bytes": 1785841,
+      "sha256": "fa9e4b5e0241b4d4f8297f8990a7c26de217235f0f94b8c435733537fbb65f89",
       "caption": "Photo Studio"
     }
   ]

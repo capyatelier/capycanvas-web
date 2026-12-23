@@ -119,56 +119,71 @@ def always(colour):
 BLUES = blue_drop('aqua', 'blue', 'ultra', 'ink', 'aqua')
 
 
-def tablet():
-    s = Sheet(2560, 1600)
-    s.path('Mop', 560, 'peach', [(330, 620), (560, 330), (960, 250), (1420, 330)], 2200, amount=.15, **SOAKED)
-    s.path('Mop', 560, 'rose', [(300, 1120), (760, 1000), (1260, 1130), (1660, 1330)], 2200, amount=.10, **SOAKED)
-    s.path('Mop', 520, 'aqua', [(2330, 330), (2200, 720), (2260, 1080), (1960, 1350)], 2200, amount=.14, **SOAKED)
-    s.path('Mop', 420, 'aqua', [(1760, 330), (1820, 620), (1800, 900)], 1800, amount=.10, **SOAKED)
-    s.motif('blue-drop', (385, 520), (1800, 640), 1.28, 16, BLUES, gain=1.25)
-    s.motif('drops', (1290, 520), (1090, 690), .82, 34, large_drop('coral', 'rose', 'plum'), gain=1.35)
-    s.motif('clear-water', CLEAR_WATER_CENTRE, (1180, 1270), 1.2, 4, always('violet'), taper=.16)
-    s.motif('clear-water', CLEAR_WATER_CENTRE, (1290, 270), .85, 200, always('magenta'), taper=.16)
-    s.motif('clear-water', CLEAR_WATER_CENTRE, (2110, 1280), .85, -30, always('teal'), flip=True, taper=.16)
-    s.motif('clear-water', CLEAR_WATER_CENTRE, (460, 900), .85, -62, always('coral'), taper=.16)
-    s.motif('drops', (620, 440), (2300, 560), 1.05, 10, small_drop('aqua', 'blue', 'ink'), gain=1.4)
-    s.path('Charger', 66, 'ink', [(1330, 1230), (1430, 1290), (1540, 1240), (1520, 1150), (1430, 1170)], 900, (.35, .95), amount=.95, **SOAKED)
-    s.path('Charger', 54, 'plum', [(1010, 300), (1110, 240), (1220, 300), (1330, 230), (1400, 290)], 900, (.35, .95), amount=.95, **SOAKED)
-    s.path('Charger', 46, 'ultra', [(1990, 1200), (2090, 1270), (2220, 1200), (2290, 1270)], 900, (.35, .95), amount=.95, **SOAKED)
-    s.path('Charger', 60, 'magenta', [(380, 640), (470, 560), (560, 630), (500, 720), (420, 690)], 900, (.4, .95), amount=.95, **SOAKED)
+def spread_down(first, last, top, bottom):
+    return lambda y: round(top + (y - first) * (bottom - top) / (last - first))
+
+
+def tablet(height):
+    down = spread_down(0, 1600, 0, height)
+    along = lambda points: [(x, down(y)) for x, y in points]
+    moved = lambda points: [(x, y + round(down(sum(y for _, y in points) / len(points)) - sum(y for _, y in points) / len(points))) for x, y in points]
+    s = Sheet(2560, height)
+    s.path('Mop', 560, 'peach', along([(330, 620), (560, 330), (960, 250), (1420, 330)]), 2200, amount=.15, **SOAKED)
+    s.path('Mop', 560, 'rose', along([(300, 1120), (760, 1000), (1260, 1130), (1660, 1330)]), 2200, amount=.10, **SOAKED)
+    s.path('Mop', 520, 'aqua', along([(2330, 330), (2200, 720), (2260, 1080), (1960, 1350)]), 2200, amount=.14, **SOAKED)
+    s.path('Mop', 420, 'aqua', along([(1760, 330), (1820, 620), (1800, 900)]), 1800, amount=.10, **SOAKED)
+    s.motif('blue-drop', (385, 520), (1800, down(640)), 1.28, 16, BLUES, gain=1.25)
+    s.motif('drops', (1290, 520), (1090, down(690)), .82, 34, large_drop('coral', 'rose', 'plum'), gain=1.35)
+    s.motif('clear-water', CLEAR_WATER_CENTRE, (1180, down(1270)), 1.2, 4, always('violet'), taper=.16)
+    s.motif('clear-water', CLEAR_WATER_CENTRE, (1290, down(270)), .85, 200, always('magenta'), taper=.16)
+    s.motif('clear-water', CLEAR_WATER_CENTRE, (2110, down(1280)), .85, -30, always('teal'), flip=True, taper=.16)
+    s.motif('clear-water', CLEAR_WATER_CENTRE, (460, down(900)), .85, -62, always('coral'), taper=.16)
+    s.motif('drops', (620, 440), (2300, down(560)), 1.05, 10, small_drop('aqua', 'blue', 'ink'), gain=1.4)
+    s.path('Charger', 66, 'ink', moved([(1330, 1230), (1430, 1290), (1540, 1240), (1520, 1150), (1430, 1170)]), 900, (.35, .95), amount=.95, **SOAKED)
+    s.path('Charger', 54, 'plum', moved([(1010, 300), (1110, 240), (1220, 300), (1330, 230), (1400, 290)]), 900, (.35, .95), amount=.95, **SOAKED)
+    s.path('Charger', 46, 'ultra', moved([(1990, 1200), (2090, 1270), (2220, 1200), (2290, 1270)]), 900, (.35, .95), amount=.95, **SOAKED)
+    s.path('Charger', 60, 'magenta', moved([(380, 640), (470, 560), (560, 630), (500, 720), (420, 690)]), 900, (.4, .95), amount=.95, **SOAKED)
     for x, y, diameter in [(1600, 1110, 120), (1780, 420, 80), (900, 1150, 110), (2190, 900, 100), (640, 440, 110), (1180, 900, 70)]:
-        s.dab('ClearWater', diameter, 'aqua', x, y, **SOAKED)
-    s.splat('magenta', 300, 400, 210, 92, -1.2, amount=.85, **SOAKED)
-    s.splat('sun', 700, 560, 200, 84, 2.4, amount=.9, **SOAKED)
-    s.splat('ultra', 1560, 1430, 210, 88, .5, amount=.85, **SOAKED)
-    s.splat('teal', 2180, 230, 200, 76, -.4, amount=.85, **SOAKED)
-    s.splat('violet', 1480, 800, 170, 70, -2.0, amount=.85, **SOAKED)
+        s.dab('ClearWater', diameter, 'aqua', x, down(y), **SOAKED)
+    s.splat('magenta', 300, down(400), 210, 92, -1.2, amount=.85, **SOAKED)
+    s.splat('sun', 700, down(560), 200, 84, 2.4, amount=.9, **SOAKED)
+    s.splat('ultra', 1560, down(1430), 210, 88, .5, amount=.85, **SOAKED)
+    s.splat('teal', 2180, down(230), 200, 76, -.4, amount=.85, **SOAKED)
+    s.splat('violet', 1480, down(800), 170, 70, -2.0, amount=.85, **SOAKED)
     return s.scene()
 
 
-def phone():
-    s = Sheet(1082, 2164)
-    s.path('Mop', 470, 'peach', [(250, 420), (520, 300), (860, 380)], 1800, amount=.15, **SOAKED)
-    s.path('Mop', 470, 'aqua', [(880, 640), (760, 980), (840, 1260)], 1800, amount=.14, **SOAKED)
-    s.path('Mop', 470, 'rose', [(230, 1180), (330, 1540), (720, 1760)], 1800, amount=.11, **SOAKED)
-    s.motif('blue-drop', (385, 520), (640, 1010), 1.0, 14, BLUES, gain=1.25)
-    s.motif('drops', (1290, 520), (290, 900), .6, 24, large_drop('coral', 'rose', 'plum'), gain=1.35)
-    s.motif('clear-water', CLEAR_WATER_CENTRE, (500, 1610), .86, -14, always('violet'), taper=.16)
-    s.motif('clear-water', CLEAR_WATER_CENTRE, (600, 430), .74, 196, always('magenta'), taper=.16)
-    s.motif('clear-water', CLEAR_WATER_CENTRE, (860, 1480), .5, -60, always('teal'), flip=True, taper=.16)
-    s.path('Charger', 54, 'ink', [(560, 1570), (640, 1620), (730, 1580), (715, 1500), (640, 1515)], 800, (.35, .95), amount=.95, **SOAKED)
-    s.path('Charger', 44, 'plum', [(380, 470), (470, 410), (560, 470), (650, 400), (710, 450)], 800, (.35, .95), amount=.95, **SOAKED)
-    s.path('Charger', 50, 'coral', [(170, 1330), (250, 1260), (330, 1320), (280, 1400), (210, 1370)], 800, (.4, .95), amount=.95, **SOAKED)
+def phone(height):
+    down = spread_down(102, 1985, 100, height + 60)
+    along = lambda points: [(x, down(y)) for x, y in points]
+    moved = lambda points: [(x, y + round(down(sum(y for _, y in points) / len(points)) - sum(y for _, y in points) / len(points))) for x, y in points]
+    s = Sheet(1082, height)
+    s.path('Mop', 470, 'peach', along([(250, 420), (520, 300), (860, 380)]), 1800, amount=.15, **SOAKED)
+    s.path('Mop', 470, 'aqua', along([(880, 640), (760, 980), (840, 1260)]), 1800, amount=.14, **SOAKED)
+    s.path('Mop', 470, 'rose', along([(230, 1180), (330, 1540), (720, 1760)]), 1800, amount=.11, **SOAKED)
+    s.motif('blue-drop', (385, 520), (640, down(1010)), 1.0, 14, BLUES, gain=1.25)
+    s.motif('drops', (1290, 520), (290, down(900)), .6, 24, large_drop('coral', 'rose', 'plum'), gain=1.35)
+    s.motif('clear-water', CLEAR_WATER_CENTRE, (500, down(1610)), .86, -14, always('violet'), taper=.16)
+    s.motif('clear-water', CLEAR_WATER_CENTRE, (600, down(430)), .74, 196, always('magenta'), taper=.16)
+    s.motif('clear-water', CLEAR_WATER_CENTRE, (860, down(1480)), .5, -60, always('teal'), flip=True, taper=.16)
+    s.path('Charger', 54, 'ink', moved([(560, 1570), (640, 1620), (730, 1580), (715, 1500), (640, 1515)]), 800, (.35, .95), amount=.95, **SOAKED)
+    s.path('Charger', 44, 'plum', moved([(380, 470), (470, 410), (560, 470), (650, 400), (710, 450)]), 800, (.35, .95), amount=.95, **SOAKED)
+    s.path('Charger', 50, 'coral', moved([(170, 1330), (250, 1260), (330, 1320), (280, 1400), (210, 1370)]), 800, (.4, .95), amount=.95, **SOAKED)
     for x, y, diameter in [(560, 700, 80), (330, 1480, 90), (820, 1180, 80)]:
-        s.dab('ClearWater', diameter, 'aqua', x, y, **SOAKED)
-    s.splat('magenta', 180, 620, 150, 70, -1.2, amount=.85, **SOAKED)
-    s.splat('ultra', 860, 1820, 150, 70, .5, amount=.85, **SOAKED)
-    s.splat('teal', 940, 420, 130, 56, 1.2, amount=.85, **SOAKED)
-    s.splat('sun', 170, 1130, 130, 56, 1.4, amount=.9, **SOAKED)
+        s.dab('ClearWater', diameter, 'aqua', x, down(y), **SOAKED)
+    s.splat('magenta', 180, down(620), 150, 70, -1.2, amount=.85, **SOAKED)
+    s.splat('ultra', 860, down(1820), 150, 70, .5, amount=.85, **SOAKED)
+    s.splat('teal', 940, down(420), 130, 56, 1.2, amount=.85, **SOAKED)
+    s.splat('sun', 170, down(1130), 130, 56, 1.4, amount=.9, **SOAKED)
     return s.scene()
 
 
-SHEETS = {'tablet': (tablet, (np.s_[:12, :40],)), 'phone': (phone, (np.s_[-12:, :40],))}
+SHEETS = {
+    'tablet': (lambda: tablet(1600), (np.s_[:12, :40],)),
+    'ipad': (lambda: tablet(1920), (np.s_[:12, :40],)),
+    'pixel': (lambda: phone(2414), (np.s_[-12:, :40],)),
+    'iphone': (lambda: phone(2351), (np.s_[-12:, :40],)),
+}
 
 
 def main():
