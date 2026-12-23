@@ -102,8 +102,7 @@ export async function stage(manifestPath, directory = resolve(root, 'store/googl
       assets.push({ file, width: item.width, height: item.height, channels: 3, bytes: item.bytes.length, sha256: item.sha256, caption: item.caption });
     }
   }
-  const { capturedAt, app, capture, artwork } = pack.featureGraphic ?? pack;
-  const result = { screenshots: { appRevision: manifest.appRevision, layoutsSha256: manifest.layoutsSha256, source: 'site/scripts/store/screens' }, featureGraphic: { capturedAt, app, capture, artwork }, assets };
+  const result = { screenshots: { appRevision: manifest.appRevision, layoutsSha256: manifest.layoutsSha256, source: 'site/scripts/store/screens' }, featureGraphic: pack.featureGraphic, assets };
   await writeFile(resolve(directory, 'manifest.json'), JSON.stringify(result, null, 2) + '\n');
   return result;
 }

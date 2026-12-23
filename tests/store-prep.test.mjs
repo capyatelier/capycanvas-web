@@ -46,7 +46,8 @@ test('staging replaces every Play screenshot slot with the composed pictures and
     assert.equal(assets.images.phoneScreenshots[0].width, 360);
     assert.equal(assets.images.tenInchScreenshots[7].file, 'en-US/tablet-10-inch/08-photo.png');
     assert.equal(assets.images.featureGraphic.length, 1);
-    assert.ok(JSON.parse(await readFile(resolve(pack, 'manifest.json'), 'utf8')).featureGraphic.app.revision);
+    const original = JSON.parse(await readFile(resolve('store/google-play/manifest.json'), 'utf8')).featureGraphic;
+    assert.deepEqual(JSON.parse(await readFile(resolve(pack, 'manifest.json'), 'utf8')).featureGraphic, original);
   } finally { await rm(root, { recursive: true, force: true }); }
 });
 
