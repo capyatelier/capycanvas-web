@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
-import { mkdir, rm, stat, writeFile } from 'node:fs/promises';
+import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { browser } from './browser.mjs';
 import { serve } from './serve.mjs';
 import { Studio, wait } from './capture/workspace/studio.mjs';
 import { fixtureFolder, resolve as resolveFiles, store } from './capture/workspace/fixtures.mjs';
+import { finish } from './capture/workspace/encode.mjs';
 
 const scenesUrl = new URL('./capture/workspace/scenes.mjs', import.meta.url).href;
 const load = async (fresh = false) => (await import(fresh ? `${scenesUrl}?${Date.now()}` : scenesUrl)).scenes;
@@ -21,12 +21,6 @@ const root = resolve(process.env.DEMO_OUTPUT || 'artifacts/workspace-demos');
 const fixtures = await fixtureFolder(app, resolve(process.env.DEMO_FIXTURES || 'artifacts/workspace-fixtures'));
 const draft = process.env.DEMO_DRAFT === '1';
 const fps = 30, width = 1920, height = 1200;
-
-const run = args => new Promise((done, fail) => {
-  const child = spawn('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...args], { stdio: ['ignore', 'ignore', 'inherit'] });
-  child.on('error', fail);
-  child.on('exit', code => code === 0 ? done() : fail(new Error(`ffmpeg exited ${code}`)));
-});
 
 const second = await serve(0, app);
 const hosts = { a: await serve(0, app), b: { ...second, url: second.url.replace('127.0.0.1', 'localhost') } };
@@ -170,46 +164,19 @@ async function film(studio, name, scene, output, devices, fingers, takes, plan) 
     concat.push(`file '${frames.at(-1).file}'`);
     const fade = scene.dissolve, length = Number((duration - fade).toFixed(3));
     await writeFile(`${output}/frames.ffconcat`, concat.join('\n') + '\n');
+    const opening = (timeline.findLast(({ start }) => start <= fade + .001) || timeline[0]).file;
     const first = frames[0].at - started;
     const marks = stages.map(({ name: stage, at }) => ({ name: stage, at: Number(at.toFixed(3)), video: Number((at - first - cutSeconds(first, at) - fade).toFixed(3)) }));
-    await writeFile(`${output}/capture.json`, JSON.stringify({ scene: name, theme: scene.theme, width, height, fps, draft, recorded: Number(duration.toFixed(3)), duration: length, dissolve: fade, cuts, stages: marks }, null, 2) + '\n');
+    await writeFile(`${output}/capture.json`, JSON.stringify({ scene: name, theme: scene.theme, width, height, fps, draft, recorded: Number(duration.toFixed(3)), duration: length, dissolve: fade, poster: opening, cuts, stages: marks }, null, 2) + '\n');
     console.log(`${name}: recorded ${duration.toFixed(2)} s in ${frames.length} frames, cuts ${JSON.stringify(cuts.map(c => c.map(v => Number(v.toFixed(2)))))}`);
 
-    const video = `${output}/workspace-${name}.webm`, poster = `${output}/workspace-${name}.webp`;
-    const filters = [
-      `[0:v]fps=${fps},scale=${width}:${height}:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1,split[a][b]`,
-      `[a]trim=start=${fade},setpts=PTS-STARTPTS[body]`,
-      `[b]trim=end=${fade},setpts=PTS-STARTPTS[head]`,
-      `[body][head]xfade=transition=fade:duration=${fade}:offset=${(length - fade).toFixed(3)}[v]`,
-    ].join(';');
-    const speed = draft ? ['-deadline', 'realtime', '-cpu-used', '8'] : ['-deadline', 'good', '-cpu-used', '2'];
-    await run(['-f', 'concat', '-safe', '0', '-i', `${output}/frames.ffconcat`, '-filter_complex', filters, '-map', '[v]', '-r', String(fps), '-t', String(length), '-an',
-      '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
-      '-c:v', 'libvpx-vp9', '-crf', '30', '-b:v', '1400k', ...speed, '-row-mt', '1', '-threads', '8', '-g', '9999', video]);
-    const opening = timeline.findLast(({ start }) => start <= fade + .001) || timeline[0];
-    await run(['-i', `${output}/${opening.file}`, '-vf', `scale=${width}:${height}:flags=lanczos`, '-c:v', 'libwebp', '-quality', '88', poster]);
-    for (const file of [video, poster]) console.log(`${file}: ${(await stat(file)).size} bytes`);
-    if (process.env.DEMO_KEEP_FRAMES !== '1') await rm(`${output}/frames`, { recursive: true });
-    const review = await reviewFiles(output, video, length, marks);
-    console.log(`${name}: review ${review.sheet} and ${review.marks}`);
-    return { video, poster, ...review };
+    return finish(output, draft);
   } catch (error) {
     recording = false;
     off();
     await b.call('Page.stopScreencast').catch(() => {});
     throw error;
   }
-}
-
-async function reviewFiles(output, video, length, marks) {
-  const sheet = `${output}/sheet.png`, folder = `${output}/marks`, step = Math.max(.2, length / 16);
-  await run(['-i', video, '-vf', `fps=1/${step.toFixed(3)},scale=480:-1,drawtext=text='%{pts\\:hms}':x=6:y=6:fontsize=16:fontcolor=white:box=1:boxcolor=black@0.6,tile=4x4:padding=4:color=white`, '-frames:v', '1', sheet]);
-  await rm(folder, { recursive: true, force: true });
-  await mkdir(folder, { recursive: true });
-  for (const [i, { name, video: t }] of marks.entries()) {
-    await run(['-ss', Math.min(Math.max(0, t), length - .05).toFixed(3), '-i', video, '-frames:v', '1', '-vf', 'scale=960:-1', `${folder}/${String(i + 1).padStart(2, '0')}-${name.replace(/[^\w-]+/g, '-')}.png`]);
-  }
-  return { sheet, marks: folder };
 }
 
 const AsyncFunction = (async () => {}).constructor;

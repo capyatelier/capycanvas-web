@@ -170,16 +170,16 @@ export const scenes = {
       for (const path of strokes) {
         await hand.glide(path[0], .06);
         await at(start);
-        const seconds = path.length > 21 ? .26 : .16;
+        const seconds = path.length > 21 ? .32 : .2;
         await hand.trace(path, { seconds });
         start += seconds + .2;
       }
-      await at(3.4);
+      await at(3.85);
       mark('save');
       await hand.glide(gallery, .3);
       await hand.tap();
       await phone.until(phone.has(/^Green Valley, /, 'gridcell'), 8000);
-      await at(4.1);
+      await at(4.65);
       mark('computer');
       await Promise.all([
         studio.animate('phone', { x: 672, y: 36, k: .936 }, .7),
@@ -190,20 +190,15 @@ export const scenes = {
       await hand.glide(await computer.center(/^Green Valley, /, { role: 'gridcell' }), .35);
       await hand.tap();
       await computer.until(computer.has(/^Drawing canvas$/), 8000);
-      await at(5.7);
+      await at(6.4);
       mark('phone');
       hand.device = phone;
       await hand.glide(await phone.center(/^Green Valley, /, { role: 'gridcell' }), .4);
       await hand.tap();
       await phone.until(phone.has(/^Drawing canvas$/), 8000);
-      await at(7);
-      await hand.glide(rest, .4);
       await at(7.3);
-      mark('return');
-      await Promise.all([
-        studio.animate('phone', { x: 345.9, y: 18, k: 1 }, .7),
-        studio.animate('computer', { opacity: 0 }, .7),
-      ]);
+      mark('rest');
+      await hand.glide(rest, .4);
       await at(8.1);
     },
     async handoff({ phone }) {

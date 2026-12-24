@@ -270,9 +270,14 @@ done
 gives the time of each step. The published videos came from app commit f94526f50f.
 
 Each take also writes `sheet.png`, sixteen frames with their times, and `marks/`, one
-frame at each `mark()` in the scene's steps, so a take can be checked without playing
-it. `DEMO_DRAFT=1` encodes the video several times faster at the same size; use it
-while working on a scene and record the final take without it.
+full-size frame at each `mark()` in the scene's steps, so a take can be checked without
+playing it. `DEMO_DRAFT=1` encodes the video several times faster at the same size and
+keeps the take's frames. Once a draft is right, encode it at full quality from those
+frames instead of recording it again:
+
+```sh
+node site/scripts/capture/workspace/finish.mjs artifacts/workspace-demos/devices
+```
 
 ### Working on a scene
 
