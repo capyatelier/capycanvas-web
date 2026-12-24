@@ -333,9 +333,11 @@ so the two line up. `handoff` passes files from the first take to the second: th
 how the computer in On the go gets the drawing the phone saved.
 
 The web app counts Chrome on Linux as a desktop, which turns one-finger drawing off,
-so On the go sets One-finger drag to Draw on the phone. Each video ends where it
-began, and the recorder dissolves its last `dissolve` seconds into its first ones so
-it loops.
+so On the go sets One-finger drag to Draw on the phone. The recorder dissolves each
+video's last `dissolve` seconds into its first ones so it loops while a visitor stays
+on its tab. When the home page moves on to the next tab by itself, it leaves the
+video just before that dissolve, so keep the clip's entry in `tails` in
+`site/src/components/Home.astro` equal to the scene's `dissolve`.
 
 ## Release visual
 

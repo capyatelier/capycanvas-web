@@ -20,6 +20,9 @@ const sizes: Record<string, [number, number]> = {
   'speed-dark': [1800, 600], speed: [1800, 600], 'tool-bubbles': [1800, 600], 'vector-layers': [1800, 600],
   'workspace-zen': [1920, 1200], 'workspace-devices': [1920, 1200], 'workspace-toolbars': [1920, 1200], 'workspace-workspaces': [1920, 1200], 'workspace-hotkeys': [1920, 1200], 'workspace-gallery': [1920, 1200],
 };
+const tails: Partial<Record<string, number>> = {
+  'workspace-zen': .6, 'workspace-devices': .6, 'workspace-toolbars': .6, 'workspace-workspaces': .3, 'workspace-hotkeys': .5, 'workspace-gallery': .6,
+};
 const picture = (name: string) => ({ src: `/assets/landing/${name}.webp`, width: sizes[name][0], height: sizes[name][1] });
 const clips: Partial<Record<string, string[]>> = {
   watercolor: ['watercolor', 'watercolor-clear-water', 'watercolor-broad-wash', 'watercolor-glaze', 'watercolor-lifting', 'watercolor-dry-brush', 'watercolor-rigger'],
@@ -82,24 +85,22 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
     </div>
   </section>
 
-  <section class="band" id="speed" aria-labelledby="speed-title">
+  <section class="band" id="workspace" aria-labelledby="workspace-title">
     <div class="wrap">
-      <div class="split">
-        <div>
-          <h2 id="speed-title">{t.speed.title}</h2>
-          <p class="landing-lead">{t.speed.text}</p>
+      <h2 id="workspace-title">{t.workspace.title}</h2>
+      <div class="tabshow" data-tabs>
+        <div class="tabshow-media" aria-hidden="true">
+          {workspace.map((key, index) => <figure data-frame class:list={{ on: index === 0 }}><img {...picture(`workspace-${key}`)} alt="" loading="lazy" decoding="async" />{clips[key]?.map(clip => <video muted playsinline preload="none" data-src={`/assets/landing/${clip}.webm`} data-poster={`/assets/landing/${clip}.webp`} data-tail={tails[clip]}></video>)}</figure>)}
         </div>
-        <figure class="proof-figure">
-          <div class="proof"><img {...picture('paint-light')} alt="" loading="lazy" decoding="async" /></div>
-          <figcaption>{t.speed.caption}</figcaption>
-        </figure>
-      </div>
-      <h3 class="devices-title">{t.speed.validated}</h3>
-      <div class="device-groups">
-        {(['desktop', 'mobile'] as const).map(group => <div>
-          <h4 id={`devices-${group}`}>{t.speed[group]}</h4>
-          <ul class="chips" aria-labelledby={`devices-${group}`}>{devices[group].map(device => <li>{device}</li>)}</ul>
-        </div>)}
+        <div class="tabstrip" role="tablist" aria-label={t.workspace.title}>
+          {workspace.map((key, index) => <button type="button" role="tab" id={`workspace-tab-${key}`} aria-controls={`workspace-${key}`} aria-selected={index === 0 ? 'true' : 'false'} tabindex={index === 0 ? 0 : -1}><i></i>{t.workspace.items[key].label}</button>)}
+        </div>
+        <div class="tabshow-text">
+          {workspace.map((key, index) => <div role="tabpanel" id={`workspace-${key}`} aria-labelledby={`workspace-tab-${key}`} tabindex="0" hidden={index !== 0}>
+            <h3>{t.workspace.items[key].title}</h3>
+            <p>{t.workspace.items[key].text}</p>
+          </div>)}
+        </div>
       </div>
     </div>
   </section>
@@ -131,22 +132,24 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
     </div>
   </section>
 
-  <section class="band" id="workspace" aria-labelledby="workspace-title">
+  <section class="band" id="speed" aria-labelledby="speed-title">
     <div class="wrap">
-      <h2 id="workspace-title">{t.workspace.title}</h2>
-      <div class="tabshow" data-tabs>
-        <div class="tabshow-media" aria-hidden="true">
-          {workspace.map((key, index) => <figure data-frame class:list={{ on: index === 0 }}><img {...picture(`workspace-${key}`)} alt="" loading="lazy" decoding="async" />{clips[key]?.map(clip => <video muted playsinline preload="none" data-src={`/assets/landing/${clip}.webm`} data-poster={`/assets/landing/${clip}.webp`}></video>)}</figure>)}
+      <div class="split">
+        <div>
+          <h2 id="speed-title">{t.speed.title}</h2>
+          <p class="landing-lead">{t.speed.text}</p>
         </div>
-        <div class="tabstrip" role="tablist" aria-label={t.workspace.title}>
-          {workspace.map((key, index) => <button type="button" role="tab" id={`workspace-tab-${key}`} aria-controls={`workspace-${key}`} aria-selected={index === 0 ? 'true' : 'false'} tabindex={index === 0 ? 0 : -1}><i></i>{t.workspace.items[key].label}</button>)}
-        </div>
-        <div class="tabshow-text">
-          {workspace.map((key, index) => <div role="tabpanel" id={`workspace-${key}`} aria-labelledby={`workspace-tab-${key}`} tabindex="0" hidden={index !== 0}>
-            <h3>{t.workspace.items[key].title}</h3>
-            <p>{t.workspace.items[key].text}</p>
-          </div>)}
-        </div>
+        <figure class="proof-figure">
+          <div class="proof"><img {...picture('paint-light')} alt="" loading="lazy" decoding="async" /></div>
+          <figcaption>{t.speed.caption}</figcaption>
+        </figure>
+      </div>
+      <h3 class="devices-title">{t.speed.validated}</h3>
+      <div class="device-groups">
+        {(['desktop', 'mobile'] as const).map(group => <div>
+          <h4 id={`devices-${group}`}>{t.speed[group]}</h4>
+          <ul class="chips" aria-labelledby={`devices-${group}`}>{devices[group].map(device => <li>{device}</li>)}</ul>
+        </div>)}
       </div>
     </div>
   </section>
@@ -298,6 +301,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
       clip.preload = 'auto';
       clip.src = clip.dataset.src!;
     };
+    const tail = (clip: HTMLVideoElement) => held ? 0 : Number(clip.dataset.tail ?? 0);
     const fill = () => {
       const bar = tabs[current].querySelector<HTMLElement>('i');
       if (!bar) return;
@@ -305,7 +309,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
       bar.style.animation = 'none';
       void bar.offsetWidth;
       bar.style.animation = '';
-      bar.style.animationDuration = `${clip?.duration ?? seconds}s`;
+      bar.style.animationDuration = `${clip ? clip.duration - tail(clip) : seconds}s`;
       bar.style.animationDelay = clip ? `${-clip.currentTime}s` : '';
     };
     const run = () => {
@@ -387,15 +391,34 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
       });
       if (n !== current) prepare(n);
     });
+    const watching = new Set<HTMLVideoElement>();
+    const leave = (n: number, clip: HTMLVideoElement) => {
+      if (clip !== active(n) || n !== current || clip.paused || !tail(clip) || !clip.duration) return false;
+      if (clip.currentTime < clip.duration - tail(clip) - .04) return false;
+      clip.pause();
+      advance();
+      return true;
+    };
+    const watch = (n: number, clip: HTMLVideoElement) => {
+      if (!framed || watching.has(clip) || !clip.dataset.tail) return;
+      watching.add(clip);
+      const step = () => {
+        if (clip.paused || clip !== active(n) || n !== current || leave(n, clip)) { watching.delete(clip); return; }
+        clip.requestVideoFrameCallback(step);
+      };
+      clip.requestVideoFrameCallback(step);
+    };
     parts.forEach((clips, n) => clips.forEach(clip => {
       for (const type of ['loadeddata', 'seeked']) clip.addEventListener(type, () => { if (clip === active(n) && n === current) paint(n); });
       clip.addEventListener('playing', () => {
         if (clip !== active(n) || n !== current) return;
         paint(n);
         fill();
+        watch(n, clip);
         if (clip.readyState >= HTMLMediaElement.HAVE_ENOUGH_DATA) warm(upcoming());
       });
       clip.addEventListener('timeupdate', () => {
+        if (!framed && leave(n, clip)) return;
         if (framed || clip !== pending[n] || !clip.currentTime) return;
         const ticket = clip.style.zIndex;
         requestAnimationFrame(() => confirm(n, clip, ticket));
