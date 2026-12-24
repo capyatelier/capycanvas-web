@@ -90,9 +90,11 @@ for(const locale of Object.keys(languages)) {
       assert.equal(website.url, 'https://capycanvas.art/');
       assert.ok(html.includes(`<a class="button primary" href="/${route(locale,'download')}">${escapeText(t.hero.download)}</a>`), 'Download is the primary home action');
       assert.ok(html.includes(`<a class="button glass" href="https://editor.capycanvas.art/">${escapeText(t.hero.browser)}</a>`), 'The browser version is the second home action');
-      assert.ok(html.includes(`src="/assets/${capture('showcase/paint',locale,'dark').file}"`), 'The hero poster shows the editor in the page language');
-      assert.ok(html.includes(`data-src="/assets/demos/${locale}/paint-dark.webm"`), 'The hero reel plays the demo in the page language');
-      assert.match(html,/<video muted loop playsinline preload="none"/,'The hero video loads only when played and stays silent');
+      const scenes=[...html.match(/<div class="reel-media"[\s\S]*?<\/div>/)[0].matchAll(/<video muted playsinline preload="none" data-src="(\/assets\/hero\/([\w-]+)\.webm)" data-still="(\/assets\/hero\/\2\.webp)" style="--focus: \d+%"><\/video>/g)];
+      assert.deepEqual(scenes.map(([,,name])=>name),['flower','hare','jellyfish','paint','watercolor','capybara','riparium','rocket'],'The hero has eight silent scenes that load nothing by themselves');
+      for(const [,clip,,still] of scenes) for(const file of [clip,still]) assert.ok(existsSync(new URL(`../site/public${file}`,import.meta.url)),`${file} exists`);
+      assert.match(html,/<noscript><img src="\/assets\/hero\/hare\.webp" width="1920" height="1440" alt=""/,'The hero shows a still without JavaScript');
+      assert.doesNotMatch(html,/<video[^>]+\scontrols(?:\s|=|>)/,'Home page videos have no visible controls');
       const watercolorClips=['watercolor','watercolor-clear-water','watercolor-broad-wash','watercolor-glaze','watercolor-lifting','watercolor-dry-brush','watercolor-rigger'];
       assert.ok(html.includes(`<figure data-frame class="on clip"><img src="/assets/landing/watercolor.webp" width="1600" height="900" alt="" loading="lazy" decoding="async">${watercolorClips.map(clip=>`<video muted playsinline preload="none" data-src="/assets/landing/${clip}.webm" data-poster="/assets/landing/${clip}.webp"></video>`).join('')}</figure>`), 'The Watercolor tab paints a clip for each chip over a still of the finished drop');
       assert.ok(html.includes('<div class="compat-body" data-tabs data-seconds="12">'), 'Each compatibility slide stays as long as the Files video');

@@ -53,8 +53,8 @@ try {
     check(metrics.labels&&metrics.headings===1&&!metrics.broken,`Accessibility/asset basics ${label}`);
     check(metrics.borders.length===0,`Unexpected borders ${label}: ${metrics.borders}`);
     if(page==='home') {
-      const hero=await b.evaluate(`(()=>{const reel=document.querySelector('.reel'),buttons=[...reel.querySelectorAll('.reel-actions a')],header=document.querySelector('header').getBoundingClientRect().bottom,title=document.querySelector('h1').getBoundingClientRect().top,bottom=Math.max(...buttons.map(a=>a.getBoundingClientRect().bottom));return {ok:document.querySelector('header').classList.contains('over-reel')&&/\\/assets\\/showcase\\/(${locale}|shared)\\/paint-dark\\.webp$/.test(reel.querySelector('.reel-media img').getAttribute('src'))&&reel.querySelector('video').dataset.src==='/assets/demos/${locale}/paint-dark.webm'&&buttons.length===2&&buttons[0].classList.contains('primary')&&bottom<=innerHeight+1&&title>=header-1,header:Math.round(header),title:Math.round(title),bottom:Math.round(bottom),height:innerHeight}})()`);
-      check(hero.ok,`Hero shows the localized reel, title and both actions above the fold ${label}: ${JSON.stringify(hero)}`);
+      const hero=await b.evaluate(`(()=>{const reel=document.querySelector('.reel'),buttons=[...reel.querySelectorAll('.reel-actions a')],header=document.querySelector('header').getBoundingClientRect().bottom,title=document.querySelector('h1').getBoundingClientRect().top,bottom=Math.max(...buttons.map(a=>a.getBoundingClientRect().bottom));return {ok:document.querySelector('header').classList.contains('over-reel')&&reel.querySelectorAll('.reel-media video').length===8&&buttons.length===2&&buttons[0].classList.contains('primary')&&bottom<=innerHeight+1&&title>=header-1,header:Math.round(header),title:Math.round(title),bottom:Math.round(bottom),height:innerHeight}})()`);
+      check(hero.ok,`Hero shows its scenes, title and both actions above the fold ${label}: ${JSON.stringify(hero)}`);
       check(await b.evaluate("[...document.querySelectorAll('[role=tablist]')].map(list=>list.querySelectorAll('[role=tab][aria-selected=true]').length).join()==='1,1'&&document.querySelectorAll('.stage-info:not([hidden])').length===1&&document.querySelectorAll('.tabshow-text [role=tabpanel]:not([hidden])').length===1&&document.querySelectorAll('.compat-rows [aria-pressed=true]').length===1"),`One item of each control is shown ${label}`);
       check(await b.evaluate("document.querySelectorAll('footer.site-footer').length===1"),`Home has the site footer ${label}`);
     }
@@ -92,7 +92,21 @@ try {
   const guideLayouts = await checkDocumentation(b,host,check);
   await b.call('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
   await b.navigate(host.url+'/?lang=en'); await b.settle();
-  await b.until("document.querySelector('.reel').hasAttribute('data-playing')&&document.querySelector('.reel video').currentSrc.endsWith('/assets/demos/en/paint-dark.webm')&&document.querySelector('.reel video').currentTime>.05", 20000); checks++;
+  const scenes = "[...document.querySelectorAll('.reel-media video')]";
+  const shown = "document.querySelector('.reel-media video[data-on]')";
+  const opener = async pick => {
+    const {identifier} = await b.call('Page.addScriptToEvaluateOnNewDocument',{source:`{const random=Math.random;Math.random=()=>${pick};addEventListener('load',()=>{Math.random=random})}`});
+    await b.navigate(host.url+'/?lang=en');
+    await b.until(`${shown}?.currentTime>.05`, 20000);
+    await b.call('Page.removeScriptToEvaluateOnNewDocument',{identifier});
+    return b.evaluate(`${shown}.dataset.src`);
+  };
+  check(await opener(0)!==await opener(.99),'The hero opens on a random scene');
+  await b.until(`${scenes}.filter(clip=>clip.getAttribute('src')).length===2`, 20000); checks++;
+  check(await b.evaluate("new Set(performance.getEntriesByType('resource').filter(r=>r.name.includes('/assets/hero/')).map(r=>r.name)).size===2"),'The hero prefetches only the next scene');
+  await b.evaluate(`(()=>{const clip=${shown};window.firstScene=clip;window.nextScene=${scenes}.find(other=>other!==clip&&other.getAttribute('src'));clip.currentTime=clip.duration-1})()`);
+  await b.until(`${shown}===nextScene&&'under' in firstScene.dataset&&getComputedStyle(firstScene).opacity==='1'&&Number(getComputedStyle(nextScene).opacity)<1`, 20000); checks++;
+  await b.until(`!firstScene.getAttribute('src')&&getComputedStyle(nextScene).opacity==='1'&&${scenes}.filter(clip=>clip.getAttribute('src')).length===2`, 20000); checks++;
   const tabs = "[...document.querySelectorAll('.stage-tabs [role=tab]')]";
   const clips = "[...document.querySelectorAll('.stage-media .clip video')]";
   const parts = "[...document.querySelectorAll('.stage-media figure')[0].querySelectorAll('video')]";
@@ -238,13 +252,13 @@ try {
   await b.evaluate('scrollTo(0, 0)');
   await b.evaluate("document.getElementById('workspace-tab-gallery').click()");
   check(await b.evaluate("!document.getElementById('workspace-gallery').hidden&&document.querySelectorAll('.tabshow-text [role=tabpanel]:not([hidden])').length===1"),'Choosing a workspace tab shows its text');
-  await b.until("!document.querySelector('.reel video').paused"); checks++;
+  await b.until(`!${shown}.paused`); checks++;
   check(await b.evaluate("!document.querySelector('.reel button')"),'The hero video plays without a pause button');
   await b.evaluate("scrollTo(0, document.querySelector('#free').offsetTop)");
-  await b.until("document.querySelector('.reel video').paused"); checks++;
+  await b.until(`${scenes}.every(clip=>clip.paused)`); checks++;
   await b.evaluate("document.dispatchEvent(new Event('visibilitychange'))");
   await b.settle();
-  check(await b.evaluate("document.querySelector('.reel video').paused"),'The hero video stays paused while it is scrolled away');
+  check(await b.evaluate(`${scenes}.every(clip=>clip.paused)`),'The hero video stays paused while it is scrolled away');
   await b.evaluate("scrollTo(0, 0)");
   await b.evaluate("document.querySelector('.compat-note a').click()");
   await b.until("location.pathname==='/known-gaps/'&&document.readyState==='complete'"); checks++;
@@ -272,7 +286,7 @@ try {
   await b.until("location.pathname==='/docs/drawing/fill/'&&location.hash==='#lasso-fill'&&!!document.getElementById('lasso-fill')"); checks++;
   await b.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:'light'},{name:'prefers-reduced-motion',value:'reduce'}]});
   await b.navigate(host.url+'/?lang=en'); await b.settle();
-  check(await b.evaluate("!document.querySelector('.reel video').getAttribute('src')&&!performance.getEntriesByType('resource').some(r=>r.name.endsWith('.webm'))&&document.querySelector('.studio-grid').classList.contains('held')"),'Reduced motion keeps the hero still, loads no video and stops the slideshows');
+  check(await b.evaluate("!document.querySelector('.reel-media video[src]')&&document.querySelectorAll('.reel-media img').length===1&&!performance.getEntriesByType('resource').some(r=>r.name.endsWith('.webm'))&&document.querySelector('.studio-grid').classList.contains('held')"),'Reduced motion keeps the hero still, loads no video and stops the slideshows');
   await b.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:'dark'},{name:'prefers-reduced-motion',value:'no-preference'}]});
   // Preference detection and regional language tags, including unsupported-first lists.
   for(const [langs,expected] of [

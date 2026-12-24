@@ -211,9 +211,8 @@ small and a short dissolve back to the original hero at the loop end.
 The publisher requires every locale/theme pair of every demo, checks the codec,
 absence of audio, dimensions, frame rate, duration and size with FFprobe, then
 writes `public/assets/demos/` and its source/hash manifest. The manifest also
-records where each homepage clip ends: after the pink sky in Paint, after leaf
-green in Sketch and after Clarity in Photo. The homepage plays those openings from the same files, so a
-reader who opens both pages downloads each video once.
+records where each demo's opening ends: after the pink sky in Paint, after leaf
+green in Sketch and after Clarity in Photo.
 `SKETCH_DEMO_DIRECTORY`, `PAINT_DEMO_DIRECTORY` and `PHOTO_DEMO_DIRECTORY` select
 other capture sets, so one demo can be republished with the others' approved captures. Keep homepage
 and store stills free of tool bubbles.

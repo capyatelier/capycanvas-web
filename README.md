@@ -265,8 +265,16 @@ The documentation overview uses 1080p Sketch, Paint and Photo demonstrations in 
 language and both themes, with silent automatic loops and no visible playback controls.
 Only the visible variant loads; reduced motion keeps the clean still image.
 See [the capture guide](site/scripts/capture/README.md#sketch-paint-and-photo-demonstrations)
-for recording and publishing the videos. The homepage plays the opening of the
-same Paint, Sketch and Photo videos; store heroes stay static.
+for recording and publishing the videos. Store heroes stay static.
+
+The top of the homepage plays eight recordings of the web app, in
+`site/public/assets/hero/`. Every language shows the English app there. Each visit
+starts on a random scene and cross-fades through the rest, and only the next scene is
+fetched ahead. Each `.webp` is the last frame of its `.webm`, shown with reduced
+motion, data saver, or when the video can't play. Clips are 1920×1440 VP9 profile 0
+at 30 fps, without sound. The wide layout crops the bottom and the phone layout crops
+the sides, so keep the action in the middle; `--focus` in `Home.astro` sets which part
+a phone shows.
 
 The brush engine tabs on the homepage play short loops of the app engine painting;
 [the tour video guide](tools/tour-video/README.md) covers making and approving them.

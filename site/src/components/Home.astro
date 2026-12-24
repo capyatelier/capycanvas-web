@@ -1,19 +1,14 @@
 ---
 import { landingContent } from '../data/landing-content.mjs';
 import { appUrl, repositoryUrl, route, type Locale } from '../lib/site';
-import { capturePair } from '../lib/captures.mjs';
-import { getImage } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
-import demos from '../../public/assets/demos/manifest.json';
 import Phrase from './Phrase.astro';
 import '../styles/landing.css';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = landingContent[locale];
-const poster = capturePair('showcase/paint', locale).dark;
-const sources = import.meta.glob<{ default: ImageMetadata }>('../../public/assets/showcase/**/*.webp', { eager: true });
-const posterSet = (await getImage({ src: sources[`../../public${poster}`].default, widths: [960, 1440, 1920], format: 'webp', quality: 80 })).srcSet.attribute;
-const reelClip = demos.demos.paint.videos.find(video => video.locale === locale && video.theme === 'dark');
+const scenes = [
+  ['flower', '50%'], ['hare', '62%'], ['jellyfish', '67%'], ['paint', '57%'], ['watercolor', '62%'], ['capybara', '66%'], ['riparium', '43%'], ['rocket', '71%'],
+] as const;
 const sizes: Record<string, [number, number]> = {
   'art-house': [1000, 1000], watercolor: [1600, 900], 'art-terrarium': [1400, 933], 'art-train': [1400, 933], blenders: [1800, 600], 'blending-bristle-blender': [1600, 900], 'blending-dither-blender': [1600, 900], devices: [1800, 600], files: [1920, 1080],
   'dry-media': [1600, 1112], 'paint-dark': [1600, 900], 'paint-light': [1600, 900], 'photo-dark': [1600, 900], 'sketch-light': [1600, 900],
@@ -49,8 +44,8 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
 <main id="main" class="landing">
   <section class="reel" aria-labelledby="landing-title" data-reel>
     <div class="reel-media" aria-hidden="true">
-      <img src={poster} srcset={posterSet} sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async" />
-      {reelClip && <video muted loop playsinline preload="none" data-src={`/assets/demos/${reelClip.file}`}></video>}
+      {scenes.map(([name, focus]) => <video muted playsinline preload="none" data-src={`/assets/hero/${name}.webm`} data-still={`/assets/hero/${name}.webp`} style={`--focus: ${focus}`}></video>)}
+      <noscript><img src="/assets/hero/hare.webp" width="1920" height="1440" alt="" style="--focus: 62%" /></noscript>
     </div>
     <div class="reel-shade"></div>
     <div class="wrap reel-copy">
@@ -175,17 +170,106 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
   const reel = document.querySelector<HTMLElement>('[data-reel]');
   const overReel = document.querySelector<HTMLElement>('.over-reel');
   if (reel && overReel) new ResizeObserver(([entry]) => reel.style.setProperty('--header-height', `${Math.ceil(entry.borderBoxSize[0].blockSize)}px`)).observe(overReel);
-  const clip = reel?.querySelector<HTMLVideoElement>('video');
-  if (reel && clip && !saveData) {
-    let inView = false;
-    let failed = false;
-    const sync = () => {
-      if (failed || !inView || reduced.matches || document.hidden) { clip.pause(); return; }
-      if (!clip.getAttribute('src')) clip.src = clip.dataset.src!;
-      clip.play().catch(() => {});
+  if (reel) {
+    const media = reel.querySelector<HTMLElement>('.reel-media')!;
+    const fade = 1.2;
+    const shuffle = (items: HTMLVideoElement[]) => {
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+      return items;
     };
-    clip.addEventListener('playing', () => reel.setAttribute('data-playing', ''));
-    clip.addEventListener('error', () => { failed = true; reel.removeAttribute('data-playing'); sync(); });
+    const all = [...media.querySelectorAll('video')];
+    let scenes = all;
+    let queue: HTMLVideoElement[] = [];
+    let current: HTMLVideoElement | undefined;
+    let next: HTMLVideoElement | undefined;
+    let still: HTMLImageElement | undefined;
+    let inView = false;
+    let refused = !all[0].canPlayType('video/webm; codecs="vp9"');
+    const moving = () => !refused && !saveData && !reduced.matches && scenes.length > 0;
+    const draw = () => {
+      if (!queue.length) {
+        queue = shuffle([...scenes]);
+        if (queue[0] === current) queue.push(queue.shift()!);
+      }
+      return queue.shift()!;
+    };
+    const load = (scene: HTMLVideoElement) => {
+      if (scene.getAttribute('src')) return;
+      scene.preload = 'auto';
+      scene.src = scene.dataset.src!;
+    };
+    const release = (scene: HTMLVideoElement) => {
+      delete scene.dataset.under;
+      delete scene.dataset.on;
+      if (!scene.getAttribute('src')) return;
+      scene.removeAttribute('src');
+      scene.load();
+    };
+    const start = (scene: HTMLVideoElement) => {
+      load(scene);
+      scene.play().catch(error => { if (error.name === 'NotAllowedError') { refused = true; sync(); } });
+    };
+    const rest = () => {
+      if (still) return;
+      const scene = current ?? next ?? shuffle([...all])[0];
+      still = new Image(1920, 1440);
+      still.alt = '';
+      still.src = scene.dataset.still!;
+      still.style.cssText = scene.style.cssText;
+      media.append(still);
+      all.forEach(release);
+      current = next = undefined;
+    };
+    const sync = () => {
+      if (!moving()) { if (inView) rest(); return; }
+      if (!inView || document.hidden) { scenes.forEach(scene => scene.pause()); return; }
+      still?.remove();
+      still = undefined;
+      if (!current) start(next ??= draw());
+      else if (current.ended) advance();
+      else start(current);
+    };
+    const warm = () => {
+      if (!ahead() || !current || scenes.length < 2) return;
+      load(next ??= draw());
+    };
+    const advance = () => {
+      if (scenes.length > 1) start(next ??= draw());
+      else if (current?.ended) start(current);
+    };
+    const reveal = (scene: HTMLVideoElement) => {
+      const previous = current;
+      scenes.forEach(other => { if (other !== scene && other !== previous) release(other); });
+      if (previous) { delete previous.dataset.on; previous.dataset.under = ''; }
+      scene.dataset.on = '';
+      current = scene;
+      next = undefined;
+    };
+    media.addEventListener('transitionend', event => {
+      if (event.target !== current) return;
+      scenes.forEach(scene => { if ('under' in scene.dataset) release(scene); });
+      if (current!.readyState >= HTMLMediaElement.HAVE_ENOUGH_DATA) warm();
+    });
+    all.forEach(scene => {
+      scene.addEventListener('playing', () => { if (scene === next) reveal(scene); });
+      scene.addEventListener('canplaythrough', () => { if (scene === current && !('under' in scene.dataset)) warm(); });
+      scene.addEventListener('timeupdate', () => {
+        if (scene === current && scene.duration - scene.currentTime < fade + .3) advance();
+      });
+      scene.addEventListener('ended', () => { if (scene === current) advance(); });
+      scene.addEventListener('error', () => {
+        if (!scene.getAttribute('src')) return;
+        scenes = scenes.filter(other => other !== scene);
+        queue = queue.filter(other => other !== scene);
+        release(scene);
+        if (scene === current) current = undefined;
+        if (scene === next) next = undefined;
+        sync();
+      });
+    });
     new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; sync(); }).observe(reel);
     document.addEventListener('visibilitychange', sync);
     reduced.addEventListener('change', sync);

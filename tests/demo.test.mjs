@@ -28,11 +28,6 @@ test('the Sketch, Paint and Photo demos cover every locale and theme with small 
       assert.ok(bytes.length < limits[id].bytes);
       assert.equal(bytes.subarray(0, 4).toString('hex'), '1a45dfa3');
       assert.ok(bytes.includes(Buffer.from('V_VP9')));
-      if (id === 'paint' && entry.theme === 'dark') {
-        const html = await readFile(`${root}/${entry.locale === 'en' ? '' : entry.locale + '/'}index.html`, 'utf8');
-        assert.ok(html.includes(`data-src="/assets/demos/${entry.file}"`));
-        assert.doesNotMatch(html, /<video[^>]+\scontrols(?:\s|=|>)/);
-      }
     }
     for (const [file, expected] of Object.entries(demo.recipeHashes)) {
       assert.equal(hash(await readFile(`site/scripts/${file}`)), expected, `${id} demo capture recipe: ${file}`);

@@ -23,6 +23,7 @@ export const creditGroups = [
     { title: 'Scarlet Tree (KDE Plasma wallpaper)', image: 'scarlet-tree', artist: 'axo1otl', license: 'CC BY-SA 4.0', source: 'https://invent.kde.org/plasma/plasma-workspace-wallpapers/-/tree/master/ScarletTree' },
     { title: 'Spooky Cute House', image: 'spooky-cute-house', artist: 'David Revoy, www.davidrevoy.com', date: '2021', license: 'CC BY 4.0', source: 'https://commons.wikimedia.org/wiki/File:2021-05-19_Spooky-Cute-House_by-David-Revoy.jpg' },
     { title: 'Pepper&Carrot cottage', image: 'cottage', artist: 'David Revoy, www.davidrevoy.com', date: '2014', license: 'CC BY 4.0', source: 'https://commons.wikimedia.org/wiki/File:Pepper%26Carrot_cottage.jpg' },
+    { title: 'Capybara in Petrópolis, Brazil', image: 'capybara', artist: 'Wilfredo Rodríguez', date: '2023', license: 'CC0 1.0', source: 'https://commons.wikimedia.org/wiki/File:Hydrochoerus_hydrochaeris_in_Petr%C3%B3polis,_Rio_de_Janeiro,_Brazil_09.jpg' },
   ] },
   { id: 'publicDomain', items: [
     { title: 'Shower Below the Summit, from Thirty-Six Views of Mount Fuji', image: 'shower-below-the-summit', artist: 'Katsushika Hokusai', date: 'c. 1830–33', license: 'CC0 1.0', source: 'https://www.artic.edu/artworks/87008' },
