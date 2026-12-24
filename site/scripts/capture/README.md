@@ -269,6 +269,56 @@ done
 `DEMO_KEEP_FRAMES` work as they do for the other demonstrations, and `capture.json`
 gives the time of each step. The published videos came from app commit f94526f50f.
 
+Each take also writes `sheet.png`, sixteen frames with their times, and `marks/`, one
+frame at each `mark()` in the scene's steps, so a take can be checked without playing
+it. `DEMO_DRAFT=1` encodes the video several times faster at the same size; use it
+while working on a scene and record the final take without it.
+
+### Working on a scene
+
+`DEMO_EXPLORE=<scene>` sets one scene up and keeps it open, so each try costs seconds
+rather than a whole take:
+
+```sh
+CAPTURE_WEB_APP=/tmp/workspace-video-web DEMO_EXPLORE=devices DEMO_DEVICES=phone npm run capture:demo:workspace
+node site/scripts/capture/workspace/ask.mjs 'await phone.command("Paint"); return shot("paint", "phone")'
+node site/scripts/capture/workspace/ask.mjs 'return controls("phone")'
+node site/scripts/capture/workspace/ask.mjs 'return restart()'
+```
+
+`ask.mjs` sends its argument, or standard input, to the open scene as the body of an
+async function. It can reach each device by its id, `fingers`, `studio`, `wait` and
+`hold`, and:
+
+- `shot(name, device)` saves a screenshot of the stage, or of a device in its own
+  browser, under `explore/` in the scene's output folder.
+- `controls(device)` lists the controls the app shows, with their roles and bounds.
+- `prepare()` runs the scene's setup again; `record()` records a take from the
+  current state, with its sheet and marks.
+- `report()` writes a hang report (below) without stopping.
+- `restart()` reads `scenes.mjs` again and sets the scene up from the start;
+  `quit()` closes it.
+
+`DEMO_DEVICES=phone` sets up only the devices named. `DEMO_PREPARE=0` stops before the
+scene's setup. A `replay` device runs live while exploring. `DEMO_PORT` changes the
+port from 7790.
+
+### Imported drawings
+
+A scene names a `.procreate` or `.clip` sample with `imported(file, title)` from
+`workspace/fixtures.mjs`. The first run with a new web build imports it in the app and
+keeps the `.capy` the app saved in `artifacts/workspace-fixtures/`, in a folder named
+for a hash of the build. Every later run with that build seeds the `.capy` instead, so
+a scene opens its drawing at once and never waits on an import.
+
+### When the app stalls
+
+When a step fails, the take writes `hang/`, or `rehearsal-hang/` for the first take:
+a screenshot of the stage and of each device in its own browser, the controls each
+device shows, and a three-second performance trace of each browser that runs the app.
+Send that folder with a stall report: the trace shows whether the app was still
+asking for frames.
+
 Two copies of the app running at once in one capture session stall now and then, so
 a scene with two devices is recorded in two takes. A device marked `replay` is first
 recorded alone in its own browser. In the second take its screen plays back from that
@@ -278,10 +328,9 @@ so the two line up. `handoff` passes files from the first take to the second: th
 how the computer in On the go gets the drawing the phone saved.
 
 The web app counts Chrome on Linux as a desktop, which turns one-finger drawing off,
-so On the go sets One-finger drag to Draw on the phone. A `.procreate` import in a
-device's own browser can stall the same way, so scenes that convert one run it in an
-iframe on the stage. Each video ends where it began, and the recorder dissolves its
-last `dissolve` seconds into its first ones so it loops.
+so On the go sets One-finger drag to Draw on the phone. Each video ends where it
+began, and the recorder dissolves its last `dissolve` seconds into its first ones so
+it loops.
 
 ## Release visual
 

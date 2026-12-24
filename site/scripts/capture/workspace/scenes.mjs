@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { wait } from './studio.mjs';
+import { escape, imported } from './fixtures.mjs';
 
 const scripts = fileURLToPath(new URL('../../', import.meta.url));
 const drawing = name => [`${scripts}store/screens/drawings/${name}.capy`, '', `${name}.capy`];
@@ -10,7 +11,7 @@ const sample = title => {
   const [path] = library.find(([, name]) => name === title);
   return [`${scripts}capture/files/${path}`, '', `${title}${path.slice(path.lastIndexOf('.'))}`];
 };
-const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const converted = title => imported(sample(title), title);
 
 const dropbox = `window.showDirectoryPicker = async () => (await navigator.storage.getDirectory()).getDirectoryHandle('Dropbox', { create: true });`;
 const artwork = ['Driftwood Riparium', 'Shuttle Launch', 'Misty Island', 'Green Valley'].map(name => [`${scripts}store/screens/drawings/${name}.capy`, 'Artwork', `${name}.capy`]);
@@ -24,24 +25,7 @@ const cloud = [line([62, 262], [150, 262]), loop([82, 250], 9), loop([107, 237],
 
 async function open(device, title) {
   await device.tap({ pattern: new RegExp(`^${escape(title)}, `), role: 'gridcell' }, device.has(/^Drawing canvas$/));
-  await device.settle(1.2);
-}
-
-async function convert(device, file, title, tries = 2) {
-  const saved = device.has(new RegExp(`^${escape(title)}, `), 'gridcell');
-  await device.tap({ pattern: new RegExp(`^${escape(file)}, `), role: 'gridcell' }, device.has(/^Import “/));
-  await device.tap({ pattern: /^Import$/, choose: 'last' }, device.has(/^Drawing canvas$/));
-  await device.settle(1.5);
-  try {
-    await device.tap({ pattern: /^Gallery/, role: 'button', timeout: 10000 }, saved);
-  } catch (error) {
-    await device.reload();
-    if (!await device.evaluate(saved)) {
-      if (tries <= 1) throw error;
-      return convert(device, file, title, tries - 1);
-    }
-  }
-  await device.reload();
+  await device.idle(20, 1.2);
 }
 
 async function color(device, hex) {
@@ -65,10 +49,20 @@ async function hideTab(device, name) {
 }
 
 async function fill(device) {
+  if (await device.bridged()) return device.dispatch({ type: 'invoke', command: 'fill_view' });
   await device.tap(/^Main Menu$/, device.has(/^View$/));
   await wait(.8);
   await device.tap(/^View$/, device.has(/^Fill view$/));
   await device.tap(/^Fill view$/, `!${device.has(/^Fill view$/)}`);
+}
+
+async function fingerDraw(device) {
+  if (await device.bridged()) return device.dispatch({ type: 'preferences', action: { type: 'edit', id: 'finger_drawing', value: 1 } });
+  await device.command('One-finger drag');
+  await device.tap({ pattern: /^One-finger drag$/, role: 'combobox' }, device.has(/^Draw$/, 'menuitemradio'));
+  await device.tap({ pattern: /^Draw$/, role: 'menuitemradio' }, `!${device.has(/^Move canvas$/)}`);
+  await device.key('Escape');
+  await device.until(`!${device.has(/^One-finger drag$/, 'combobox')}`);
 }
 
 async function quiet(device, pattern = /^Fully converted|^Saved|^Opened/) {
@@ -97,7 +91,7 @@ export const scenes = {
       await hand.drag(ring, { seconds: .9, press: .15 });
       mark('tool');
       await hand.glide(await app.center(/^Pencil · Brush$/), .5);
-      await hand.drag(bubble, { seconds: .8, press: .15 });
+      await hand.drag(bubble, { seconds: .8, press: .03, ease: 'early' });
       mark('zen');
       await hand.glide(await app.center(/^Zen mode$/), .55);
       await hand.tap();
@@ -147,11 +141,7 @@ export const scenes = {
       await quiet(computer);
       await open(phone, 'Green Valley');
       await phone.command('Paint');
-      await phone.command('One-finger drag');
-      await phone.tap({ pattern: /^One-finger drag$/, role: 'combobox' }, phone.has(/^Draw$/, 'menuitemradio'));
-      await phone.tap({ pattern: /^Draw$/, role: 'menuitemradio' }, `!${phone.has(/^Move canvas$/)}`);
-      await phone.key('Escape');
-      await phone.until(`!${phone.has(/^One-finger drag$/, 'combobox')}`);
+      await fingerDraw(phone);
       await phone.command('Acrylic Round');
       await phone.tap(/^Edit Brush size$/);
       await wait(.3);
@@ -224,10 +214,9 @@ export const scenes = {
   toolbars: {
     theme: 'light', stage: [1280, 800], dissolve: .6,
     devices: { app: { width: 1280, height: 800, scale: 1, x: 0, y: 0 } },
-    files: { app: [sample('Scarlet Tree')] },
+    files: { app: [converted('Scarlet Tree')] },
     fingers: { hand: [700, 610] },
     async prepare({ app }) {
-      await convert(app, 'Scarlet Tree.clip', 'Scarlet Tree');
       await open(app, 'Scarlet Tree');
       await app.command('Paint');
       await hideTab(app, 'Diagnostics');
@@ -252,14 +241,16 @@ export const scenes = {
       const edge = [column.x - 3, 640];
       await hand.glide(edge, .45);
       await hand.drag([1262, 640], { seconds: .8, press: .1 });
-      await hold(.6);
-      mark('unfold');
-      await hand.glide([1256, 640], .4);
-      await hand.drag(edge, { seconds: .8, press: .1 });
-      mark('open');
-      await hold(.3);
+      await hold(.5);
+      mark('lift');
+      const tool = await app.rect(/^Eyedropper/, { role: 'button' });
+      const flip = await app.rect(/^Flip view horizontally/, { role: 'button', choose: 'top' });
+      await hand.glide(tool.center, .6);
+      await hand.drag([flip.x + flip.width + 26, flip.center[1]], { seconds: 1, press: 1 });
+      mark('placed');
+      await hold(.5);
       await hand.glide([700, 610], .6);
-      await hold(1.4);
+      await hold(1.2);
     },
   },
 
@@ -269,10 +260,9 @@ export const scenes = {
       tablet: { width: 1280, height: 800, scale: .5508, x: 190.5, y: 30, layer: 1, body: { pad: 15.5, corner: 15.5, line: 1 } },
       phone: { host: 'b', replay: true, width: 892, height: 412, scale: .459, x: 30, y: 371, layer: 2, body: { pad: 5.3, corner: 23.2, line: 1 } },
     },
-    files: { tablet: [sample('Below the Summit')], phone: [sample('Below the Summit')] },
-    fingers: { left: { at: [700, 560], device: 'tablet' }, right: { at: [470, 585], device: 'phone' } },
+    files: { tablet: [converted('Below the Summit')], phone: [converted('Below the Summit')] },
+    fingers: { left: { at: [600, 112], device: 'tablet' }, right: { at: [92, 505], device: 'phone' } },
     async prepare({ tablet, phone }) {
-      await convert(tablet, 'Below the Summit.procreate', 'Below the Summit');
       await open(tablet, 'Below the Summit');
       await tablet.command('Paint');
       await hideTab(tablet, 'Diagnostics');
@@ -282,10 +272,11 @@ export const scenes = {
       await tablet.command('Fill view');
       await tablet.pinch([640, 400], 200, 218, [0, 0], .4, 12);
       await quiet(tablet);
-      await convert(phone, 'Below the Summit.procreate', 'Below the Summit');
       await open(phone, 'Below the Summit');
       await phone.until(phone.has(/^Blend · Sculpt$/));
       await fill(phone);
+      await phone.settle(.8);
+      await phone.pinch([446, 206], 200, 216, [0, 0], .4, 12);
       await phone.settle(.8);
       await phone.drag([32, 20], [32, 240], .3, 18);
       await phone.until(`!${phone.has(/^Blend · Sculpt$/)}`, 5000);
@@ -311,7 +302,7 @@ export const scenes = {
         ]);
       }
       await at(5.3);
-      await Promise.all([left.glide([700, 560], .45), right.glide([470, 585], .45)]);
+      await Promise.all([left.glide([600, 112], .45), right.glide([92, 505], .45)]);
       await at(6);
     },
   },

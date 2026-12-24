@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { clock } from '../demo/motion.mjs';
 
 export const wait = seconds => new Promise(done => setTimeout(done, seconds * 1000));
@@ -222,6 +222,16 @@ export class Studio {
 
   get errors() { return [this.b, ...this.mirrors].flatMap(b => b.errors); }
 
+  async diagnose(folder) {
+    await mkdir(folder, { recursive: true });
+    await this.b.screenshot(`${folder}/stage.png`).catch(() => {});
+    const iframes = Object.values(this.devices).some(device => device.live && !device.own);
+    await Promise.all([
+      ...Object.values(this.devices).map(device => device.diagnose(folder).catch(error => writeFile(`${folder}/${device.id}-error.txt`, String(error.stack || error)))),
+      iframes ? trace(this.b, 3, `${folder}/stage-trace.json`).catch(() => {}) : undefined,
+    ]);
+  }
+
   animate(id, target, seconds) { return this.b.evaluate(`__stage.animate(${JSON.stringify(id)}, ${JSON.stringify(target)}, ${seconds})`); }
 
   touch(type, points = []) { return touch(this.b, type, points); }
@@ -229,6 +239,23 @@ export class Studio {
   key(key, modifiers = []) { return press(this.b, key, modifiers); }
 
   type(text, seconds = 0) { return write(this.b, text, seconds); }
+}
+
+const traced = ['devtools.timeline', 'disabled-by-default-devtools.timeline', 'disabled-by-default-devtools.timeline.frame', 'toplevel', 'blink.user_timing', 'v8.execute', 'gpu', 'viz', 'cc', 'benchmark', 'renderer.scheduler'];
+
+export async function trace(b, seconds, path) {
+  const complete = new Promise(done => { const off = b.on('Tracing.tracingComplete', params => { off(); done(params); }); });
+  await b.call('Tracing.start', { transferMode: 'ReturnAsStream', traceConfig: { includedCategories: traced } }, null);
+  await wait(seconds);
+  await b.call('Tracing.end', {}, null);
+  const { stream } = await complete, chunks = [];
+  for (;;) {
+    const { data, eof, base64Encoded } = await b.call('IO.read', { handle: stream, size: 1 << 20 }, null);
+    chunks.push(Buffer.from(data, base64Encoded ? 'base64' : 'utf8'));
+    if (eof) break;
+  }
+  await b.call('IO.close', { handle: stream }, null);
+  await writeFile(path, Buffer.concat(chunks));
 }
 
 const touch = (b, type, points) => b.call('Input.dispatchTouchEvent', { type, touchPoints: points.map(([x, y], i) => ({ x, y, id: i + 1, radiusX: 6, radiusY: 6, force: 1 })) });
@@ -296,7 +323,7 @@ export class Device {
     const r = session
       ? await this.b.call('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }, session)
       : await this.b.call('Runtime.evaluate', { expression, contextId, returnByValue: true, awaitPromise: true });
-    if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
+    if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.exception?.value || r.exceptionDetails.text);
     return r.result.value;
   }
 
@@ -316,6 +343,26 @@ export class Device {
         return true;
       })()`);
     }
+  }
+
+  async list(path) {
+    if (!this.live) return [];
+    return this.evaluate(`(async () => {
+      let dir = await navigator.storage.getDirectory();
+      for (const part of ${JSON.stringify(path)}.split('/').filter(Boolean)) dir = await dir.getDirectoryHandle(part);
+      const names = [];
+      for await (const [name] of dir.entries()) names.push(name);
+      return names.sort();
+    })()`);
+  }
+
+  async diagnose(folder) {
+    if (!this.live) return;
+    const controls = await Promise.race([this.labels(), wait(5).then(() => ['(no answer in 5 s)'])]);
+    await writeFile(`${folder}/${this.id}-controls.txt`, controls.join('\n') + '\n');
+    if (!this.own) return;
+    await this.own.screenshot(`${folder}/${this.id}.png`).catch(() => {});
+    await trace(this.own, 3, `${folder}/${this.id}-trace.json`);
   }
 
   async read(path) {
@@ -505,6 +552,29 @@ export class Device {
     await this.evaluate(`new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))`);
     await wait(seconds);
   }
+
+  async bridged() { return this.live && await this.evaluate('!!window.capyCapture'); }
+
+  async dispatch(action) {
+    if (!this.live) return;
+    if (!await this.bridged()) throw new Error(`${this.id} has no capture bridge: build the web app with CAPY_WEB_FEATURES=capture`);
+    await this.evaluate(`capyCapture.dispatch(${JSON.stringify(JSON.stringify(action))}).catch(error => { throw new Error(String(error)); })`);
+  }
+
+  async state() { return this.live && await this.bridged() ? this.evaluate('capyCapture.state()') : undefined; }
+
+  async idle(timeout = 20, fallback = 1) {
+    if (!this.live) return;
+    if (!await this.bridged()) return this.settle(fallback);
+    const end = Date.now() + timeout * 1000;
+    let still = 0, state;
+    while (still < 3) {
+      state = await this.state();
+      still = state.idle ? still + 1 : 0;
+      if (Date.now() > end) throw new Error(`${this.id} never went idle: ${JSON.stringify(state)}`);
+      await wait(.05);
+    }
+  }
 }
 
 export class Finger {
@@ -554,14 +624,14 @@ export class Finger {
     await this.place(this.at, false);
   }
 
-  async drag(to, { seconds = .8, press = .15, amount = 0, rest = .2 } = {}) {
+  async drag(to, { seconds = .8, press = .15, amount = 0, rest = .2, ease = 'balanced' } = {}) {
     const path = bow(this.at, to, amount);
     await this.place(this.at, true);
     await this.touch('touchStart', [this.at]);
     await wait(press);
     const begin = Date.now();
     for (;;) {
-      const t = Math.min(1, (Date.now() - begin) / (seconds * 1000)), u = clock(t, 'balanced');
+      const t = Math.min(1, (Date.now() - begin) / (seconds * 1000)), u = clock(t, ease);
       const at = path[0].map((v, i) => (1 - u) ** 3 * v + 3 * (1 - u) ** 2 * u * path[1][i] + 3 * (1 - u) * u * u * path[2][i] + u ** 3 * path[3][i]);
       await Promise.all([this.place(at), this.touch('touchMove', [at])]);
       if (t >= 1) break;
