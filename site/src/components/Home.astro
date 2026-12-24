@@ -31,8 +31,8 @@ const clips: Partial<Record<string, string[]>> = {
   zen: ['workspace-zen'], devices: ['workspace-devices'], toolbars: ['workspace-toolbars'], workspaces: ['workspace-workspaces'], hotkeys: ['workspace-hotkeys'], gallery: ['workspace-gallery'],
 };
 const engines = [
-  ['watercolor', 'watercolor'], ['blending', 'blending-bristle-blender'], ['graphite', 'sketch-light'], ['inking', 'art-train'], ['vector', 'vector-layers'],
-  ['brushes', 'dry-media'], ['liquify', 'paint-dark'], ['effects', 'photo-dark'], ['retouching', 'art-terrarium'], ['hdr', 'speed-dark'],
+  ['watercolor', 'watercolor'], ['blending', 'blending-bristle-blender'], ['graphite', 'sketch-light'], ['paint', 'art-house'], ['inking', 'art-train'],
+  ['vector', 'vector-layers'], ['liquify', 'paint-dark'], ['effects', 'photo-dark'], ['retouching', 'art-terrarium'], ['hdr', 'speed-dark'],
 ] as const;
 const devices = {
   desktop: ['Mac mini', 'Surface Pro', 'Wacom Cintiq Pro 27', 'AMD Radeon 780M', 'Intel Iris Xe', 'NVIDIA RTX PRO'],
@@ -85,7 +85,29 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
     </div>
   </section>
 
-  <section class="band" id="workspace" aria-labelledby="workspace-title">
+  <section class="band" id="speed" aria-labelledby="speed-title">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2 id="speed-title">{t.speed.title}</h2>
+          <p class="landing-lead">{t.speed.text}</p>
+        </div>
+        <figure class="proof-figure">
+          <div class="proof"><img {...picture('paint-light')} alt="" loading="lazy" decoding="async" /></div>
+          <figcaption>{t.speed.caption}</figcaption>
+        </figure>
+      </div>
+      <h3 class="devices-title">{t.speed.validated}</h3>
+      <div class="device-groups">
+        {(['desktop', 'mobile'] as const).map(group => <div>
+          <h4 id={`devices-${group}`}>{t.speed[group]}</h4>
+          <ul class="chips" aria-labelledby={`devices-${group}`}>{devices[group].map(device => <li>{device}</li>)}</ul>
+        </div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band surface" id="workspace" aria-labelledby="workspace-title">
     <div class="wrap">
       <h2 id="workspace-title">{t.workspace.title}</h2>
       <div class="tabshow" data-tabs>
@@ -105,7 +127,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
     </div>
   </section>
 
-  <section class="band surface" id="compatibility" aria-labelledby="compat-title">
+  <section class="band" id="compatibility" aria-labelledby="compat-title">
     <div class="wrap">
       <div class="compat-head">
         <h2 id="compat-title">{t.compat.title}</h2>
@@ -128,28 +150,6 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
           </div>
           <p class="compat-note"><Phrase text={t.compat.note} links={{ gaps: { href: route(locale, 'gaps'), text: t.compat.gaps } }} /></p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="speed" aria-labelledby="speed-title">
-    <div class="wrap">
-      <div class="split">
-        <div>
-          <h2 id="speed-title">{t.speed.title}</h2>
-          <p class="landing-lead">{t.speed.text}</p>
-        </div>
-        <figure class="proof-figure">
-          <div class="proof"><img {...picture('paint-light')} alt="" loading="lazy" decoding="async" /></div>
-          <figcaption>{t.speed.caption}</figcaption>
-        </figure>
-      </div>
-      <h3 class="devices-title">{t.speed.validated}</h3>
-      <div class="device-groups">
-        {(['desktop', 'mobile'] as const).map(group => <div>
-          <h4 id={`devices-${group}`}>{t.speed[group]}</h4>
-          <ul class="chips" aria-labelledby={`devices-${group}`}>{devices[group].map(device => <li>{device}</li>)}</ul>
-        </div>)}
       </div>
     </div>
   </section>

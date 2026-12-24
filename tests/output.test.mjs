@@ -212,7 +212,7 @@ for(const locale of Object.keys(languages)) {
       assert.ok(index.some(([,,href,headings])=>href===`/${route(locale,'documentation')}drawing/fill/`&&headings.length>3),'Search covers section headings');
       assert.equal((html.match(/class="docs-tour"/g)||[]).length,3,'The tour has the landing page groups');
       const cards=[...html.matchAll(/<ul class="docs-tour">([\s\S]*?)<\/ul>/g)].flatMap(([,list])=>[...list.matchAll(/<a href="([^"]+)"/g)].map(([,href])=>href.replace(`/${route(locale,'documentation')}`,'')));
-      assert.deepEqual(cards,['brushes/wet-media/','drawing/blend-liquify/','brushes/dry-media/','illustration/ink/','layers/vector/','brushes/tip-texture/','drawing/blend-liquify/','filters/artistic-texture/','retouch/dodge-burn/','color-management/hdr/','input/pen/','customize/zen/','start/device-support/','customize/toolbars/','customize/workspaces/','input/keyboard/','files/open-save/'],'Each tour card opens its manual page');
+      assert.deepEqual(cards,['brushes/wet-media/','drawing/blend-liquify/','brushes/dry-media/','brushes/wet-media/','illustration/ink/','layers/vector/','drawing/blend-liquify/','filters/artistic-texture/','retouch/dodge-burn/','color-management/hdr/','input/pen/','customize/zen/','start/device-support/','customize/toolbars/','customize/workspaces/','input/keyboard/','files/open-save/'],'Each tour card opens its manual page');
       assert.match(html,/<input type="search" role="combobox"[^>]*aria-controls="docs-results" aria-expanded="false"/);
       for(const [,,href,headings] of index){
         const target=await read(href.slice(1)+'index.html');

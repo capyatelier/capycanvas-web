@@ -20,8 +20,8 @@ const page = (slug: string) => {
 };
 const tour = [
   { id: 'engines', cards: ([
-    ['watercolor', 'art-house', 'brushes/wet-media'], ['blending', 'blenders', 'drawing/blend-liquify'], ['graphite', 'sketch-light', 'brushes/dry-media'],
-    ['inking', 'art-train', 'illustration/ink'], ['vector', 'vector-layers', 'layers/vector'], ['brushes', 'dry-media', 'brushes/tip-texture'],
+    ['watercolor', 'watercolor', 'brushes/wet-media'], ['blending', 'blenders', 'drawing/blend-liquify'], ['graphite', 'sketch-light', 'brushes/dry-media'],
+    ['paint', 'art-house', 'brushes/wet-media'], ['inking', 'art-train', 'illustration/ink'], ['vector', 'vector-layers', 'layers/vector'],
     ['liquify', 'paint-dark', 'drawing/blend-liquify'], ['effects', 'photo-dark', 'filters/artistic-texture'], ['retouching', 'art-terrarium', 'retouch/dodge-burn'],
     ['hdr', 'speed-dark', 'color-management/hdr'],
   ] as const).map(([key, image, slug]) => ({ label: copy.engines.items[key].label, image, ...page(slug) })) },
