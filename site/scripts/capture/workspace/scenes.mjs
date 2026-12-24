@@ -21,6 +21,13 @@ const loop = ([x, y], radius, turns = 1.25, steps = 30) => Array.from({ length: 
   const angle = Math.PI + turns * 2 * Math.PI * i / steps;
   return [x + radius * Math.cos(angle), y + radius * .8 * Math.sin(angle)];
 });
+const enso = ([x, y], radius, { from = .75 * Math.PI, sweep = 1.82 * Math.PI, steps = 90, wobble = .035, drift = [6, -4] } = {}) => Array.from({ length: steps + 1 }, (_, i) => {
+  const u = i / steps, angle = from + sweep * u, r = radius * (1 + wobble * Math.sin(2 * angle + .7) + wobble * .6 * Math.sin(3 * angle + 2.1) - .05 * u);
+  return [x + drift[0] * u + r * Math.cos(angle), y + drift[1] * u + r * .96 * Math.sin(angle)];
+});
+const inked = width => { const s = 1 - Math.sqrt((1 - width) / .875); return .5 * s + .5 * s * s; };
+const brushed = t => inked(t < .07 ? .55 + .45 * t / .07 : t < .55 ? 1 - .1 * (t - .07) / .48 : .13 + .77 * (1 - ((t - .55) / .45) ** 2));
+const sweeping = t => (t < .15 ? t * t / .3 : t - .075) / .925;
 const cloud = [line([62, 262], [150, 262]), loop([82, 250], 9), loop([107, 237], 12), loop([131, 249], 9), loop([107, 243], 7, 1, 24), line([76, 256], [138, 254])];
 
 async function open(device, title) {
@@ -41,6 +48,48 @@ async function color(device, hex) {
   await wait(.3);
   await device.tap(/^Use Color$/, `!${device.has(/^Use Color$/)}`);
   if (!shown && await device.evaluate(device.has(/^Edit Color$/))) await device.tap(/^Brush color$/, `!${device.has(/^Edit Color$/)}`);
+}
+
+const middle = ({ x, y, width, height }) => [x + width / 2, y + height / 2];
+
+const titleBar = `(() => {
+  const bar = [...document.querySelectorAll('.ctk-a11y [role=toolbar]')].find(n => n.getAttribute('aria-label') === 'Application header').getBoundingClientRect();
+  const tiles = [...document.querySelectorAll('.ctk-a11y [role=button]')].map(n => [n.getAttribute('aria-label'), n.getBoundingClientRect()])
+    .filter(([, r]) => r.width > 0 && r.y >= bar.y && r.bottom <= bar.bottom)
+    .map(([label, r]) => [label, [r.x + r.width / 2, r.y + r.height / 2]]).sort((a, b) => b[1][0] - a[1][0]);
+  return { tiles, end: [bar.right - 4, bar.y + bar.height / 2] };
+})()`;
+
+async function hideFullScreen(device, workspaces) {
+  for (const workspace of workspaces) {
+    await device.command(workspace);
+    if (!device.live || !await device.evaluate(device.has(/^Full Screen$/, 'button'))) continue;
+    const { tiles, end } = await device.evaluate(titleBar);
+    const right = tiles.slice(0, tiles.findIndex(([label]) => label === 'Full Screen') + 1), last = tiles[0][1];
+    const listed = label => device.has(new RegExp(`^${escape(label)}$`), 'listitem');
+    await device.press(right.at(-1)[1]);
+    await device.tap(/^Customize Title Bar/, device.has(/^Done$/));
+    await device.settle(2.5);
+    for (const [label] of right) {
+      await device.drag(last, middle(await device.find(/^Space$/, { role: 'listitem' })), .6, 30, .5);
+      await device.until(listed(label), 5000);
+    }
+    for (const [label] of right.slice(0, -1).reverse()) {
+      await device.drag(middle(await device.find(new RegExp(`^${escape(label)}$`), { role: 'listitem' })), end, .6, 30, .5);
+      await device.until(`!${listed(label)}`, 5000);
+    }
+    await device.tap(/^Done$/, `!${device.has(/^Done$/)}`);
+    await device.until(`!${device.has(/^Full Screen$/, 'button')}`, 5000);
+  }
+}
+
+async function brushSize(device, brush, size) {
+  await device.command(brush);
+  await device.tap(/^Edit Brush size$/);
+  await wait(.3);
+  await device.key('a', ['control']);
+  await device.type(String(size));
+  await device.key('Enter');
 }
 
 async function hideTab(device, name) {
@@ -77,26 +126,31 @@ export const scenes = {
     fingers: { hand: [930, 600] },
     async prepare({ app }) {
       await open(app, 'Misty Island');
-      await app.command('Sketch');
-      await color(app, '#2f7fd6');
+      await app.command('Paint');
+      await brushSize(app, 'Brush Pen', 34);
+      await app.command('Pencil');
+      await hideFullScreen(app, ['Sketch']);
+      await color(app, '#1c2433');
       await app.command('Fill view');
       await quiet(app);
       await app.settle(1);
     },
     async record({ app, fingers: { hand }, hold, mark }) {
-      const ring = [1120, 640], bubble = [640, 230];
-      await hold(.9);
+      const ring = [1120, 640], bubble = [640, 230], path = enso([900, 260], 150);
+      await hold(.5);
       mark('color');
-      await hand.glide(await app.center(/^Brush color$/), .5);
-      await hand.drag(ring, { seconds: .9, press: .15 });
+      await hand.glide(await app.center(/^Brush color$/), .6);
+      await hand.drag(ring, { seconds: .85, press: .15 });
+      await hold(.2);
       mark('tool');
-      await hand.glide(await app.center(/^Pencil · Brush$/), .5);
+      await hand.glide(await app.center(/^Pencil · Brush$/), .6);
       await hand.drag(bubble, { seconds: .8, press: .03, ease: 'early' });
+      await hold(.2);
       mark('zen');
-      await hand.glide(await app.center(/^Zen mode$/), .55);
+      await hand.glide(await app.center(/^Zen mode$/), .6);
       await hand.tap();
       await app.until(`!${app.has(/^Main Menu$|^File$/)}`, 5000);
-      await hold(.45);
+      await hold(.35);
       mark('chooser');
       await hand.glide(bubble, .5);
       await hand.tap();
@@ -104,12 +158,15 @@ export const scenes = {
       await hand.glide([bubble[0] + 80, bubble[1] - 26], .4);
       await hand.tap();
       await hold(.35);
-      await hand.glide([bubble[0] + 241, bubble[1] - 20], .45);
+      await hand.glide([bubble[0] + 217, bubble[1] - 124], .45);
       await hand.tap();
       mark('picked');
-      await hold(.3);
-      await hand.glide([930, 600], .6);
-      await hold(1.3);
+      await hold(.15);
+      await hand.glide(path[0], .4);
+      mark('enso');
+      await hand.stroke(path, { seconds: 1.3, pressure: brushed, ease: sweeping });
+      await hand.glide([930, 600], .5);
+      await hold(1.2);
     },
   },
 
@@ -122,7 +179,7 @@ export const scenes = {
     files: { computer: [], phone: [] },
     fingers: { hand: { at: [660, 450], device: 'phone' } },
     async before({ computer, phone }, extra) {
-      for (const device of [computer, phone]) {
+      for (const device of [computer, phone].filter(Boolean)) {
         await device.seed([...artwork, ...(extra[device.id] || [])], 'Dropbox');
         await device.inject(dropbox);
       }
@@ -134,7 +191,7 @@ export const scenes = {
         await device.tap({ pattern: /^Artwork$/, role: 'button' }, device.has(/^Green Valley, /, 'gridcell'));
       }
       await open(computer, 'Green Valley');
-      await computer.command('Paint');
+      await hideFullScreen(computer, ['Paint']);
       await hideTab(computer, 'Diagnostics');
       await computer.command('Fill view');
       await computer.tap({ pattern: /^Gallery/, role: 'button' }, computer.has(/^Green Valley, /, 'gridcell'));
@@ -142,12 +199,7 @@ export const scenes = {
       await open(phone, 'Green Valley');
       await phone.command('Paint');
       await fingerDraw(phone);
-      await phone.command('Acrylic Round');
-      await phone.tap(/^Edit Brush size$/);
-      await wait(.3);
-      await phone.key('a', ['control']);
-      await phone.type('64');
-      await phone.key('Enter');
+      await brushSize(phone, 'Acrylic Round', 64);
       await color(phone, '#fffaf0');
       await phone.resize(412, 892);
       await phone.until(phone.has(/^Main Menu$/));
@@ -163,43 +215,43 @@ export const scenes = {
       const rest = [660, 450];
       const strokes = await Promise.all(cloud.map(path => Promise.all(path.map(point => phone.at(point)))));
       const gallery = await phone.center(/^Gallery/, { role: 'button' });
-      await at(.5);
+      await at(.7);
       mark('paint');
-      await hand.glide(strokes[0][0], .35);
-      let start = .9;
+      await hand.glide(strokes[0][0], .4);
+      let start = 1.2;
       for (const path of strokes) {
-        await hand.glide(path[0], .06);
+        await hand.glide(path[0], .08);
         await at(start);
-        const seconds = path.length > 21 ? .32 : .2;
+        const seconds = path.length > 21 ? .4 : .26;
         await hand.trace(path, { seconds });
-        start += seconds + .2;
+        start += seconds + .28;
       }
-      await at(3.85);
+      await at(5.3);
       mark('save');
-      await hand.glide(gallery, .3);
+      await hand.glide(gallery, .4);
       await hand.tap();
       await phone.until(phone.has(/^Green Valley, /, 'gridcell'), 8000);
-      await at(4.65);
+      await at(6.4);
       mark('computer');
       await Promise.all([
-        studio.animate('phone', { x: 672, y: 36, k: .936 }, .7),
-        studio.animate('computer', { opacity: 1 }, .7),
-        hand.glide([430, 420], .7),
+        studio.animate('phone', { x: 672, y: 36, k: .936 }, .8),
+        studio.animate('computer', { opacity: 1 }, .8),
+        hand.glide([430, 420], .8),
       ]);
       hand.device = computer;
-      await hand.glide(await computer.center(/^Green Valley, /, { role: 'gridcell' }), .35);
+      await hand.glide(await computer.center(/^Green Valley, /, { role: 'gridcell' }), .45);
       await hand.tap();
       await computer.until(computer.has(/^Drawing canvas$/), 8000);
-      await at(6.4);
+      await at(8.6);
       mark('phone');
       hand.device = phone;
-      await hand.glide(await phone.center(/^Green Valley, /, { role: 'gridcell' }), .4);
+      await hand.glide(await phone.center(/^Green Valley, /, { role: 'gridcell' }), .5);
       await hand.tap();
       await phone.until(phone.has(/^Drawing canvas$/), 8000);
-      await at(7.3);
+      await at(10.3);
       mark('rest');
-      await hand.glide(rest, .4);
-      await at(8.1);
+      await hand.glide(rest, .5);
+      await at(12.6);
     },
     async handoff({ phone }) {
       return { computer: [[await phone.read('Dropbox/Artwork/Green Valley.capy'), 'Artwork', 'Green Valley.capy']] };
@@ -213,7 +265,7 @@ export const scenes = {
     fingers: { hand: [700, 610] },
     async prepare({ app }) {
       await open(app, 'Scarlet Tree');
-      await app.command('Paint');
+      await hideFullScreen(app, ['Paint']);
       await hideTab(app, 'Diagnostics');
       const column = await app.find(/^Properties Tabs$/);
       await app.drag([column.x - 3, 640], [1262, 640], .8);
@@ -224,28 +276,28 @@ export const scenes = {
       await app.settle(1);
     },
     async record({ app, fingers: { hand }, hold, mark }) {
-      await hold(.8);
+      await hold(1);
       mark('carry');
       const tab = await app.rect(/^Color$/, { role: 'tab' });
       const properties = await app.rect(/^Properties Tabs$/);
-      await hand.glide(tab.center, .45);
+      await hand.glide(tab.center, .55);
       await hand.drag([properties.x + properties.width * .78, properties.center[1]], { seconds: 1.2, press: .2, amount: -.04, rest: .3 });
-      await hold(.45);
+      await hold(.7);
       mark('fold');
       const column = await app.rect(/^Properties Tabs$|^Color Tabs$/);
       const edge = [column.x - 3, 640];
-      await hand.glide(edge, .45);
-      await hand.drag([1262, 640], { seconds: .8, press: .1 });
-      await hold(.5);
+      await hand.glide(edge, .55);
+      await hand.drag([1262, 640], { seconds: .9, press: .1 });
+      await hold(.8);
       mark('lift');
       const tool = await app.rect(/^Eyedropper/, { role: 'button' });
       const flip = await app.rect(/^Flip view horizontally/, { role: 'button', choose: 'top' });
-      await hand.glide(tool.center, .6);
+      await hand.glide(tool.center, .7);
       await hand.drag([flip.x + flip.width + 26, flip.center[1]], { seconds: 1, press: 1 });
       mark('placed');
-      await hold(.5);
+      await hold(.8);
       await hand.glide([700, 610], .6);
-      await hold(1.2);
+      await hold(1.3);
     },
   },
 
@@ -259,11 +311,11 @@ export const scenes = {
     fingers: { left: { at: [600, 112], device: 'tablet' }, right: { at: [92, 505], device: 'phone' } },
     async prepare({ tablet, phone }) {
       await open(tablet, 'Below the Summit');
-      await tablet.command('Paint');
+      await hideFullScreen(tablet, ['Paint']);
       await hideTab(tablet, 'Diagnostics');
-      await tablet.command('Photo');
+      await hideFullScreen(tablet, ['Photo']);
       await tablet.settle(2.5);
-      await tablet.command('Sketch');
+      await hideFullScreen(tablet, ['Sketch']);
       await tablet.command('Fill view');
       await tablet.pinch([640, 400], 200, 218, [0, 0], .4, 12);
       await quiet(tablet);
@@ -280,25 +332,25 @@ export const scenes = {
     },
     async record({ tablet, phone, fingers: { left, right }, at, mark }) {
       const [low, high] = [await phone.at([32, 240]), await phone.at([32, 20])];
-      const swipe = to => right.drag(to, { seconds: .28, press: .03, rest: .05 });
-      const beats = [['Paint', .8, [[low, high]]], ['Photo', 2.1, [[low, high]]], ['Sketch', 4.2, [[high, low], [high, low]]]];
+      const swipe = to => right.drag(to, { seconds: .35, press: .03, rest: .05 });
+      const beats = [['Paint', 1.4, [[low, high]]], ['Photo', 4.6, [[low, high]]], ['Sketch', 7.8, [[high, low], [high, low]]]];
       for (const [name, time, swipes] of beats) {
         const button = await tablet.center(new RegExp(`^${name}$`), { role: 'button' });
         await at(time - .4);
         mark(name);
         await Promise.all([
-          left.glide(button, .35).then(() => left.tap()),
+          left.glide(button, .45).then(() => left.tap()),
           (async () => {
             for (const [from, to] of swipes) {
-              await right.glide(from, swipes.length > 1 ? .2 : .35);
+              await right.glide(from, swipes.length > 1 ? .25 : .45);
               await swipe(to);
             }
           })(),
         ]);
       }
-      await at(5.3);
-      await Promise.all([left.glide([600, 112], .45), right.glide([92, 505], .45)]);
-      await at(6);
+      await at(10.6);
+      await Promise.all([left.glide([600, 112], .6), right.glide([92, 505], .6)]);
+      await at(12.3);
     },
   },
 
@@ -309,7 +361,7 @@ export const scenes = {
     fingers: { hand: [470, 330] },
     async prepare({ app }) {
       await open(app, 'Shuttle Launch');
-      await app.command('Paint');
+      await hideFullScreen(app, ['Paint']);
       await hideTab(app, 'Diagnostics');
       await app.command('Fill view');
       await quiet(app);
@@ -397,33 +449,33 @@ export const scenes = {
       await app.settle(2.5);
     },
     async record({ app, fingers: { hand }, hold, mark }) {
-      await hold(.85);
+      await hold(1.2);
       mark('select');
-      await hand.glide(await app.center(/^Select$/), .45);
+      await hand.glide(await app.center(/^Select$/), .55);
       await hand.tap();
       await app.until(app.has(/^Done$/), 5000);
-      await hold(.2);
+      await hold(.6);
       mark('pick');
       const tiles = [];
       for (const title of ['Green Valley', 'Misty Island', 'Driftwood Riparium', 'Shuttle Launch', 'Watercolor', 'Graphite']) tiles.push(await app.center(new RegExp(`^${title}, `), { role: 'gridcell' }));
       for (const tile of tiles) {
-        await hand.glide(tile, .24, .015);
+        await hand.glide(tile, .32, .015);
         await hand.tap(.08);
-        await hold(.06);
+        await hold(.12);
       }
-      await hold(.3);
+      await hold(.7);
       mark('move');
-      await hand.glide(await app.center(/^Move to folder$/), .45);
+      await hand.glide(await app.center(/^Move to folder$/), .55);
       await hand.tap();
       await app.until(app.has(/^New folder, /, 'gridcell'), 5000);
-      await hold(.7);
+      await hold(1.2);
       mark('folder');
-      await hand.glide(await app.center(/^New folder, /, { role: 'gridcell' }), .45);
+      await hand.glide(await app.center(/^New folder, /, { role: 'gridcell' }), .55);
       await hand.tap();
       await app.until(`!${app.has(/^New folder, /, 'gridcell')}`, 5000);
-      await hold(.3);
+      await hold(.7);
       await hand.glide([760, 590], .6);
-      await hold(1.6);
+      await hold(1.8);
     },
   },
 };

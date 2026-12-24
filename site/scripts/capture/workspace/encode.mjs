@@ -20,7 +20,7 @@ export async function finish(output, draft = false) {
   const speed = draft ? ['-deadline', 'realtime', '-cpu-used', '8'] : ['-deadline', 'good', '-cpu-used', '2'];
   await run(['-f', 'concat', '-safe', '0', '-i', `${output}/frames.ffconcat`, '-filter_complex', filters, '-map', '[v]', '-r', String(fps), '-t', String(length), '-an',
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
-    '-c:v', 'libvpx-vp9', '-crf', '30', '-b:v', '1400k', ...speed, '-row-mt', '1', '-threads', '8', '-g', '9999', video]);
+    '-pix_fmt', 'yuv420p', '-c:v', 'libvpx-vp9', '-crf', '30', '-b:v', '1400k', ...speed, '-row-mt', '1', '-threads', '8', '-g', '9999', video]);
   await run(['-i', `${output}/${opening}`, '-vf', `scale=${width}:${height}:flags=lanczos`, '-c:v', 'libwebp', '-quality', '88', poster]);
   for (const file of [video, poster]) console.log(`${file}: ${(await stat(file)).size} bytes`);
   await writeFile(`${output}/capture.json`, JSON.stringify({ ...take, draft }, null, 2) + '\n');

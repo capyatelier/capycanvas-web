@@ -339,6 +339,22 @@ on its tab. When the home page moves on to the next tab by itself, it leaves the
 video just before that dissolve, so keep the clip's entry in `tails` in
 `site/src/components/Home.astro` equal to the scene's `dissolve`.
 
+Only the web app has a Full Screen button in its title bar, so each scene takes it out
+of every workspace it shows with `hideFullScreen`, which goes through Customize Title
+Bar. Opening Customize shows hidden tiles such as Clock and Battery, so the bar shifts
+and only its rightmost tile stays where it was. The helper drags tiles off the right
+end until Full Screen is in the tray, then drags the others back to the end. A finger's `stroke(points, { seconds, pressure, tilt, ease })` paints with pen
+input, so a brush gets pressure even where one-finger drawing is off. `pressure` and
+`tilt` are functions of the stroke's time from 0 to 1, and `ease` can be one too. The
+app's default pressure curve is steep: a force of 0.1 already paints at 40% of the
+brush's width and 0.25 at 65%. Zen's ensō picks each force with `inked(width)`, the
+inverse of that curve.
+
+The workspace, Files and Paint demo encoders write VP9 in 4:2:0 (`-pix_fmt yuv420p`).
+iPads can't play 4:4:4 VP9, and ffmpeg encodes 4:4:4 after an `xfade` unless it's told
+otherwise. The Sketch and Photo demos are still 4:4:4 and no page plays them: add the
+flag to their recipes and recapture them before a page does.
+
 ## Release visual
 
 After preparing the app, run `RELEASE_VERSION=1.0.13 npm run capture:release`.

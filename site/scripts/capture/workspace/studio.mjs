@@ -236,6 +236,8 @@ export class Studio {
 
   touch(type, points = []) { return touch(this.b, type, points); }
 
+  pen(type, point, options) { return pen(this.b, type, point, options); }
+
   key(key, modifiers = []) { return press(this.b, key, modifiers); }
 
   type(text, seconds = 0) { return write(this.b, text, seconds); }
@@ -261,6 +263,19 @@ export async function trace(b, seconds, path) {
 const touch = (b, type, points) => b.call('Input.dispatchTouchEvent', { type, touchPoints: points.map(([x, y], i) => ({ x, y, id: i + 1, radiusX: 6, radiusY: 6, force: 1 })) });
 
 const mouse = (b, type, [x, y], buttons) => b.call('Input.dispatchMouseEvent', { type, x, y, button: type === 'mouseMoved' ? 'none' : 'left', buttons, clickCount: 1 });
+const pen = (b, type, [x, y], { pressure = 0, tilt = [0, 0], time } = {}) => b.call('Input.dispatchMouseEvent', {
+  type, x, y, pointerType: 'pen', force: pressure, tiltX: tilt[0], tiltY: tilt[1],
+  button: type === 'mouseMoved' ? 'none' : 'left', buttons: type === 'mouseReleased' ? 0 : 1, clickCount: 1,
+  ...(time ? { timestamp: time / 1000 } : {}),
+});
+const walk = points => {
+  const lengths = points.reduce((sum, point, i) => [...sum, i ? sum.at(-1) + Math.hypot(point[0] - points[i - 1][0], point[1] - points[i - 1][1]) : 0], []);
+  const along = u => {
+    const distance = u * lengths.at(-1), i = Math.max(1, lengths.findIndex(length => length >= distance)), span = lengths[i] - lengths[i - 1] || 1, s = (distance - lengths[i - 1]) / span;
+    return points[i - 1].map((v, k) => v + (points[i][k] - v) * s);
+  };
+  return along;
+};
 
 async function press(b, key, modifiers) {
   const bits = modifiers.reduce((sum, m) => sum | modifierBits[m], 0);
@@ -477,6 +492,12 @@ export class Device {
     return mouse(this.own, type, await this.local(point), buttons);
   }
 
+  async pen(type, point, options) {
+    if (!this.live) return;
+    if (!this.own) return pen(this.b, type, point, options);
+    return pen(this.own, type, await this.local(point), options);
+  }
+
   async key(key, modifiers = []) {
     if (!this.live) return;
     await this.focus();
@@ -511,10 +532,10 @@ export class Device {
     await this.touch('touchStart', [at]); await wait(seconds); await this.touch('touchEnd');
   }
 
-  async drag(from, to, seconds = .5, steps = 24) {
+  async drag(from, to, seconds = .5, steps = 24, hold = .05) {
     if (!this.live) return;
     const [a, z] = [await this.at(from), await this.at(to)];
-    await this.touch('touchStart', [a]); await wait(.05);
+    await this.touch('touchStart', [a]); await wait(hold);
     for (let i = 1; i <= steps; i++) {
       const t = i / steps;
       await this.touch('touchMove', [[a[0] + (z[0] - a[0]) * t, a[1] + (z[1] - a[1]) * t]]);
@@ -582,6 +603,8 @@ export class Finger {
 
   touch(type, points) { return this.device ? this.device.touch(type, points) : this.studio.touch(type, points); }
 
+  pen(type, point, options) { return this.device ? this.device.pen(type, point, options) : this.studio.pen(type, point, options); }
+
   async place(at, pressed) {
     this.at = at;
     await this.b.evaluate(`__stage.place(${JSON.stringify(this.name)}, ${JSON.stringify(at)}${pressed === undefined ? '' : `, ${pressed}`})`);
@@ -604,17 +627,13 @@ export class Finger {
   }
 
   async trace(points, { seconds = .4, press = .03, rest = .03 } = {}) {
-    const lengths = points.reduce((sum, point, i) => [...sum, i ? sum.at(-1) + Math.hypot(point[0] - points[i - 1][0], point[1] - points[i - 1][1]) : 0], []);
-    const along = distance => {
-      const i = Math.max(1, lengths.findIndex(length => length >= distance)), span = lengths[i] - lengths[i - 1] || 1, s = (distance - lengths[i - 1]) / span;
-      return points[i - 1].map((v, k) => v + (points[i][k] - v) * s);
-    };
+    const along = walk(points);
     await this.place(points[0], true);
     await this.touch('touchStart', [points[0]]);
     await wait(press);
     const begin = Date.now();
     for (;;) {
-      const t = Math.min(1, (Date.now() - begin) / (seconds * 1000)), at = along(clock(t, 'balanced') * lengths.at(-1));
+      const t = Math.min(1, (Date.now() - begin) / (seconds * 1000)), at = along(clock(t, 'balanced'));
       await Promise.all([this.place(at), this.touch('touchMove', [at])]);
       if (t >= 1) break;
       await wait(1 / 90);
@@ -622,6 +641,34 @@ export class Finger {
     await wait(rest);
     await this.touch('touchEnd');
     await this.place(this.at, false);
+  }
+
+  async stroke(points, { seconds = 1, pressure = () => .6, tilt = () => [0, 0], ease = 'balanced', press = .02, rest = .04 } = {}) {
+    const along = walk(points), at = t => along(typeof ease === 'function' ? ease(t) : clock(t, ease)), state = t => ({ pressure: pressure(t), tilt: tilt(t) });
+    await this.place(points[0], true);
+    await this.pen('mouseMoved', points[0], { pressure: 0 });
+    await this.pen('mousePressed', points[0], state(0));
+    await wait(press);
+    const begin = Date.now();
+    let t = 0, last = 0, then = begin;
+    while (t < 1) {
+      const now = Date.now();
+      t = Math.min(1, (now - begin) / (seconds * 1000));
+      const [a, z] = [at(last), at(t)], steps = Math.max(1, Math.ceil(Math.hypot(z[0] - a[0], z[1] - a[1]) / 3));
+      await Promise.all([
+        ...Array.from({ length: steps }, (_, i) => {
+          const k = (i + 1) / steps, u = last + (t - last) * k;
+          return this.pen('mouseMoved', at(u), { ...state(u), time: then + (now - then) * k });
+        }),
+        this.place(z),
+      ]);
+      last = t; then = now;
+      await wait(1 / 120);
+    }
+    await wait(rest);
+    await this.pen('mouseReleased', at(1), { pressure: 0 });
+    await this.pen('mouseMoved', [-40, -40], { pressure: 0 });
+    await this.place(at(1), false);
   }
 
   async drag(to, { seconds = .8, press = .15, amount = 0, rest = .2, ease = 'balanced' } = {}) {
