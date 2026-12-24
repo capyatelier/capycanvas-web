@@ -316,7 +316,7 @@ const capture=JSON.parse(await readFile(`${output}/capture.json`,'utf8'));
 await new Promise((resolve,reject)=>{
   const offset=Math.max(0,capture.duration-.32).toFixed(6);
   const filters=`[0:v]fps=24,format=yuv420p,setsar=1,settb=AVTB,setpts=PTS-STARTPTS[body];[1:v]format=yuv420p,setsar=1,settb=AVTB,setpts=PTS-STARTPTS[poster];[body][poster]xfade=transition=fade:duration=0.22:offset=${offset}[video]`;
-  const child=spawn('ffmpeg',['-hide_banner','-loglevel','warning','-y','-f','concat','-safe','0','-i',`${output}/frames.ffconcat`,'-loop','1','-framerate','24','-i',`${output}/poster-1080p.png`,'-filter_complex',filters,'-map','[video]','-r','24','-t',String(capture.duration),'-an','-c:v','libvpx-vp9','-crf','30','-b:v','1400k','-deadline','good','-cpu-used','2','-row-mt','1','-threads','8','-g','9999',`${output}/paint-demo-1080p.webm`],{stdio:['ignore','ignore','inherit']});
+  const child=spawn('ffmpeg',['-hide_banner','-loglevel','warning','-y','-f','concat','-safe','0','-i',`${output}/frames.ffconcat`,'-loop','1','-framerate','24','-i',`${output}/poster-1080p.png`,'-filter_complex',filters,'-map','[video]','-r','24','-t',String(capture.duration),'-an','-pix_fmt','yuv420p','-c:v','libvpx-vp9','-crf','30','-b:v','1400k','-deadline','good','-cpu-used','2','-row-mt','1','-threads','8','-g','9999',`${output}/paint-demo-1080p.webm`],{stdio:['ignore','ignore','inherit']});
   child.on('error',reject);
   child.on('exit',code=>code===0?resolve():reject(new Error(`ffmpeg exited ${code}`)));
 });

@@ -369,7 +369,7 @@
     },
     "paint": {
       "recipeHashes": {
-        "capture-paint-demo.mjs": "119c2f18a040d94a6636f94c783b923aaa4640e8a208aee32f00cd362848c506",
+        "capture-paint-demo.mjs": "8641d2c01be4448b2e06b1bb260e99de78fdb20f28810f3acdeb8306c09cf371",
         "capture/demo/paint-motion.mjs": "d94fd1b631290075e56ff64f6c07261b5e536eba51b9fe57173abf02b843ff8c",
         "capture/demo/paint-strokes.json": "06b07fd8d598e9049290a2dae2ca1c338762b4fb32e689da5ebbc002e19daf42",
         "capture/demo/motion.mjs": "6c5ff9624efcee84beec721b7233fea769db1ddec45011ddac6af721dff3d56a",
@@ -387,8 +387,8 @@
           "theme": "light",
           "duration": 32.834,
           "hero": 16.71,
-          "bytes": 2240863,
-          "sha256": "dac4d4443491e794631f3c7e463ade151d6664441658faf1e2e72d38bb83ae4a",
+          "bytes": 2081284,
+          "sha256": "dd42c179e444bf3247fda5d495492800a20af6929f2145f7f1c49d25c17545a1",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -397,8 +397,8 @@
           "theme": "dark",
           "duration": 33.084,
           "hero": 16.92,
-          "bytes": 2281895,
-          "sha256": "30d3f8ce4e6fd7321b3304edbd600e866b7d3b13ee867f40fb64808d7fc1b7f4",
+          "bytes": 2120565,
+          "sha256": "3dace236a259d69edacfedefb52f8b11a1b14198f68afc407a572382fee7e371",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -407,8 +407,8 @@
           "theme": "light",
           "duration": 32.542,
           "hero": 17.03,
-          "bytes": 2149502,
-          "sha256": "1e6766df9ab614390a8e0c2f1d0dae8c1aa2dd61eab0dd33b87792bb2c135d3c",
+          "bytes": 2006049,
+          "sha256": "cfddbc37032059bba8cc2057a8a84f0ec774dc68d2a4eca47b73a0f891973a53",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -417,8 +417,8 @@
           "theme": "dark",
           "duration": 32.542,
           "hero": 16.82,
-          "bytes": 2194545,
-          "sha256": "12e0b944d9ab361cb4eb6c6e1c5ba9a07e658091e2ddbaf951feb77927bb93c1",
+          "bytes": 2059175,
+          "sha256": "0d1f241abba5ae9071f991da3e64f58f9dfc1a0175a15d4a863554bfc76d374a",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -427,8 +427,8 @@
           "theme": "light",
           "duration": 32.209,
           "hero": 16.73,
-          "bytes": 2159159,
-          "sha256": "42c91e30e84443397d1f12088f57cf72ca71fc3ab6d0cb59be5e252f30f26830",
+          "bytes": 2009342,
+          "sha256": "20e795a10ae13282a82dafc32811736f847522d1fd6cede10fcecf13f3ba7218",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -437,8 +437,8 @@
           "theme": "dark",
           "duration": 32.334,
           "hero": 16.81,
-          "bytes": 2324963,
-          "sha256": "5e6af6066fae23e33fd7e333eb5199794770097fe09bbb92e03594d3489edae3",
+          "bytes": 2166830,
+          "sha256": "6127dbe30717290a11d219cb3cb6f8ace6eded259054d856f650b95ad8a8e964",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -447,8 +447,8 @@
           "theme": "light",
           "duration": 32.417,
           "hero": 16.8,
-          "bytes": 2121905,
-          "sha256": "f8d2b2ef84d53b688643304d01bcbe2186d02165bc2046db0a33c928b4c7cf2c",
+          "bytes": 1987521,
+          "sha256": "0d16d65c9302183d7fca63b2631bb303b40ddce9a545cd0d5055432253193021",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -457,8 +457,8 @@
           "theme": "dark",
           "duration": 32.375,
           "hero": 16.85,
-          "bytes": 2268317,
-          "sha256": "cec04a3fe3426e18a127acc7fc6d7b8e53940289dc6624288a36cd06232f5b81",
+          "bytes": 2113360,
+          "sha256": "53767ebb9020b4cb1ee429cdcfad04a4193f495dc2e7a2da2a77a0932c0246bc",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -467,8 +467,8 @@
           "theme": "light",
           "duration": 32.125,
           "hero": 16.8,
-          "bytes": 2127696,
-          "sha256": "e4da07e0c977ff82f79680b3738e3cec3496ee57edaa26f31e7afafca3f52fd1",
+          "bytes": 1983328,
+          "sha256": "1ca04412b21e73ab8f0b683980366ef2689ce8f72a822cb43dbc0495e4b84b43",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -477,8 +477,8 @@
           "theme": "dark",
           "duration": 32.25,
           "hero": 16.66,
-          "bytes": 2157579,
-          "sha256": "bd6e9eaad27e2e8ad582830f8ce56c8d75b360d0b7291ddf20f6babab4ced8bf",
+          "bytes": 2018334,
+          "sha256": "e01d7fa57968b3462a19c7c16950353db7bdf0b77e1ebfe70cefd9053a0005cc",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -487,8 +487,8 @@
           "theme": "light",
           "duration": 32.959,
           "hero": 16.78,
-          "bytes": 2294333,
-          "sha256": "07be023036a7d293d043d9ed2ee7bbdf592fbebdf2329033ace066976e61c8d1",
+          "bytes": 2135946,
+          "sha256": "891f12e637e4b323d63f0db9c0589dffb5d6c4c4a70d6175e6f59b23e0304aa4",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -497,8 +497,8 @@
           "theme": "dark",
           "duration": 33.084,
           "hero": 16.79,
-          "bytes": 2379085,
-          "sha256": "134b61338e3d564c34e2874d95947c5184f35063852ed6edf2ae4ec20d9d1ecb",
+          "bytes": 2211070,
+          "sha256": "9266b0550a97a8d99751d4001be278e47ef42e0efe8926e2c636259a9bdca691",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -507,8 +507,8 @@
           "theme": "light",
           "duration": 33,
           "hero": 16.78,
-          "bytes": 2267524,
-          "sha256": "4f4e8db380b2b6d39a08a5579a7089342c4eefeecd6e6ad4a62d23fb6f34a60c",
+          "bytes": 2112186,
+          "sha256": "5afb8d49031d934d639496073849ca0885ca2572ca395878a87d6915993a95d6",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -517,8 +517,8 @@
           "theme": "dark",
           "duration": 32.875,
           "hero": 16.7,
-          "bytes": 2190332,
-          "sha256": "64c96d59d59029f1fae283ed2ee709aa865085b2adf246891ae5589240b50fb8",
+          "bytes": 2042065,
+          "sha256": "48203ca64fe8d5843a50bea3c158ab7cd2583c77e0a80439928be871523e211f",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -527,8 +527,8 @@
           "theme": "light",
           "duration": 32.917,
           "hero": 16.83,
-          "bytes": 2239025,
-          "sha256": "1a88abb95b8f2454ef5aaad5fa61c262adb34c975db81b4060c350553ed713fb",
+          "bytes": 2080958,
+          "sha256": "e4ddb1d44c60f16c86ed999b168494eb56fc7c74e58f223c11dfdc7e3251675a",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -537,8 +537,8 @@
           "theme": "dark",
           "duration": 32.959,
           "hero": 16.84,
-          "bytes": 2234008,
-          "sha256": "9c60e2af1e4d2cc2a488c34c940e6b4a9ebb1c783a5dbecafac1e88788f7a963",
+          "bytes": 2072537,
+          "sha256": "24ebd2301186957151d7f71dd95c3227dc1d6a8c02778f91da252b8e6634cb65",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -547,8 +547,8 @@
           "theme": "light",
           "duration": 32.875,
           "hero": 16.7,
-          "bytes": 2208396,
-          "sha256": "c9ab4c9db0c9d550f7edea30d015d09727758dcfa260d80e03473dfbb0742995",
+          "bytes": 2069167,
+          "sha256": "87fe30156fa717d4929f624fbd923e4c05f26d5be263bdbf2e74f273dd77d056",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -557,8 +557,8 @@
           "theme": "dark",
           "duration": 33.209,
           "hero": 16.77,
-          "bytes": 2336175,
-          "sha256": "da773684c9fcb501208bce7787e7017a42d5c83a8c3d8b28e192f19b3cf44e2a",
+          "bytes": 2174427,
+          "sha256": "0ba3bd959cde546f2d148f106b352a87a827e0cd24fdeafe4f6861a9b9916416",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -567,8 +567,8 @@
           "theme": "light",
           "duration": 33,
           "hero": 16.91,
-          "bytes": 2211771,
-          "sha256": "1e3fba5faaccc6b61f2dbbef13d58313a87583888179f34c84b884708730d0e4",
+          "bytes": 2067938,
+          "sha256": "be718ed7793c5742a59c29a3e96d756ef8449b4f0492b9898a0a984c5e291a0b",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -577,8 +577,8 @@
           "theme": "dark",
           "duration": 32.834,
           "hero": 16.79,
-          "bytes": 2246208,
-          "sha256": "dc5691cf248d29343123dea4a5d551e90da603b6b492b30b3f9289a10c4cd933",
+          "bytes": 2088880,
+          "sha256": "d8cd26c35dea7e6b9c1cf831d35e2e0b3ed039ceed1c3d886cf6c675a0762dbe",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -587,8 +587,8 @@
           "theme": "light",
           "duration": 33.084,
           "hero": 16.79,
-          "bytes": 2393023,
-          "sha256": "4db176739932f2c4ef1314e4598eca5089b13e0c993e01469153b0d581b1d980",
+          "bytes": 2218022,
+          "sha256": "25f5fb3f6b191b22d527e71994a1ed3242d90843b282720f8fadae182237e24e",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -597,8 +597,8 @@
           "theme": "dark",
           "duration": 33.042,
           "hero": 16.68,
-          "bytes": 2228090,
-          "sha256": "594d102e43103c43d20866d619e1d5c86aaf637fe657d68277f553d9c1b1edf1",
+          "bytes": 2075779,
+          "sha256": "6ec44a74c6e9b06c83ded67dda1af16767e8448d93b9daa88868c15e760b5835",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -607,8 +607,8 @@
           "theme": "light",
           "duration": 33,
           "hero": 16.71,
-          "bytes": 2228996,
-          "sha256": "98d3d2e75dbf9f050d7a4f0a90b26ff4d6d369e4bffe983da5ff1e5b10fccdbd",
+          "bytes": 2074726,
+          "sha256": "3317c201d8c1fee3746dd0f40b5c287bfad7d60b3c436edb066e2ac3377fcd17",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -617,8 +617,8 @@
           "theme": "dark",
           "duration": 33,
           "hero": 16.71,
-          "bytes": 2191852,
-          "sha256": "dd270d06fcb85e72ea15c420a026e7c32edb65bfaf56e9aec49873740e5e8aab",
+          "bytes": 2049856,
+          "sha256": "59f090bb56880cabc81024d357ae5c3d6ccb89c706fe1aa4384e7a571014eccd",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -627,8 +627,8 @@
           "theme": "light",
           "duration": 32.542,
           "hero": 16.69,
-          "bytes": 2125115,
-          "sha256": "0e8f5ddf88c857c83899af35f32405757f17fef8e52631640126381563c012eb",
+          "bytes": 1986076,
+          "sha256": "fe941dcd2fbc0b0f57b63296ee0b90564042eec8589ce460d5b583d3fc18ac3d",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -637,8 +637,8 @@
           "theme": "dark",
           "duration": 32.5,
           "hero": 16.61,
-          "bytes": 2189529,
-          "sha256": "f5f50a7973255f8440994855ae4d0ffb3e40e4ffc1eb2f86b8024e39aa2c2aca",
+          "bytes": 2042222,
+          "sha256": "d3a37929bd35d7dafc4a67396a32fc4d016643a51ad5c7b6e9c1d2f675b7fc03",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -647,8 +647,8 @@
           "theme": "light",
           "duration": 32.584,
           "hero": 16.71,
-          "bytes": 2103760,
-          "sha256": "5477f25e07bf755d9b397a88ea0fc8bfd7e7c8c53cbdcbb06207642e84f15ca5",
+          "bytes": 1957773,
+          "sha256": "7964ed53c7fa46874ff6c8d696d39e1b727fcf46b750dd5f861e12bb46082bcb",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -657,8 +657,8 @@
           "theme": "dark",
           "duration": 32.584,
           "hero": 16.78,
-          "bytes": 2172937,
-          "sha256": "d82053ffad872291758e7aae5e5364d65845407764c2aaa5289ab8e02888ad94",
+          "bytes": 2019840,
+          "sha256": "7a2b4169aba11f8b8caa9632b5f983a1886f11b5e9da6282bed65769b12462ad",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -667,8 +667,8 @@
           "theme": "light",
           "duration": 32.709,
           "hero": 16.74,
-          "bytes": 2400624,
-          "sha256": "ecae658725fe827fcbf4164d52c6dd4ce48d3bedc8a5d610f5a1247e21f3517b",
+          "bytes": 2244488,
+          "sha256": "5f879578ea582763be3c6d9b69c61c69fbedde74d4057fe130f018a7b87476b2",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         },
         {
@@ -677,8 +677,8 @@
           "theme": "dark",
           "duration": 32.75,
           "hero": 16.73,
-          "bytes": 2396523,
-          "sha256": "43dbf446f6151e8705381819ddf90105f860794622cb292396a085c3901f9e57",
+          "bytes": 2241247,
+          "sha256": "7fb5be5de32739c09657cd06dcd876684e3ea571c037baadad6fe76acc5ba545",
           "revision": "d7425d800af8d8780bf11923a5ed48d5be9b1126"
         }
       ]
