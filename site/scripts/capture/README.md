@@ -248,6 +248,41 @@ full size. `length` is the video's length in seconds, and the recording must las
 least that long. Keep it equal to `data-seconds` on the compatibility tabs in
 `Home.astro`, which times the slides beside it.
 
+## Workspace demonstrations
+
+`capture-workspace-demo.mjs` records the six videos on the home page's workspace
+tabs in the real web app. `workspace/scenes.mjs` holds one scene per tab: its stage
+size, theme, background, devices, the files it seeds, its setup and its recorded
+steps. `workspace/studio.mjs` lays the devices out on a stage page, draws the touch
+circle and sends each touch to the device under it. Build the web app, then record:
+
+```sh
+git -C ../capycanvas worktree add --detach /tmp/workspace-video-app f94526f50f
+(cd /tmp/workspace-video-app && bash apps/layer-web-gpu/build.sh "$PWD/../workspace-video-web" dev-perf)
+CAPTURE_WEB_APP=/tmp/workspace-video-web npm run capture:demo:workspace
+for name in zen devices toolbars workspaces hotkeys gallery; do
+  cp artifacts/workspace-demos/$name/workspace-$name.webm artifacts/workspace-demos/$name/workspace-$name.webp site/public/assets/landing/
+done
+```
+
+`DEMO_SCENES=zen,gallery` records only those scenes. `DEMO_OUTPUT` and
+`DEMO_KEEP_FRAMES` work as they do for the other demonstrations, and `capture.json`
+gives the time of each step. The published videos came from app commit f94526f50f.
+
+Two copies of the app running at once in one capture session stall now and then, so
+a scene with two devices is recorded in two takes. A device marked `replay` is first
+recorded alone in its own browser. In the second take its screen plays back from that
+recording while the other device runs live. Each `at(t)` in a scene's steps is a
+fixed beat, and the second take waits for the times the first take actually reached,
+so the two line up. `handoff` passes files from the first take to the second: that is
+how the computer in On the go gets the drawing the phone saved.
+
+The web app counts Chrome on Linux as a desktop, which turns one-finger drawing off,
+so On the go sets One-finger drag to Draw on the phone. A `.procreate` import in a
+device's own browser can stall the same way, so scenes that convert one run it in an
+iframe on the stage. Each video ends where it began, and the recorder dissolves its
+last `dissolve` seconds into its first ones so it loops.
+
 ## Release visual
 
 After preparing the app, run `RELEASE_VERSION=1.0.13 npm run capture:release`.
