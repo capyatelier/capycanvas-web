@@ -521,10 +521,35 @@ All the brush tabs, December 2026:
 - Photo: Frequency separation goes first. Photographers are advanced users, so show
   the tools they pay for in plug-ins, such as selecting by tone for HDR landscapes.
   Every change has to be big enough to see. Black and white "is not compelling".
-- HDR: start from scratch. The old chips were "just describing HDR". Show painting directly in HDR, the
-  HDR color wheel, the single control for global and local contrast, color spaces,
-  bit depths and the algorithms. "SDR preview" and "Check the print" are weak names
-  for strong features, and Glow is "terrible and non-inspiring".
+- HDR: start from scratch. The old chips were "just describing HDR". Show painting
+  directly in HDR, the HDR color wheel, the single control for global and local
+  contrast, color spaces, bit depths and the algorithms. "SDR preview" and "Check
+  the print" are weak names for strong features, and Glow is "terrible and
+  non-inspiring".
+- The third plan: Watercolor, Liquify, Special effects, Photo and HDR are approved.
+  Photo is the bar for the rest: "a good example of you doing proper industry
+  research to find relevant terms". Look up the words artists in that field use,
+  then work backwards from them to the topics. A title that talks down, such as "Two
+  colors, one brush", "is insulting".
+- Paint: the pictures "all look too similar". Make the tab a tour of different
+  styles and brushes, with colors that go well together inside each picture and
+  variety between pictures. The first one has to match the paint scene in the top
+  video. That scene is painted with Spott, very large for the ground and about half
+  and a quarter of that on top, scrubbed back and forth in short strokes.
+- Ink: most of it looks good. Smoothing should be one wobbly stroke with the
+  Smoothing slider moving in real time. Update last stroke does this on the canvas.
+- Graphite: mostly good. A crayon scribble goes back and forth "like an arm rotating
+  at the elbow and moving over the paper", mixed with a few loops.
+- Blending: mostly good. Every clip is "done deliberately with a pattern, alignment,
+  direction, not just scribbles", over colors that line up. Smearing was random and
+  "terrible". Drop Canvas smear.
+- Comic: "Flatting" is too generic, so say what's special about it. "Color holds" is
+  the wrong term. Tell a story about layers and masks, in the words comic and manga
+  artists use.
+- Vector: start from the terms people care about, the same way.
+- HDR: the last chip should show the HDR file formats the app opens and saves.
+- Symmetry ruler is the feature the owner meant for Comic. The site can use CC0
+  photos: Poly Haven's landscapes and the Art Institute of Chicago's marble head.
 
 Files video, December 2026 (a recording of the app, not an engine clip; see
 [the capture guide](../../site/scripts/capture/README.md#files-demonstration)):
