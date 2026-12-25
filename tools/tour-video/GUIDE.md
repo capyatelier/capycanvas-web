@@ -284,6 +284,17 @@ what follows.
   still moving (`exit`) for a dry, pointed end; a stroke that ends at full pressure
   ends in a round blob. Its band is about 1.2 times its diameter, so measure where two
   strokes meet from a peek's first frame rather than planning it.
+- Scattered Gouache with `execution` Smudge, `wet_mix.amount_of_paint` 0,
+  `wet_mix.mix_space` Paint and `wet_mix.pull` 0.94, in loose loops of 75–105 px at
+  165–225 px along a seam, blooms two flat colours into each other with soft, puffy
+  edges like a wet wash. No preset does this yet; Textured Blender is the nearest,
+  and its edges are grainy.
+- Darker Pencil (`Woodless`) held at a tilt of 30, 66 px wide at pressure 0.36–0.5,
+  over the `leaf` paper brings up whole leaves, like a rubbing. `concrete` gives a
+  starry sky and `weathered_wood` a knot. Higher pressure fills the pattern in.
+- Bristle Blender across upright stripes, in short sideways passes 170–270 px long
+  at 120 px, frays the seams like ikat cloth.
+- Dry Scumble and Pastel Pencil show an obvious grid or dot pattern at these sizes.
 - Bristle Blender drags the colour each run starts in through the whole run, so start
   runs on both sides of a border or one colour wins. Short, quick hatches
   (`marks.hatch`) centred on the measured border show its streaks; at 150 px and
@@ -455,6 +466,29 @@ Blending, December 2026:
   nothing until a clip confirmed one handoff earlier lies above it. A tab change
   keeps the last picture as a backdrop until the new tab has painted. Check any
   stage change with a screencast of a full tour, not with the decoded frame.
+
+All the brush tabs, December 2026:
+
+- A plan of 37 chips named after features, with three or four per tab and
+  Watercolor cut to four: sent back. Watercolor "was already fine with 7, and
+  should be considered the gold standard". Plan every tab like it: about seven
+  chips, each one brush or technique with its own motif.
+- "If you plan to draw anything stick to abstract shapes since AI art is looked
+  down upon, but shapes, patterns, scribbles" and the shaded sphere are fine. The
+  home page's top videos are examples of what is acceptable.
+- Tab order: Watercolor, Paint, Ink, Graphite, Blending, Comic, Vector, Liquify,
+  Special effects, Photo, HDR.
+- Ink and Comic are separate tabs. Ink shows the ink engine, Sumi Brush, the
+  more interesting pens and the live inks. Comic shows the tools for 2D art:
+  flat fills, lines, masking and layers.
+- Blending: the live Bristle Blender clip is "underwhelming". Open with live
+  pigment mixing in one of the textured wet brushes, like the paint video at the
+  top of the home page. Then Dither, Marbling, a watercolor blender with puffy
+  edges, Painterly, Bristle and Crystal, each with a good motif.
+- Graphite: lead with the shaded shapes from the store pictures. Then paper grain
+  with something nicer looking, chalk on a chalkboard with math scribbles,
+  colored pencil with tilt shading, a graphite blender such as Tissue, crayon and
+  pastel.
 
 Files video, December 2026 (a recording of the app, not an engine clip; see
 [the capture guide](../../site/scripts/capture/README.md#files-demonstration)):
