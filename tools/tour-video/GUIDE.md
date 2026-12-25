@@ -489,6 +489,42 @@ All the brush tabs, December 2026:
   with something nicer looking, chalk on a chalkboard with math scribbles,
   colored pencil with tilt shading, a graphite blender such as Tissue, crayon and
   pastel.
+- The second plan, eleven tabs of about seven chips, came back with notes on nearly
+  every tab. Across all of them: use the words professionals use, "not some watered
+  down make up language", and lead each tab with the thing that makes the app stand
+  out.
+- Paint: the first picture should be like the paint scene at the top of the home
+  page. The pictures did "zero mixing", and "the whole point" is mixing "and the
+  interesting interactions and patterns that result". Pigment mixing belongs here,
+  not in Blending.
+- Ink: the old Dry Ink was "terrible", and Mapping Pen can't be done in seven
+  seconds and didn't say what it showed. Show the smoothing plainly. Flooded Reed
+  Pen's edge "looks like sawtooth/pencil not ink": find a real pen with some grit.
+  Keep Blotty Ink, but without blots that grow while the pen rests.
+- Graphite: use papers artists really use; the leaf texture "is a toy". Chalk is
+  thick and writes one simple sum, such as 1 + 1 = 3. Colored pencil works because
+  it shows pressure and mixing: use simple shapes and do more of it. Scribbles shade
+  a form by hand, like the store sphere, never "awkward bezier curves". Crayon looks
+  like a three-year-old's scribble, thick and waxy. Pastel is clean lines growing
+  from left to right, and "will bring order to this set".
+- Blending: Marbling goes first. Replace pigment mixing with a more unusual blender
+  on paint like the top video's. The rest is fine. The Watercolor Blender preset was
+  made for this tab.
+- Comic: Lasso fill stands out, Close gaps doesn't.
+- Vector: one feature that stands out, then proof that the basics are covered. Show
+  only what is in the app.
+- Liquify: several layers at once goes first, with things that are "obviously on
+  different layers". "Restore one area" is a bad title.
+- Special effects: Domain Warp is what the top video's jellyfish uses, so don't
+  repeat it. Crosshatch is too close to halftone. Better ones: Pencil, Posterize,
+  pixels and VHS.
+- Photo: Frequency separation goes first. Photographers are advanced users, so show
+  the tools they pay for in plug-ins, such as selecting by tone for HDR landscapes.
+  Every change has to be big enough to see. Black and white "is not compelling".
+- HDR: start from scratch. The old chips were "just describing HDR". Show painting directly in HDR, the
+  HDR color wheel, the single control for global and local contrast, color spaces,
+  bit depths and the algorithms. "SDR preview" and "Check the print" are weak names
+  for strong features, and Glow is "terrible and non-inspiring".
 
 Files video, December 2026 (a recording of the app, not an engine clip; see
 [the capture guide](../../site/scripts/capture/README.md#files-demonstration)):
