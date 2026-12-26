@@ -169,7 +169,7 @@ try {
   await b.until(`${parts}[3].currentTime<1&&!${parts}[3].paused&&${picks}[3].getAttribute('aria-pressed')==='true'`, 5000); checks++;
   const shownParts = `${parts}.filter(clip=>clip.hasAttribute('data-shown')).map(clip=>${parts}.indexOf(clip)).join()`;
   await b.evaluate(`(()=>{window.queued=[];window.realFrame=HTMLVideoElement.prototype.requestVideoFrameCallback;HTMLVideoElement.prototype.requestVideoFrameCallback=function(then){window.queued.push([this,then]);return 0;};window.present=clip=>{const due=window.queued.filter(([v])=>v===clip);window.queued=window.queued.filter(([v])=>v!==clip);due.forEach(([,then])=>then(0,{}));return due.length;};})()`);
-  await b.until(`${parts}[3].hasAttribute('data-shown')&&!${parts}[3].paused&&${parts}[3].currentTime>.1`, 5000); checks++;
+  await b.until(`${parts}[3].hasAttribute('data-shown')&&!${parts}[3].paused&&${parts}[3].currentTime>.1&&getComputedStyle(${parts}[3]).opacity==='1'`, 5000); checks++;
   await b.evaluate(`${picks}[4].click()`);
   await b.until(`${parts}[4].hasAttribute('data-shown')&&!${parts}[4].paused`, 10000); checks++;
   check(await b.evaluate(`${parts}[3].hasAttribute('data-shown')&&+${parts}[4].style.zIndex>+${parts}[3].style.zIndex`),'A new clip goes over the old one and the old one stays until the new one has painted');
