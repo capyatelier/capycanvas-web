@@ -500,7 +500,12 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
       if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: tabs[index].offsetLeft - strip.offsetLeft - 16, behavior: reduced.matches ? 'auto' : 'smooth' });
       if (focus) tabs[index].focus();
     };
-    const advance = () => { if (deep && part < parts[current].length - 1) pick(part + 1); else select((current + 1) % tabs.length); };
+    const advance = () => {
+      if (deep && part < parts[current].length - 1) { pick(part + 1); return; }
+      const next = (current + 1) % tabs.length;
+      if (tour && next === 0) deep = true;
+      select(next);
+    };
     const hold = () => { held = true; window.clearTimeout(timer); timer = undefined; root.classList.add('held'); };
     const engage = (event: Event) => {
       refused = false;

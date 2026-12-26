@@ -8,7 +8,7 @@ from pens import paced
 
 TAB = 'ink'
 CLIP = 'ink-sumi-brush'
-CHIP = 'Sumi Brush'
+CHIP = 'Sumi Ink'
 SHOWS = 'One ring in one stroke: the brush lands with a blob of ink, swings round and runs out in streaks.'
 PLAN = {'size': 154, 'fill': 1.6, 'seed': 1, 'ink': '#121214', 'at': [955, 490], 'reach': [402, 396], 'from': 125, 'round': 340,
         'lumps': [0.02, 0.0, -0.02, 0.015, 0.03, 0.01, 0.03, 0.0, 0.02, 0.035, 0.05],

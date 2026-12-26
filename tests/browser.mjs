@@ -161,6 +161,14 @@ try {
   };
   const finish = async n => { await b.until(`${parts}[${n}].duration>0`, 20000); checks++; await b.evaluate(`${parts}[${n}].currentTime=${parts}[${n}].duration-.2`); };
   const playing = n => `${picks}[${n}].getAttribute('aria-pressed')==='true'&&${picks}.filter(chip=>chip.getAttribute('aria-pressed')==='true').length===1&&${parts}[${n}].hasAttribute('data-shown')&&${parts}.every(clip=>clip===${parts}[${n}]||!clip.hasAttribute('data-shown')||+clip.style.zIndex<+${parts}[${n}].style.zIndex)&&!document.querySelector('.studio-grid').classList.contains('held')`;
+  const onScreen = "document.querySelector('.stage-media figure.on video')";
+  for (const n of Array(9).keys()) check(await b.evaluate(`(${onScreen}.dispatchEvent(new Event('ended')),${tabs}[${n + 2}].getAttribute('aria-selected')==='true')`),'The first round plays one clip from each tab');
+  await b.evaluate(`${onScreen}.dispatchEvent(new Event('ended'))`);
+  await b.until(`${tabs}[0].getAttribute('aria-selected')==='true'&&${playing(0)}`, 10000); checks++;
+  await finish(0);
+  await b.until(`${tabs}[0].getAttribute('aria-selected')==='true'&&${playing(1)}`, 10000); checks++;
+  await b.navigate(host.url+'/?lang=en'); await b.settle();
+  await b.evaluate("document.getElementById('brushes').scrollIntoView()");
   await tap(`${tabs}[0]`);
   await b.until(`${tabs}[0].getAttribute('aria-selected')==='true'&&${playing(0)}`, 10000); checks++;
   await b.until(`${parts}[0].currentTime>.4`, 10000); checks++;
