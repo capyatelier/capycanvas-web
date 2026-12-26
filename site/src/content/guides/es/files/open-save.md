@@ -35,10 +35,10 @@ Una foto se abre como un dibujo nuevo con una capa de pintura que lleva el nombr
 
 - De un GIF o un WebP animado se abre el primer fotograma.
 - Una foto puede medir hasta 32768 píxeles por lado.
-- Una foto CMYK solo se abre si tiene un perfil de color incrustado.
+- Una foto CMYK sin perfil de color se abre con el perfil US Web Coated CMYK.
 - Las fotos HEIF y AVIF en HDR no se pueden abrir.
 
-Si **RGB y escala de grises sin perfil** está en **Preguntar** en
+Si **Fotos sin perfil** está en **Preguntar** en
 [Preferencias](/es/docs/preferences/), una foto sin perfil de color abre el
 diálogo **Elegir interpretación de imagen**.
 

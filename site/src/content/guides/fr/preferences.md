@@ -107,10 +107,12 @@ Les réglages **Ouverture des photos** s’appliquent aux photos que vous ouvrez
 d’une photo. **16 bits** ouvre les photos 8 bits en 16 bits, et les photos en
 virgule flottante restent en virgule flottante.
 
-### RVB et niveaux de gris sans profil
+### Photos sans profil
 
-Définit l’ouverture des photos sans profil colorimétrique : **Supposer sRGB** (par
-défaut) ou **Demander**. Les photos avec profil le conservent.
+Définit l’ouverture des photos sans profil colorimétrique. Les photos avec profil le conservent.
+
+- **Supposer le profil par défaut** (par défaut) utilise sRGB pour les photos RVB et en niveaux de gris, et US Web Coated CMYK pour les photos CMJN.
+- **Demander** ouvre la boîte de dialogue **Choisir l’interprétation de l’image**.
 
 ### Gérer les profils…
 

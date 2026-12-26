@@ -39,7 +39,7 @@ Com uma profundidade em ponto flutuante, **Mesclagem** fica fixa em Luz linear.
 
 Escolha **Editar > Preferências** e abra a página **Cor**:
 
-- Em **Abertura de fotos**, defina **Precisão de edição** (**Profundidade da origem** ou **16 bits**) e **RGB e escala de cinza sem perfil** (**Assumir sRGB** ou **Perguntar**). Com **Perguntar**, abrir uma foto sem perfil mostra **Escolher interpretação da imagem**. As fotos com perfil mantêm os perfis incorporados.
+- Em **Abertura de fotos**, defina **Precisão de edição** (**Profundidade da origem** ou **16 bits**) e **Fotos sem perfil** (**Assumir perfil padrão** ou **Perguntar**). O perfil padrão é sRGB para fotos RGB e em escala de cinza, e US Web Coated CMYK para fotos CMYK. Com **Perguntar**, abrir uma foto sem perfil mostra **Escolher interpretação da imagem**. As fotos com perfil mantêm os perfis incorporados.
 - Selecione **Gerenciar perfis…** para abrir a [Biblioteca de perfis de cor](/pt-BR/docs/color-management/proof/).
 
 ## Atribuir perfil

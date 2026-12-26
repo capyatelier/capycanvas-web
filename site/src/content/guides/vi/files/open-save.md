@@ -35,10 +35,10 @@ Xem [những lớp và hiệu ứng thay đổi khi nhập](/vi/known-gaps/).
 
 - Ảnh GIF hoặc WebP động chỉ mở khung hình đầu tiên.
 - Mỗi cạnh của ảnh có thể dài tối đa 32768 pixel.
-- Ảnh CMYK chỉ mở được khi có nhúng hồ sơ màu.
+- Ảnh CMYK không có hồ sơ màu sẽ mở bằng hồ sơ màu US Web Coated CMYK.
 - Không mở được ảnh HEIF và AVIF HDR.
 
-Khi **RGB và thang xám không có hồ sơ màu** được đặt là **Hỏi** trong
+Khi **Ảnh không có hồ sơ màu** được đặt là **Hỏi** trong
 [Tùy chọn](/vi/docs/preferences/), ảnh không có hồ sơ màu sẽ mở hộp thoại
 **Chọn cách diễn giải ảnh**.
 

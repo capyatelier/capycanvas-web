@@ -36,11 +36,11 @@ Una foto si apre come un nuovo disegno con un livello di pittura che prende il n
 
 - Di una GIF o WebP animata si apre il primo fotogramma.
 - Una foto può misurare fino a 32768 pixel per lato.
-- Una foto CMYK si apre solo se ha un profilo colore incorporato.
+- Una foto CMYK senza profilo colore si apre con il profilo US Web Coated CMYK.
 - Le foto HEIF e AVIF HDR non possono essere aperte.
 
-Se nelle [Preferenze](/it/docs/preferences/) **RGB e scala di grigi senza
-profilo** è impostato su **Chiedi**, una foto senza profilo colore apre la
+Se nelle [Preferenze](/it/docs/preferences/) l'opzione **Foto senza profilo**
+è impostata su **Chiedi**, una foto senza profilo colore apre la
 finestra di dialogo **Scegli interpretazione dell'immagine**.
 
 ## Importare immagini come livelli

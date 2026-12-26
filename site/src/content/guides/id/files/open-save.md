@@ -36,10 +36,10 @@ Foto terbuka sebagai gambar baru dengan lapisan lukis yang dinamai sesuai file. 
 
 - GIF atau WebP animasi hanya membuka bingkai pertamanya.
 - Foto dapat berukuran hingga 32768 piksel di setiap sisi.
-- Foto CMYK hanya dapat dibuka jika memiliki profil warna tertanam.
+- Foto CMYK tanpa profil warna dibuka dengan profil US Web Coated CMYK.
 - Foto HEIF dan AVIF HDR tidak dapat dibuka.
 
-Jika **RGB dan skala abu-abu tanpa profil** disetel ke **Tanyakan** di
+Jika **Foto tanpa profil** disetel ke **Tanyakan** di
 [Preferensi](/id/docs/preferences/), foto tanpa profil warna membuka dialog
 **Pilih interpretasi gambar**.
 

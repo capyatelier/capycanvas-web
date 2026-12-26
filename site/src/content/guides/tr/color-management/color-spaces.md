@@ -35,7 +35,7 @@ Kayan noktalı derinlikte **Karıştırma**, Doğrusal ışık olarak sabittir.
 
 **Düzenle > Tercihler** komutunu seçin ve **Renk** sayfasını açın:
 
-- **Fotoğraf açma** altında **Düzenleme hassasiyeti** (**Kaynak derinliği** veya **16 bit**) ve **Profilsiz RGB ve gri tonlama** (**sRGB varsay** veya **Sor**) ayarlarını yapın. **Sor** seçiliyken profilsiz bir fotoğraf açmak **Görüntü yorumlamasını seçin** penceresini gösterir. Profilli fotoğraflar gömülü profillerini korur.
+- **Fotoğraf açma** altında **Düzenleme hassasiyeti** (**Kaynak derinliği** veya **16 bit**) ve **Profilsiz fotoğraflar** (**Varsayılan profili kullan** veya **Sor**) ayarlarını yapın. Varsayılan profil olarak RGB ve gri tonlamalı fotoğraflarda sRGB, CMYK fotoğraflarda US Web Coated CMYK kullanılır. **Sor** seçiliyken profilsiz bir fotoğraf açmak **Görüntü yorumlamasını seçin** penceresini gösterir. Profilli fotoğraflar gömülü profillerini korur.
 - [Renk profili kitaplığını](/tr/docs/color-management/proof/) açmak için **Profilleri yönet…** düğmesini seçin.
 
 ## Profil ata

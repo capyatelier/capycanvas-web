@@ -35,10 +35,10 @@ Ein Foto wird als neue Zeichnung mit einer Malebene geöffnet, die nach der Date
 
 - Bei einem animierten GIF oder WebP öffnet sich das erste Einzelbild.
 - Ein Foto kann pro Seite bis zu 32768 Pixel groß sein.
-- Ein CMYK-Foto öffnet sich nur mit eingebettetem Farbprofil.
+- Ein CMYK-Foto ohne Farbprofil öffnet sich mit dem Profil US Web Coated CMYK.
 - HDR-Fotos im HEIF- und AVIF-Format lassen sich nicht öffnen.
 
-Ist **RGB und Graustufen ohne Profil** in den [Einstellungen](/de/docs/preferences/)
+Ist **Fotos ohne Profil** in den [Einstellungen](/de/docs/preferences/)
 auf **Nachfragen** gesetzt, öffnet ein Foto ohne Farbprofil den Dialog
 **Bildinterpretation wählen**.
 

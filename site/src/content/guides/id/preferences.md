@@ -101,10 +101,12 @@ Pengaturan **Membuka foto** berlaku untuk foto yang Anda buka.
 **Kedalaman sumber** (bawaan) mempertahankan kedalaman bit foto itu sendiri. **16-bit**
 membuka foto 8-bit sebagai 16-bit, dan foto pecahan mengambang tetap pecahan mengambang.
 
-### RGB dan skala abu-abu tanpa profil
+### Foto tanpa profil
 
-Mengatur cara foto tanpa profil warna dibuka: **Anggap sRGB** (bawaan) atau
-**Tanyakan**. Foto yang memiliki profil mempertahankan profilnya.
+Mengatur cara foto tanpa profil warna dibuka. Foto yang memiliki profil mempertahankan profilnya.
+
+- **Anggap profil bawaan** (bawaan) memakai sRGB untuk foto RGB dan skala abu-abu, serta US Web Coated CMYK untuk foto CMYK.
+- **Tanyakan** membuka dialog **Pilih interpretasi gambar**.
 
 ### Kelola Profil…
 

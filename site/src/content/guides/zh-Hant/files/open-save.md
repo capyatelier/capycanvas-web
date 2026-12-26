@@ -34,10 +34,10 @@ Photoshop（`.psd`、`.psb`）、Clip Studio（`.clip`）和 Procreate（`.procr
 
 - 動態 GIF 或 WebP 只開啟第一幀。
 - 照片每邊最多 32768 像素。
-- CMYK 照片只有嵌入了色彩描述檔才能開啟。
+- 沒有色彩描述檔的 CMYK 照片會使用 US Web Coated CMYK 描述檔開啟。
 - 無法開啟 HDR HEIF 和 AVIF 照片。
 
-如果[偏好設定](/zh-Hant/docs/preferences/)中的**未標記色彩的 RGB 與灰階影像**設為**詢問**，開啟沒有色彩描述檔的照片時會出現**選擇影像色彩解讀方式**對話方塊。
+如果[偏好設定](/zh-Hant/docs/preferences/)中的**未標記色彩的照片**設為**詢問**，開啟沒有色彩描述檔的照片時會出現**選擇影像色彩解讀方式**對話方塊。
 
 ## 將影像匯入為圖層
 

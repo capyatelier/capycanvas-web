@@ -38,7 +38,7 @@ Pada kedalaman pecahan mengambang, **Pembauran** tetap pada Cahaya linear.
 
 Pilih **Edit > Preferensi** lalu buka halaman **Warna**:
 
-- Di bawah **Membuka foto**, atur **Presisi pengeditan** (**Kedalaman sumber** atau **16-bit**) dan **RGB dan skala abu-abu tanpa profil** (**Anggap sRGB** atau **Tanyakan**). Dengan **Tanyakan**, membuka foto tanpa profil menampilkan **Pilih interpretasi gambar**. Foto yang memiliki profil mempertahankan profil tertanamnya.
+- Di bawah **Membuka foto**, atur **Presisi pengeditan** (**Kedalaman sumber** atau **16-bit**) dan **Foto tanpa profil** (**Anggap profil bawaan** atau **Tanyakan**). Profil bawaan adalah sRGB untuk foto RGB dan skala abu-abu, serta US Web Coated CMYK untuk foto CMYK. Dengan **Tanyakan**, membuka foto tanpa profil menampilkan **Pilih interpretasi gambar**. Foto yang memiliki profil mempertahankan profil tertanamnya.
 - Pilih **Kelola Profil…** untuk membuka [Pustaka Profil Warna](/id/docs/color-management/proof/).
 
 ## Tetapkan Profil

@@ -38,7 +38,7 @@ At a float depth, **Blending** is fixed to Linear light.
 
 Choose **Edit > Preferences** and open the **Color** page:
 
-- Under **Opening photos**, set **Editing precision** (**Source depth** or **16-bit**) and **Untagged RGB and grayscale** (**Assume sRGB** or **Ask**). With **Ask**, opening an untagged photo shows **Choose image interpretation**. Tagged photos keep their embedded profiles.
+- Under **Opening photos**, set **Editing precision** (**Source depth** or **16-bit**) and **Untagged photos** (**Assume default profile** or **Ask**). The default profile is sRGB for RGB and grayscale photos and US Web Coated CMYK for CMYK photos. With **Ask**, opening an untagged photo shows **Choose image interpretation**. Tagged photos keep their embedded profiles.
 - Select **Manage Profiles…** to open the [Color Profile Library](/docs/color-management/proof/).
 
 ## Assign Profile

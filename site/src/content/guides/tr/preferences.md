@@ -103,10 +103,12 @@ Capy düğmesinin resmini belirler: **Yukarı bakıyor** (varsayılan), **Öne b
 **16 bit**, 8 bit fotoğrafları 16 bit olarak açar; kayan noktalı fotoğraflar
 kayan noktalı kalır.
 
-### Profilsiz RGB ve gri tonlama
+### Profilsiz fotoğraflar
 
-Renk profili olmayan fotoğrafların nasıl açılacağını belirler: **sRGB varsay**
-(varsayılan) veya **Sor**. Profili olan fotoğraflar profillerini korur.
+Renk profili olmayan fotoğrafların nasıl açılacağını belirler. Profili olan fotoğraflar profillerini korur.
+
+- **Varsayılan profili kullan** (varsayılan), RGB ve gri tonlamalı fotoğraflarda sRGB, CMYK fotoğraflarda US Web Coated CMYK kullanır.
+- **Sor**, **Görüntü yorumlamasını seçin** iletişim kutusunu açar.
 
 ### Profilleri yönet…
 

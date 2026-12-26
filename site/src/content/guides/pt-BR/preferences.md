@@ -104,10 +104,12 @@ As configurações de **Abertura de fotos** valem para as fotos que você abrir.
 foto. **16 bits** abre as fotos de 8 bits como 16 bits, e as fotos em ponto
 flutuante continuam em ponto flutuante.
 
-### RGB e escala de cinza sem perfil
+### Fotos sem perfil
 
-Define como abrem as fotos sem perfil de cor: **Assumir sRGB** (o padrão) ou
-**Perguntar**. As fotos com perfil mantêm o perfil.
+Define como abrem as fotos sem perfil de cor. As fotos com perfil mantêm o perfil.
+
+- **Assumir perfil padrão** (o padrão) usa sRGB para fotos RGB e em escala de cinza, e US Web Coated CMYK para fotos CMYK.
+- **Perguntar** abre a caixa de diálogo **Escolher interpretação da imagem**.
 
 ### Gerenciar perfis…
 

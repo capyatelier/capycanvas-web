@@ -35,10 +35,10 @@ Uma foto é aberta como um novo desenho com uma camada de pintura com o nome do 
 
 - Um GIF ou WebP animado abre no primeiro quadro.
 - Uma foto pode ter até 32768 pixels de cada lado.
-- Uma foto CMYK só abre se tiver um perfil de cor incorporado.
+- Uma foto CMYK sem perfil de cor abre com o perfil US Web Coated CMYK.
 - Não é possível abrir fotos HEIF e AVIF em HDR.
 
-Com **RGB e escala de cinza sem perfil** definido como **Perguntar** em
+Com a opção **Fotos sem perfil** definida como **Perguntar** em
 [Preferências](/pt-BR/docs/preferences/), uma foto sem perfil de cor abre a caixa de
 diálogo **Escolher interpretação da imagem**.
 

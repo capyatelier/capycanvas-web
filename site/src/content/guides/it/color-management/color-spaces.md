@@ -39,7 +39,7 @@ Con una profondità a virgola mobile, **Fusione** è fissata su Luce lineare.
 
 Scegli **Modifica > Preferenze** e apri la pagina **Colore**:
 
-- Sotto **Apertura delle foto**, imposta **Precisione di modifica** (**Profondità sorgente** o **16 bit**) e **RGB e scala di grigi senza profilo** (**Considera sRGB** o **Chiedi**). Con **Chiedi**, l'apertura di una foto senza profilo mostra **Scegli interpretazione dell'immagine**. Le foto con profilo mantengono i loro profili incorporati.
+- Sotto **Apertura delle foto**, imposta **Precisione di modifica** (**Profondità sorgente** o **16 bit**) e **Foto senza profilo** (**Considera profilo predefinito** o **Chiedi**). Il profilo predefinito è sRGB per le foto RGB e in scala di grigi, e US Web Coated CMYK per le foto CMYK. Con **Chiedi**, l'apertura di una foto senza profilo mostra **Scegli interpretazione dell'immagine**. Le foto con profilo mantengono i loro profili incorporati.
 - Seleziona **Gestisci profili…** per aprire la [Libreria dei profili colore](/it/docs/color-management/proof/).
 
 ## Assegna profilo

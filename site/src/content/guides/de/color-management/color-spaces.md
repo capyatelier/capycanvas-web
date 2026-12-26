@@ -40,7 +40,7 @@ eingestellt.
 
 Wählen Sie **Bearbeiten > Einstellungen** und öffnen Sie die Seite **Farbe**:
 
-- Unter **Fotos öffnen** legen Sie **Bearbeitungsgenauigkeit** (**Quellfarbtiefe** oder **16 Bit**) und **RGB und Graustufen ohne Profil** (**sRGB annehmen** oder **Nachfragen**) fest. Bei **Nachfragen** zeigt das Öffnen eines Fotos ohne Profil **Bildinterpretation wählen**. Fotos mit Profil behalten ihre eingebetteten Profile.
+- Unter **Fotos öffnen** legen Sie **Bearbeitungsgenauigkeit** (**Quellfarbtiefe** oder **16 Bit**) und **Fotos ohne Profil** (**Standardprofil annehmen** oder **Nachfragen**) fest. Das Standardprofil ist sRGB für RGB- und Graustufenfotos und US Web Coated CMYK für CMYK-Fotos. Bei **Nachfragen** zeigt das Öffnen eines Fotos ohne Profil **Bildinterpretation wählen**. Fotos mit Profil behalten ihre eingebetteten Profile.
 - Wählen Sie **Profile verwalten…** aus, um die [Farbprofilbibliothek](/de/docs/color-management/proof/) zu öffnen.
 
 ## Profil zuweisen

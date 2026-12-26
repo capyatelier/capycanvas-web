@@ -100,10 +100,12 @@ Các thiết lập **Mở ảnh** áp dụng cho ảnh bạn mở.
 **Độ sâu nguồn** (mặc định) giữ độ sâu bit gốc của ảnh. **16 bit** mở ảnh 8 bit
 thành 16 bit, còn ảnh số thực vẫn là số thực.
 
-### RGB và thang xám không có hồ sơ màu
+### Ảnh không có hồ sơ màu
 
-Đặt cách mở ảnh không có hồ sơ màu: **Coi là sRGB** (mặc định) hoặc **Hỏi**. Ảnh có hồ
-sơ màu giữ hồ sơ màu của nó.
+Đặt cách mở ảnh không có hồ sơ màu. Ảnh có hồ sơ màu giữ hồ sơ màu của nó.
+
+- **Coi là hồ sơ mặc định** (mặc định) dùng sRGB cho ảnh RGB và thang xám, và US Web Coated CMYK cho ảnh CMYK.
+- **Hỏi** mở hộp thoại **Chọn cách diễn giải ảnh**.
 
 ### Quản lý hồ sơ màu…
 

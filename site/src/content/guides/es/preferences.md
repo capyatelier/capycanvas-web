@@ -106,10 +106,12 @@ Los ajustes de **Al abrir fotos** se aplican a las fotos que abras.
 propia de una foto. **16 bits** abre las fotos de 8 bits como de 16 bits, y las
 fotos de coma flotante siguen en coma flotante.
 
-### RGB y escala de grises sin perfil
+### Fotos sin perfil
 
-Define cómo se abren las fotos sin perfil de color: **Suponer sRGB** (el
-predeterminado) o **Preguntar**. Las fotos con perfil lo conservan.
+Define cómo se abren las fotos sin perfil de color. Las fotos con perfil lo conservan.
+
+- **Suponer perfil predeterminado** (el predeterminado) usa sRGB para las fotos RGB y en escala de grises, y US Web Coated CMYK para las fotos CMYK.
+- **Preguntar** abre el diálogo **Elegir interpretación de imagen**.
 
 ### Gestionar perfiles…
 

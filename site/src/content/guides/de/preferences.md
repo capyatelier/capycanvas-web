@@ -104,10 +104,12 @@ Die Einstellungen unter **Fotos öffnen** gelten für Fotos, die Sie öffnen.
 **Quellfarbtiefe** (Standard) behält die eigene Farbtiefe eines Fotos. **16 Bit**
 öffnet 8-Bit-Fotos als 16 Bit, und Gleitkomma-Fotos bleiben Gleitkomma.
 
-### RGB und Graustufen ohne Profil
+### Fotos ohne Profil
 
-Legt fest, wie Fotos ohne Farbprofil geöffnet werden: **sRGB annehmen** (Standard)
-oder **Nachfragen**. Fotos mit Profil behalten es.
+Legt fest, wie Fotos ohne Farbprofil geöffnet werden. Fotos mit Profil behalten es.
+
+- **Standardprofil annehmen** (Standard) verwendet sRGB für RGB- und Graustufenfotos und US Web Coated CMYK für CMYK-Fotos.
+- **Nachfragen** öffnet den Dialog **Bildinterpretation wählen**.
 
 ### Profile verwalten…
 

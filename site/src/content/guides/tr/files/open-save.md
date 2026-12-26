@@ -35,10 +35,10 @@ Fotoğraf, dosyanın adını taşıyan bir boya katmanıyla yeni bir çizim olar
 
 - Hareketli bir GIF veya WebP dosyasının ilk karesi açılır.
 - Fotoğrafın her kenarı en fazla 32768 piksel olabilir.
-- CMYK fotoğraf yalnızca gömülü bir renk profiliyle açılır.
+- Renk profili olmayan bir CMYK fotoğraf US Web Coated CMYK profiliyle açılır.
 - HDR HEIF ve AVIF fotoğraflar açılamaz.
 
-[Tercihler](/tr/docs/preferences/) içinde **Profilsiz RGB ve gri tonlama** ayarı
+[Tercihler](/tr/docs/preferences/) içinde **Profilsiz fotoğraflar** ayarı
 **Sor** olduğunda, renk profili olmayan bir fotoğraf **Görüntü yorumlamasını seçin** iletişim kutusunu açar.
 
 ## Görüntüleri katman olarak içe aktarma

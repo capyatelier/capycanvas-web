@@ -39,10 +39,10 @@ A photo opens as a new drawing with a Paint layer named after the file. The draw
 
 - An animated GIF or WebP opens its first frame.
 - A photo can be up to 32768 pixels on each side.
-- A CMYK photo opens only with an embedded color profile.
+- A CMYK photo without a color profile opens with the US Web Coated CMYK profile.
 - HDR HEIF and AVIF photos can't be opened.
 
-With **Untagged RGB and grayscale** set to **Ask** in
+With **Untagged photos** set to **Ask** in
 [Preferences](/docs/preferences/), a photo without a color profile opens the
 **Choose image interpretation** dialog.
 

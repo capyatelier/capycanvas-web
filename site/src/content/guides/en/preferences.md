@@ -102,10 +102,12 @@ The **Opening photos** settings apply to photos you open.
 **Source depth** (the default) keeps a photo's own bit depth. **16-bit** opens
 8-bit photos as 16-bit, and float photos stay float.
 
-### Untagged RGB and grayscale
+### Untagged photos
 
-Sets how photos without a color profile open: **Assume sRGB** (the default) or
-**Ask**. Photos with a profile keep it.
+Sets how photos without a color profile open. Photos with a profile keep it.
+
+- **Assume default profile** (the default) uses sRGB for RGB and grayscale photos and US Web Coated CMYK for CMYK photos.
+- **Ask** opens the **Choose image interpretation** dialog.
 
 ### Manage Profiles…
 

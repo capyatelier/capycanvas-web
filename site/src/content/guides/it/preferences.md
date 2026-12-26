@@ -106,10 +106,12 @@ Le impostazioni di **Apertura delle foto** si applicano alle foto che apri.
 **16 bit** apre le foto a 8 bit come foto a 16 bit, e le foto a virgola mobile
 restano a virgola mobile.
 
-### RGB e scala di grigi senza profilo
+### Foto senza profilo
 
-Imposta come si aprono le foto senza profilo colore: **Considera sRGB**
-(predefinito) o **Chiedi**. Le foto con un profilo lo mantengono.
+Imposta come si aprono le foto senza profilo colore. Le foto con un profilo lo mantengono.
+
+- **Considera profilo predefinito** (predefinito) usa sRGB per le foto RGB e in scala di grigi, e US Web Coated CMYK per le foto CMYK.
+- **Chiedi** apre la finestra di dialogo **Scegli interpretazione dell'immagine**.
 
 ### Gestisci profili…
 

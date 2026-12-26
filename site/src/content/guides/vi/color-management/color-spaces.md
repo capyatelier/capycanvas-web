@@ -37,7 +37,7 @@ tờ giấy và Giấy. Hộp thoại giữ các lựa chọn của bản vẽ g
 
 Chọn **Chỉnh sửa > Tùy chọn** rồi mở trang **Màu**:
 
-- Trong **Mở ảnh**, đặt **Độ chính xác khi chỉnh sửa** (**Độ sâu nguồn** hoặc **16 bit**) và **RGB và thang xám không có hồ sơ màu** (**Coi là sRGB** hoặc **Hỏi**). Với **Hỏi**, mở ảnh không có hồ sơ màu sẽ hiện **Chọn cách diễn giải ảnh**. Ảnh có hồ sơ màu giữ hồ sơ màu nhúng của chúng.
+- Trong **Mở ảnh**, đặt **Độ chính xác khi chỉnh sửa** (**Độ sâu nguồn** hoặc **16 bit**) và **Ảnh không có hồ sơ màu** (**Coi là hồ sơ mặc định** hoặc **Hỏi**). Hồ sơ mặc định là sRGB cho ảnh RGB và thang xám, và US Web Coated CMYK cho ảnh CMYK. Với **Hỏi**, mở ảnh không có hồ sơ màu sẽ hiện **Chọn cách diễn giải ảnh**. Ảnh có hồ sơ màu giữ hồ sơ màu nhúng của chúng.
 - Chọn **Quản lý hồ sơ màu…** để mở [Thư viện hồ sơ màu](/vi/docs/color-management/proof/).
 
 ## Gán hồ sơ màu

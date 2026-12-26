@@ -34,10 +34,10 @@ Photoshop（`.psd`、`.psb`）、Clip Studio（`.clip`）和 Procreate（`.procr
 
 - 动态 GIF 或 WebP 只打开第一帧。
 - 照片每边最多 32768 像素。
-- CMYK 照片只有嵌入了色彩配置文件才能打开。
+- 没有色彩配置文件的 CMYK 照片会使用 US Web Coated CMYK 配置文件打开。
 - 无法打开 HDR HEIF 和 AVIF 照片。
 
-如果[首选项](/zh/docs/preferences/)中的**无色彩标记的 RGB 和灰度图像**设为**询问**，打开没有色彩配置文件的照片时会出现**选择图像颜色解释方式**对话框。
+如果[首选项](/zh/docs/preferences/)中的**无色彩标记的照片**设为**询问**，打开没有色彩配置文件的照片时会出现**选择图像颜色解释方式**对话框。
 
 ## 将图像导入为图层
 

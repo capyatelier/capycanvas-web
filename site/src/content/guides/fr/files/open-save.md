@@ -35,10 +35,10 @@ Une photo s'ouvre sous la forme d'un nouveau dessin avec un calque de peinture n
 
 - Un GIF ou un WebP animé ouvre sa première image.
 - Une photo peut mesurer jusqu’à 32 768 pixels de côté.
-- Une photo CMJN ne s’ouvre qu’avec un profil colorimétrique incorporé.
+- Une photo CMJN sans profil colorimétrique s’ouvre avec le profil US Web Coated CMYK.
 - Les photos HEIF et AVIF en HDR ne peuvent pas être ouvertes.
 
-Quand **RVB et niveaux de gris sans profil** est réglé sur **Demander** dans les
+Quand l’option **Photos sans profil** est réglée sur **Demander** dans les
 [Préférences](/fr/docs/preferences/), une photo sans profil colorimétrique ouvre la
 boîte de dialogue **Choisir l’interprétation de l’image**.
 

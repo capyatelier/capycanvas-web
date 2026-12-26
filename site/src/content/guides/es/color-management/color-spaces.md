@@ -39,7 +39,7 @@ Con una profundidad de coma flotante, **Mezcla** queda fijada en Luz lineal.
 
 Elige **Editar > Preferencias** y abre la página **Color**:
 
-- En **Al abrir fotos**, define **Precisión de edición** (**Profundidad del original** o **16 bits**) y **RGB y escala de grises sin perfil** (**Suponer sRGB** o **Preguntar**). Con **Preguntar**, al abrir una foto sin perfil aparece **Elegir interpretación de imagen**. Las fotos con perfil conservan su perfil incrustado.
+- En **Al abrir fotos**, define **Precisión de edición** (**Profundidad del original** o **16 bits**) y **Fotos sin perfil** (**Suponer perfil predeterminado** o **Preguntar**). El perfil predeterminado es sRGB para las fotos RGB y en escala de grises, y US Web Coated CMYK para las fotos CMYK. Con **Preguntar**, al abrir una foto sin perfil aparece **Elegir interpretación de imagen**. Las fotos con perfil conservan su perfil incrustado.
 - Selecciona **Gestionar perfiles…** para abrir la [Biblioteca de perfiles de color](/es/docs/color-management/proof/).
 
 ## Asignar perfil

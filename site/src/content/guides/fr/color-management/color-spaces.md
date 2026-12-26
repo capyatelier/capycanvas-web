@@ -40,7 +40,7 @@ linéaire.
 
 Choisissez **Édition > Préférences** et ouvrez la page **Couleur** :
 
-- Sous **Ouverture des photos**, réglez **Précision de retouche** (**Profondeur d’origine** ou **16 bits**) et **RVB et niveaux de gris sans profil** (**Supposer sRGB** ou **Demander**). Avec **Demander**, l’ouverture d’une photo sans profil affiche **Choisir l’interprétation de l’image**. Les photos avec profil conservent leur profil incorporé.
+- Sous **Ouverture des photos**, réglez **Précision de retouche** (**Profondeur d’origine** ou **16 bits**) et **Photos sans profil** (**Supposer le profil par défaut** ou **Demander**). Le profil par défaut est sRGB pour les photos RVB et en niveaux de gris, et US Web Coated CMYK pour les photos CMJN. Avec **Demander**, l’ouverture d’une photo sans profil affiche **Choisir l’interprétation de l’image**. Les photos avec profil conservent leur profil incorporé.
 - Sélectionnez **Gérer les profils…** pour ouvrir la [Bibliothèque de profils colorimétriques](/fr/docs/color-management/proof/).
 
 ## Attribuer un profil
