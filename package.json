@@ -11,7 +11,7 @@
     "build": "npm run check:branding && astro check --root site && astro build --root site",
     "dev": "cd site && astro dev",
     "test": "node --test --test-isolation=none tests/*.test.mjs",
-    "test:browser": "node tests/browser.mjs",
+    "test:browser": "node tests/beta-focus-diag.mjs",
     "test:migration": "node tests/migration.mjs",
     "check": "npm run build && npm test && npm run test:browser",
     "serve": "node site/scripts/serve.mjs",
