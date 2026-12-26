@@ -550,6 +550,23 @@ All the brush tabs, December 2026:
 - HDR: the last chip should show the HDR file formats the app opens and saves.
 - Symmetry ruler is the feature the owner meant for Comic. The site can use CC0
   photos: Poly Haven's landscapes and the Art Institute of Chicago's marble head.
+- The fourth plan: Gouache and Scumbling are "the quality bar we want - not totally
+  random and slightly geometric and interesting". Alla prima, Glazing, Comic, Vector,
+  Liquify, Special effects and the rest of Ink, Graphite and Blending are approved.
+- Paint: Impasto was "a bit unrealistic", with too many ridges. The recipe pushed the
+  Painting Knife too far, and the brush itself leaves slanted bands on wet paint.
+  Broken color "doesn't show off any of our unique brush capabilities". Double
+  loading "looks like poorly designed strokes with bad colors", so start from
+  something the technique is really used for.
+- Ink: pick colors "that don't clash" for Antique Pen, and vary the backgrounds "to
+  break up the pattern of too much white".
+- Graphite: Tissue's pencil lines looked printed by a "laserjet printer with exactly
+  perfect motion". Use loose marks like the store picture's.
+- Blending: the smears were "exactly the same". They need more variety, "but not too
+  much more since we want some order".
+- Photo and HDR: every chip needs its own subject, from photos with a compatible
+  license. Paint directly in HDR should be an illustration, such as HDR tentacles on
+  the approved jellyfish with a similar brush.
 
 Files video, December 2026 (a recording of the app, not an engine clip; see
 [the capture guide](../../site/scripts/capture/README.md#files-demonstration)):
