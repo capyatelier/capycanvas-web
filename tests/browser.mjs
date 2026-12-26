@@ -107,9 +107,10 @@ try {
   const scenes = "[...document.querySelectorAll('.reel-media video')]";
   const shown = "document.querySelector('.reel-media video[data-on]')";
   const opener = async pick => {
-    const {identifier} = await b.call('Page.addScriptToEvaluateOnNewDocument',{source:`{const random=Math.random;Math.random=()=>${pick};addEventListener('load',()=>{Math.random=random})}`});
+    const {identifier} = await b.call('Page.addScriptToEvaluateOnNewDocument',{source:`window.unpickedRandom=Math.random;Math.random=()=>${pick};`});
     await b.navigate(host.url+'/?lang=en');
     await b.until(`${shown}?.currentTime>.05`, 20000);
+    await b.evaluate('void (Math.random=window.unpickedRandom)');
     await b.call('Page.removeScriptToEvaluateOnNewDocument',{identifier});
     return b.evaluate(`${shown}.dataset.src`);
   };
