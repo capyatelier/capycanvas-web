@@ -1,7 +1,9 @@
 ---
 import { content } from '../data/content.mjs';
-import { betaCommands, betaLinks, feedbackUrl, platforms, route, type Locale, type Platform } from '../lib/site';
+import { appUrl, betaCommands, betaLinks, feedbackUrl, platforms, route, type Locale, type Platform } from '../lib/site';
+import { stores } from '../lib/stores';
 import type { paths } from '../lib/icons';
+import BetaButton, { type Action } from './BetaButton.astro';
 import Command from './Command.astro';
 import Icon from './Icon.astro';
 import Phrase from './Phrase.astro';
@@ -9,77 +11,180 @@ import '../styles/download.css';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = content[locale].beta;
+const s = content[locale].betaSteps;
 const download = content[locale].download;
-const help = route(locale, 'betaHelp');
+const copy = { copy: download.copy, copied: download.copied };
 const name = (platform: Platform) => download.platforms[platforms.indexOf(platform)];
-interface Action { label: string; href: string; icon?: keyof typeof paths; external?: boolean; id?: string }
+const link = (href: string, text: string) => ({ href, text });
+const webApp = link(appUrl, s.webApp);
+const play = stores.android!;
+const appStore = stores.ipad!;
 const web: Action = { label: t.openWeb, href: betaLinks.web.beta, icon: 'globe' };
-const play: Action = { label: t.joinPlay, href: betaLinks.android.test, external: true };
+const joinPlay: Action = { label: t.joinPlay, href: betaLinks.android.test, external: true };
 const testFlight: Action = { label: t.joinTestFlight, href: betaLinks.ipad.invitation, external: true };
 const flatpak: Action = { label: t.getFlatpak, href: betaLinks.linux.flatpakref, icon: 'download' };
-const picks: { platform: keyof typeof t.notes; action: Action; command?: string }[] = [
-  { platform: 'android', action: play },
-  { platform: 'ipad', action: testFlight },
-  { platform: 'mac', action: testFlight },
-  { platform: 'linux', action: flatpak, command: betaCommands.install },
-  { platform: 'windows', action: web },
-  { platform: 'other', action: web },
+type Row = 'web' | 'ipad' | 'android' | 'linux' | 'mac';
+const picks: { platform: keyof typeof t.notes; panel: Row; action: Action; command?: string }[] = [
+  { platform: 'android', panel: 'android', action: joinPlay },
+  { platform: 'ipad', panel: 'ipad', action: testFlight },
+  { platform: 'mac', panel: 'mac', action: testFlight },
+  { platform: 'linux', panel: 'linux', action: flatpak, command: betaCommands.install },
+  { platform: 'windows', panel: 'web', action: web },
+  { platform: 'other', panel: 'web', action: web },
 ];
-const rows: { id: 'web' | Platform; name: string; actions: Action[] }[] = [
-  { id: 'web', name: download.web, actions: [{ label: t.openWeb, href: betaLinks.web.beta }] },
-  { id: 'ipad', name: name('ipad'), actions: [{ label: 'TestFlight', href: betaLinks.ipad.invitation, external: true }] },
-  { id: 'android', name: name('android'), actions: [
-    { label: 'Google Play', href: betaLinks.android.test, external: true },
-    { label: download.variants.apk, href: betaLinks.apk.page, external: true, id: 'apk' },
-  ] },
-  { id: 'linux', name: name('linux'), actions: [{ label: download.variants.flatpak, href: betaLinks.linux.flatpakref, icon: 'download' }] },
-  { id: 'mac', name: name('mac'), actions: [{ label: 'TestFlight', href: betaLinks.ipad.invitation, external: true }] },
+const rows: { id: Row; icon: keyof typeof paths; name: string; action: Action; note: string }[] = [
+  { id: 'web', icon: 'globe', name: download.web, action: web, note: t.notes.other },
+  { id: 'ipad', icon: 'ipad', name: name('ipad'), action: testFlight, note: t.notes.ipad },
+  { id: 'android', icon: 'android', name: name('android'), action: joinPlay, note: t.notes.android },
+  { id: 'linux', icon: 'linux', name: name('linux'), action: flatpak, note: t.notes.linux },
+  { id: 'mac', icon: 'mac', name: name('mac'), action: testFlight, note: t.notes.mac },
 ];
+const panels = [{ id: 'backup' as const, name: s.backup.title }, ...rows];
 ---
-<main id="main" class="page download-page beta-page">
+<main id="main" class="page download-page beta-page" data-beta>
   <div class="download-main">
     <h1>{t.heading}</h1>
-    <p class="lead"><Phrase text={t.intro} links={{ backup: { href: `${help}#backup`, text: t.backup }, feedback: { href: feedbackUrl, text: download.feedback } }} /></p>
-    <div class="pick" data-pick>
-      {picks.map(({ platform, action, command }) => <div data-platform={platform} hidden={platform !== 'other'}>
-        <a class:list={['button primary', { external: action.external }]} href={action.href}>{action.icon && <Icon name={action.icon} />}{action.external ? <span>{action.label}&#x2060;<Icon name="external" /></span> : action.label}</a>
-        {command && <Command text={command} copy={download.copy} copied={download.copied} />}
-        <p class="pick-note">{t.notes[platform]}</p>
-      </div>)}
+    <p class="lead"><Phrase text={t.intro} links={{ backup: link('#backup', t.backup), feedback: link(feedbackUrl, download.feedback) }} /></p>
+    <div class="beta-home">
+      <div class="pick" data-pick>
+        {picks.map(({ platform, panel, action, command }) => <div data-platform={platform} data-panel={panel} hidden={platform !== 'other'}>
+          <BetaButton action={action} />
+          {command && <Command text={command} {...copy} />}
+          <p class="pick-note">{t.notes[platform]}</p>
+        </div>)}
+      </div>
+      <p class="page-links">
+        <a class="button" href="#web" data-join>{t.howToJoin}</a>
+        <a class="button" href={route(locale, 'download')}>{t.regular}</a>
+      </p>
     </div>
-    <p class="page-links">
-      <a class="button" href={help}>{content[locale].betaHelp.title}</a>
-      <a class="button" href={route(locale, 'download')}>{t.regular}</a>
-    </p>
   </div>
   <section class="other-platforms" aria-labelledby="other-platforms">
     <h2 id="other-platforms">{download.otherPlatforms}</h2>
     <ul class="platform-list">
-      {rows.map(row => <li class="platform" id={row.id}>
-        <div class="platform-name"><Icon name={row.id === 'web' ? 'globe' : row.id} /><h3 id={`platform-${row.id}`}>{row.name}</h3></div>
-        <div class="platform-actions">
-          {row.actions.map(action => <a class:list={['button', { external: action.external }]} id={action.id} href={action.href} aria-describedby={`platform-${row.id}`}>{action.icon && <Icon name={action.icon} />}{action.label}{action.external && <Icon name="external" />}</a>)}
-        </div>
-      </li>)}
+      {rows.map(row => <li class="platform"><a class="platform-row" href={`#${row.id}`}><Icon name={row.icon} /><span>{row.name}</span><Icon name="chevron" class="chevron" /></a></li>)}
     </ul>
   </section>
+  <div class="beta-panels">
+    {panels.map(panel => <section class="beta-panel" id={panel.id} aria-labelledby={`${panel.id}-title`}>
+      <button type="button" class="button panel-back" data-back><Icon name="arrow" class="back-arrow" />{t.back}</button>
+      <h2 id={`${panel.id}-title`} tabindex="-1">{panel.name}</h2>
+      {'action' in panel && <div class="pick"><BetaButton action={panel.action} /><p class="pick-note">{panel.note}</p></div>}
+      {panel.id === 'backup' && <>
+        <p>{s.backup.text}</p>
+        <ol>
+          <li><Phrase text={s.backup.steps[0]}><strong slot="saveCopy">{s.saveCopy}</strong><strong slot="mainMenu">{s.mainMenu}</strong></Phrase></li>
+          <li>{s.backup.steps[1]}</li>
+        </ol>
+      </>}
+      {panel.id === 'web' && <>
+        <p><Phrase text={s.web.drawings} links={{ webApp }}><strong slot="saveCopy">{s.saveCopy}</strong><strong slot="openFile">{s.openFile}</strong></Phrase></p>
+        <p><Phrase text={s.web.updates} /></p>
+        <p><Phrase text={s.web.back} links={{ webApp }} /></p>
+      </>}
+      {(panel.id === 'ipad' || panel.id === 'mac') && <>
+        <ol>
+          <li><a href="#backup">{s.backupLink}</a></li>
+          <li><Phrase text={s.apple.steps[0]} links={{ invitation: link(betaLinks.ipad.invitation, s.apple.invitation) }} /></li>
+          <li><Phrase text={s.apple.steps[1]} /></li>
+        </ol>
+        <p><Phrase text={s.apple.updates} /></p>
+        <p><Phrase text={s.apple.back} links={{ appStore: link(appStore.url, appStore.name) }} /></p>
+      </>}
+      {panel.id === 'android' && <>
+        <h3>{play.name}</h3>
+        <ol>
+          <li><a href="#backup">{s.backupLink}</a></li>
+          <li><Phrase text={s.android.steps[0]} links={{ join: link(betaLinks.android.test, s.android.join) }} /></li>
+          <li><Phrase text={s.android.steps[1]} links={{ listing: link(play.url, s.android.listing) }} /></li>
+        </ol>
+        <p><Phrase text={s.android.noUpdate} /></p>
+        <p><Phrase text={s.android.back} /></p>
+        <h3 id="apk" tabindex="-1">{download.variants.apk}</h3>
+        <p><Phrase text={s.android.apk} links={{ apkPage: link(betaLinks.apk.page, s.android.apkPage) }} /></p>
+        <p><a class="button panel-action" href={betaLinks.apk.page}>{download.variants.apk}<Icon name="external" /></a></p>
+        <h3 id="obtainium" tabindex="-1">Obtainium</h3>
+        <p id="obtainium-address"><Phrase text={s.android.obtainium} links={{ add: link(`obtainium://add/${betaLinks.apk.page}`, s.android.add) }} /></p>
+        <Command text={betaCommands.address} prompt={false} describedBy="obtainium-address" {...copy} />
+      </>}
+      {panel.id === 'linux' && <>
+        <p id="linux-install"><Phrase text={s.linux.install} links={{ flatpak: link(betaLinks.linux.flatpakref, s.linux.flatpak) }} /></p>
+        <Command text={betaCommands.install} describedBy="linux-install" {...copy} />
+        <p>{s.linux.shared}</p>
+        <p id="linux-stable"><Phrase text={s.linux.back} /></p>
+        <Command text={betaCommands.stable} describedBy="linux-stable" {...copy} />
+        <p id="linux-remove">{s.linux.remove}</p>
+        <Command text={betaCommands.uninstall} describedBy="linux-remove" {...copy} />
+      </>}
+    </section>)}
+  </div>
+  <dialog class="beta-sheet" aria-labelledby="beta-sheet-title">
+    <div class="sheet-bar">
+      <button type="button" class="sheet-back" data-back aria-label={t.back}><Icon name="arrow" /></button>
+      <h2 id="beta-sheet-title" tabindex="-1"></h2>
+    </div>
+    <div class="sheet-body"></div>
+  </dialog>
 </main>
 
 <script>
-  import { showPlatformPick } from '../scripts/docs-platform';
-  showPlatformPick();
+  import { initBetaPanels } from '../scripts/beta-panels';
+  initBetaPanels();
 </script>
 
 <style>
+  .beta-page { align-content: start; align-items: start; }
   .beta-page [id] { scroll-margin-top: 24px; }
   .lead { text-wrap: pretty; }
   .pick-note { max-width: 34em; margin: 12px 0 0; color: var(--muted); font-size: 15px; line-height: 22px; text-wrap: pretty; }
   .pick-note:lang(ja) { word-break: auto-phrase; }
-  .pick .external { padding-inline-start: var(--button-padding-inline); }
-  .pick .external :global(svg) { display: inline-block; width: 16px; height: 16px; margin-inline-start: 10px; vertical-align: -1px; }
-  .platform-actions .external { gap: 4px; padding-inline-start: var(--button-padding-inline); }
-  .platform-actions .external :global(svg) { width: 12px; height: 12px; }
+  .platform-list .platform { padding: 0; }
+  .platform-row { flex: 1; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 8px 12px; border-radius: var(--row-radius); color: var(--ink); font-size: 16px; font-weight: 600; line-height: 22px; text-decoration: none; }
+  .platform-row:hover { background: var(--hover); }
+  .platform-row:active { background: var(--pressed); }
+  .platform-row[aria-current] { background: var(--selected); }
+  .platform-row:focus-visible { outline-offset: -2px; }
+  .platform-row > :global(svg) { flex: none; width: 24px; height: 24px; }
+  .platform-row > span { flex: 1; }
+  .platform-row > :global(.chevron) { width: 18px; height: 18px; rotate: -90deg; color: var(--muted); }
+  .beta-panels { font-size: 15px; line-height: 1.7; }
+  .beta-panels:lang(ja) :is(p, li) { word-break: auto-phrase; }
+  .beta-page:not([data-ready]) .beta-panels { grid-column: 1 / -1; }
+  .beta-page:not([data-ready]) .beta-panel { margin-top: 40px; }
+  .beta-page:not([data-ready]) .panel-back { display: none; }
+  .beta-panel > h2 { margin: 0 0 18px; font-size: 24px; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
+  .beta-panel [tabindex="-1"], .sheet-bar h2 { outline: none; }
+  .beta-panel .pick { margin-bottom: 28px; }
+  .beta-panel h3 { margin: 24px 0 6px; font-size: 15px; font-weight: 600; line-height: 1.7; }
+  .beta-panel > :is(p, ol) { max-width: 70ch; margin: 0 0 14px; text-wrap: pretty; }
+  .beta-panel ol { padding-inline-start: 22px; }
+  .beta-panel li + li { margin-top: 6px; }
+  .beta-panel :is(p, li) :global(a:not(.button)) { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .beta-panel :global(strong) { font-weight: 600; }
+  .beta-panel :global(.command) { max-width: 70ch; margin: -4px 0 18px; }
+  .panel-back { gap: 6px; margin: 0 0 16px; padding-inline-start: 11px; border: 0; color: var(--ink); font-weight: 600; cursor: pointer; }
+  .panel-back :global(.back-arrow) { rotate: 180deg; }
+  .panel-action { gap: 4px; min-height: 40px; font-weight: 600; background: color-mix(in srgb, var(--ink) 14%, transparent); }
+  .panel-action:hover { background: color-mix(in srgb, var(--ink) 20%, transparent); }
+  .panel-action :global(svg) { width: 12px; height: 12px; }
+  .beta-sheet { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg); color: var(--ink); overscroll-behavior: contain; }
+  .beta-sheet[open] { display: flex; flex-direction: column; }
+  .beta-sheet::backdrop { background: transparent; }
+  .sheet-bar { flex: none; display: flex; align-items: center; gap: 4px; min-height: 56px; padding: env(safe-area-inset-top) 12px 0 6px; box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--ink) 9%, transparent); }
+  .sheet-bar h2 { min-width: 0; margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; }
+  .sheet-back { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+  .sheet-back:hover { background: var(--hover); }
+  .sheet-back:active { background: var(--pressed); }
+  .sheet-back :global(svg) { width: 22px; height: 22px; rotate: 180deg; }
+  .sheet-body { flex: 1; overflow-y: auto; padding: 24px 20px calc(40px + env(safe-area-inset-bottom)); }
+  .sheet-body > .beta-panel { max-width: 640px; margin-inline: auto; }
+  .sheet-body :is(.panel-back, .beta-panel > h2) { display: none; }
+  :global(html:has(.beta-sheet[open])) { overflow: hidden; }
   @media (max-width: 540px) {
     .pick-note { font-size: 14px; line-height: 20px; }
+    .platform-row { gap: 12px; min-height: 56px; padding: 6px 12px; font-size: 15px; }
+    .platform-row > :global(svg) { width: 22px; height: 22px; }
+    .beta-panel > h2 { font-size: 22px; }
+    .sheet-body { padding-inline: 16px; }
   }
 </style>

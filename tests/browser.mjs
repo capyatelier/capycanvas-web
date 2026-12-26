@@ -13,7 +13,7 @@ import { gapGroups } from '../site/src/data/known-gaps.mjs';
 const docTopicCount = docTopics.length;
 
 const locales = Object.keys(languages);
-const segments = { documentation: 'docs', versions: 'download/past-versions', beta: 'download/beta', betaHelp: 'download/beta/help', gaps: 'known-gaps' };
+const segments = { documentation: 'docs', versions: 'download/past-versions', beta: 'download/beta', gaps: 'known-gaps' };
 
 await mkdir('artifacts/review',{recursive:true});
 const host=await serve();
@@ -74,7 +74,7 @@ try {
     if((width===1440&&locale==='en')||(width===390&&(locale==='en'||theme==='dark'))) await b.screenshot(`artifacts/review/${name.replace('/','-')}${width}-${theme}-${locale}-${page}.png`,true);
     report.push(label);
   });
-  await layouts(host,['home','download','versions','beta','betaHelp','documentation','privacy','gaps','credits']);
+  await layouts(host,['home','download','versions','beta','documentation','privacy','gaps','credits']);
   const releaseHost=await serve(0,await buildReleaseSite('releases'));
   try {
     await layouts(releaseHost,['download','versions'],'releases/');
@@ -97,21 +97,110 @@ try {
     }
   } finally { await releaseHost.close(); }
   await b.call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});
-  for (const [platform, userAgent, touchPoints, expected] of [
-    ['Linux armv8l','Linux; Android 15',5,'android'],
-    ['iPhone','iPhone; CPU iPhone OS 18_0 like Mac OS X',5,'ipad'],
-    ['MacIntel','Macintosh',5,'ipad'],
-    ['MacIntel','Macintosh',0,'mac'],
-    ['Linux x86_64','X11; Linux x86_64',0,'linux'],
-    ['Win32','Windows NT 10.0',0,'windows'],
-    ['Linux x86_64','X11; CrOS x86_64 16002.0.0',0,'other'],
+  for (const [platform, userAgent, touchPoints, expected, steps] of [
+    ['Linux armv8l','Linux; Android 15',5,'android','android'],
+    ['iPhone','iPhone; CPU iPhone OS 18_0 like Mac OS X',5,'ipad','ipad'],
+    ['MacIntel','Macintosh',5,'ipad','ipad'],
+    ['MacIntel','Macintosh',0,'mac','mac'],
+    ['Linux x86_64','X11; Linux x86_64',0,'linux','linux'],
+    ['Win32','Windows NT 10.0',0,'windows','web'],
+    ['Linux x86_64','X11; CrOS x86_64 16002.0.0',0,'other','web'],
   ]) {
     const {identifier}=await b.call('Page.addScriptToEvaluateOnNewDocument',{source:`for(const [key,value] of Object.entries(${JSON.stringify({platform,userAgent,maxTouchPoints:touchPoints})})) Object.defineProperty(navigator,key,{get:()=>value,configurable:true});`});
     await b.navigate(host.url+'/download/beta/?lang=en');
-    check(await b.evaluate(`(()=>{const shown=[...document.querySelectorAll('[data-pick] [data-platform]')].filter(e=>e.getClientRects().length);const button=shown[0]?.querySelector('a.primary');return shown.length===1&&shown[0].dataset.platform===${JSON.stringify(expected)}&&button.getBoundingClientRect().right<=innerWidth&&document.documentElement.scrollWidth<=innerWidth})()`),`The beta page gives ${userAgent} the ${expected} button`);
+    check(await b.evaluate(`(()=>{const shown=[...document.querySelectorAll('[data-pick] [data-platform]')].filter(e=>e.getClientRects().length);const button=shown[0]?.querySelector('a.primary');return shown.length===1&&shown[0].dataset.platform===${JSON.stringify(expected)}&&button.getBoundingClientRect().right<=innerWidth&&document.documentElement.scrollWidth<=innerWidth&&document.querySelector('[data-join]').getAttribute('href')===${JSON.stringify('#'+steps)}})()`),`The beta page gives ${userAgent} the ${expected} button and the ${steps} steps`);
     await b.call('Page.removeScriptToEvaluateOnNewDocument',{identifier});
   }
   check(await b.evaluate("(()=>{const field=document.querySelector('[data-platform=\"linux\"] .command code');return field?.textContent==='flatpak install --from https://flatpak-beta.capycanvas.art/capycanvas-beta.flatpakref'})()"),'The Linux beta button has its install command');
+  const tap = async element => {
+    const [x, y] = JSON.parse(await b.evaluate(`JSON.stringify((r=>[r.x+r.width/2,r.y+r.height/2])(${element}.getBoundingClientRect()))`));
+    for (const type of ['mousePressed', 'mouseReleased']) await b.call('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
+  };
+  const press = async key => { const code = { Enter: 13, Escape: 27, ArrowDown: 40, ArrowUp: 38 }[key]; await b.call('Input.dispatchKeyEvent',{type:'keyDown',key,code:key,windowsVirtualKeyCode:code}); await b.call('Input.dispatchKeyEvent',{type:'keyUp',key,code:key,windowsVirtualKeyCode:code}); };
+  const stage=async()=>JSON.parse(await b.evaluate(`JSON.stringify((()=>{const shown=[...document.querySelectorAll('.beta-panel')].filter(panel=>!panel.hidden),sheet=document.querySelector('.beta-sheet'),body=sheet.querySelector('.sheet-body'),active=document.activeElement;return {panel:shown.map(panel=>panel.id).join(),home:!document.querySelector('.beta-home').hidden,hash:location.hash,focus:active.id||active.getAttribute('href')||active.className,current:[...document.querySelectorAll('.platform-row[aria-current]')].map(row=>row.hash).join(),sheet:sheet.open&&sheet.matches(':modal'),inSheet:shown.some(panel=>sheet.contains(panel)),title:sheet.querySelector('h2').textContent,locked:getComputedStyle(document.documentElement).overflow==='hidden',moving:shown.concat(sheet.open?[sheet]:[]).some(element=>element.getAnimations().length>0),h1:document.querySelector('h1').getBoundingClientRect().top+scrollY,left:shown[0]?.offsetLeft,lead:document.querySelector('.lead').offsetLeft,fits:body.scrollWidth<=body.clientWidth&&document.documentElement.scrollWidth<=innerWidth}})())`));
+  const still=()=>b.evaluate('Promise.allSettled(document.getAnimations().map(animation=>animation.finished)).then(()=>null)');
+  const home="!location.hash&&!document.querySelector('.beta-home').hidden&&!document.querySelector('.beta-sheet').open";
+  await b.call('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
+  await b.navigate(host.url+'/download/beta/?lang=en&view=wide');
+  const settled=await stage();
+  await tap(`document.querySelector('.platform-row[href="#android"]')`);
+  let now=await stage();
+  check(now.panel==='android'&&!now.home&&now.hash==='#android'&&now.focus==='android-title'&&now.current==='#android'&&!now.sheet&&now.moving&&now.h1===settled.h1&&now.left===now.lead&&now.fits,`Selecting a row slides the left side to its steps under the heading: ${JSON.stringify(now)}`);
+  await still();
+  await tap(`document.querySelector('#android .panel-back')`);
+  await b.until(home);
+  now=await stage();
+  check(now.panel===''&&now.focus==='#android'&&now.current===''&&now.h1===settled.h1,`Back returns to the short pick and the row: ${JSON.stringify(now)}`);
+  await tap(`document.querySelector('.platform-row[href="#linux"]')`);
+  await b.until("location.hash==='#linux'");
+  await b.evaluate('history.back()');
+  await b.until(home);
+  check((await stage()).focus==='#linux','Browser Back closes the steps and returns to the row');
+  await tap(`document.querySelector('.platform-row[href="#ipad"]')`);
+  await b.evaluate("document.querySelector('#ipad a[href=\"#backup\"]').click()");
+  now=await stage();
+  check(now.panel==='backup'&&now.hash==='#backup'&&now.focus==='backup-title'&&now.current==='',`The first step opens the backup steps: ${JSON.stringify(now)}`);
+  await tap(`document.querySelector('#backup .panel-back')`);
+  await b.until(home);
+  check((await stage()).focus==='#ipad'&&await b.evaluate('!history.state?.betaDepth'),'Back leaves every step the visitor opened');
+  await tap(`document.querySelector('.lead a[href="#backup"]')`);
+  check((await stage()).panel==='backup','The lead opens the backup steps');
+  await b.evaluate("document.querySelector('.platform-row[href=\"#mac\"]').focus()");
+  for (const type of ['keyDown','keyUp']) await b.call('Input.dispatchKeyEvent',{type,key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r'});
+  now=await stage();
+  check(now.panel==='mac'&&now.focus==='mac-title'&&now.current==='#mac','A row opens from the keyboard');
+  await b.navigate(host.url+'/download/beta/?lang=en&view=link#apk');
+  await b.until("document.activeElement.id==='apk'");
+  now=await stage();
+  check(now.panel==='android'&&now.current==='#android'&&!now.home&&await b.evaluate("(()=>{const box=document.getElementById('apk').getBoundingClientRect();return box.top>=0&&box.bottom<=innerHeight})()"),`An APK link opens Android at its APK steps: ${JSON.stringify(now)}`);
+  await b.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+  await b.navigate(host.url+'/download/beta/?lang=en&view=still');
+  await tap(`document.querySelector('.platform-row[href="#web"]')`);
+  now=await stage();
+  check(now.panel==='web'&&!now.moving,`With reduced motion the steps appear without sliding: ${JSON.stringify(now)}`);
+  await b.call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});
+  await b.until("document.querySelector('.beta-sheet').open");
+  now=await stage();
+  check(now.inSheet&&now.title==='Web'&&now.panel==='web','Narrowing the window moves open steps into the phone view');
+  await press('Escape');
+  await b.until(home);
+  await tap(`document.querySelector('.platform-row[href="#ipad"]')`);
+  check((await stage()).sheet&&!(await stage()).moving,'With reduced motion the phone view opens without sliding');
+  await b.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+  await b.navigate(host.url+'/download/beta/?lang=en&view=phone');
+  await tap(`document.querySelector('.platform-row[href="#android"]')`);
+  now=await stage();
+  check(now.sheet&&now.inSheet&&now.panel==='android'&&now.title==='Android'&&now.focus==='beta-sheet-title'&&now.locked&&now.home&&now.moving&&now.fits,`On a phone a row opens its steps full screen: ${JSON.stringify(now)}`);
+  check(await b.evaluate("(()=>{const body=document.querySelector('.sheet-body');body.scrollTop=1e6;return body.scrollTop>0&&scrollY===0})()"),'The phone view scrolls on its own');
+  await still();
+  await tap(`document.querySelector('.sheet-back')`);
+  await b.until(home);
+  now=await stage();
+  check(now.focus==='#android'&&!now.locked&&!now.inSheet,`The back arrow closes the phone view: ${JSON.stringify(now)}`);
+  await tap(`document.querySelector('.platform-row[href="#linux"]')`);
+  await b.until("document.querySelector('.beta-sheet').open");
+  await b.evaluate('history.back()');
+  await b.until(home);
+  check((await stage()).focus==='#linux','Browser Back closes the phone view');
+  await tap(`document.querySelector('.platform-row[href="#web"]')`);
+  await b.until("document.querySelector('.beta-sheet').open");
+  await press('Escape');
+  await b.until(home);
+  check((await stage()).focus==='#web','Escape closes the phone view');
+  await tap(`document.querySelector('[data-join]')`);
+  now=await stage();
+  check(now.sheet&&now.title==='Linux'&&now.hash==='#linux','How to join opens the steps for this device');
+  await press('Escape');
+  await b.until(home);
+  check(await b.evaluate("document.activeElement.matches('[data-join]')"),'Closing returns to How to join');
+  await b.navigate(host.url+'/download/beta/?lang=en&view=phone-link#backup');
+  await b.until("document.querySelector('.beta-sheet').open&&document.activeElement.id==='beta-sheet-title'");
+  check((await stage()).title==='Before you start','A backup link opens the phone view directly');
+  await press('Escape');
+  await b.until(home);
+  await b.navigate(host.url+'/ko/download/beta/help/#linux');
+  await b.until("location.pathname==='/ko/download/beta/'&&location.hash==='#linux'&&document.querySelector('.beta-sheet').open");
+  check((await stage()).panel==='linux','The old Beta help address opens the same section on the beta page');
   await b.navigate(host.url+'/download/?lang=en');
   check(await b.evaluate("(()=>{const shown=document.querySelector('[data-pick] [data-platform]:not([hidden])');const released=!!document.querySelector('a[aria-describedby=\"platform-linux\"]');return !document.querySelector('[data-pick]').hidden&&shown.dataset.platform===(released?'linux':'other')})()"),'Without a Linux release, the big button opens the web app');
   const guideLayouts = await checkDocumentation(b,host,check,share);
@@ -155,10 +244,6 @@ try {
   await b.until(`${tabs}[1].getAttribute('aria-selected')==='true'&&${parts}.every(clip=>clip.paused)&&${parts}.slice(1).every(clip=>!clip.getAttribute('src'))`, 5000); checks++;
   check(await b.evaluate('window.paintOpened===true'),'The next tab opens over the last picture with its clip already loaded, not on its still image');
   await b.until(`${paint}.hasAttribute('data-shown')&&!${figures}.some(frame=>frame.classList.contains('back'))&&getComputedStyle(${figures}[0]).opacity==='0'&&${parts}.every(clip=>!clip.hasAttribute('data-shown')&&!clip.getAttribute('src'))`, 10000); checks++;
-  const tap = async element => {
-    const [x, y] = JSON.parse(await b.evaluate(`JSON.stringify((r=>[r.x+r.width/2,r.y+r.height/2])(${element}.getBoundingClientRect()))`));
-    for (const type of ['mousePressed', 'mouseReleased']) await b.call('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
-  };
   const finish = async n => { await b.until(`${parts}[${n}].duration>0`, 20000); checks++; await b.evaluate(`${parts}[${n}].currentTime=${parts}[${n}].duration-.2`); };
   const playing = n => `${picks}[${n}].getAttribute('aria-pressed')==='true'&&${picks}.filter(chip=>chip.getAttribute('aria-pressed')==='true').length===1&&${parts}[${n}].hasAttribute('data-shown')&&${parts}.every(clip=>clip===${parts}[${n}]||!clip.hasAttribute('data-shown')||+clip.style.zIndex<+${parts}[${n}].style.zIndex)&&!document.querySelector('.studio-grid').classList.contains('held')`;
   const onScreen = "document.querySelector('.stage-media figure.on video')";
@@ -322,7 +407,6 @@ try {
   await b.until("location.pathname==='/known-gaps/'&&document.readyState==='complete'"); checks++;
   check(await b.evaluate(`document.querySelectorAll('.gap').length===${gapGroups.flatMap(group=>group.items).length}&&document.querySelector('.gaps-report a').href==='https://github.com/capyatelier/capycanvas/issues/new'&&document.querySelector('.gaps-report').getBoundingClientRect().bottom<innerHeight`),'The compatibility note opens Known gaps, which asks for issues near the top');
   await b.navigate(host.url+'/docs/?lang=en'); await b.settle();
-  const press = async key => { const code = { Enter: 13, Escape: 27, ArrowDown: 40, ArrowUp: 38 }[key]; await b.call('Input.dispatchKeyEvent',{type:'keyDown',key,code:key,windowsVirtualKeyCode:code}); await b.call('Input.dispatchKeyEvent',{type:'keyUp',key,code:key,windowsVirtualKeyCode:code}); };
   const query = text => b.evaluate(`(()=>{const input=document.querySelector('.docs-search input');input.focus();input.value=${JSON.stringify(text)};input.dispatchEvent(new Event('input'))})()`);
   await query('lasso');
   check(await b.evaluate("(()=>{const input=document.querySelector('.docs-search input'),options=[...document.querySelectorAll('.docs-results [role=option]')];return input.getAttribute('role')==='combobox'&&input.getAttribute('aria-expanded')==='true'&&!document.querySelector('.docs-results[role=listbox]').hidden&&options.some(o=>o.querySelector('b').textContent==='Lasso fill')})()"),'Docs search lists sections by heading');
@@ -412,7 +496,10 @@ try {
   check(await b.evaluate("document.querySelectorAll('.platform .store-badge').length===3&&document.querySelector('[data-pick]').hidden&&!document.querySelector('.pwa')"),'No-JS store and direct download list remains available');
   await b.screenshot('artifacts/review/no-js-japanese.png',true);
   await b.navigate(host.url+'/fr/download/beta/');
-  check(await b.evaluate("(()=>{const shown=[...document.querySelectorAll('[data-pick] [data-platform]')].filter(e=>e.getClientRects().length);return shown.length===1&&shown[0].dataset.platform==='other'&&shown[0].querySelector('a.primary').href==='https://beta.capycanvas.art/'&&document.querySelectorAll('.platform').length===5})()"),'Without JavaScript the beta page offers the web beta and lists every platform');
+  check(await b.evaluate("(()=>{const shown=[...document.querySelectorAll('[data-pick] [data-platform]')].filter(e=>e.getClientRects().length);return shown.length===1&&shown[0].dataset.platform==='other'&&shown[0].querySelector('a.primary').href==='https://beta.capycanvas.art/'&&document.querySelectorAll('.platform').length===5&&[...document.querySelectorAll('.beta-panel')].filter(panel=>panel.getClientRects().length).map(panel=>panel.id).join()==='backup,web,ipad,android,linux,mac'&&document.querySelector('.beta-panels').getBoundingClientRect().top>document.querySelector('.other-platforms').getBoundingClientRect().top})()"),'Without JavaScript the beta page offers the web beta, lists every platform and shows every set of steps after the list');
+  await b.navigate(host.url+'/de/download/beta/help/');
+  await b.until("location.pathname === '/de/download/beta/' && document.readyState !== 'loading'");
+  checks++;
   await b.navigate(host.url+'/de/download/ipad-beta/');
   await b.until("location.pathname === '/de/download/beta/' && location.hash === '#ipad' && document.readyState !== 'loading'");
   check(await b.evaluate("!!document.getElementById('ipad')"),'Legacy localized beta URL redirects without JavaScript');

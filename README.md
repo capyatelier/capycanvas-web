@@ -82,9 +82,9 @@ English-first editing, screenshots, and custom interactive components.
 | Türkçe | `tr` | `/tr/` |
 | Italiano | `it` | `/it/` |
 
-Download, past versions, the Beta program, Beta help, documentation, and privacy append
-`download/`, `download/past-versions/`, `download/beta/`, `download/beta/help/`,
-`docs/`, and `privacy/` to the language's home URL.
+Download, past versions, the Beta program, documentation, and privacy append
+`download/`, `download/past-versions/`, `download/beta/`, `docs/`, and `privacy/` to the
+language's home URL.
 The Brazilian Portuguese path preserves `pt-BR` casing.
 
 Manual pages extend the documentation route with the same topic path in every
@@ -207,9 +207,11 @@ localized assets.
 The Beta program at `/download/beta/` gives the detected system one large button, as
 Download does: the Google Play test, the TestFlight invitation, or the beta Flatpak with its
 install command. Windows, ChromeOS, unknown systems and pages without JavaScript get the web
-beta. **Other platforms** lists every beta. Beta help at `/download/beta/help/` holds the
-backup, install, update and switch-back steps. The old `ipad-beta/` and `android-beta/` URLs
-redirect to their rows in every locale.
+beta. **Other platforms** lists every beta; a row opens that platform's install, update and
+switch-back steps beside the list, or full screen on one-column layouts. Each set of steps has
+its own address (`#web`, `#ipad`, `#android`, `#apk`, `#obtainium`, `#linux`, `#mac`,
+`#backup`), and without JavaScript they follow the list as sections. The old `ipad-beta/`,
+`android-beta/` and `beta/help/` URLs redirect to the beta page in every locale.
 
 Controls follow the editor's style: the 18px surface and 12px control radii take the
 app's x³ superellipse corners (`superellipse(1.585)`, since 2^1.585 = 3) where the

@@ -56,11 +56,11 @@ export const content = brandTranslations({
         windows: "There's no Windows beta yet. The web beta has its own gallery.",
         other: 'The web beta has its own gallery, separate from the web app.'
       },
-      regular: 'Regular version'
+      regular: 'Regular version',
+      howToJoin: 'How to join',
+      back: 'Back'
     },
-    betaHelp: {
-      title: 'Beta help',
-      meta: 'How to install the {appName} beta and go back to the regular version.',
+    betaSteps: {
       saveCopy: 'File > Save a Copy…',
       openFile: 'File > Open…',
       mainMenu: 'Main Menu',
@@ -75,13 +75,11 @@ export const content = brandTranslations({
         ]
       },
       web: {
-        title: 'Web',
         drawings: '**Where are my drawings?** The web beta has its own gallery. Your drawings are still in the {webApp}. To bring one over, choose {saveCopy} in the web app, then {openFile} in the beta.',
         updates: '**Updates.** The web beta is updated most often, sometimes every day. Reload the page to get the latest version.',
         back: '**Going back.** Open the {webApp}. To keep a drawing you made in the beta, save a copy there and open it in the web app.'
       },
       android: {
-        title: 'Android',
         steps: [
           '{join} with the account you use on your phone or tablet.',
           'Open {listing} and tap **Update** or **Install**. Google Play installs new betas from then on.'
@@ -96,7 +94,6 @@ export const content = brandTranslations({
         back: "**Going back.** On {appName} in Google Play, tap **Leave** under \"You're a beta tester\". Keep the app until Google Play offers the next regular version, then update. Android can't install an older version over the beta. To switch today, back up your drawings, uninstall {appName} and install it again from Google Play. Uninstalling deletes the drawings kept in the app."
       },
       apple: {
-        title: 'iPhone, iPad, and Mac',
         steps: [
           "Open the {invitation} on the device you want to use. If you don't have TestFlight, install it from the App Store and open the invitation again.",
           'Tap **Accept**, then **Install**.'
@@ -106,17 +103,11 @@ export const content = brandTranslations({
         back: '**Going back.** In TestFlight, open {appName} and tap **Stop Testing**. Then install {appName} from the {appStore}.'
       },
       linux: {
-        title: 'Linux',
         install: 'Open the {flatpak} in GNOME Software or KDE Discover, or install it from the terminal:',
         flatpak: 'beta Flatpak',
         shared: 'The beta installs next to the regular version and uses the same drawings. The app menu opens the version you installed last. Your software center updates it.',
         back: '**Going back.** To open the regular version from the app menu again:',
         remove: 'To remove the beta:'
-      },
-      feedback: {
-        title: 'Report a problem',
-        text: '{report}. Say which device and version you used, and what you did just before it went wrong.',
-        report: 'Report it on GitHub'
       }
     },
     documentation: {
@@ -174,11 +165,11 @@ export const content = brandTranslations({
         windows: 'Windows 版のベータはまだありません。ウェブのベータ版には専用のギャラリーがあります。',
         other: 'ウェブのベータ版には、ウェブアプリとは別の専用ギャラリーがあります。'
       },
-      regular: '正式版'
+      regular: '正式版',
+      howToJoin: '参加方法',
+      back: '戻る'
     },
-    betaHelp: {
-      title: 'ベータ版のヘルプ',
-      meta: '{appName}のベータ版をインストールする方法と、正式版に戻す方法。',
+    betaSteps: {
       saveCopy: 'ファイル > コピーを保存…',
       openFile: 'ファイル > 開く…',
       mainMenu: 'メインメニュー',
@@ -193,13 +184,11 @@ export const content = brandTranslations({
         ]
       },
       web: {
-        title: 'ウェブ',
         drawings: '**今までの絵はどこ？** ウェブのベータ版には専用のギャラリーがあります。これまでの絵は{webApp}に残っています。絵を移すには、ウェブアプリで{saveCopy}を選び、ベータ版で{openFile}を選びます。',
         updates: '**アップデート** ウェブのベータ版はいちばん更新が多く、毎日新しくなることもあります。ページを再読み込みすると最新版になります。',
         back: '**正式版に戻る** {webApp}を開きます。ベータ版で描いた絵を残すには、ベータ版でコピーを保存し、ウェブアプリで開きます。'
       },
       android: {
-        title: 'Android',
         steps: [
           'スマートフォンやタブレットで使っているアカウントで、{join}します。',
           '{listing}を開き、**更新**または**インストール**をタップします。以降は Google Play が新しいベータ版をインストールします。'
@@ -214,7 +203,6 @@ export const content = brandTranslations({
         back: '**正式版に戻る** Google Play の{appName}のページで、ベータテストから退出します。Google Play で次の正式版が配信されるまでアプリはそのままにしておき、配信されたらアップデートします。Android では、ベータ版の上から古いバージョンをインストールできません。すぐに切り替えたい場合は、絵をバックアップしてから{appName}をアンインストールし、Google Play からインストールし直します。アンインストールすると、アプリ内に保存されている絵は削除されます。'
       },
       apple: {
-        title: 'iPhone、iPad、Mac',
         steps: [
           '使いたいデバイスで{invitation}を開きます。TestFlight がない場合は、App Store からインストールしてから、もう一度招待を開きます。',
           '招待を受け入れて、ベータ版をインストールします。'
@@ -224,17 +212,11 @@ export const content = brandTranslations({
         back: '**正式版に戻る** TestFlight で{appName}を開き、テストを停止します。そのあと、{appStore} から{appName}をインストールします。'
       },
       linux: {
-        title: 'Linux',
         install: '{flatpak}を GNOME Software か KDE Discover で開くか、ターミナルからインストールします。',
         flatpak: 'ベータ版の Flatpak',
         shared: 'ベータ版は正式版と並べてインストールされ、同じ絵を使います。アプリメニューからは、最後にインストールしたほうが開きます。アップデートはソフトウェアセンターが行います。',
         back: '**正式版に戻る** アプリメニューから再び正式版を開くには、次のコマンドを実行します。',
         remove: 'ベータ版を削除するには、次のコマンドを実行します。'
-      },
-      feedback: {
-        title: '問題を報告',
-        text: '{report}。使ったデバイスとバージョン、問題が起きる直前に何をしたかを書いてください。',
-        report: 'GitHub で報告してください'
       }
     },
     documentation: {
@@ -292,11 +274,11 @@ export const content = brandTranslations({
         windows: '目前还没有 Windows 测试版。网页测试版有自己的图库。',
         other: '网页测试版有自己的图库，与网页应用分开。'
       },
-      regular: '正式版'
+      regular: '正式版',
+      howToJoin: '如何加入',
+      back: '返回'
     },
-    betaHelp: {
-      title: '测试版帮助',
-      meta: '如何安装{appName}测试版，以及如何换回正式版。',
+    betaSteps: {
       saveCopy: '文件 > 另存副本…',
       openFile: '文件 > 打开…',
       mainMenu: '主菜单',
@@ -311,13 +293,11 @@ export const content = brandTranslations({
         ]
       },
       web: {
-        title: '网页',
         drawings: '**我的作品在哪里？** 网页测试版有自己的图库。你的作品仍在{webApp}中。要把作品带过来，请在网页应用中选择{saveCopy}，然后在测试版中选择{openFile}。',
         updates: '**更新** 网页测试版更新最频繁，有时每天都有新版本。刷新页面即可获得最新版本。',
         back: '**换回正式版** 打开{webApp}。要保留在测试版中画的作品，请在测试版中另存副本，再在网页应用中打开它。'
       },
       android: {
-        title: 'Android',
         steps: [
           '使用你手机或平板上的帐号{join}。',
           '打开{listing}，点按**更新**或**安装**。此后 Google Play 会为你安装新的测试版。'
@@ -332,7 +312,6 @@ export const content = brandTranslations({
         back: '**换回正式版** 在 Google Play 的{appName}页面上退出测试。保留应用，等 Google Play 推出下一个正式版时再更新。Android 无法在测试版上安装较旧的版本。如果想立即切换，请先备份作品，卸载{appName}，再从 Google Play 重新安装。卸载会删除保存在应用中的作品。'
       },
       apple: {
-        title: 'iPhone、iPad 和 Mac',
         steps: [
           '在要使用的设备上打开{invitation}。如果没有 TestFlight，请先从 App Store 安装，然后再次打开邀请。',
           '接受邀请，然后安装测试版。'
@@ -342,17 +321,11 @@ export const content = brandTranslations({
         back: '**换回正式版** 在 TestFlight 中打开{appName}，停止测试。然后从 {appStore} 安装{appName}。'
       },
       linux: {
-        title: 'Linux',
         install: '在 GNOME Software 或 KDE Discover 中打开{flatpak}，或从终端安装：',
         flatpak: '测试版 Flatpak',
         shared: '测试版与正式版并存安装，使用相同的作品。应用菜单会打开你最后安装的版本。软件中心会负责更新。',
         back: '**换回正式版** 要让应用菜单重新打开正式版：',
         remove: '要移除测试版：'
-      },
-      feedback: {
-        title: '报告问题',
-        text: '{report}。请说明你用的设备和版本，以及出问题前刚做了什么。',
-        report: '在 GitHub 上报告'
       }
     },
     documentation: {
@@ -410,11 +383,11 @@ export const content = brandTranslations({
         windows: '目前還沒有 Windows 測試版。網頁測試版有自己的圖庫。',
         other: '網頁測試版有自己的圖庫，與網頁應用程式分開。'
       },
-      regular: '正式版'
+      regular: '正式版',
+      howToJoin: '如何加入',
+      back: '返回'
     },
-    betaHelp: {
-      title: '測試版說明',
-      meta: '如何安裝{appName}測試版，以及如何換回正式版。',
+    betaSteps: {
       saveCopy: '檔案 > 另存複本…',
       openFile: '檔案 > 開啟…',
       mainMenu: '主選單',
@@ -429,13 +402,11 @@ export const content = brandTranslations({
         ]
       },
       web: {
-        title: '網頁',
         drawings: '**我的作品在哪裡？** 網頁測試版有自己的圖庫。你的作品仍在{webApp}中。若要把作品帶過來，請在網頁應用程式中選擇{saveCopy}，再到測試版中選擇{openFile}。',
         updates: '**更新** 網頁測試版更新最頻繁，有時每天都有新版本。重新載入頁面即可取得最新版本。',
         back: '**換回正式版** 開啟{webApp}。若要保留在測試版中畫的作品，請在測試版中另存複本，再到網頁應用程式中開啟。'
       },
       android: {
-        title: 'Android',
         steps: [
           '使用你手機或平板上的帳號{join}。',
           '開啟{listing}，輕觸**更新**或**安裝**。之後 Google Play 會為你安裝新的測試版。'
@@ -450,7 +421,6 @@ export const content = brandTranslations({
         back: '**換回正式版** 在 Google Play 的{appName}頁面上退出測試。保留應用程式，等 Google Play 推出下一個正式版時再更新。Android 無法在測試版上安裝較舊的版本。如果想立即切換，請先備份作品，解除安裝{appName}，再從 Google Play 重新安裝。解除安裝會刪除儲存在應用程式中的作品。'
       },
       apple: {
-        title: 'iPhone、iPad 和 Mac',
         steps: [
           '在要使用的裝置上開啟{invitation}。如果沒有 TestFlight，請先從 App Store 安裝，再重新開啟邀請。',
           '接受邀請，然後安裝測試版。'
@@ -460,17 +430,11 @@ export const content = brandTranslations({
         back: '**換回正式版** 在 TestFlight 中開啟{appName}，停止測試。然後從 {appStore} 安裝{appName}。'
       },
       linux: {
-        title: 'Linux',
         install: '在 GNOME Software 或 KDE Discover 中開啟{flatpak}，或從終端機安裝：',
         flatpak: '測試版 Flatpak',
         shared: '測試版與正式版並存安裝，使用相同的作品。應用程式選單會開啟你最後安裝的版本。軟體中心會負責更新。',
         back: '**換回正式版** 若要讓應用程式選單再次開啟正式版：',
         remove: '若要移除測試版：'
-      },
-      feedback: {
-        title: '回報問題',
-        text: '{report}。請說明你用的裝置和版本，以及出問題前剛做了什麼。',
-        report: '在 GitHub 上回報'
       }
     },
     documentation: {
@@ -528,11 +492,11 @@ export const content = brandTranslations({
         windows: '아직 Windows 베타는 없습니다. 웹 베타에는 별도의 갤러리가 있습니다.',
         other: '웹 베타에는 웹 앱과 분리된 별도의 갤러리가 있습니다.'
       },
-      regular: '정식 버전'
+      regular: '정식 버전',
+      howToJoin: '참여 방법',
+      back: '뒤로'
     },
-    betaHelp: {
-      title: '베타 도움말',
-      meta: '{appName} 베타를 설치하는 방법과 정식 버전으로 돌아가는 방법.',
+    betaSteps: {
       saveCopy: '파일 > 사본 저장…',
       openFile: '파일 > 열기…',
       mainMenu: '주 메뉴',
@@ -547,13 +511,11 @@ export const content = brandTranslations({
         ]
       },
       web: {
-        title: '웹',
         drawings: '**그림은 어디에 있나요?** 웹 베타에는 별도의 갤러리가 있습니다. 기존 그림은 그대로 {webApp}에 있습니다. 그림을 가져오려면 웹 앱에서 {saveCopy} 메뉴를 선택한 다음, 베타에서 {openFile} 메뉴를 선택하세요.',
         updates: '**업데이트** 웹 베타는 업데이트가 가장 잦으며, 매일 나올 때도 있습니다. 페이지를 새로 고치면 최신 버전을 받을 수 있습니다.',
         back: '**돌아가기** {webApp}을 여세요. 베타에서 그린 그림을 보관하려면 베타에서 사본을 저장한 다음 웹 앱에서 여세요.'
       },
       android: {
-        title: 'Android',
         steps: [
           '휴대전화나 태블릿에서 쓰는 계정으로 {join}하세요.',
           '{listing}를 열고 **업데이트** 또는 **설치**를 탭하세요. 그 뒤로는 Google Play가 새 베타를 설치합니다.'
@@ -568,7 +530,6 @@ export const content = brandTranslations({
         back: '**돌아가기** Google Play의 {appName} 페이지에서 베타 테스트를 그만두세요. Google Play에 다음 정식 버전이 나올 때까지 앱을 그대로 두었다가 업데이트하세요. Android에서는 베타 위에 이전 버전을 설치할 수 없습니다. 지금 바로 바꾸려면 그림을 백업한 다음, {appName}를 제거하고 Google Play에서 다시 설치하세요. 제거하면 앱 안에 저장된 그림이 삭제됩니다.'
       },
       apple: {
-        title: 'iPhone, iPad 및 Mac',
         steps: [
           '사용할 기기에서 {invitation}를 여세요. TestFlight가 없으면 App Store에서 설치한 다음 초대를 다시 여세요.',
           '초대를 수락한 다음 베타를 설치하세요.'
@@ -578,17 +539,11 @@ export const content = brandTranslations({
         back: '**돌아가기** TestFlight에서 {appName}를 열고 테스트를 중단하세요. 그런 다음 {appStore}에서 {appName}를 설치하세요.'
       },
       linux: {
-        title: 'Linux',
         install: 'GNOME Software나 KDE Discover에서 {flatpak}을 열거나, 터미널에서 설치하세요.',
         flatpak: '베타 Flatpak',
         shared: '베타는 정식 버전과 나란히 설치되며 같은 그림을 사용합니다. 앱 메뉴에서는 마지막으로 설치한 버전이 열립니다. 업데이트는 소프트웨어 센터에서 합니다.',
         back: '**돌아가기** 앱 메뉴에서 다시 정식 버전이 열리게 하려면 다음 명령을 실행하세요.',
         remove: '베타를 제거하려면 다음 명령을 실행하세요.'
-      },
-      feedback: {
-        title: '문제 신고',
-        text: '{report}. 사용한 기기와 버전, 문제가 생기기 직전에 무엇을 했는지 적어 주세요.',
-        report: 'GitHub에서 신고하세요'
       }
     },
     documentation: {

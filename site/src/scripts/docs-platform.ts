@@ -18,6 +18,7 @@ export function showPlatformPick() {
   if (!choice) return;
   for (const option of options) option.hidden = option !== choice;
   pick.hidden = false;
+  return choice;
 }
 
 export function initPlatformNotes() {

@@ -1,0 +1,101 @@
+import { showPlatformPick } from './docs-platform';
+
+export function initBetaPanels() {
+  const page = document.querySelector<HTMLElement>('[data-beta]');
+  if (!page) return;
+  const home = page.querySelector<HTMLElement>('.beta-home')!;
+  const panels = page.querySelector<HTMLElement>('.beta-panels')!;
+  const sheet = page.querySelector<HTMLDialogElement>('.beta-sheet')!;
+  const sheetTitle = sheet.querySelector<HTMLElement>('h2')!;
+  const sheetBody = sheet.querySelector<HTMLElement>('.sheet-body')!;
+  const rows = [...page.querySelectorAll<HTMLAnchorElement>('.platform-row')];
+  const narrow = matchMedia('(max-width: 1100px)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const slide = (element: HTMLElement, from: string) => {
+    if (!still.matches) element.animate([{ opacity: 0, translate: from }, { opacity: 1, translate: '0 0' }], { duration: 200, easing: 'ease-out' });
+  };
+  const choice = showPlatformPick();
+  page.querySelector('[data-join]')!.setAttribute('href', `#${choice?.dataset.panel ?? 'web'}`);
+  let opener: HTMLElement | null = null;
+
+  const find = (hash: string) => {
+    const element = hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    const panel = element?.closest<HTMLElement>('.beta-panel');
+    return panel && page.contains(panel) ? { panel, target: element === panel ? null : element } : null;
+  };
+  const depth = () => (history.state as { betaDepth?: number } | null)?.betaDepth ?? 0;
+
+  const render = (focus: boolean, motion = focus) => {
+    const found = find(location.hash);
+    const panel = found?.panel ?? null;
+    const modal = panel !== null && narrow.matches;
+    const before = [...page.querySelectorAll<HTMLElement>('.beta-panel')].find(each => !each.hidden) ?? null;
+    const wasOpen = sheet.open;
+    const docked = sheetBody.firstElementChild;
+    if (docked && (docked !== panel || !modal)) panels.append(docked);
+    for (const each of page.querySelectorAll<HTMLElement>('.beta-panel')) each.hidden = each !== panel;
+    home.hidden = panel !== null && !modal;
+    for (const row of rows) {
+      if (panel && row.hash === `#${panel.id}`) row.setAttribute('aria-current', 'true');
+      else row.removeAttribute('aria-current');
+    }
+    if (modal) {
+      sheetTitle.textContent = panel.querySelector('h2')!.textContent;
+      if (panel.parentElement !== sheetBody) sheetBody.append(panel);
+      if (!sheet.open) sheet.showModal();
+      sheetBody.scrollTop = 0;
+    } else if (sheet.open) sheet.close();
+    if (motion && panel !== before) {
+      if (modal && !wasOpen) slide(sheet, '100% 0');
+      else if (panel) slide(panel, '24px 0');
+      else if (!wasOpen) slide(home, '-24px 0');
+    }
+    if (!focus) return;
+    if (!panel) {
+      opener?.focus();
+      opener = null;
+      return;
+    }
+    const target = found!.target ?? (modal ? sheetTitle : panel.querySelector<HTMLElement>('h2')!);
+    if (found!.target) target.scrollIntoView({ block: 'start' });
+    else if (!modal) scrollTo({ top: 0 });
+    target.focus({ preventScroll: true });
+  };
+
+  const close = () => {
+    if (depth()) history.go(-depth());
+    else {
+      history.replaceState(null, '', location.pathname + location.search);
+      render(true);
+    }
+  };
+
+  page.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const anchor = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!anchor || !find(anchor.hash)) return;
+    event.preventDefault();
+    if (!find(location.hash)) opener = anchor;
+    if (anchor.hash !== location.hash) history.pushState({ betaDepth: depth() + 1 }, '', anchor.hash);
+    render(true);
+  });
+  for (const button of page.querySelectorAll('[data-back]')) button.addEventListener('click', close);
+  sheet.addEventListener('cancel', event => {
+    event.preventDefault();
+    close();
+  });
+  sheet.addEventListener('close', () => {
+    if (narrow.matches && find(location.hash)) close();
+  });
+  addEventListener('popstate', () => render(true));
+  narrow.addEventListener('change', () => render(false));
+
+  page.querySelector('.download-main')!.append(panels);
+  page.dataset.ready = '';
+  render(false);
+  const arrive = () => {
+    if (find(location.hash)) render(true, false);
+  };
+  if (document.readyState === 'complete') arrive();
+  else addEventListener('load', arrive, { once: true });
+}

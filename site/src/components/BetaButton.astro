@@ -1,0 +1,13 @@
+---
+import type { paths } from '../lib/icons';
+import Icon from './Icon.astro';
+export interface Action { label: string; href: string; icon?: keyof typeof paths; external?: boolean }
+interface Props { action: Action }
+const { action } = Astro.props;
+---
+<a class:list={['button primary', { external: action.external }]} href={action.href}>{action.icon && <Icon name={action.icon} />}{action.external ? <span>{action.label}&#x2060;<Icon name="external" /></span> : action.label}</a>
+
+<style>
+  .button.external { padding-inline-start: var(--button-padding-inline); }
+  .button.external :global(svg) { display: inline-block; width: 16px; height: 16px; margin-inline-start: 10px; vertical-align: -1px; }
+</style>

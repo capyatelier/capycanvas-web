@@ -92,11 +92,11 @@ export const additionalContent = {
         "windows": "Aún no hay beta para Windows. La beta web tiene su propia galería.",
         "other": "La beta web tiene su propia galería, aparte de la de la aplicación web."
       },
-      "regular": "Versión estable"
+      "regular": "Versión estable",
+      "howToJoin": "Cómo unirse",
+      "back": "Volver"
     },
-    "betaHelp": {
-      "title": "Ayuda de la beta",
-      "meta": "Cómo instalar la beta de {appName} y volver a la versión estable.",
+    "betaSteps": {
       "saveCopy": "Archivo > Guardar una copia…",
       "openFile": "Archivo > Abrir…",
       "mainMenu": "Menú principal",
@@ -111,13 +111,11 @@ export const additionalContent = {
         ]
       },
       "web": {
-        "title": "Web",
         "drawings": "**¿Dónde están mis dibujos?** La beta web tiene su propia galería. Sus dibujos siguen en la {webApp}. Para traer uno, elija {saveCopy} en la aplicación web y luego {openFile} en la beta.",
         "updates": "**Actualizaciones.** La beta web es la que más se actualiza, a veces a diario. Recargue la página para tener la última versión.",
         "back": "**Volver.** Abra la {webApp}. Para conservar un dibujo hecho en la beta, guarde allí una copia y ábrala en la aplicación web."
       },
       "android": {
-        "title": "Android",
         "steps": [
           "{join} con la cuenta que usa en su teléfono o tableta.",
           "Abra {listing} y toque **Actualizar** o **Instalar**. A partir de entonces, Google Play instalará las nuevas betas."
@@ -132,7 +130,6 @@ export const additionalContent = {
         "back": "**Volver.** En la página de {appName} en Google Play, abandone la prueba. Conserve la app hasta que Google Play ofrezca la siguiente versión estable y actualícela entonces. Android no puede instalar una versión anterior sobre la beta. Para cambiar hoy mismo, haga una copia de seguridad de sus dibujos, desinstale {appName} y vuelva a instalarlo desde Google Play. Al desinstalar se borran los dibujos guardados en la app."
       },
       "apple": {
-        "title": "iPhone, iPad y Mac",
         "steps": [
           "Abra la {invitation} en el dispositivo que quiera usar. Si no tiene TestFlight, instálelo desde la App Store y vuelva a abrir la invitación.",
           "Acepte la invitación e instale la beta."
@@ -142,17 +139,11 @@ export const additionalContent = {
         "back": "**Volver.** En TestFlight, abra {appName} y deje de probarlo. Después, instale {appName} desde la {appStore}."
       },
       "linux": {
-        "title": "Linux",
         "install": "Abra el {flatpak} en GNOME Software o KDE Discover, o instálelo desde el terminal:",
         "flatpak": "Flatpak beta",
         "shared": "La beta se instala junto a la versión estable y usa los mismos dibujos. El menú de aplicaciones abre la versión que instaló por última vez. Su centro de software la actualiza.",
         "back": "**Volver.** Para que el menú de aplicaciones vuelva a abrir la versión estable:",
         "remove": "Para quitar la beta:"
-      },
-      "feedback": {
-        "title": "Informar de un problema",
-        "text": "{report}. Indique qué dispositivo y versión usó, y qué hizo justo antes de que fallara.",
-        "report": "Infórmenos en GitHub"
       }
     },
     "documentation": {
@@ -262,11 +253,11 @@ export const additionalContent = {
         "windows": "Ainda não há beta para Windows. O beta da web tem uma galeria própria.",
         "other": "O beta da web tem uma galeria própria, separada da do aplicativo da web."
       },
-      "regular": "Versão estável"
+      "regular": "Versão estável",
+      "howToJoin": "Como participar",
+      "back": "Voltar"
     },
-    "betaHelp": {
-      "title": "Ajuda do beta",
-      "meta": "Como instalar o beta do {appName} e voltar para a versão estável.",
+    "betaSteps": {
       "saveCopy": "Arquivo > Salvar uma cópia…",
       "openFile": "Arquivo > Abrir…",
       "mainMenu": "Menu principal",
@@ -281,13 +272,11 @@ export const additionalContent = {
         ]
       },
       "web": {
-        "title": "Web",
         "drawings": "**Onde estão meus desenhos?** O beta da web tem uma galeria própria. Seus desenhos continuam no {webApp}. Para trazer um deles, escolha {saveCopy} no aplicativo da web e depois {openFile} no beta.",
         "updates": "**Atualizações.** O beta da web é o que mais recebe atualizações, às vezes todo dia. Recarregue a página para ter a versão mais recente.",
         "back": "**Voltar.** Abra o {webApp}. Para guardar um desenho feito no beta, salve uma cópia nele e abra no aplicativo da web."
       },
       "android": {
-        "title": "Android",
         "steps": [
           "{join} com a conta que você usa no celular ou tablet.",
           "Abra o {listing} e toque em **Atualizar** ou **Instalar**. Daí em diante, o Google Play instala os novos betas."
@@ -302,7 +291,6 @@ export const additionalContent = {
         "back": "**Voltar.** Na página do {appName} no Google Play, saia do teste. Mantenha o app até o Google Play oferecer a próxima versão estável e então atualize. O Android não instala uma versão mais antiga por cima do beta. Para trocar hoje, faça backup dos seus desenhos, desinstale o {appName} e instale de novo pelo Google Play. Desinstalar apaga os desenhos guardados no app."
       },
       "apple": {
-        "title": "iPhone, iPad e Mac",
         "steps": [
           "Abra o {invitation} no dispositivo que você quer usar. Se não tiver o TestFlight, instale pela App Store e abra o convite de novo.",
           "Aceite o convite e instale o beta."
@@ -312,17 +300,11 @@ export const additionalContent = {
         "back": "**Voltar.** No TestFlight, abra o {appName} e pare de testar. Depois, instale o {appName} pela {appStore}."
       },
       "linux": {
-        "title": "Linux",
         "install": "Abra o {flatpak} no GNOME Software ou no KDE Discover, ou instale pelo terminal:",
         "flatpak": "Flatpak beta",
         "shared": "O beta é instalado ao lado da versão estável e usa os mesmos desenhos. O menu de aplicativos abre a versão instalada por último. A central de programas cuida das atualizações.",
         "back": "**Voltar.** Para o menu de aplicativos abrir a versão estável de novo:",
         "remove": "Para remover o beta:"
-      },
-      "feedback": {
-        "title": "Relatar um problema",
-        "text": "{report}. Diga qual dispositivo e versão você usou e o que fez logo antes do problema.",
-        "report": "Relate no GitHub"
       }
     },
     "documentation": {
@@ -432,11 +414,11 @@ export const additionalContent = {
         "windows": "Belum ada beta untuk Windows. Beta web memiliki galerinya sendiri.",
         "other": "Beta web memiliki galerinya sendiri, terpisah dari aplikasi web."
       },
-      "regular": "Versi stabil"
+      "regular": "Versi stabil",
+      "howToJoin": "Cara bergabung",
+      "back": "Kembali"
     },
-    "betaHelp": {
-      "title": "Bantuan beta",
-      "meta": "Cara menginstal beta {appName} dan kembali ke versi stabil.",
+    "betaSteps": {
       "saveCopy": "Berkas > Simpan Salinan…",
       "openFile": "Berkas > Buka…",
       "mainMenu": "Menu Utama",
@@ -451,13 +433,11 @@ export const additionalContent = {
         ]
       },
       "web": {
-        "title": "Web",
         "drawings": "**Di mana gambar saya?** Beta web memiliki galerinya sendiri. Gambar Anda masih ada di {webApp}. Untuk memindahkannya, pilih {saveCopy} di aplikasi web, lalu {openFile} di beta.",
         "updates": "**Pembaruan.** Beta web paling sering diperbarui, terkadang setiap hari. Muat ulang halaman untuk mendapatkan versi terbaru.",
         "back": "**Kembali.** Buka {webApp}. Untuk menyimpan gambar yang Anda buat di beta, simpan salinannya di sana, lalu buka di aplikasi web."
       },
       "android": {
-        "title": "Android",
         "steps": [
           "{join} dengan akun yang Anda pakai di ponsel atau tablet.",
           "Buka {listing}, lalu instal atau perbarui aplikasinya. Setelah itu, Google Play akan memasang beta baru."
@@ -472,7 +452,6 @@ export const additionalContent = {
         "back": "**Kembali.** Di halaman {appName} di Google Play, keluar dari pengujian. Biarkan aplikasinya terpasang sampai Google Play menawarkan versi stabil berikutnya, lalu perbarui. Android tidak bisa memasang versi lama di atas beta. Untuk beralih sekarang juga, cadangkan gambar Anda, copot {appName}, lalu instal lagi dari Google Play. Mencopot aplikasi akan menghapus gambar yang tersimpan di dalamnya."
       },
       "apple": {
-        "title": "iPhone, iPad, dan Mac",
         "steps": [
           "Buka {invitation} di perangkat yang ingin Anda pakai. Jika belum punya TestFlight, instal dari App Store, lalu buka undangannya lagi.",
           "Terima undangannya, lalu instal betanya."
@@ -482,17 +461,11 @@ export const additionalContent = {
         "back": "**Kembali.** Di TestFlight, buka {appName}, lalu berhenti menguji. Setelah itu, instal {appName} dari {appStore}."
       },
       "linux": {
-        "title": "Linux",
         "install": "Buka {flatpak} di GNOME Software atau KDE Discover, atau instal dari terminal:",
         "flatpak": "Flatpak beta",
         "shared": "Beta terpasang di samping versi stabil dan memakai gambar yang sama. Menu aplikasi membuka versi yang terakhir Anda instal. Pusat perangkat lunak Anda yang memperbaruinya.",
         "back": "**Kembali.** Agar menu aplikasi membuka versi stabil lagi:",
         "remove": "Untuk menghapus beta:"
-      },
-      "feedback": {
-        "title": "Laporkan masalah",
-        "text": "{report}. Sebutkan perangkat dan versi yang Anda pakai, serta apa yang Anda lakukan tepat sebelum masalahnya muncul.",
-        "report": "Laporkan di GitHub"
       }
     },
     "documentation": {
@@ -602,11 +575,11 @@ export const additionalContent = {
         "windows": "Il n'y a pas encore de bêta pour Windows. La bêta Web a sa propre galerie.",
         "other": "La bêta Web a sa propre galerie, distincte de celle de l'application Web."
       },
-      "regular": "Version stable"
+      "regular": "Version stable",
+      "howToJoin": "Comment participer",
+      "back": "Retour"
     },
-    "betaHelp": {
-      "title": "Aide de la bêta",
-      "meta": "Comment installer la bêta de {appName} et revenir à la version stable.",
+    "betaSteps": {
       "saveCopy": "Fichier > Enregistrer une copie…",
       "openFile": "Fichier > Ouvrir…",
       "mainMenu": "Menu principal",
@@ -621,13 +594,11 @@ export const additionalContent = {
         ]
       },
       "web": {
-        "title": "Web",
         "drawings": "**Où sont mes dessins ?** La bêta Web a sa propre galerie. Vos dessins sont toujours dans l'{webApp}. Pour en apporter un, choisissez {saveCopy} dans l'application Web, puis {openFile} dans la bêta.",
         "updates": "**Mises à jour.** La bêta Web est la plus souvent mise à jour, parfois tous les jours. Rechargez la page pour avoir la dernière version.",
         "back": "**Revenir en arrière.** Ouvrez l'{webApp}. Pour garder un dessin fait dans la bêta, enregistrez-en une copie dans la bêta et ouvrez-la dans l'application Web."
       },
       "android": {
-        "title": "Android",
         "steps": [
           "{join} avec le compte que vous utilisez sur votre téléphone ou votre tablette.",
           "Ouvrez {listing} et appuyez sur **Mettre à jour** ou **Installer**. Google Play installera ensuite les nouvelles bêtas."
@@ -642,7 +613,6 @@ export const additionalContent = {
         "back": "**Revenir en arrière.** Sur la page de {appName} dans Google Play, quittez le test. Gardez l'app jusqu'à ce que Google Play propose la prochaine version stable, puis mettez-la à jour. Android ne peut pas installer une version plus ancienne par-dessus la bêta. Pour changer dès maintenant, sauvegardez vos dessins, désinstallez {appName} et réinstallez-le depuis Google Play. La désinstallation supprime les dessins enregistrés dans l'app."
       },
       "apple": {
-        "title": "iPhone, iPad et Mac",
         "steps": [
           "Ouvrez l'{invitation} sur l'appareil que vous voulez utiliser. Si vous n'avez pas TestFlight, installez-le depuis l'App Store, puis rouvrez l'invitation.",
           "Acceptez l'invitation, puis installez la bêta."
@@ -652,17 +622,11 @@ export const additionalContent = {
         "back": "**Revenir en arrière.** Dans TestFlight, ouvrez {appName} et arrêtez le test. Installez ensuite {appName} depuis l'{appStore}."
       },
       "linux": {
-        "title": "Linux",
         "install": "Ouvrez le {flatpak} dans GNOME Logiciels ou KDE Discover, ou installez-le depuis le terminal :",
         "flatpak": "Flatpak bêta",
         "shared": "La bêta s'installe à côté de la version stable et utilise les mêmes dessins. Le menu des applications ouvre la version installée en dernier. Votre logithèque se charge des mises à jour.",
         "back": "**Revenir en arrière.** Pour que le menu des applications ouvre de nouveau la version stable :",
         "remove": "Pour supprimer la bêta :"
-      },
-      "feedback": {
-        "title": "Signaler un problème",
-        "text": "{report}. Indiquez l'appareil et la version utilisés, et ce que vous faisiez juste avant le problème.",
-        "report": "Signalez-le sur GitHub"
       }
     },
     "documentation": {
@@ -772,11 +736,11 @@ export const additionalContent = {
         "windows": "Für Windows gibt es noch keine Beta. Die Web-Beta hat eine eigene Galerie.",
         "other": "Die Web-Beta hat eine eigene Galerie, getrennt von der Web-App."
       },
-      "regular": "Stabile Version"
+      "regular": "Stabile Version",
+      "howToJoin": "So nehmen Sie teil",
+      "back": "Zurück"
     },
-    "betaHelp": {
-      "title": "Hilfe zur Beta",
-      "meta": "So installieren Sie die Beta von {appName} und kehren zur stabilen Version zurück.",
+    "betaSteps": {
       "saveCopy": "Datei > Kopie speichern…",
       "openFile": "Datei > Öffnen…",
       "mainMenu": "Hauptmenü",
@@ -791,13 +755,11 @@ export const additionalContent = {
         ]
       },
       "web": {
-        "title": "Web",
         "drawings": "**Wo sind meine Zeichnungen?** Die Web-Beta hat eine eigene Galerie. Ihre Zeichnungen sind weiterhin in der {webApp}. Um eine mitzunehmen, wählen Sie {saveCopy} in der Web-App und dann {openFile} in der Beta.",
         "updates": "**Updates.** Die Web-Beta wird am häufigsten aktualisiert, manchmal täglich. Laden Sie die Seite neu, um die neueste Version zu bekommen.",
         "back": "**Zurückwechseln.** Öffnen Sie die {webApp}. Um eine Zeichnung aus der Beta zu behalten, speichern Sie dort eine Kopie und öffnen Sie sie in der Web-App."
       },
       "android": {
-        "title": "Android",
         "steps": [
           "{join}. Verwenden Sie dafür das Konto von Ihrem Smartphone oder Tablet.",
           "Öffnen Sie {listing} und tippen Sie auf **Aktualisieren** oder **Installieren**. Ab dann installiert Google Play neue Betas."
@@ -812,7 +774,6 @@ export const additionalContent = {
         "back": "**Zurückwechseln.** Verlassen Sie auf der Seite von {appName} in Google Play den Test. Behalten Sie die App, bis Google Play die nächste stabile Version anbietet, und aktualisieren Sie dann. Android kann keine ältere Version über die Beta installieren. Um sofort zu wechseln, sichern Sie Ihre Zeichnungen, deinstallieren Sie {appName} und installieren Sie die App erneut aus Google Play. Beim Deinstallieren werden die in der App gespeicherten Zeichnungen gelöscht."
       },
       "apple": {
-        "title": "iPhone, iPad und Mac",
         "steps": [
           "Öffnen Sie die {invitation} auf dem Gerät, das Sie verwenden möchten. Wenn Sie TestFlight nicht haben, installieren Sie es aus dem App Store und öffnen Sie die Einladung erneut.",
           "Nehmen Sie die Einladung an und installieren Sie die Beta."
@@ -822,17 +783,11 @@ export const additionalContent = {
         "back": "**Zurückwechseln.** Öffnen Sie {appName} in TestFlight und beenden Sie den Test. Installieren Sie {appName} dann aus dem {appStore}."
       },
       "linux": {
-        "title": "Linux",
         "install": "Öffnen Sie das {flatpak} in GNOME Software oder KDE Discover, oder installieren Sie es im Terminal:",
         "flatpak": "Beta-Flatpak",
         "shared": "Die Beta wird neben der stabilen Version installiert und verwendet dieselben Zeichnungen. Das App-Menü öffnet die zuletzt installierte Version. Ihre Softwareverwaltung aktualisiert sie.",
         "back": "**Zurückwechseln.** So öffnet das App-Menü wieder die stabile Version:",
         "remove": "So entfernen Sie die Beta:"
-      },
-      "feedback": {
-        "title": "Problem melden",
-        "text": "{report}. Nennen Sie Gerät und Version und was Sie kurz vor dem Fehler getan haben.",
-        "report": "Melden Sie es auf GitHub"
       }
     },
     "documentation": {
@@ -942,11 +897,11 @@ export const additionalContent = {
         "windows": "Бета-версии для Windows пока нет. У веб-беты своя галерея.",
         "other": "У веб-беты своя галерея, отдельная от веб-приложения."
       },
-      "regular": "Обычная версия"
+      "regular": "Обычная версия",
+      "howToJoin": "Как присоединиться",
+      "back": "Назад"
     },
-    "betaHelp": {
-      "title": "Помощь по бета-версии",
-      "meta": "Как установить бета-версию {appName} и вернуться к обычной версии.",
+    "betaSteps": {
       "saveCopy": "Файл > Сохранить копию…",
       "openFile": "Файл > Открыть…",
       "mainMenu": "Главное меню",
@@ -961,13 +916,11 @@ export const additionalContent = {
         ]
       },
       "web": {
-        "title": "Веб",
         "drawings": "**Где мои рисунки?** У веб-беты своя галерея. Ваши рисунки по-прежнему в {webApp}. Чтобы перенести рисунок, выберите {saveCopy} в веб-приложении, а затем {openFile} в бета-версии.",
         "updates": "**Обновления.** Веб-бета обновляется чаще всего, иногда каждый день. Обновите страницу, чтобы получить последнюю версию.",
         "back": "**Как вернуться.** Продолжайте работать в {webApp}. Чтобы сохранить рисунок, сделанный в бета-версии, сохраните в ней копию и откройте её в веб-приложении."
       },
       "android": {
-        "title": "Android",
         "steps": [
           "{join} с аккаунтом, который вы используете на телефоне или планшете.",
           "Откройте {listing} и нажмите **Обновить** или **Установить**. Дальше Google Play будет сам устанавливать новые бета-версии."
@@ -982,7 +935,6 @@ export const additionalContent = {
         "back": "**Как вернуться.** На странице {appName} в Google Play выйдите из теста. Не удаляйте приложение, пока Google Play не предложит следующую обычную версию, а затем обновите его. Android не может установить более старую версию поверх бета-версии. Чтобы перейти прямо сейчас, сделайте резервную копию рисунков, удалите {appName} и установите заново из Google Play. При удалении стираются рисунки, хранящиеся в приложении."
       },
       "apple": {
-        "title": "iPhone, iPad и Mac",
         "steps": [
           "Откройте {invitation} на устройстве, которым хотите пользоваться. Если TestFlight нет, установите его из App Store и снова откройте приглашение.",
           "Примите приглашение и установите бета-версию."
@@ -992,17 +944,11 @@ export const additionalContent = {
         "back": "**Как вернуться.** Откройте {appName} в TestFlight и прекратите тестирование. Затем установите {appName} из {appStore}."
       },
       "linux": {
-        "title": "Linux",
         "install": "Откройте {flatpak} в GNOME Software или KDE Discover либо установите её из терминала:",
         "flatpak": "бета-версию Flatpak",
         "shared": "Бета-версия устанавливается рядом с обычной и использует те же рисунки. Меню приложений открывает версию, установленную последней. Обновляет её центр приложений.",
         "back": "**Как вернуться.** Чтобы меню приложений снова открывало обычную версию:",
         "remove": "Чтобы удалить бета-версию:"
-      },
-      "feedback": {
-        "title": "Сообщить о проблеме",
-        "text": "{report}. Укажите устройство и версию, а также что вы делали прямо перед тем, как возникла проблема.",
-        "report": "Сообщите о ней на GitHub"
       }
     },
     "documentation": {
@@ -1112,11 +1058,11 @@ export const additionalContent = {
         "windows": "ยังไม่มีเวอร์ชันเบต้าสำหรับ Windows เบต้าบนเว็บมีแกลเลอรีแยกต่างหาก",
         "other": "เบต้าบนเว็บมีแกลเลอรีของตัวเอง แยกจากเว็บแอป"
       },
-      "regular": "เวอร์ชันเสถียร"
+      "regular": "เวอร์ชันเสถียร",
+      "howToJoin": "วิธีเข้าร่วม",
+      "back": "ย้อนกลับ"
     },
-    "betaHelp": {
-      "title": "ความช่วยเหลือเวอร์ชันเบต้า",
-      "meta": "วิธีติดตั้ง {appName} เวอร์ชันเบต้า และกลับไปใช้เวอร์ชันเสถียร",
+    "betaSteps": {
       "saveCopy": "ไฟล์ > บันทึกสำเนา…",
       "openFile": "ไฟล์ > เปิด…",
       "mainMenu": "เมนูหลัก",
@@ -1131,13 +1077,11 @@ export const additionalContent = {
         ]
       },
       "web": {
-        "title": "เว็บ",
         "drawings": "**ภาพของฉันอยู่ที่ไหน** เบต้าบนเว็บมีแกลเลอรีของตัวเอง ภาพของคุณยังอยู่ใน{webApp} หากต้องการย้ายภาพมา ให้เลือก {saveCopy} ในเว็บแอป แล้วเลือก {openFile} ในเวอร์ชันเบต้า",
         "updates": "**การอัปเดต** เบต้าบนเว็บได้รับอัปเดตบ่อยที่สุด บางครั้งทุกวัน โหลดหน้าเว็บซ้ำเพื่อรับเวอร์ชันล่าสุด",
         "back": "**กลับไปใช้เวอร์ชันเดิม** เปิด{webApp} หากต้องการเก็บภาพที่วาดในเวอร์ชันเบต้า ให้บันทึกสำเนาในเวอร์ชันเบต้า แล้วเปิดในเว็บแอป"
       },
       "android": {
-        "title": "Android",
         "steps": [
           "{join} ด้วยบัญชีที่คุณใช้บนโทรศัพท์หรือแท็บเล็ต",
           "เปิด {listing} แล้วแตะ **อัปเดต** หรือ **ติดตั้ง** หลังจากนั้น Google Play จะติดตั้งเวอร์ชันเบต้าใหม่ให้"
@@ -1152,7 +1096,6 @@ export const additionalContent = {
         "back": "**กลับไปใช้เวอร์ชันเดิม** ในหน้า {appName} บน Google Play ให้ออกจากการทดสอบ เก็บแอปไว้จนกว่า Google Play จะมีเวอร์ชันเสถียรรุ่นถัดไป แล้วจึงอัปเดต Android ติดตั้งเวอร์ชันที่เก่ากว่าทับเวอร์ชันเบต้าไม่ได้ หากต้องการเปลี่ยนทันที ให้สำรองภาพ ถอนการติดตั้ง {appName} แล้วติดตั้งใหม่จาก Google Play การถอนการติดตั้งจะลบภาพที่เก็บไว้ในแอป"
       },
       "apple": {
-        "title": "iPhone, iPad และ Mac",
         "steps": [
           "เปิด{invitation}บนอุปกรณ์ที่ต้องการใช้ หากยังไม่มี TestFlight ให้ติดตั้งจาก App Store แล้วเปิดคำเชิญอีกครั้ง",
           "ตอบรับคำเชิญ แล้วติดตั้งเวอร์ชันเบต้า"
@@ -1162,17 +1105,11 @@ export const additionalContent = {
         "back": "**กลับไปใช้เวอร์ชันเดิม** ใน TestFlight ให้เปิด {appName} แล้วหยุดการทดสอบ จากนั้นติดตั้ง {appName} จาก {appStore}"
       },
       "linux": {
-        "title": "Linux",
         "install": "เปิด {flatpak} ใน GNOME Software หรือ KDE Discover หรือติดตั้งจากเทอร์มินัล",
         "flatpak": "Flatpak เวอร์ชันเบต้า",
         "shared": "เวอร์ชันเบต้าติดตั้งคู่กับเวอร์ชันเสถียรและใช้ภาพชุดเดียวกัน เมนูแอปจะเปิดเวอร์ชันที่คุณติดตั้งล่าสุด ศูนย์ซอฟต์แวร์จะอัปเดตให้",
         "back": "**กลับไปใช้เวอร์ชันเดิม** หากต้องการให้เมนูแอปเปิดเวอร์ชันเสถียรอีกครั้ง ให้รันคำสั่งนี้",
         "remove": "หากต้องการลบเวอร์ชันเบต้า ให้รันคำสั่งนี้"
-      },
-      "feedback": {
-        "title": "รายงานปัญหา",
-        "text": "{report} บอกเราว่าคุณใช้อุปกรณ์และเวอร์ชันใด และทำอะไรอยู่ก่อนเกิดปัญหา",
-        "report": "รายงานบน GitHub"
       }
     },
     "documentation": {
@@ -1282,11 +1219,11 @@ export const additionalContent = {
         "windows": "Chưa có bản beta cho Windows. Bản beta web có thư viện riêng.",
         "other": "Bản beta web có thư viện riêng, tách biệt với ứng dụng web."
       },
-      "regular": "Bản ổn định"
+      "regular": "Bản ổn định",
+      "howToJoin": "Cách tham gia",
+      "back": "Quay lại"
     },
-    "betaHelp": {
-      "title": "Trợ giúp bản beta",
-      "meta": "Cách cài đặt bản beta của {appName} và quay lại bản ổn định.",
+    "betaSteps": {
       "saveCopy": "Tệp > Lưu bản sao…",
       "openFile": "Tệp > Mở…",
       "mainMenu": "Trình đơn chính",
@@ -1301,13 +1238,11 @@ export const additionalContent = {
         ]
       },
       "web": {
-        "title": "Web",
         "drawings": "**Bản vẽ của tôi đâu?** Bản beta web có thư viện riêng. Các bản vẽ của bạn vẫn nằm trong {webApp}. Để mang một bản vẽ sang, hãy chọn {saveCopy} trong ứng dụng web, rồi chọn {openFile} trong bản beta.",
         "updates": "**Cập nhật.** Bản beta web được cập nhật nhiều nhất, có khi mỗi ngày. Tải lại trang để có phiên bản mới nhất.",
         "back": "**Quay lại.** Mở {webApp}. Để giữ một bản vẽ đã làm trong bản beta, hãy lưu bản sao ở đó rồi mở nó trong ứng dụng web."
       },
       "android": {
-        "title": "Android",
         "steps": [
           "{join} bằng tài khoản bạn dùng trên điện thoại hoặc máy tính bảng.",
           "Mở {listing} và nhấn **Cập nhật** hoặc **Cài đặt**. Từ đó trở đi, Google Play sẽ cài các bản beta mới."
@@ -1322,7 +1257,6 @@ export const additionalContent = {
         "back": "**Quay lại.** Trên trang {appName} trong Google Play, hãy rời khỏi chương trình thử nghiệm. Giữ ứng dụng cho đến khi Google Play có bản ổn định tiếp theo, rồi cập nhật. Android không thể cài bản cũ hơn đè lên bản beta. Để chuyển ngay, hãy sao lưu bản vẽ, gỡ cài đặt {appName} và cài lại từ Google Play. Gỡ cài đặt sẽ xóa các bản vẽ lưu trong ứng dụng."
       },
       "apple": {
-        "title": "iPhone, iPad và Mac",
         "steps": [
           "Mở {invitation} trên thiết bị bạn muốn dùng. Nếu chưa có TestFlight, hãy cài đặt từ App Store rồi mở lại lời mời.",
           "Chấp nhận lời mời, rồi cài đặt bản beta."
@@ -1332,17 +1266,11 @@ export const additionalContent = {
         "back": "**Quay lại.** Trong TestFlight, mở {appName} và ngừng thử nghiệm. Sau đó cài đặt {appName} từ {appStore}."
       },
       "linux": {
-        "title": "Linux",
         "install": "Mở {flatpak} trong GNOME Software hoặc KDE Discover, hoặc cài đặt từ terminal:",
         "flatpak": "Flatpak bản beta",
         "shared": "Bản beta được cài cạnh bản ổn định và dùng chung các bản vẽ. Menu ứng dụng sẽ mở bản bạn cài sau cùng. Trung tâm phần mềm sẽ cập nhật nó.",
         "back": "**Quay lại.** Để menu ứng dụng mở lại bản ổn định:",
         "remove": "Để gỡ bản beta:"
-      },
-      "feedback": {
-        "title": "Báo lỗi",
-        "text": "{report}. Cho biết bạn dùng thiết bị và phiên bản nào, và bạn vừa làm gì ngay trước khi lỗi xảy ra.",
-        "report": "Báo lỗi trên GitHub"
       }
     },
     "documentation": {
@@ -1452,11 +1380,11 @@ export const additionalContent = {
         "windows": "Henüz Windows betası yok. Web betasının kendi galerisi vardır.",
         "other": "Web betasının, web uygulamasından ayrı kendi galerisi vardır."
       },
-      "regular": "Kararlı sürüm"
+      "regular": "Kararlı sürüm",
+      "howToJoin": "Nasıl katılınır",
+      "back": "Geri"
     },
-    "betaHelp": {
-      "title": "Beta yardımı",
-      "meta": "{appName} betası nasıl kurulur ve kararlı sürüme nasıl dönülür.",
+    "betaSteps": {
       "saveCopy": "Dosya > Kopyasını Kaydet…",
       "openFile": "Dosya > Aç…",
       "mainMenu": "Ana menü",
@@ -1471,13 +1399,11 @@ export const additionalContent = {
         ]
       },
       "web": {
-        "title": "Web",
         "drawings": "**Çizimlerim nerede?** Web betasının kendi galerisi vardır. Çizimleriniz hâlâ {webApp}. Birini taşımak için web uygulamasında {saveCopy} seçeneğini, ardından betada {openFile} seçeneğini seçin.",
         "updates": "**Güncellemeler.** Web betası en sık güncellenen sürümdür, bazen her gün. En yeni sürümü almak için sayfayı yenileyin.",
         "back": "**Geri dönüş.** Çalışmaya {webApp} devam edin. Betada yaptığınız bir çizimi saklamak için betada bir kopyasını kaydedin ve web uygulamasında açın."
       },
       "android": {
-        "title": "Android",
         "steps": [
           "{join}. Telefonunuzda veya tabletinizde kullandığınız hesabı kullanın.",
           "{listing} açın ve **Güncelle** veya **Yükle** düğmesine dokunun. Bundan sonra yeni betaları Google Play yükler."
@@ -1492,7 +1418,6 @@ export const additionalContent = {
         "back": "**Geri dönüş.** Google Play'deki {appName} sayfasında testten ayrılın. Google Play bir sonraki kararlı sürümü sunana kadar uygulamayı silmeyin, sonra güncelleyin. Android, betanın üzerine daha eski bir sürüm kuramaz. Hemen geçmek isterseniz çizimlerinizi yedekleyin, {appName} uygulamasını kaldırın ve Google Play'den yeniden yükleyin. Kaldırma işlemi uygulamada saklanan çizimleri siler."
       },
       "apple": {
-        "title": "iPhone, iPad ve Mac",
         "steps": [
           "{invitation} kullanmak istediğiniz cihazda açın. TestFlight yoksa App Store'dan yükleyin ve daveti yeniden açın.",
           "Daveti kabul edin, ardından betayı yükleyin."
@@ -1502,17 +1427,11 @@ export const additionalContent = {
         "back": "**Geri dönüş.** TestFlight'ta {appName} uygulamasını açın ve testi durdurun. Ardından {appName} uygulamasını {appStore}'dan yükleyin."
       },
       "linux": {
-        "title": "Linux",
         "install": "{flatpak} GNOME Software veya KDE Discover'da açın ya da terminalden kurun:",
         "flatpak": "Beta Flatpak dosyasını",
         "shared": "Beta, kararlı sürümün yanına kurulur ve aynı çizimleri kullanır. Uygulama menüsü en son kurduğunuz sürümü açar. Güncellemeleri yazılım merkeziniz yapar.",
         "back": "**Geri dönüş.** Uygulama menüsünün yeniden kararlı sürümü açması için:",
         "remove": "Betayı kaldırmak için:"
-      },
-      "feedback": {
-        "title": "Sorun bildir",
-        "text": "{report}. Hangi cihazı ve sürümü kullandığınızı ve sorun çıkmadan hemen önce ne yaptığınızı yazın.",
-        "report": "GitHub'da bildirin"
       }
     },
     "documentation": {
@@ -1622,11 +1541,11 @@ export const additionalContent = {
         "windows": "Non c'è ancora una beta per Windows. La beta Web ha una galleria tutta sua.",
         "other": "La beta Web ha una galleria tutta sua, separata da quella dell'app Web."
       },
-      "regular": "Versione stabile"
+      "regular": "Versione stabile",
+      "howToJoin": "Come partecipare",
+      "back": "Indietro"
     },
-    "betaHelp": {
-      "title": "Aiuto per la beta",
-      "meta": "Come installare la beta di {appName} e tornare alla versione stabile.",
+    "betaSteps": {
       "saveCopy": "File > Salva una copia…",
       "openFile": "File > Apri…",
       "mainMenu": "Menu principale",
@@ -1641,13 +1560,11 @@ export const additionalContent = {
         ]
       },
       "web": {
-        "title": "Web",
         "drawings": "**Dove sono i miei disegni?** La beta Web ha una galleria tutta sua. I tuoi disegni sono ancora nell'{webApp}. Per portarne uno nella beta, scegli {saveCopy} nell'app Web, poi {openFile} nella beta.",
         "updates": "**Aggiornamenti.** La beta Web è quella aggiornata più spesso, a volte ogni giorno. Ricarica la pagina per avere l'ultima versione.",
         "back": "**Tornare indietro.** Apri l'{webApp}. Per tenere un disegno fatto nella beta, salvane una copia lì e aprila nell'app Web."
       },
       "android": {
-        "title": "Android",
         "steps": [
           "{join} con l'account che usi sul telefono o sul tablet.",
           "Apri {listing} e tocca **Aggiorna** o **Installa**. Da quel momento Google Play installa le nuove beta."
@@ -1662,7 +1579,6 @@ export const additionalContent = {
         "back": "**Tornare indietro.** Nella pagina di {appName} su Google Play, abbandona il test. Tieni l'app finché Google Play non offre la prossima versione stabile, poi aggiornala. Android non può installare una versione precedente sopra la beta. Per cambiare subito, fai un backup dei tuoi disegni, disinstalla {appName} e reinstallalo da Google Play. La disinstallazione elimina i disegni salvati nell'app."
       },
       "apple": {
-        "title": "iPhone, iPad e Mac",
         "steps": [
           "Apri l'{invitation} sul dispositivo che vuoi usare. Se non hai TestFlight, installalo dall'App Store e riapri l'invito.",
           "Accetta l'invito, poi installa la beta."
@@ -1672,17 +1588,11 @@ export const additionalContent = {
         "back": "**Tornare indietro.** In TestFlight, apri {appName} e interrompi il test. Poi installa {appName} dall'{appStore}."
       },
       "linux": {
-        "title": "Linux",
         "install": "Apri il {flatpak} in GNOME Software o KDE Discover, oppure installalo dal terminale:",
         "flatpak": "Flatpak beta",
         "shared": "La beta si installa accanto alla versione stabile e usa gli stessi disegni. Il menu delle app apre la versione installata per ultima. Il centro software si occupa degli aggiornamenti.",
         "back": "**Tornare indietro.** Per far aprire di nuovo la versione stabile dal menu delle app:",
         "remove": "Per rimuovere la beta:"
-      },
-      "feedback": {
-        "title": "Segnala un problema",
-        "text": "{report}. Indica quale dispositivo e versione hai usato e cosa hai fatto subito prima del problema.",
-        "report": "Segnalalo su GitHub"
       }
     },
     "documentation": {
