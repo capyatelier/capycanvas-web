@@ -6,23 +6,22 @@ from pens import trace
 TAB = 'photo'
 CLIP = 'photo-frequency-separation'
 CHIP = 'Frequency separation'
-SHOWS = 'Frequency Separation splits a stained marble face into two layers, High for the texture and Low for the color. On a new Color layer over Low, soft strokes take the stains away, and every chisel mark stays.'
+SHOWS = 'A marble statue has an angry red pimple over one eye. Frequency Separation splits the photo into High for the grain and Low for the color. A few soft strokes of stone color over Low, and the pimple is gone while the marble keeps its grain.'
 WINDOW = {'scale': 1.75, 'side': 200, 'below': -48, 'loop_s': 8}
-AIRBRUSH, COLOR_BLEND = 5, 6
-COLOURS = {'light': (0.87, 0.845, 0.80), 'stone': (0.84, 0.815, 0.775), 'shade': (0.78, 0.755, 0.715)}
-STROKES = [('light', 300, 0.6, [(760, 40), (900, 110), (1080, 60), (1260, 130), (1450, 70)]),
-           ('light', 300, 0.6, [(1540, 60), (1650, 220), (1490, 260), (1640, 400), (1520, 470), (1560, 620)]),
-           ('stone', 190, 0.6, [(1390, 520), (1210, 600), (1360, 680), (1180, 740), (1350, 810), (1190, 900), (1340, 960)]),
-           ('stone', 150, 0.55, [(890, 580), (930, 680), (850, 720), (980, 780), (820, 810), (1000, 850), (900, 890)]),
-           ('shade', 190, 0.5, [(430, 590), (500, 700), (440, 780), (540, 860), (490, 960), (590, 1040)])]
-PLAN = {'zoom': 1.09, 'at': (246, 24), 'size': (424, 400), 'radius': [(0, 0.42), (0.15, 0.42), (0.95, 0.68), (1.25, 0.6)], 'flow': 0.2, 'gap': 0.1}
+AIRBRUSH = 5
+STONE, HAIRLINE, BROW = (0.885, 0.842, 0.78), (0.8, 0.735, 0.645), (0.64, 0.585, 0.485)
+STROKES = [(STONE, 160, 0.95, [(1268, 118), (1206, 74), (1176, 122), (1244, 140), (1272, 92), (1192, 96), (1232, 116)]),
+           (STONE, 160, 0.75, [(1206, 60), (1132, 84), (1118, 138), (1160, 152), (1230, 116), (1296, 88), (1284, 134)]),
+           (HAIRLINE, 90, 0.3, [(1150, 24), (1226, 14), (1300, 30)]),
+           (BROW, 84, 0.4, [(1118, 204), (1216, 190), (1326, 198)])]
+PLAN = {'zoom': 1.09, 'at': (246, 24), 'size': (424, 400), 'radius': [(0, 0.42), (0.15, 0.42), (0.95, 0.68), (1.25, 0.6)], 'flow': 0.3, 'gap': 0.13}
 
 
 def film(app, plan):
+    app.open(ASSETS / 'photo/marble-pimple.jpg')
     app.act('select_brush', id=AIRBRUSH)
     app.show(('tool_settings', (1200, 60), (640, 960)))
     app.press('set_tool_setting', id='flow', value=plan['flow'])
-    app.open(ASSETS / 'photo/marble.jpg')
     panels(app, ('layers', plan['at'], plan['size']))
     app.fit(zoom=plan['zoom'])
     app.invoke('frequency_separation')
@@ -35,11 +34,10 @@ def film(app, plan):
     chosen(app, 'New layer', 'Button', glide_s=0.25)
     app.wait(0.1)
     app.film()
-    colour = next(row['id'] for row in app.layers() if row['selected'])
-    app.later('layer', action={'op': 'rename', 'id': colour, 'name': 'Color'})
-    app.later('layer', action={'op': 'blend', 'id': colour, 'value': COLOR_BLEND})
+    repair = next(row['id'] for row in app.layers() if row['selected'])
+    app.later('layer', action={'op': 'rename', 'id': repair, 'name': 'Repair'})
     for colour, width, seconds, path in STROKES:
         app.later('set_brush_size', value=width)
-        app.later('color', action={'op': 'set_slot', 'slot': 'foreground', 'color': {'space': 'Srgb', 'rgba': [*COLOURS[colour], 1.0]}})
+        app.later('color', action={'op': 'set_slot', 'slot': 'foreground', 'color': {'space': 'Srgb', 'rgba': [*colour, 1.0]}})
         app.wait(0.04)
         app.pen(trace(path, seconds=seconds, force=1, thin=0.2, land=0.04, lift=0.06), gap=plan['gap'] - 0.04, hover_s=0.06)

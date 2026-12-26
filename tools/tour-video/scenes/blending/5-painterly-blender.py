@@ -10,10 +10,10 @@ from pens import trace
 TAB = 'blending'
 CLIP = 'blending-painterly-blender'
 CHIP = 'Painterly Blender'
-SHOWS = 'Hard-edged stripes from deep blue to raspberry, with big white blobs over them. A few easy side-to-side passes sway down the sheet, and every edge and seam they cross turns soft and brushy.'
+SHOWS = 'Hard-edged stripes from deep blue to raspberry, with big white blobs over them. A few easy side-to-side passes sway down the sheet, dragging the white out into the color, and every blob turns into a soft, brushy cloud.'
 PLAN = {'pen': 92, 'bands': ['#1f4f9c', '#4a82c4', '#a9cdea', '#f3c9a8', '#ee8f6e', '#c4476a'], 'top': 58, 'band': 158, 'left': 130, 'right': 1790, 'ragged': 46,
         'white': '#fbf8f2', 'blobs': [[505, 322, 240, 134, -0.15], [1262, 512, 262, 146, 0.18], [606, 744, 226, 102, 0.26], [1420, 192, 166, 82, -0.22], [1160, 850, 190, 82, 0.1]],
-        'size': 360, 'reach': 0.42, 'passes': [[[120, 160], [1790, 190], [170, 340], 1.75, 0.16], [[1800, 480], [130, 500], [1760, 670], 1.75, 0.16], [[110, 830], [1800, 840], [190, 980], 1.65, 0.0]], 'sway': 60, 'waves': 2, 'rate': 20.0}
+        'size': 360, 'reach': 0.42, 'passes': [[[120, 160], [1790, 190], [170, 340], 1.75, 0.16], [[1800, 480], [130, 500], [1760, 670], 1.75, 0.16], [[110, 830], [1800, 840], [190, 980], 1.65, 0.0]], 'sway': 60, 'waves': 2, 'rate': 6.0, 'stretch': 0.6, 'strength': 0.8}
 
 
 def band(plan, index, r):
@@ -50,5 +50,5 @@ def build(plan, mask):
     s.wait(s.rolls_s + 0.3)
     for k, (start, turn, end, seconds, gap) in enumerate(plan['passes']):
         s.lay('PainterlyBlender', plan['size'], [0, 0, 0], trace(swaying(start, turn, end, plan['sway'], plan['waves']), seconds=seconds, law=1.1, follow=0.3, force=0.95, thin=0.15, pressure=swelling(1.0, 0.2, 5 + k, 90)), gap,
-              **{'blender.reach': plan['reach'], 'blender.rate': plan['rate']})
+              **{'blender.reach': plan['reach'], 'blender.rate': plan['rate'], 'wet_mix.pull': plan['stretch'], 'flow': plan['strength']})
     return s

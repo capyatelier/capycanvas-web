@@ -28,10 +28,10 @@
   "set": {}
  },
  "blending-painterly-blender": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "715fae5713d9fad6",
+  "app": "v1.2.0-beta.2-2-g9d28f28a9b",
+  "build": "f6d0f9fbd714d803",
   "scene": "tools/tour-video/scenes/blending/5-painterly-blender.py",
-  "scene_sha256": "16906e4ade6a3347a2f59b9460ee0bf37e05e1bdceab9b458bb84e4eae16e19c",
+  "scene_sha256": "b6f5f6e73797c77402218175438d661dc979ad99705e77dbed7cc77d316e6237",
   "set": {}
  },
  "blending-smearing": {
@@ -84,10 +84,10 @@
   "set": {}
  },
  "comic-layer-mask": {
-  "app": "v1.2.0-beta.1-1-g173884cc17",
-  "build": "2d1b300ec9b4c994",
+  "app": "v1.2.0-beta.2-2-g9d28f28a9b",
+  "build": "629a5cbf0403b72e",
   "scene": "tools/tour-video/scenes/comic/3-layer-mask.py",
-  "scene_sha256": "b654326d3ec058c0358590da440a53412bb5f64f42308a703c636a51df717bc2",
+  "scene_sha256": "904aa43f3edd9cd49cf2530c234b95bcdcf592b27214e0b361c921b468190c34",
   "set": {}
  },
  "comic-symmetry-ruler": {
@@ -98,17 +98,17 @@
   "set": {}
  },
  "effects-kaleidoscope": {
-  "app": "v1.2.0-beta.1-1-g173884cc17",
-  "build": "2d1b300ec9b4c994",
+  "app": "v1.2.0-beta.2-2-g9d28f28a9b",
+  "build": "629a5cbf0403b72e",
   "scene": "tools/tour-video/scenes/effects/2-kaleidoscope.py",
-  "scene_sha256": "716387d143864961939cfa7d3ba0b64aa64f529806a31ad46f9e9b1ec2c5ba31",
+  "scene_sha256": "187e7c738f0c57db76f7e0a448cd254cf8e4e50bcd67cd83bba2611af5922946",
   "set": {}
  },
  "effects-live-halftone": {
-  "app": "v1.2.0-beta.1-1-g173884cc17",
-  "build": "2d1b300ec9b4c994",
+  "app": "v1.2.0-beta.2-2-g9d28f28a9b",
+  "build": "629a5cbf0403b72e",
   "scene": "tools/tour-video/scenes/effects/1-live-halftone.py",
-  "scene_sha256": "8aa61abbe240d319bf268f545b6626d0e4357f60e5825c92c2481447d2e33bc2",
+  "scene_sha256": "51b4a2899b18153c6056ff89394d15dacedb08a8efcd55d3d59dc666d3d982b5",
   "set": {}
  },
  "effects-moving-water": {
@@ -119,24 +119,24 @@
   "set": {}
  },
  "effects-pencil": {
-  "app": "v1.2.0-beta.1-1-g173884cc17",
-  "build": "2d1b300ec9b4c994",
+  "app": "v1.2.0-beta.2-2-g9d28f28a9b",
+  "build": "629a5cbf0403b72e",
   "scene": "tools/tour-video/scenes/effects/3-pencil.py",
-  "scene_sha256": "f1a275e6e90eb8cf6143348671d9658f95715c17d0eb7417fb67184d374f2d7d",
+  "scene_sha256": "b5d1167b205adf424139d8c6a2964727b168bfdae8038d863fbbf654a77970dd",
   "set": {}
  },
  "effects-pixel-mosaic": {
-  "app": "v1.2.0-beta.1-1-g173884cc17",
-  "build": "2d1b300ec9b4c994",
+  "app": "v1.2.0-beta.2-2-g9d28f28a9b",
+  "build": "629a5cbf0403b72e",
   "scene": "tools/tour-video/scenes/effects/5-pixel-mosaic.py",
-  "scene_sha256": "faec3d360c839f792c9c7cd62df000b11943d84f3d52eb5616e8284444e2834d",
+  "scene_sha256": "7442de068037d4c4c4e526377c2a8b971b249c157f21845a077c34b85a90882b",
   "set": {}
  },
  "effects-posterize": {
-  "app": "v1.2.0-beta.1-1-g173884cc17",
-  "build": "2d1b300ec9b4c994",
+  "app": "v1.2.0-beta.2-2-g9d28f28a9b",
+  "build": "629a5cbf0403b72e",
   "scene": "tools/tour-video/scenes/effects/4-posterize.py",
-  "scene_sha256": "21e6d6d7e096eed908808e51d4dfbd503c6639861aba343b0d0a7700dd784807",
+  "scene_sha256": "9a8d2fb28929dcb2b01c699bff0f767e728b5258d73f80a60500d2bdb4f9cd6e",
   "set": {}
  },
  "effects-vhs": {
@@ -196,10 +196,10 @@
   "set": {}
  },
  "hdr-32-bit-float": {
-  "app": "v1.2.0-beta.1-1-g173884cc17",
-  "build": "2d1b300ec9b4c994",
+  "app": "v1.2.0-beta.2-2-g9d28f28a9b",
+  "build": "629a5cbf0403b72e",
   "scene": "tools/tour-video/scenes/hdr/4-32-bit-float.py",
-  "scene_sha256": "ffaf2cdf636bfd171fb9f63eddedbca7e91e26ae73051ed53368e4d3dddcde61",
+  "scene_sha256": "ca927dd7abc3dd84e6485ea1d14577fb058d5920e8008f671537167dd817816b",
   "set": {}
  },
  "hdr-color-spaces": {
@@ -329,10 +329,10 @@
   "set": {}
  },
  "liquify-several-layers": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.2-2-g9d28f28a9b",
+  "build": "629a5cbf0403b72e",
   "scene": "tools/tour-video/scenes/liquify/1-several-layers.py",
-  "scene_sha256": "27c47f69071e1ffbf72b00cdf0603ac4828a45edcebcfcb0838a143a2351d218",
+  "scene_sha256": "ff4f10be1b876d9ef1c18f8e6388a8e3f3d061e1c553d9fd39beb75cc13a715e",
   "set": {}
  },
  "liquify-twirl": {
@@ -392,10 +392,10 @@
   "set": {}
  },
  "photo-dehaze": {
-  "app": "v1.2.0-beta.1-1-g173884cc17",
-  "build": "2d1b300ec9b4c994",
+  "app": "v1.2.0-beta.2-2-g9d28f28a9b",
+  "build": "629a5cbf0403b72e",
   "scene": "tools/tour-video/scenes/photo/5-dehaze.py",
-  "scene_sha256": "fffb5b8cd246c6e99bc236922774264ea79a80d9911443a484d405a9154d6b6c",
+  "scene_sha256": "13827a26eb3234210e2b80e820cb34c9e6be0a9500da43547ed6e3d37d99063f",
   "set": {}
  },
  "photo-dodge-and-burn": {
@@ -406,31 +406,31 @@
   "set": {}
  },
  "photo-frequency-separation": {
-  "app": "v1.2.0-beta.1-1-g173884cc17",
-  "build": "2d1b300ec9b4c994",
+  "app": "v1.2.0-beta.2-2-g9d28f28a9b",
+  "build": "629a5cbf0403b72e",
   "scene": "tools/tour-video/scenes/photo/1-frequency-separation.py",
-  "scene_sha256": "4aad597c6e02c861c505640adba8a03ca09af9b9ff46537da690efc88962b65b",
+  "scene_sha256": "fa1c05213d295bb9aec661adf936723aa5c755927fb32248f962307e5e9470f1",
   "set": {}
  },
  "photo-luminosity-masks": {
-  "app": "v1.2.0-beta.1-1-g173884cc17",
-  "build": "2d1b300ec9b4c994",
+  "app": "v1.2.0-beta.2-2-g9d28f28a9b",
+  "build": "629a5cbf0403b72e",
   "scene": "tools/tour-video/scenes/photo/2-luminosity-masks.py",
-  "scene_sha256": "6c79de717956b6e5131349a2928e8fc0ec041d003f45cc34eb29086520bc16f6",
+  "scene_sha256": "80b2ee3e8a849d6932c0708e266bff8a990aea39d6b13817f40734bfc194657e",
   "set": {}
  },
  "photo-on-image-curves": {
-  "app": "v1.2.0-beta.1-1-g173884cc17",
-  "build": "2d1b300ec9b4c994",
+  "app": "v1.2.0-beta.2-2-g9d28f28a9b",
+  "build": "629a5cbf0403b72e",
   "scene": "tools/tour-video/scenes/photo/4-on-image-curves.py",
-  "scene_sha256": "1dc969134691373fb22fd51cddc9f7b519a8f8c1bab48e3294f2faff873d90bc",
+  "scene_sha256": "303180889cdf22e43a9ccfa735bfa26be1c17221c59e59ef3eb99e2c373460f3",
   "set": {}
  },
  "photo-selective-hue": {
-  "app": "v1.2.0-beta.1-1-g173884cc17",
-  "build": "2d1b300ec9b4c994",
+  "app": "v1.2.0-beta.2-2-g9d28f28a9b",
+  "build": "629a5cbf0403b72e",
   "scene": "tools/tour-video/scenes/photo/7-selective-hue.py",
-  "scene_sha256": "62a4be78e5fe7e8a720d0f10a89211006a0755ad6f55f1277dbbb9062fb2dcfa",
+  "scene_sha256": "504b3abde9c6270bec76a2e6289d979f92de3eef998439caa33f6c877086af02",
   "set": {}
  },
  "photo-spot-healing": {
@@ -483,10 +483,10 @@
   "set": {}
  },
  "vector-simplify-path": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.2-2-g9d28f28a9b",
+  "build": "629a5cbf0403b72e",
   "scene": "tools/tour-video/scenes/vector/5-simplify-path.py",
-  "scene_sha256": "6050d458bcd7329e78e445c79f2a7f94db84022ea55b6ed2b2ec0ab27e59b5e4",
+  "scene_sha256": "c996e0ebb38071c2fea333561e25f5439c14ef03d6efef42652b06f1a91784da",
   "set": {}
  },
  "watercolor": {

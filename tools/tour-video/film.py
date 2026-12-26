@@ -156,6 +156,11 @@ class Film:
         width, height = self.state()['canvas']
         self.act('set_zoom', zoom=zoom or (1.0 if width >= WIDTH and height >= HEIGHT else max(WIDTH / width, HEIGHT / height)))
         self.camera = self.state()['camera']
+        for axis, (picture, frame) in enumerate(((width, WIDTH), (height, HEIGHT))):
+            first = self.camera['translation'][axis]
+            last = first + picture * self.camera['zoom'] - frame
+            if last > first - 0.01:
+                self.crop[axis] = min(max(self.crop[axis], math.ceil(first)), math.floor(last + 0.01))
         return self.camera
 
     def on(self, x, y):

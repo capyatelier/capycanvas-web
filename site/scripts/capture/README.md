@@ -259,14 +259,13 @@ circle and sends each touch to the device under it. Build the web app, then reco
 git -C ../capycanvas worktree add --detach /tmp/workspace-video-app f94526f50f
 (cd /tmp/workspace-video-app && bash apps/layer-web-gpu/build.sh "$PWD/../workspace-video-web" dev-perf)
 CAPTURE_WEB_APP=/tmp/workspace-video-web npm run capture:demo:workspace
-for name in zen devices toolbars workspaces hotkeys gallery; do
-  cp artifacts/workspace-demos/$name/workspace-$name.webm artifacts/workspace-demos/$name/workspace-$name.webp site/public/assets/landing/
-done
+node site/scripts/capture/workspace/publish.mjs artifacts/workspace-demos/{zen,devices,toolbars,workspaces,hotkeys,gallery}
 ```
 
 `DEMO_SCENES=zen,gallery` records only those scenes. `DEMO_OUTPUT` and
 `DEMO_KEEP_FRAMES` work as they do for the other demonstrations, and `capture.json`
-gives the time of each step. The published videos came from app commit f94526f50f.
+gives the time of each step. The published videos came from app commit f94526f50f, except
+Zen mode, which came from 3412811b42 for its Sumi Brush.
 
 Each take also writes `sheet.png`, sixteen frames with their times, and `marks/`, one
 full-size frame at each `mark()` in the scene's steps, so a take can be checked without
@@ -335,8 +334,9 @@ The web app counts Chrome on Linux as a desktop, which turns one-finger drawing 
 so On the go sets One-finger drag to Draw on the phone. The recorder dissolves each
 video's last `dissolve` seconds into its first ones so it loops while a visitor stays
 on its tab. When the home page moves on to the next tab by itself, it leaves the
-video just before that dissolve, so keep the clip's entry in `tails` in
-`site/src/components/Home.astro` equal to the scene's `dissolve`.
+video just before that dissolve. `publish.mjs` copies the video and its poster into the
+site and records its length and dissolve in `site/src/data/clips.json`, which the page
+reads for every video it plays in turn.
 
 Only the web app has a Full Screen button in its title bar, so each scene takes it out
 of every workspace it shows with `hideFullScreen`, which goes through Customize Title

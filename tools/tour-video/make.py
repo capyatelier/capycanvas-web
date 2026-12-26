@@ -21,6 +21,7 @@ SITE = KIT.parent.parent
 APP = Path(os.environ.get('CAPY_APP', Path.home() / 'code/capycanvas'))
 WORK = Path(os.environ.get('TOUR_VIDEO_WORK', '/mnt/localssd/tour-video'))
 APPROVED = KIT / 'approved.json'
+FOOTAGE = SITE / 'site/src/data/clips.json'
 QUICK_BUILD = {'CARGO_PROFILE_RELEASE_LTO': 'off', 'CARGO_PROFILE_RELEASE_CODEGEN_UNITS': '64', 'CARGO_PROFILE_RELEASE_INCREMENTAL': 'true', 'CARGO_PROFILE_RELEASE_DEBUG': '0'}
 FPS = 30
 HOLD_S = 0.15
@@ -216,7 +217,7 @@ def render_one(path, args, tool):
     (dest / 'check.txt').write_text(clip.report + '\n')
     meta = {'tab': module.TAB, 'clip': module.CLIP, 'chip': module.CHIP, 'shows': module.SHOWS, 'scene': str(path.resolve().relative_to(SITE)),
             'set': dict(item.split('=', 1) for item in args.set), 'note': args.note, 'app': tool.revision, 'build': clip.build,
-            'scene_sha256': clip.sha256, 'painting_ends_s': round(clip.ends_s, 2)}
+            'scene_sha256': clip.sha256, 'painting_ends_s': round(clip.ends_s, 2), 'seconds': clip.loop_s}
     (dest / 'meta.json').write_text(json.dumps(meta, indent=1))
     cut(clip.files, clip.loop_s, str(dest / f'{name}.webm'), dest / 'poster.webp')
     sheet(clip.files, dest / 'sheet.png')
@@ -395,7 +396,10 @@ def install(args):
         approved = json.loads(APPROVED.read_text()) if APPROVED.exists() else {}
         approved[meta['clip']] = {k: meta[k] for k in ('scene', 'set', 'app', 'build', 'scene_sha256')}
         APPROVED.write_text(json.dumps(approved, indent=1, sort_keys=True) + '\n')
-        print(f"site/public/assets/landing/{meta['clip']}.webm and .webp, recorded in {APPROVED.relative_to(SITE)}")
+        footage = json.loads(FOOTAGE.read_text())
+        footage[f"landing/{meta['clip']}"] = {'seconds': int(meta['seconds']) if meta['seconds'] % 1 == 0 else meta['seconds'], 'fade': FADE_S}
+        FOOTAGE.write_text('{\n' + ',\n'.join(f' {json.dumps(clip)}: {json.dumps(facts)}' for clip, facts in sorted(footage.items())) + '\n}\n')
+        print(f"site/public/assets/landing/{meta['clip']}.webm and .webp, recorded in {APPROVED.relative_to(SITE)} and {FOOTAGE.relative_to(SITE)}")
 
 
 def main():

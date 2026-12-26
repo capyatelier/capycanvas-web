@@ -7,7 +7,7 @@ from pens import trace
 
 TAB = 'hdr'
 CLIP = 'hdr-paint'
-CHIP = 'Paint directly in HDR'
+CHIP = 'Paint with HDR pigment'
 SHOWS = 'New tentacles grow from the rim of a jellyfish, painted far brighter than white. Then the exposure drops on the right, and the jellyfish sinks into the dark while the new tentacles show their full gold and pink.'
 FLAT = 117
 GOLD, PINK = ((1.0, 0.78, 0.07), (1.0, 0.38, 0.006)), ((1.0, 0.30, 0.52), (1.0, 0.047, 0.112))

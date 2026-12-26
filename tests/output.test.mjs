@@ -6,6 +6,7 @@ import { resolve, join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { docsUI } from '../site/src/data/docs-ui.mjs';
 import { docTopics } from '../site/src/data/docs-nav.mjs';
+import footage from '../site/src/data/clips.json' with { type: 'json' };
 import { content, languages } from '../site/src/data/content.mjs';
 import { appName, globalBrandAliases } from '../site/src/data/branding.mjs';
 import { homeContent, languageSuggestions } from '../site/src/data/home-content.mjs';
@@ -16,6 +17,10 @@ import { releasesUrl } from '../site/src/lib/releases.mjs';
 import { capture } from '../site/src/lib/captures.mjs';
 
 const root=resolve(process.env.SITE_OUTPUT || 'docs');
+const videoSeconds=file=>{
+  const head=file.subarray(0,4096), at=head.indexOf(Buffer.from([0x44,0x89])), size=head[at+2]&15;
+  return (size===8?head.readDoubleBE(at+3):head.readFloatBE(at+3))/1000;
+};
 const read=path=>readFile(join(root,path),'utf8');
 const pages=['home','download','versions','beta','documentation','privacy','gaps','credits'];
 const escape=text=>text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -95,7 +100,7 @@ for(const locale of Object.keys(languages)) {
       for(const [,clip,,still] of scenes) for(const file of [clip,still]) assert.ok(existsSync(new URL(`../site/public${file}`,import.meta.url)),`${file} exists`);
       assert.match(html,/<noscript><img src="\/assets\/hero\/hare\.webp" width="1920" height="1440" alt=""/,'The hero shows a still without JavaScript');
       assert.doesNotMatch(html,/<video[^>]+\scontrols(?:\s|=|>)/,'Home page videos have no visible controls');
-      const stage=[...html.match(/<div class="stage-media"[\s\S]*?<\/div>/)[0].matchAll(/<figure data-frame class="(on clip|clip)"><img src="\/assets\/landing\/([\w-]+)\.webp" width="1600" height="900" alt="" loading="lazy" decoding="async">([\s\S]*?)<\/figure>/g)].map(([,look,still,videos])=>({look,still,clips:[...videos.matchAll(/<video muted playsinline preload="none" data-src="\/assets\/landing\/([\w-]+)\.webm" data-poster="\/assets\/landing\/\1\.webp"><\/video>/g)].map(([,clip])=>clip)}));
+      const stage=[...html.match(/<div class="stage-media"[\s\S]*?<\/div>/)[0].matchAll(/<figure data-frame class="(on clip|clip)"><img src="\/assets\/landing\/([\w-]+)\.webp" width="1600" height="900" alt="" loading="lazy" decoding="async">([\s\S]*?)<\/figure>/g)].map(([,look,still,videos])=>({look,still,clips:[...videos.matchAll(/<video muted playsinline preload="none" data-src="\/assets\/landing\/([\w-]+)\.webm" data-fade="([\d.]+)" data-poster="\/assets\/landing\/\1\.webp"><\/video>/g)].map(([,clip])=>clip)}));
       assert.deepEqual(stage.map(({look})=>look),['on clip',...Array(10).fill('clip')],'The stage has one picture for each brush tab and opens on Watercolor');
       Object.entries(t.engines.items).forEach(([key,{chips}],n)=>{
         const {still,clips}=stage[n];
@@ -106,6 +111,7 @@ for(const locale of Object.keys(languages)) {
       assert.ok(html.includes('<div class="compat-body" data-tabs data-seconds="12">'), 'Each compatibility slide stays as long as the Files video');
       assert.ok(html.includes('<figure data-frame class="on"><img src="/assets/landing/files.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async"><video muted playsinline preload="none" data-src="/assets/landing/files.webm" data-poster="/assets/landing/files.webp"></video></figure>'), 'The Files slide plays its video over its first frame');
       for(const clip of [...stage.flatMap(({clips})=>clips),'files']) for(const type of ['webm','webp']) assert.ok(existsSync(new URL(`../site/public/assets/landing/${clip}.${type}`,import.meta.url)),`${clip}.${type} is published`);
+      for(const [,path,fade] of html.matchAll(/<video [^>]*data-src="\/assets\/([\w/-]+)\.webm"(?: data-fade="([\d.]+)")?/g)) assert.equal(Number(fade??0),footage[path].fade,`${path} hands over before its closing fade`);
       for(const text of [t.hero.text,t.hero.platforms,...t.engines.title,t.speed.title,t.speed.caption,t.compat.title,t.compat.text,...t.compat.note.split('{gaps}'),t.workspace.title,t.free.title,t.free.budget]) assert.ok(html.includes(escapeText(text)),`Home shows "${text}"`);
       for(const item of Object.values(t.engines.items)) for(const text of [item.label,item.title,...item.chips]) assert.ok(html.includes(escapeText(text)),`Home shows brush engine text "${text}"`);
       for(const item of Object.values(t.workspace.items)) for(const text of [item.label,item.title,item.text]) assert.ok(html.includes(escapeText(text)),`Home shows workspace text "${text}"`);
@@ -114,8 +120,8 @@ for(const locale of Object.keys(languages)) {
       for(const [,id] of html.matchAll(/aria-controls="([^"]+)"/g)) assert.match(html,new RegExp(`role="tabpanel" id="${id}"`),`Tab ${id} controls a panel`);
       const devices=html.match(/<div class="device-groups">([\s\S]*?)<\/section>/)[1];
       assert.deepEqual([...devices.matchAll(/<ul class="chips"[^>]*>([\s\S]*?)<\/ul>/g)].map(([,list])=>[...list.matchAll(/<li>([^<]+)<\/li>/g)].map(([,name])=>name)),[
-        ['Mac mini','Surface Pro','Wacom Cintiq Pro 27','AMD Radeon 780M','Intel Iris Xe','NVIDIA RTX PRO'],
-        ['iPad Pro','iPad Air','iPhone 11','Samsung Galaxy Tab S7','Samsung Galaxy Note10','Wacom MovinkPad Pro 14','Wacom MovinkPad 11','Huion Kamvas Pad 12','XP-Pen Magic Note Pad','TCL NXTPAPER 14','TCL NXTPAPER 11','RubensTab T8'],
+        ['Mac mini','NVIDIA RTX PRO','AMD Radeon 780M','Intel Iris Xe','Surface Pro','Wacom Cintiq Pro'],
+        ['iPad Pro','Samsung Galaxy Tab S7','Wacom MovinkPad Pro 14','Huion Kamvas Pad 12','XP-Pen Magic Note Pad','TCL NXTPAPER 14','Lenovo Idea Tab','RubensTab T8','iPhone 11','iPad Air','Wacom MovinkPad 11','TCL NXTPAPER 11','Samsung Galaxy Note10'],
       ],'Every validated device is listed under its group');
       assert.ok(modules.some(code=>code.includes('[data-tabs]')), 'Tab behavior is bundled with the home page');
       assert.ok(html.includes(`<meta property="og:image" content="https://capycanvas.art/assets/${capture('showcase/paint',locale,'light').file}">`),'Link previews show the editor in the page language');
@@ -262,4 +268,8 @@ test('favicon cache version matches the shipped icon',async()=>{
 test('no external script, style, font, iframe, tracking or runtime dependency',async()=>{
   for(const path of (await files(root)).filter(p=>p.endsWith('.html'))) assert.doesNotMatch(await readFile(path,'utf8'),/<(?:script|iframe)[^>]*src="https?:|<link[^>]*rel="stylesheet"[^>]*href="https?:/);
   assert.doesNotMatch(await read('assets/style.css'),/@import|url\(https?:/);
+});
+
+test('The clip list gives the length of every home page video',async()=>{
+  for(const [path,{seconds}] of Object.entries(footage)) assert.ok(Math.abs(videoSeconds(await readFile(new URL(`../site/public/assets/${path}.webm`,import.meta.url)))-seconds)<.05,`${path} lasts ${seconds} s`);
 });

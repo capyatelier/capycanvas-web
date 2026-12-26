@@ -1,4 +1,5 @@
 ---
+import footage from '../data/clips.json';
 import { landingContent } from '../data/landing-content.mjs';
 import { appUrl, repositoryUrl, route, type Locale } from '../lib/site';
 import Phrase from './Phrase.astro';
@@ -13,9 +14,8 @@ const sizes: Record<string, [number, number]> = {
   devices: [1800, 600], files: [1920, 1080], 'dry-media': [1600, 1112],
   'workspace-zen': [1920, 1200], 'workspace-devices': [1920, 1200], 'workspace-toolbars': [1920, 1200], 'workspace-workspaces': [1920, 1200], 'workspace-hotkeys': [1920, 1200], 'workspace-gallery': [1920, 1200],
 };
-const tails: Partial<Record<string, number>> = {
-  'workspace-zen': .6, 'workspace-devices': .6, 'workspace-toolbars': .6, 'workspace-workspaces': .3, 'workspace-hotkeys': .5, 'workspace-gallery': .6,
-};
+const clip = (path: keyof typeof footage) => ({ 'data-src': `/assets/${path}.webm`, 'data-fade': footage[path].fade || undefined });
+const landing = (name: string) => ({ ...clip(`landing/${name}` as keyof typeof footage), 'data-poster': `/assets/landing/${name}.webp` });
 const picture = (name: string) => { const [width, height] = sizes[name] ?? [1600, 900]; return { src: `/assets/landing/${name}.webp`, width, height }; };
 const brushes = {
   watercolor: ['watercolor', 'watercolor-clear-water', 'watercolor-broad-wash', 'watercolor-glaze', 'watercolor-lifting', 'watercolor-dry-brush', 'watercolor-rigger'],
@@ -36,8 +36,8 @@ const clips: Partial<Record<string, string[]>> = {
   zen: ['workspace-zen'], devices: ['workspace-devices'], toolbars: ['workspace-toolbars'], workspaces: ['workspace-workspaces'], hotkeys: ['workspace-hotkeys'], gallery: ['workspace-gallery'],
 };
 const devices = {
-  desktop: ['Mac mini', 'Surface Pro', 'Wacom Cintiq Pro 27', 'AMD Radeon 780M', 'Intel Iris Xe', 'NVIDIA RTX PRO'],
-  mobile: ['iPad Pro', 'iPad Air', 'iPhone 11', 'Samsung Galaxy Tab S7', 'Samsung Galaxy Note10', 'Wacom MovinkPad Pro 14', 'Wacom MovinkPad 11', 'Huion Kamvas Pad 12', 'XP-Pen Magic Note Pad', 'TCL NXTPAPER 14', 'TCL NXTPAPER 11', 'RubensTab T8'],
+  desktop: ['Mac mini', 'NVIDIA RTX PRO', 'AMD Radeon 780M', 'Intel Iris Xe', 'Surface Pro', 'Wacom Cintiq Pro'],
+  mobile: ['iPad Pro', 'Samsung Galaxy Tab S7', 'Wacom MovinkPad Pro 14', 'Huion Kamvas Pad 12', 'XP-Pen Magic Note Pad', 'TCL NXTPAPER 14', 'Lenovo Idea Tab', 'RubensTab T8', 'iPhone 11', 'iPad Air', 'Wacom MovinkPad 11', 'TCL NXTPAPER 11', 'Samsung Galaxy Note10'],
 };
 const compat = [
   { id: 'files', image: 'files', chips: ['.psd', '.psb', '.clip', '.procreate'], code: true, soon: [] },
@@ -50,7 +50,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
 <main id="main" class="landing">
   <section class="reel" aria-labelledby="landing-title" data-reel>
     <div class="reel-media" aria-hidden="true">
-      {scenes.map(([name, focus]) => <video muted playsinline preload="none" data-src={`/assets/hero/${name}.webm`} data-still={`/assets/hero/${name}.webp`} style={`--focus: ${focus}`}></video>)}
+      {scenes.map(([name, focus]) => <video muted playsinline preload="none" {...clip(`hero/${name}`)} data-still={`/assets/hero/${name}.webp`} style={`--focus: ${focus}`}></video>)}
       <noscript><img src="/assets/hero/hare.webp" width="1920" height="1440" alt="" style="--focus: 62%" /></noscript>
     </div>
     <div class="reel-shade"></div>
@@ -75,7 +75,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
         </div>
         <div class="stage">
           <div class="stage-media" aria-hidden="true">
-            {engines.map(([, clips], index) => <figure data-frame class:list={{ on: index === 0, clip: true }}><img {...picture(clips[0])} alt="" loading="lazy" decoding="async" />{clips.map(clip => <video muted playsinline preload="none" data-src={`/assets/landing/${clip}.webm`} data-poster={`/assets/landing/${clip}.webp`}></video>)}</figure>)}
+            {engines.map(([, clips], index) => <figure data-frame class:list={{ on: index === 0, clip: true }}><img {...picture(clips[0])} alt="" loading="lazy" decoding="async" />{clips.map(name => <video muted playsinline preload="none" {...landing(name)}></video>)}</figure>)}
           </div>
           {engines.map(([key], index) => <div class="stage-info" role="tabpanel" id={`engine-${key}`} aria-labelledby={`engine-tab-${key}`} tabindex="0" hidden={index !== 0}>
             <h3>{t.engines.items[key].title}</h3>
@@ -99,12 +99,12 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
         </figure>
       </div>
       <h3 class="devices-title">{t.speed.validated}</h3>
-      <div class="device-groups">
+      <div class="device-belt" data-belt><div class="device-groups">
         {(['desktop', 'mobile'] as const).map(group => <div>
           <h4 id={`devices-${group}`}>{t.speed[group]}</h4>
           <ul class="chips" aria-labelledby={`devices-${group}`}>{devices[group].map(device => <li>{device}</li>)}</ul>
         </div>)}
-      </div>
+      </div></div>
     </div>
   </section>
 
@@ -113,7 +113,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
       <h2 id="workspace-title">{t.workspace.title}</h2>
       <div class="tabshow" data-tabs>
         <div class="tabshow-media" aria-hidden="true">
-          {workspace.map((key, index) => <figure data-frame class:list={{ on: index === 0 }}><img {...picture(`workspace-${key}`)} alt="" loading="lazy" decoding="async" />{clips[key]?.map(clip => <video muted playsinline preload="none" data-src={`/assets/landing/${clip}.webm`} data-poster={`/assets/landing/${clip}.webp`} data-tail={tails[clip]}></video>)}</figure>)}
+          {workspace.map((key, index) => <figure data-frame class:list={{ on: index === 0 }}><img {...picture(`workspace-${key}`)} alt="" loading="lazy" decoding="async" />{clips[key]?.map(name => <video muted playsinline preload="none" {...landing(name)}></video>)}</figure>)}
         </div>
         <div class="tabstrip" role="tablist" aria-label={t.workspace.title}>
           {workspace.map((key, index) => <button type="button" role="tab" id={`workspace-tab-${key}`} aria-controls={`workspace-${key}`} aria-selected={index === 0 ? 'true' : 'false'} tabindex={index === 0 ? 0 : -1}><i></i>{t.workspace.items[key].label}</button>)}
@@ -134,9 +134,9 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
         <h2 id="compat-title">{t.compat.title}</h2>
         <p class="landing-lead">{t.compat.text}</p>
       </div>
-      <div class="compat-body" data-tabs data-seconds="12">
+      <div class="compat-body" data-tabs data-seconds={footage['landing/files'].seconds}>
         <div class="proof" aria-hidden="true">
-          {compat.map(({ id, image }, index) => <figure data-frame class:list={{ on: index === 0 }}><img {...picture(image)} alt="" loading="lazy" decoding="async" />{clips[id]?.map(clip => <video muted playsinline preload="none" data-src={`/assets/landing/${clip}.webm`} data-poster={`/assets/landing/${clip}.webp`}></video>)}</figure>)}
+          {compat.map(({ id, image }, index) => <figure data-frame class:list={{ on: index === 0 }}><img {...picture(image)} alt="" loading="lazy" decoding="async" />{clips[id]?.map(name => <video muted playsinline preload="none" {...landing(name)}></video>)}</figure>)}
         </div>
         <div>
           <div class="compat-rows" role="group" aria-label={t.compat.label}>
@@ -172,6 +172,8 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
   const saveData = connection?.saveData;
   const ahead = () => !saveData && !['slow-2g', '2g', '3g'].includes(connection?.effectiveType ?? '');
+
+  const due = (clip: HTMLVideoElement, early: number) => clip.duration - clip.currentTime <= Number(clip.dataset.fade ?? 0) + early;
 
   const reel = document.querySelector<HTMLElement>('[data-reel]');
   const overReel = document.querySelector<HTMLElement>('.over-reel');
@@ -263,7 +265,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
       scene.addEventListener('playing', () => { if (scene === next) reveal(scene); });
       scene.addEventListener('canplaythrough', () => { if (scene === current && !('under' in scene.dataset)) warm(); });
       scene.addEventListener('timeupdate', () => {
-        if (scene === current && scene.duration - scene.currentTime < fade + .3) advance();
+        if (scene === current && due(scene, fade + .3)) advance();
       });
       scene.addEventListener('ended', () => { if (scene === current) advance(); });
       scene.addEventListener('error', () => {
@@ -280,6 +282,46 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
     document.addEventListener('visibilitychange', sync);
     reduced.addEventListener('change', sync);
   }
+
+  const belt = document.querySelector<HTMLElement>('[data-belt]')!;
+  const narrow = matchMedia('(max-width: 700px)');
+  let glide: (() => void) | undefined;
+  const roll = () => {
+    glide?.();
+    glide = undefined;
+    if (!narrow.matches || reduced.matches) return;
+    const list = belt.firstElementChild as HTMLElement;
+    const copy = list.cloneNode(true) as HTMLElement;
+    copy.setAttribute('aria-hidden', 'true');
+    copy.querySelectorAll('[id]').forEach(item => item.removeAttribute('id'));
+    belt.scrollLeft = 0;
+    belt.dataset.moving = '';
+    belt.append(copy);
+    const width = list.getBoundingClientRect().width;
+    const speed = 24 / 1000;
+    const moves = [list, copy].map(row => row.animate({ transform: ['none', `translateX(${-width}px)`] }, { duration: width / speed, iterations: Infinity }));
+    const stop = new AbortController();
+    let inView = false;
+    let finger: number | undefined;
+    const go = () => moves.forEach(move => { if (inView && finger === undefined && !belt.matches(':hover')) move.play(); else move.pause(); });
+    const sight = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; go(); });
+    sight.observe(belt);
+    const listen = (type: 'pointerdown' | 'pointermove' | 'pointerup' | 'pointercancel' | 'pointerenter' | 'pointerleave', act: (event: PointerEvent) => void) => belt.addEventListener(type, act, { signal: stop.signal });
+    listen('pointerdown', event => { finger = event.clientX; belt.setPointerCapture(event.pointerId); go(); });
+    listen('pointermove', event => {
+      if (finger === undefined) return;
+      const span = width / speed;
+      const at = ((Number(moves[0].currentTime) + (finger - event.clientX) / speed) % span + span) % span;
+      moves.forEach(move => { move.currentTime = at; });
+      finger = event.clientX;
+    });
+    for (const type of ['pointerup', 'pointercancel'] as const) listen(type, () => { finger = undefined; go(); });
+    for (const type of ['pointerenter', 'pointerleave'] as const) listen(type, go);
+    glide = () => { stop.abort(); sight.disconnect(); moves.forEach(move => move.cancel()); copy.remove(); delete belt.dataset.moving; };
+  };
+  narrow.addEventListener('change', roll);
+  reduced.addEventListener('change', roll);
+  document.fonts.ready.then(roll);
 
   for (const root of document.querySelectorAll<HTMLElement>('[data-tabs]')) {
     const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"], [data-tab]')];
@@ -317,6 +359,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
     }));
     const drop = (clip: HTMLVideoElement) => {
       clip.removeAttribute('data-shown');
+      clip.removeAttribute('data-over');
       if (!clip.getAttribute('src') || clip.error) return;
       clip.removeAttribute('src');
       clip.load();
@@ -336,15 +379,17 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
       if (shown[n]) settle(n);
       else if (pictured(n)) frames[n].querySelector('img')!.decode().then(() => settle(n), () => {});
     };
+    const clear = (n: number) => {
+      const stack = parts[n].filter(clip => clip.hasAttribute('data-shown') && clip !== pending[n] && clip !== shown[n]).sort((a, b) => Number(b.style.zIndex) - Number(a.style.zIndex));
+      const solid = stack.findIndex(clip => getComputedStyle(clip).opacity === '1');
+      if (solid >= 0) stack.slice(solid + 1).forEach(drop);
+    };
     const confirm = (n: number, clip: HTMLVideoElement, ticket: string) => {
       if (n !== current || clip !== active(n) || clip !== pending[n] || clip.style.zIndex !== ticket) return;
       pending[n] = undefined;
-      const previous = shown[n];
+      if (shown[n]) frames[n].classList.add('live');
       shown[n] = clip;
-      if (previous) {
-        parts[n].forEach(other => { if (other !== clip && other !== previous && other.hasAttribute('data-shown')) drop(other); });
-        frames[n].classList.add('live');
-      }
+      clear(n);
       release();
     };
     const paint = (n: number) => {
@@ -374,6 +419,9 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
       const ticket = String(++layer);
       pending[n] = clip;
       clip.style.zIndex = ticket;
+      clip.removeAttribute('data-shown');
+      clip.toggleAttribute('data-over', !!shown[n]);
+      void clip.offsetWidth;
       clip.setAttribute('data-shown', '');
       if (framed) clip.requestVideoFrameCallback(() => requestAnimationFrame(() => confirm(n, clip, ticket)));
     };
@@ -391,7 +439,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
       clip.preload = 'auto';
       clip.src = clip.dataset.src!;
     };
-    const tail = (clip: HTMLVideoElement) => held ? 0 : Number(clip.dataset.tail ?? 0);
+    const length = (clip: HTMLVideoElement) => clip.duration - (held ? 0 : Number(clip.dataset.fade ?? 0));
     const fill = () => {
       const bar = tabs[current].querySelector<HTMLElement>('i');
       if (!bar) return;
@@ -399,7 +447,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
       bar.style.animation = 'none';
       void bar.offsetWidth;
       bar.style.animation = '';
-      bar.style.animationDuration = `${clip ? clip.duration - tail(clip) : seconds}s`;
+      bar.style.animationDuration = `${clip ? length(clip) : seconds}s`;
       bar.style.animationDelay = clip ? `${-clip.currentTime}s` : '';
     };
     const run = () => {
@@ -475,7 +523,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
         if (n === current) release();
       });
       for (const type of ['transitionend', 'transitioncancel']) frame.addEventListener(type, event => {
-        if (event.target !== frame) return;
+        if (event.target !== frame) { clear(n); return; }
         if (n === current) release();
         else if (opacity(n) === '0') prepare(n);
       });
@@ -483,14 +531,13 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
     });
     const watching = new Set<HTMLVideoElement>();
     const leave = (n: number, clip: HTMLVideoElement) => {
-      if (clip !== active(n) || n !== current || clip.paused || !tail(clip) || !clip.duration) return false;
-      if (clip.currentTime < clip.duration - tail(clip) - .04) return false;
+      if (clip !== active(n) || n !== current || clip.paused || held || !due(clip, .04)) return false;
       clip.pause();
       advance();
       return true;
     };
     const watch = (n: number, clip: HTMLVideoElement) => {
-      if (!framed || watching.has(clip) || !clip.dataset.tail) return;
+      if (!framed || watching.has(clip) || !clip.dataset.fade) return;
       watching.add(clip);
       const step = () => {
         if (clip.paused || clip !== active(n) || n !== current || leave(n, clip)) { watching.delete(clip); return; }

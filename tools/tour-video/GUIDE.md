@@ -603,6 +603,27 @@ All the brush tabs, December 2026:
 - Color spaces was a picture made from several recordings, and the owner couldn't see
   "how Color spaces is done through the UI". From Comic on, prefer one unbroken
   recording of the app to an edit.
+- The second full set: a clip has to hand over to the next one before its own closing
+  fade, or people see it fade to its first frame and then fade again. The page reads
+  each clip's length and fade from `site/src/data/clips.json`, which `install` writes.
+- Several layers at once needed "more interesting motion" than one slow push. It now
+  has four quick pulls outward and a twirl, which end in a pinwheel.
+- Frequency separation: put "a big red ugly pimple on the statue" before the
+  recording, "then show how frequency separation removes the pimple". A repair needs
+  something plainly wrong to fix. Match the stone's own tones when you paint it out,
+  because a single flat color leaves a pale patch.
+- When a brush's engine changes, film its clip on the old and new builds side by side.
+  Painterly Blender now drags paint much further, so its clip was made again with more
+  Stretch and the same bands and shapes.
+- Zen mode's ensō is painted with Sumi Brush.
+- Titles: "Algorithmic blending", "From line art to illustration", "Native vector
+  brushes", "Ink that acts like ink", "Physical graphite simulation", and "One layout
+  for sketching, another for finishing". Name what the tab is, in few words. A list of
+  effects ("pools, splits and runs dry") was replaced.
+- The first HDR chip is "Paint with HDR pigment", not "Paint directly in HDR".
+- Several Special effects and Photo clips had "a fine grey line" on the top or left: one
+  row of the app's backdrop, because the app had centred the picture a pixel off the
+  frame. `fit` now keeps the frame inside the picture. Look at all four edges.
 
 Files video, December 2026 (a recording of the app, not an engine clip; see
 [the capture guide](../../site/scripts/capture/README.md#files-demonstration)):

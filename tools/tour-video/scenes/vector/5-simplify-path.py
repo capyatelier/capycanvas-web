@@ -1,17 +1,18 @@
 import numpy as np
 
-from film import HEADER
+from kits.bars import bars, dragged
 from kits.comic import Dice, curve, drawn, tap
+from kits.photo import middle
 from kits.vector import finger_edits, pen, vector_desk
 
 TAB = 'vector'
 CLIP = 'vector-simplify-path'
 CHIP = 'Simplify path'
-SHOWS = 'A shaky line is crowded with anchor points. A finger drags the slider and the line smooths out, then Apply leaves only three points.'
-PLAN = {'label': 'Tolerance', 'start': 2, 'end': 24, 'drag': [[0, 0], [0.3, 0.12], [1.3, 0.42], [1.6, 0.44], [2.8, 0.97], [3.1, 1.03], [3.5, 1.0]], 'pause_s': 0.35,
-        'line': [[262, 925], [390, 630], [560, 350], [780, 180], [1030, 150], [1270, 290], [1450, 560], [1640, 890]],
+SHOWS = 'A shaky line is crowded with anchor points. The Simplify slider is dragged up on the bar, the count falls from 37 points to two, and the wobbles melt into one clean curve.'
+PLAN = {'drag': [[0, 0], [0.35, 8], [1.1, 32], [1.6, 39], [2.9, 66], [3.3, 71], [4.2, 97], [4.5, 100]], 'pause_s': 0.3,
+        'line': [[262, 960], [390, 700], [560, 445], [780, 290], [1030, 262], [1270, 392], [1450, 635], [1640, 935]],
         'shake': [28, 8, 8], 'size': 96, 'code': '#c8452f'}
-WINDOW = {'scale': 2.4, 'below': 14 - HEADER}
+WINDOW = {'scale': 2.4, 'side': 200}
 
 
 def tremor(n, step, seed):
@@ -29,6 +30,7 @@ def shaky(path, amount, step, seed):
 
 
 def film(app, plan):
+    bars(app)
     vector_desk(app).ready()
     pen(app, plan['size'], plan['code'])
     path = shaky(curve(plan['line'], 40), *plan['shake']).tolist()
@@ -38,14 +40,9 @@ def film(app, plan):
     tap(app, path[len(path) // 2])
     finger_edits(app)
     app.invoke('simplify_paths')
-    app.run()
-    numeric = app.state()['layer_tools']['simplify_paths']['numeric']
-    x, y, w, h = app.find(plan['label'], 'Slider')
-    share = lambda value: (value - numeric['min']) / (numeric['max'] - numeric['min'])
-    first, last = share(plan['start']), share(plan['end'])
-    apply = app.find('Apply', 'Button')
+    app.press('set_tool_setting', id='simplify_amount', value=0)
     app.dots.clear()
-    app.touch([(t, [x + w * (first + (last - first) * u), y + h / 2]) for t, u in plan['drag']], glide_s=0.2)
+    dragged(app, 'Simplify', (0, 100), plan['drag'], glide_s=0.2)
     app.wait(plan['pause_s'])
-    app.tap([apply[0] + apply[2] / 2, apply[1] + apply[3] / 2])
+    app.tap(middle(app.find('Apply', 'Button')))
     app.wait(0.2)

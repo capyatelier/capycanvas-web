@@ -127,7 +127,7 @@ export const scenes = {
     async prepare({ app }) {
       await open(app, 'Misty Island');
       await app.command('Paint');
-      await brushSize(app, 'Brush Pen', 34);
+      await brushSize(app, 'Sumi Brush', 54);
       await app.command('Pencil');
       await hideFullScreen(app, ['Sketch']);
       await color(app, '#1c2433');
@@ -158,7 +158,7 @@ export const scenes = {
       await hand.glide([bubble[0] + 80, bubble[1] - 26], .4);
       await hand.tap();
       await hold(.35);
-      await hand.glide([bubble[0] + 217, bubble[1] - 124], .45);
+      await hand.glide([bubble[0] + 222, bubble[1] - 76], .45);
       await hand.tap();
       mark('picked');
       await hold(.15);

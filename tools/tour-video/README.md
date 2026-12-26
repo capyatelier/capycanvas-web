@@ -49,8 +49,9 @@ with numpy and Pillow, and ffmpeg with libvpx-vp9. Work files go to
    `make.py review <clip> [<variant> …]` shows one clip on the landing stage
    with its variants beside it.
 6. Once the owner approves, `make.py install <clip> [<clip> …]` copies each WebM
-   and poster into `site/public/assets/landing/` and records its pen input in
-   `approved.json`. Wire new clips into `Home.astro`, then run the site checks in
+   and poster into `site/public/assets/landing/`, records its pen input in
+   `approved.json` and its length and closing fade in `site/src/data/clips.json`.
+   The page reads that file to move on just before a clip fades. Wire new clips into `Home.astro`, then run the site checks in
    the main README. A clip starts on its starting picture, blank paper or a
    blending clip's laid paint, and paints at once. It then holds its finished
    painting and fades back to its starting picture over its last `FADE_S`
