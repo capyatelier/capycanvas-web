@@ -634,6 +634,12 @@ All the brush tabs, December 2026:
 - Several Special effects and Photo clips had "a fine grey line" on the top or left: one
   row of the app's backdrop, because the app had centred the picture a pixel off the
   frame. `fit` now keeps the frame inside the picture. Look at all four edges.
+- Frequency separation again: the pimple moved from the brow to the cheek, "more easily
+  visible". Put the flaw in the middle of an open area, clear of the panels and of the
+  frame's edges, and crop the photo to suit.
+- The first Ink chip is "Sumi Ink", not "Sumi Brush", and so is the brush in the app.
+- The section first shows one clip from each tab. When it comes around again, it plays
+  every clip of every tab in turn.
 
 Files video, December 2026 (a recording of the app, not an engine clip; see
 [the capture guide](../../site/scripts/capture/README.md#files-demonstration)):

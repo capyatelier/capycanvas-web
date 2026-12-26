@@ -21,7 +21,7 @@ Clips made from the CC BY-SA 4.0 artwork are CC BY-SA 4.0 too.
 | File | Photo | Photographer | Licence | Changes |
 | --- | --- | --- | --- | --- |
 | `photo/marble.jpg`, `effects/marble-head.jpg` | [Portrait Head of a Youth, 14–68](https://www.artic.edu/artworks/262) | The Art Institute of Chicago | CC0 | Cropped and enlarged |
-| `photo/marble-pimple.jpg` | [Portrait Head of a Youth, 14–68](https://www.artic.edu/artworks/262) | The Art Institute of Chicago | CC0 | `photo/marble.jpg` with a pimple added over one eyebrow for the Frequency separation clip |
+| `photo/marble-pimple.jpg` | [Portrait Head of a Youth, 14–68](https://www.artic.edu/artworks/262) | The Art Institute of Chicago | CC0 | Cropped lower than `photo/marble.jpg`, with a pimple added on one cheek for the Frequency separation clip. `photo/marble-pimple/make.py` makes it from the museum's photo and the two small pictures beside it |
 | `photo/dahlia.jpg` | [Macro Flower](https://stocksnap.io/photo/macro-flower-LBA8TQASNP) | Kelly Ishmael | CC0 | Cropped, contrast and color lowered |
 | `photo/bowl.jpg` | [Food Bowl](https://stocksnap.io/photo/food-bowl-MAV40P63HW) | Peter Hershey | CC0 | Cropped, grain smoothed |
 | `photo/ladder.jpg` | [Old Door](https://stocksnap.io/photo/old-door-GQVQESD35N) | Nathalie E. Julien | CC0 | Cropped, the ladder completed by mirroring, the plaster behind it rebuilt |

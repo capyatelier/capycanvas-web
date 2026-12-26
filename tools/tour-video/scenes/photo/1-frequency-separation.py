@@ -6,15 +6,15 @@ from pens import trace
 TAB = 'photo'
 CLIP = 'photo-frequency-separation'
 CHIP = 'Frequency separation'
-SHOWS = 'A marble statue has an angry red pimple over one eye. Frequency Separation splits the photo into High for the grain and Low for the color. A few soft strokes of stone color over Low, and the pimple is gone while the marble keeps its grain.'
+SHOWS = 'A marble statue has an angry red pimple on one cheek. Frequency Separation splits the photo into High for the grain and Low for the color. A few soft strokes of stone color over Low, and the pimple is gone while the marble keeps its grain.'
 WINDOW = {'scale': 1.75, 'side': 200, 'below': -48, 'loop_s': 8}
 AIRBRUSH = 5
-STONE, HAIRLINE, BROW = (0.885, 0.842, 0.78), (0.8, 0.735, 0.645), (0.64, 0.585, 0.485)
-STROKES = [(STONE, 160, 0.95, [(1268, 118), (1206, 74), (1176, 122), (1244, 140), (1272, 92), (1192, 96), (1232, 116)]),
-           (STONE, 160, 0.75, [(1206, 60), (1132, 84), (1118, 138), (1160, 152), (1230, 116), (1296, 88), (1284, 134)]),
-           (HAIRLINE, 90, 0.3, [(1150, 24), (1226, 14), (1300, 30)]),
-           (BROW, 84, 0.4, [(1118, 204), (1216, 190), (1326, 198)])]
-PLAN = {'zoom': 1.09, 'at': (246, 24), 'size': (424, 400), 'radius': [(0, 0.42), (0.15, 0.42), (0.95, 0.68), (1.25, 0.6)], 'flow': 0.3, 'gap': 0.13}
+STONE, LID, WARM = (0.845, 0.8, 0.765), (0.79, 0.75, 0.7), (0.795, 0.735, 0.675)
+STROKES = [(STONE, 160, 0.85, [(1310, 446), (1236, 428), (1196, 480), (1272, 490), (1322, 462), (1232, 526), (1296, 524)]),
+           (STONE, 160, 0.7, [(1206, 424), (1150, 456), (1152, 528), (1216, 566), (1254, 500), (1200, 462)]),
+           (LID, 120, 0.4, [(1140, 388), (1222, 372), (1306, 374), (1372, 402)]),
+           (WARM, 150, 0.65, [(1366, 420), (1388, 490), (1342, 560), (1262, 588), (1300, 510), (1346, 470)])]
+PLAN = {'zoom': 1.09, 'at': (246, 24), 'size': (424, 400), 'radius': [(0, 0.42), (0.15, 0.42), (0.95, 0.68), (1.25, 0.6)], 'flow': 0.38, 'gap': 0.13}
 
 
 def film(app, plan):

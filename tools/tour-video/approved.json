@@ -406,10 +406,10 @@
   "set": {}
  },
  "photo-frequency-separation": {
-  "app": "v1.2.0-beta.2-2-g9d28f28a9b",
-  "build": "629a5cbf0403b72e",
+  "app": "v1.2.0-beta.4-6-gd8f87200f9",
+  "build": "b2e4b52125d2ebef",
   "scene": "tools/tour-video/scenes/photo/1-frequency-separation.py",
-  "scene_sha256": "fa1c05213d295bb9aec661adf936723aa5c755927fb32248f962307e5e9470f1",
+  "scene_sha256": "84e02e0a3512d0d60f2a4a5a983024cb03bdd29ccd1c6e316894f62446b284c3",
   "set": {}
  },
  "photo-luminosity-masks": {
