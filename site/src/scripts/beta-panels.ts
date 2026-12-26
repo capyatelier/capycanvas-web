@@ -17,6 +17,7 @@ export function initBetaPanels() {
   const choice = showPlatformPick();
   page.querySelector('[data-join]')!.setAttribute('href', `#${choice?.dataset.panel ?? 'web'}`);
   let opener: HTMLElement | null = null;
+  let leaving = false;
 
   const find = (hash: string) => {
     const element = hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
@@ -52,10 +53,8 @@ export function initBetaPanels() {
     }
     if (!focus) return;
     if (!panel) {
-      const returnTo = opener;
+      opener?.focus();
       opener = null;
-      if (wasOpen) sheet.addEventListener('close', () => returnTo?.focus(), { once: true });
-      else returnTo?.focus();
       return;
     }
     const target = found!.target ?? (modal ? sheetTitle : panel.querySelector<HTMLElement>('h2')!);
@@ -65,8 +64,11 @@ export function initBetaPanels() {
   };
 
   const close = () => {
-    if (depth()) history.go(-depth());
-    else {
+    if (leaving) return;
+    if (depth()) {
+      leaving = true;
+      history.go(-depth());
+    } else {
       history.replaceState(null, '', location.pathname + location.search);
       render(true);
     }
@@ -87,9 +89,12 @@ export function initBetaPanels() {
     close();
   });
   sheet.addEventListener('close', () => {
-    if (narrow.matches && find(location.hash)) close();
+    if (!sheet.open && narrow.matches && find(location.hash)) close();
   });
-  addEventListener('popstate', () => render(true));
+  addEventListener('popstate', () => {
+    leaving = false;
+    render(true);
+  });
   narrow.addEventListener('change', () => render(false));
 
   page.querySelector('.download-main')!.append(panels);
