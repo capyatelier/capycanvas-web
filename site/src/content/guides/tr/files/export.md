@@ -52,7 +52,7 @@ biçimlerde görünür.
 **PNG görüntüsü**, **TIFF görüntüsü**, **JPEG görüntüsü** veya **WebP · kayıpsız** (aşağıdaki Biçim sınırları bölümüne bakın).
 
 - **Photoshop (PSD)** katmanlı bir `.psd` veya `.psb` dışa aktarır. **PSD Değişiklikleri**, birleştirilecek veya piksel olarak kaydedilecek öğeleri listeler ve karışımın değişebileceği durumları bildirir.
-- **SVG vektör** (listede **SVG**), desteklenen vektörleri yol olarak yazar. Boyama ve rasterleştirilmesi gereken katmanlar PNG olarak gömülür. Web düzenleyicide SVG dışa aktarılamaz.
+- **SVG vektör** (listede **SVG**), desteklenen vektörleri yol olarak yazar. Boyama ve rasterleştirilmesi gereken katmanlar PNG olarak gömülür.
 
 ### Çıktı profili
 

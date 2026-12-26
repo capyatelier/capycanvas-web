@@ -53,7 +53,7 @@ HDR. Ce réglage n’apparaît que pour ces formats.
 Limites des formats plus bas).
 
 - **Photoshop (PSD)** exporte un `.psd` ou un `.psb` avec ses calques. **Changements dans le PSD** indique les éléments qui seront fusionnés ou enregistrés en pixels et signale les changements de fusion possibles.
-- **Vecteur SVG** (**SVG** dans la liste) enregistre les éléments vectoriels pris en charge sous forme de tracés. La peinture et les calques à pixelliser sont intégrés en PNG. L’exportation SVG est indisponible dans l’éditeur web.
+- **Vecteur SVG** (**SVG** dans la liste) enregistre les éléments vectoriels pris en charge sous forme de tracés. La peinture et les calques à pixelliser sont intégrés en PNG.
 
 ### Profil de sortie
 

@@ -55,7 +55,7 @@ for those formats.
 Format limits below).
 
 - **Photoshop (PSD)** exports a layered `.psd` or `.psb`. **Changes in PSD** lists what will merge or be saved as pixels and warns about possible blending changes.
-- **SVG vector** (**SVG** in the list) writes supported vector artwork as paths. Paint and layers that need rasterizing are embedded as PNGs. SVG export is unavailable in the web editor.
+- **SVG vector** (**SVG** in the list) writes supported vector artwork as paths. Paint and layers that need rasterizing are embedded as PNGs.
 
 ### Output profile
 

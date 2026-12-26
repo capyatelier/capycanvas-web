@@ -53,7 +53,7 @@ xuất hiện với các định dạng đó.
 Giới hạn định dạng bên dưới).
 
 - **Photoshop (PSD)** xuất tệp `.psd` hoặc `.psb` có lớp. **Thay đổi trong PSD** liệt kê những phần sẽ được gộp hoặc lưu thành điểm ảnh và cảnh báo nếu cách hòa trộn có thể thay đổi.
-- **Vector SVG** (hiển thị là **SVG** trong danh sách) lưu nội dung vector được hỗ trợ dưới dạng đường dẫn. Nét vẽ và những lớp cần chuyển thành điểm ảnh được nhúng dưới dạng PNG. Trình chỉnh sửa web không xuất được SVG.
+- **Vector SVG** (hiển thị là **SVG** trong danh sách) lưu nội dung vector được hỗ trợ dưới dạng đường dẫn. Nét vẽ và những lớp cần chuyển thành điểm ảnh được nhúng dưới dạng PNG.
 
 ### Hồ sơ màu đầu ra
 

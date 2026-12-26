@@ -53,7 +53,7 @@ Erscheint nur bei diesen Formaten.
 Formatgrenzen weiter unten).
 
 - **Photoshop (PSD)** exportiert eine `.psd`- oder `.psb`-Datei mit Ebenen. **Änderungen in PSD** zeigt, was zusammengefasst oder als Pixel gespeichert wird, und warnt vor möglichen Änderungen bei der Verrechnung.
-- **SVG-Vektor** (**SVG** in der Liste) schreibt unterstützte Vektorinhalte als Pfade. Malerei und Ebenen, die gerastert werden müssen, werden als PNGs eingebettet. Im Webeditor ist kein SVG-Export verfügbar.
+- **SVG-Vektor** (**SVG** in der Liste) schreibt unterstützte Vektorinhalte als Pfade. Malerei und Ebenen, die gerastert werden müssen, werden als PNGs eingebettet.
 
 ### Ausgabeprofil
 

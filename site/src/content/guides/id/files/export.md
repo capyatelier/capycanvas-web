@@ -53,7 +53,7 @@ hanya muncul untuk format-format tersebut.
 (lihat Batasan format di bawah).
 
 - **Photoshop (PSD)** mengekspor `.psd` atau `.psb` berlapis. **Perubahan pada PSD** mencantumkan bagian yang akan digabung atau disimpan sebagai piksel dan memberi peringatan jika pembauran mungkin berubah.
-- **Vektor SVG** (**SVG** dalam daftar) menulis vektor yang didukung sebagai jalur. Lukisan dan lapisan yang perlu dirasterisasi disematkan sebagai PNG. SVG tidak bisa diekspor di editor web.
+- **Vektor SVG** (**SVG** dalam daftar) menulis vektor yang didukung sebagai jalur. Lukisan dan lapisan yang perlu dirasterisasi disematkan sebagai PNG.
 
 ### Profil keluaran
 

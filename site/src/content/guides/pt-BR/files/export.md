@@ -53,7 +53,7 @@ só para esses formatos.
 (consulte Limites dos formatos, abaixo).
 
 - **Photoshop (PSD)** exporta um `.psd` ou `.psb` com camadas. **Alterações no PSD** indica o que será mesclado ou salvo como pixels e avisa sobre possíveis diferenças na mesclagem.
-- **Vetor SVG** (**SVG** na lista) salva os vetores compatíveis como caminhos. A pintura e as camadas que precisam ser rasterizadas são incorporadas como PNG. O editor web não exporta SVG.
+- **Vetor SVG** (**SVG** na lista) salva os vetores compatíveis como caminhos. A pintura e as camadas que precisam ser rasterizadas são incorporadas como PNG.
 
 ### Perfil de saída
 

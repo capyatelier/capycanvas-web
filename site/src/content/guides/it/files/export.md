@@ -53,7 +53,7 @@ Compare solo per questi formati.
 perdita** (vedi Limiti dei formati più sotto).
 
 - **Photoshop (PSD)** esporta un file `.psd` o `.psb` con livelli. **Modifiche nel PSD** elenca cosa verrà unito o salvato come pixel e segnala possibili cambiamenti nella fusione.
-- **Vettoriale SVG** (**SVG** nell’elenco) scrive gli elementi vettoriali supportati come tracciati. La pittura e i livelli da rasterizzare vengono incorporati come PNG. L’editor web non può esportare SVG.
+- **Vettoriale SVG** (**SVG** nell’elenco) scrive gli elementi vettoriali supportati come tracciati. La pittura e i livelli da rasterizzare vengono incorporati come PNG.
 
 ### Profilo di uscita
 

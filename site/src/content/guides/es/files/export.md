@@ -53,7 +53,7 @@ aparece con esos formatos.
 (consulta Límites de los formatos, más abajo).
 
 - **Photoshop (PSD)** exporta un `.psd` o `.psb` con capas. **Cambios en PSD** indica qué se combinará o guardará como píxeles y advierte de posibles cambios de fusión.
-- **Vector SVG** (**SVG** en la lista) guarda los elementos vectoriales compatibles como trazados. La pintura y las capas que deben rasterizarse se incrustan como PNG. La exportación SVG no está disponible en el editor web.
+- **Vector SVG** (**SVG** en la lista) guarda los elementos vectoriales compatibles como trazados. La pintura y las capas que deben rasterizarse se incrustan como PNG.
 
 ### Perfil de salida
 
