@@ -11,4 +11,4 @@ for (const take of takes) {
   clips[`landing/${name}`] = { seconds: duration, fade: dissolve };
   console.log(`site/public/assets/landing/${name}.webm and .webp, ${duration} s with a ${dissolve} s closing fade`);
 }
-await writeFile(footage, `{\n${Object.keys(clips).sort().map(clip => ` ${JSON.stringify(clip)}: {"seconds": ${clips[clip].seconds}, "fade": ${clips[clip].fade}}`).join(',\n')}\n}\n`);
+await writeFile(footage, `{\n${Object.keys(clips).sort().map(clip => ` ${JSON.stringify(clip)}: {${Object.entries(clips[clip]).map(([fact, value]) => `"${fact}": ${JSON.stringify(value)}`).join(', ')}}`).join(',\n')}\n}\n`);

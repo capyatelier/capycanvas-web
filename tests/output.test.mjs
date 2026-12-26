@@ -100,7 +100,7 @@ for(const locale of Object.keys(languages)) {
       for(const [,clip,,still] of scenes) for(const file of [clip,still]) assert.ok(existsSync(new URL(`../site/public${file}`,import.meta.url)),`${file} exists`);
       assert.match(html,/<noscript><img src="\/assets\/hero\/hare\.webp" width="1920" height="1440" alt=""/,'The hero shows a still without JavaScript');
       assert.doesNotMatch(html,/<video[^>]+\scontrols(?:\s|=|>)/,'Home page videos have no visible controls');
-      const stage=[...html.match(/<div class="stage-media"[\s\S]*?<\/div>/)[0].matchAll(/<figure data-frame class="(on clip|clip)"><img src="\/assets\/landing\/([\w-]+)\.webp" width="1600" height="900" alt="" loading="lazy" decoding="async">([\s\S]*?)<\/figure>/g)].map(([,look,still,videos])=>({look,still,clips:[...videos.matchAll(/<video muted playsinline preload="none" data-src="\/assets\/landing\/([\w-]+)\.webm" data-fade="([\d.]+)" data-poster="\/assets\/landing\/\1\.webp"><\/video>/g)].map(([,clip])=>clip)}));
+      const stage=[...html.match(/<div class="stage-media"[\s\S]*?<\/div>/)[0].matchAll(/<figure data-frame class="(on clip|clip)"><img src="\/assets\/landing\/([\w-]+)\.webp" width="1600" height="900" alt="" loading="lazy" decoding="async">([\s\S]*?)<\/figure>/g)].map(([,look,still,videos])=>({look,still,clips:[...videos.matchAll(/<video muted playsinline preload="none" data-src="\/assets\/landing\/([\w-]+)\.webm"(?: data-hdr="\/assets\/landing\/\1-hdr\.webm")? data-fade="([\d.]+)" data-poster="\/assets\/landing\/\1\.webp"><\/video>/g)].map(([,clip])=>clip)}));
       assert.deepEqual(stage.map(({look})=>look),['on clip',...Array(10).fill('clip')],'The stage has one picture for each brush tab and opens on Watercolor');
       Object.entries(t.engines.items).forEach(([key,{chips}],n)=>{
         const {still,clips}=stage[n];
@@ -111,7 +111,10 @@ for(const locale of Object.keys(languages)) {
       assert.ok(html.includes('<div class="compat-body" data-tabs data-seconds="12">'), 'Each compatibility slide stays as long as the Files video');
       assert.ok(html.includes('<figure data-frame class="on"><img src="/assets/landing/files.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async"><video muted playsinline preload="none" data-src="/assets/landing/files.webm" data-poster="/assets/landing/files.webp"></video></figure>'), 'The Files slide plays its video over its first frame');
       for(const clip of [...stage.flatMap(({clips})=>clips),'files']) for(const type of ['webm','webp']) assert.ok(existsSync(new URL(`../site/public/assets/landing/${clip}.${type}`,import.meta.url)),`${clip}.${type} is published`);
-      for(const [,path,fade] of html.matchAll(/<video [^>]*data-src="\/assets\/([\w/-]+)\.webm"(?: data-fade="([\d.]+)")?/g)) assert.equal(Number(fade??0),footage[path].fade,`${path} hands over before its closing fade`);
+      for(const [,path,hdr,fade] of html.matchAll(/<video [^>]*data-src="\/assets\/([\w/-]+)\.webm"(?: data-hdr="\/assets\/([\w/-]+)-hdr\.webm")?(?: data-fade="([\d.]+)")?/g)) {
+        assert.equal(Number(fade??0),footage[path].fade,`${path} hands over before its closing fade`);
+        assert.equal(hdr,footage[path].hdr?path:undefined,`${path} offers an HDR take only when it has one`);
+      }
       for(const text of [t.hero.text,t.hero.platforms,...t.engines.title,t.speed.title,t.speed.caption,t.compat.title,t.compat.text,...t.compat.note.split('{gaps}'),t.workspace.title,t.free.title,t.free.budget]) assert.ok(html.includes(escapeText(text)),`Home shows "${text}"`);
       for(const item of Object.values(t.engines.items)) for(const text of [item.label,item.title,...item.chips]) assert.ok(html.includes(escapeText(text)),`Home shows brush engine text "${text}"`);
       for(const item of Object.values(t.workspace.items)) for(const text of [item.label,item.title,item.text]) assert.ok(html.includes(escapeText(text)),`Home shows workspace text "${text}"`);
@@ -285,5 +288,6 @@ test('no external script, style, font, iframe, tracking or runtime dependency',a
 });
 
 test('The clip list gives the length of every home page video',async()=>{
-  for(const [path,{seconds}] of Object.entries(footage)) assert.ok(Math.abs(videoSeconds(await readFile(new URL(`../site/public/assets/${path}.webm`,import.meta.url)))-seconds)<.05,`${path} lasts ${seconds} s`);
+  for(const [path,{seconds,hdr}] of Object.entries(footage)) for(const take of hdr?[path,`${path}-hdr`]:[path])
+    assert.ok(Math.abs(videoSeconds(await readFile(new URL(`../site/public/assets/${take}.webm`,import.meta.url)))-seconds)<.05,`${take} lasts ${seconds} s`);
 });

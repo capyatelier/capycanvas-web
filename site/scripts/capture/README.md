@@ -267,6 +267,14 @@ node site/scripts/capture/workspace/publish.mjs artifacts/workspace-demos/{zen,d
 gives the time of each step. The published videos came from app commit f94526f50f, except
 Zen mode, which came from 3412811b42 for its Sumi Brush.
 
+Zen mode's ensō plays the approved Sumi Brush clip's own pen path from
+`workspace/enso.json`: its speed, pressure and tilt along with its shape. After that
+clip's scene changes, write the path again:
+
+```sh
+python3 tools/tour-video/make.py trace ink-sumi-brush site/scripts/capture/workspace/enso.json
+```
+
 Each take also writes `sheet.png`, sixteen frames with their times, and `marks/`, one
 full-size frame at each `mark()` in the scene's steps, so a take can be checked without
 playing it. `DEMO_DRAFT=1` encodes the video several times faster at the same size and

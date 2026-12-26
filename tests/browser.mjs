@@ -398,6 +398,22 @@ try {
   await b.navigate(host.url+'/ko/privacy/');
   check(await b.evaluate(`document.querySelectorAll('.policy-prose h2').length===5&&!!document.querySelector('a[href="mailto:zackdrach@gmail.com"]')&&document.querySelectorAll('[data-language]').length===${locales.length}`),'The full privacy policy and language links work without JavaScript');
   await b.call('Emulation.setScriptExecutionDisabled',{value:false});
+  const hdrTab = "document.querySelector('.stage-tabs [role=tab][aria-controls=\"engine-hdr\"]')";
+  const hdrClip = "document.querySelector('.stage-media video[data-src$=\"/hdr-paint.webm\"]')";
+  const openHdr = async screen => {
+    const {identifier} = await b.call('Page.addScriptToEvaluateOnNewDocument',{source:`(()=>{const match=window.matchMedia.bind(window);window.matchMedia=query=>query==='(dynamic-range: high)'?{matches:${screen}}:match(query);})()`});
+    await b.navigate(host.url+'/?lang=en'); await b.settle();
+    await b.call('Page.removeScriptToEvaluateOnNewDocument',{identifier});
+    await b.evaluate("document.getElementById('brushes').scrollIntoView()");
+    await b.evaluate(`${hdrTab}.click()`);
+  };
+  const hdrPlays = file => b.until(`${hdrClip}.hasAttribute('data-shown')&&${hdrClip}.currentSrc.endsWith('/assets/landing/${file}')&&${hdrClip}.currentTime>.05`, 20000);
+  await openHdr(false);
+  await hdrPlays('hdr-paint.webm'); checks++;
+  await openHdr(true);
+  await hdrPlays('hdr-paint-hdr.webm'); checks++;
+  await b.evaluate(`${hdrClip}.dispatchEvent(new Event('error'))`);
+  await hdrPlays('hdr-paint.webm'); checks++;
   const {identifier}=await b.call('Page.addScriptToEvaluateOnNewDocument',{source:"Object.defineProperty(window,'localStorage',{get(){throw new Error('Storage disabled')}})"});
   await b.navigate(host.url+'/?lang=en');
   check(await b.evaluate("document.documentElement.dataset.locale==='en'"),'English override works without storage');

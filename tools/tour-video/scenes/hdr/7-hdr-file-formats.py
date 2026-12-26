@@ -1,15 +1,13 @@
 import time
 
-import numpy as np
-from PIL import Image
-
 from film import HEADER
 from kits.hdr import another, card, export, export_list, list_box, scene_light, seen, settled, tone_dial
-from kits.photo import adjust, eased, edit, press, slide, still, take
+from kits.photo import adjust, eased, edit, press, resized, slide, still, take
 
 TAB = 'hdr'
 CLIP = 'hdr-file-formats'
 CHIP = 'HDR file formats'
+HDR = True
 SHOWS = 'A burning sky saved as an HDR PNG and opened again. Its exposure drops and the brightest clouds are full of detail, then it comes back up and the Export list opens over it.'
 SAVED = 'HDR native · PNG'
 PLAN = {'gain': 2.2, 'contrast': -30, 'exposure': [(0, 0), (0.15, 0), (1.35, -3.6), (1.75, -3.6), (2.85, 0)], 'dialog': [2.9, 0.22], 'tap': 0.45,
@@ -83,8 +81,7 @@ def film(app, plan):
         scale = across / width
         left, top = x + (at_x - x) * u, y + (at_y - y) * u
         size, box = (round(width * scale), round(height * scale)), (round(left), round(top))
-        small = np.asarray(Image.fromarray(enlarged.clip(0, 255).astype(np.uint8)).resize(size, Image.LANCZOS), dtype=np.float32)
-        shape = np.asarray(Image.fromarray((outline[..., 0] * 255).astype(np.uint8)).resize(size, Image.LANCZOS), dtype=np.float32)[..., None] / 255
+        small, shape = resized(enlarged, size), resized(outline, size)
         spot = image[box[1]:box[1] + size[1], box[0]:box[0] + size[0]]
         spot += (small - spot) * shape
 

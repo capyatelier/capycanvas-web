@@ -7,6 +7,7 @@ from pens import trace
 TAB = 'hdr'
 CLIP = 'hdr-color-wheel'
 CHIP = 'HDR color wheel'
+HDR = True
 SHOWS = 'Two red strokes look dull next to the neon tubes. A finger pulls the arc under the color wheel past white, and the same red goes down the middle of each stroke, as bright as the neon.'
 ROUND, AIRBRUSH = 1, 5
 RED = (0.80, 0.03, 0.07)

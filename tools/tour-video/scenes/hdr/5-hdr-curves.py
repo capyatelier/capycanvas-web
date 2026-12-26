@@ -4,6 +4,7 @@ from kits.photo import adjust, panels
 TAB = 'hdr'
 CLIP = 'hdr-curves'
 CHIP = 'HDR curves'
+HDR = True
 SHOWS = 'A finger pulls down the lower part of a curve that runs in stops, past white. The sky over a city at night goes deep and dark, while the towers stay lit.'
 PLAN = {'at': (850, -354), 'size': (830, 936), 'pins': [[0.62, 0.62], [0.8, 0.8]],
         'path': [(0, (0.38, 0.38)), (0.15, (0.38, 0.38)), (2.1, (0.42, 0.16)), (2.45, (0.42, 0.16)), (3.35, (0.4, 0.33)), (3.6, (0.4, 0.33)), (5.2, (0.42, 0.17))]}

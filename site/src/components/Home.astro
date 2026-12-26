@@ -1,5 +1,5 @@
 ---
-import footage from '../data/clips.json';
+import recorded from '../data/clips.json';
 import { landingContent } from '../data/landing-content.mjs';
 import { appUrl, repositoryUrl, route, type Locale } from '../lib/site';
 import Phrase from './Phrase.astro';
@@ -14,8 +14,9 @@ const sizes: Record<string, [number, number]> = {
   devices: [1800, 600], files: [1920, 1080], 'dry-media': [1600, 1112],
   'workspace-zen': [1920, 1200], 'workspace-devices': [1920, 1200], 'workspace-toolbars': [1920, 1200], 'workspace-workspaces': [1920, 1200], 'workspace-hotkeys': [1920, 1200], 'workspace-gallery': [1920, 1200],
 };
-const clip = (path: keyof typeof footage) => ({ 'data-src': `/assets/${path}.webm`, 'data-fade': footage[path].fade || undefined });
-const landing = (name: string) => ({ ...clip(`landing/${name}` as keyof typeof footage), 'data-poster': `/assets/landing/${name}.webp` });
+const footage: Record<string, { seconds: number; fade: number; hdr?: boolean }> = recorded;
+const clip = (path: string) => ({ 'data-src': `/assets/${path}.webm`, 'data-hdr': footage[path].hdr && `/assets/${path}-hdr.webm`, 'data-fade': footage[path].fade || undefined });
+const landing = (name: string) => ({ ...clip(`landing/${name}`), 'data-poster': `/assets/landing/${name}.webp` });
 const picture = (name: string) => { const [width, height] = sizes[name] ?? [1600, 900]; return { src: `/assets/landing/${name}.webp`, width, height }; };
 const brushes = {
   watercolor: ['watercolor', 'watercolor-clear-water', 'watercolor-broad-wash', 'watercolor-glaze', 'watercolor-lifting', 'watercolor-dry-brush', 'watercolor-rigger'],
@@ -173,6 +174,11 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
   const saveData = connection?.saveData;
   const ahead = () => !saveData && !['slow-2g', '2g', '3g'].includes(connection?.effectiveType ?? '');
 
+  const brightScreen = matchMedia('(dynamic-range: high)');
+  let playsHdr = false;
+  navigator.mediaCapabilities?.decodingInfo({ type: 'file', video: { contentType: 'video/webm; codecs="vp09.02.41.10.01.09.16.09.00"', width: 1920, height: 1080, bitrate: 1400000, framerate: 30, colorGamut: 'rec2020', transferFunction: 'pq' } })
+    .then(({ supported }) => { playsHdr = supported; }, () => {});
+  const source = (clip: HTMLVideoElement) => playsHdr && brightScreen.matches && clip.dataset.hdr || clip.dataset.src!;
   const due = (clip: HTMLVideoElement, early: number) => clip.duration - clip.currentTime <= Number(clip.dataset.fade ?? 0) + early;
 
   const reel = document.querySelector<HTMLElement>('[data-reel]');
@@ -354,7 +360,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
     const opacity = (n: number) => getComputedStyle(frames[n]).opacity;
     const play = () => parts.forEach((clips, n) => clips.forEach(clip => {
       if (n !== current || clip !== active(n) || !visible || document.hidden || !playable(n)) { clip.pause(); return; }
-      if (!clip.getAttribute('src')) clip.src = clip.dataset.src!;
+      if (!clip.getAttribute('src')) clip.src = source(clip);
       clip.play().catch(error => { if (error.name === 'NotAllowedError' && clip === active(current) && clip.paused) { refused = true; run(); } });
     }));
     const drop = (clip: HTMLVideoElement) => {
@@ -437,7 +443,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
     const warm = (clip?: HTMLVideoElement) => {
       if (!clip || clip.getAttribute('src') || !ahead() || reduced.matches || refused) return;
       clip.preload = 'auto';
-      clip.src = clip.dataset.src!;
+      clip.src = source(clip);
     };
     const length = (clip: HTMLVideoElement) => clip.duration - (held ? 0 : Number(clip.dataset.fade ?? 0));
     const fill = () => {
@@ -561,7 +567,10 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
         requestAnimationFrame(() => confirm(n, clip, ticket));
       });
       clip.addEventListener('canplaythrough', () => { if (clip === active(current) && !clip.paused) warm(upcoming()); });
-      clip.addEventListener('error', () => { if (clip === active(current)) run(); });
+      clip.addEventListener('error', () => {
+        if (clip.dataset.hdr && clip.getAttribute('src') === clip.dataset.hdr) { playsHdr = false; clip.src = clip.dataset.src!; }
+        if (clip === active(current)) run();
+      });
       clip.addEventListener('ended', () => {
         if (clip !== active(current)) return;
         if (held) run();

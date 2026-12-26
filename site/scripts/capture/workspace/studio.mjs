@@ -643,7 +643,7 @@ export class Finger {
     await this.place(this.at, false);
   }
 
-  async stroke(points, { seconds = 1, pressure = () => .6, tilt = () => [0, 0], ease = 'balanced', press = .02, rest = .04 } = {}) {
+  async stroke(points, { seconds = 1, pressure = () => .6, tilt = () => [0, 0], ease = 'balanced', press = .02, rest = .04, vanish = false } = {}) {
     const along = walk(points), at = t => along(typeof ease === 'function' ? ease(t) : clock(t, ease)), state = t => ({ pressure: pressure(t), tilt: tilt(t) });
     await this.place(points[0], true);
     await this.pen('mouseMoved', points[0], { pressure: 0 });
@@ -666,9 +666,10 @@ export class Finger {
       await wait(1 / 120);
     }
     await wait(rest);
+    if (vanish) await this.hide();
     await this.pen('mouseReleased', at(1), { pressure: 0 });
     await this.pen('mouseMoved', [-40, -40], { pressure: 0 });
-    await this.place(at(1), false);
+    if (!vanish) await this.place(at(1), false);
   }
 
   async drag(to, { seconds = .8, press = .15, amount = 0, rest = .2, ease = 'balanced' } = {}) {

@@ -68,16 +68,16 @@ def scene_light(name, gain=1.0, kind='exr'):
     return stored(f'{Path(name).stem}-{digest}', lambda: read(name) * gain, kind)
 
 
-def split_light(name, gain, left):
+def split_light(name, gain, left, line=1.0):
     def halves():
         fine = read(name)[:, left:left + 960] * gain
         code = np.where(fine <= 0.0031308, fine * 12.92, 1.055 * np.maximum(fine, 1e-9) ** (1 / 2.4) - 0.055)
         code = np.round(np.clip(code, 0, 1) * 255) / 255
         coarse = np.where(code <= 0.04045, code / 12.92, ((code + 0.055) / 1.055) ** 2.4)
-        coarse[:, -3:] = 1
+        coarse[:, -3:] = line
         return np.concatenate([coarse, fine], axis=1)
 
-    digest = hashlib.sha256((ASSETS / name).read_bytes() + repr((gain, left)).encode()).hexdigest()[:12]
+    digest = hashlib.sha256((ASSETS / name).read_bytes() + repr((gain, left, line)).encode()).hexdigest()[:12]
     return stored(f'{Path(name).stem}-split-{digest}', halves)
 
 
@@ -95,6 +95,8 @@ def signal(linear):
 
 
 def tone_dial(app, across, along):
+    if app.hdr:
+        return
     panels(app, ('proof', (260, 60), (520, 560)))
     press(app, 'SDR')
     left, top, _, _ = app.find('Proof', 'Group')
@@ -145,7 +147,7 @@ def exported(app, file):
 
 def another(app, **window):
     picker, _, _, _, binary = app.app.args[:5]
-    return type(app)(binary, picker, **window)
+    return type(app)(binary, picker, hdr=app.hdr, **window)
 
 
 def card(height, width, radius):

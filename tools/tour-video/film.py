@@ -35,14 +35,31 @@ class Refused(Exception):
     pass
 
 
+def shots(folder):
+    return sorted(str(file) for file in Path(folder).iterdir())
+
+
+def pixels(file):
+    if str(file).endswith('.npy'):
+        return np.load(file).astype(np.float32) * 255
+    return np.asarray(Image.open(file).convert('RGB'), dtype=np.float32)
+
+
+def keep(file, image):
+    if str(file).endswith('.npy'):
+        np.save(file, (image / 255).astype(np.float16))
+    else:
+        Image.fromarray(np.clip(image, 0, 255).astype(np.uint8)).save(file, compress_level=1)
+
+
 class Film:
-    def __init__(self, binary, picker, scale=2, theme='light', loop_s=7.0, side=0, above=0, below=0):
-        self.scale, self.loop_s = scale, loop_s
+    def __init__(self, binary, picker, scale=2, theme='light', loop_s=7.0, side=0, above=0, below=0, hdr=False):
+        self.scale, self.loop_s, self.hdr = scale, loop_s, hdr
         self.window = [round(WIDTH / scale) + 2 * (EDGE + side), round(HEIGHT / scale) + 2 * (HEADER + above) + below]
         self.crop = [round((EDGE + side) * scale), round((HEADER + above) * scale), WIDTH, HEIGHT]
         self.log, self.cues, self.t, self.frames, self.dots, self.camera = [], [], 0.0, None, [], None
         self.shown, self.start_s = 0, 0.0
-        self.app = subprocess.Popen([picker, 'run', 'test', '--', binary, *map(str, self.window), str(scale), str(CLOCK)], stdin=subprocess.PIPE,
+        self.app = subprocess.Popen([picker, 'run', 'test', '--', binary, *map(str, self.window), str(scale), str(CLOCK), *['--hdr'] * hdr], stdin=subprocess.PIPE,
                                     stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         self.answer()
         self.act('set_theme', theme=theme)
@@ -275,7 +292,7 @@ def dotted(image, at, pressed, size=DOT_PX):
     cover = np.clip(radius + 0.5 - np.hypot(xs - x, ys - y), 0, 1)[..., None]
     under = image[top:bottom, left:right]
     grey, alpha = (72, 0.72) if pressed else (128, 0.65)
-    inverted = 255 - under @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
+    inverted = np.maximum(255 - under @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32), 0)
     dot = grey * alpha + inverted[..., None] * (1 - alpha)
     image[top:bottom, left:right] = under * (1 - cover) + dot * cover
     return image
@@ -291,5 +308,4 @@ def stamp_dots(frames, dots, seen):
         if abs(times[near] - k / FPS) > 0.6 / CLOCK:
             continue
         _, at, pressed = dots[near]
-        image = np.asarray(Image.open(file).convert('RGB'), dtype=np.float32).copy()
-        Image.fromarray(np.clip(dotted(image, seen(*at), pressed), 0, 255).astype(np.uint8)).save(file, compress_level=1)
+        keep(file, dotted(pixels(file).copy(), seen(*at), pressed))

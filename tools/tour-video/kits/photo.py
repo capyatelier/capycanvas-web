@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from PIL import Image
 
-from film import FPS, HEIGHT, TITLES, WIDTH, dotted, smooth
+from film import FPS, HEIGHT, TITLES, WIDTH, dotted, keep, pixels, shots, smooth
 from motion import LEAD_S
 from pens import trace
 
@@ -64,7 +64,7 @@ class Take:
         self.dots, self.seen = dots, seen
 
     def picture(self, frame):
-        image = np.asarray(Image.open(self.files[min(frame, len(self.files) - 1)]).convert('RGB'), dtype=np.float32)
+        image = pixels(self.files[min(frame, len(self.files) - 1)])
         near = [d for d in self.dots if abs(d[0] - frame / FPS) < 0.01]
         return dotted(image.copy(), self.seen(*near[0][1]), near[0][2]) if near else image
 
@@ -75,7 +75,7 @@ def take(app, name, hold=False):
     kept = app.frames, app.shown, app.start_s, app.dots
     app.frames, app.shown, app.start_s, app.dots = folder, 0, 0.0, []
     app.film(hold)
-    filmed = Take(folder, sorted(folder.glob('*.png')), app.dots, app.seen)
+    filmed = Take(folder, shots(folder), app.dots, app.seen)
     app.frames, app.shown, app.start_s, app.dots = kept
     return filmed
 
@@ -86,6 +86,10 @@ def still(app, name, settle_s=0):
         app.run()
     app.wait(1 / FPS)
     return take(app, name, hold=True)
+
+
+def resized(image, size):
+    return np.stack([np.asarray(Image.fromarray(band).resize(size, Image.LANCZOS)) for band in np.moveaxis(image.astype(np.float32), 2, 0)], axis=2)
 
 
 def eased(t, start, seconds, first=0.0, last=1.0):
@@ -103,9 +107,9 @@ def edit(app, ends_s, picture):
     app.frames.mkdir(parents=True, exist_ok=True)
 
     def write(k):
-        image = np.clip(picture(k / FPS, k), 0, 255).astype(np.uint8)
+        image = picture(k / FPS, k)
         assert image.shape[:2] == (HEIGHT, WIDTH)
-        Image.fromarray(image).save(app.frames / f'{k:05}.png', compress_level=1)
+        keep(app.frames / f"{k:05}.{'npy' if app.hdr else 'png'}", image)
 
     with ThreadPoolExecutor(8) as pool:
         list(pool.map(write, range(count)))

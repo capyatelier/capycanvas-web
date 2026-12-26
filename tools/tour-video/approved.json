@@ -175,10 +175,10 @@
   "set": {}
  },
  "graphite-pastel": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "ac470c52957af673",
+  "app": "v1.2.0-beta.4-6-gd8f87200f9",
+  "build": "542f511126630f3e",
   "scene": "tools/tour-video/scenes/graphite/7-pastel.py",
-  "scene_sha256": "8c4f6a58bc8cb41467e15bd677bee7030cd26ef1e3db507382ea7f92bdb5df60",
+  "scene_sha256": "4eb02d96eb7a54af36628d2429b26f88ca53c0970d6a428f7bf3be4fda6aea47",
   "set": {}
  },
  "graphite-pencil-shading": {
@@ -196,8 +196,8 @@
   "set": {}
  },
  "hdr-32-bit-float": {
-  "app": "v1.2.0-beta.2-2-g9d28f28a9b",
-  "build": "629a5cbf0403b72e",
+  "app": "v1.2.0-beta.4-6-gd8f87200f9",
+  "build": "b2e4b52125d2ebef",
   "scene": "tools/tour-video/scenes/hdr/4-32-bit-float.py",
   "scene_sha256": "ca927dd7abc3dd84e6485ea1d14577fb058d5920e8008f671537167dd817816b",
   "set": {}
@@ -210,29 +210,29 @@
   "set": {}
  },
  "hdr-color-wheel": {
-  "app": "v1.1.0-2623-gb475f61982",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.4-6-gd8f87200f9",
+  "build": "b2e4b52125d2ebef",
   "scene": "tools/tour-video/scenes/hdr/2-hdr-color-wheel.py",
   "scene_sha256": "d18803b1539f1d4e38a8569915be1225d4b5018d08a7195d25f87193f44ade02",
   "set": {}
  },
  "hdr-curves": {
-  "app": "v1.1.0-2623-gb475f61982",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.4-6-gd8f87200f9",
+  "build": "b2e4b52125d2ebef",
   "scene": "tools/tour-video/scenes/hdr/5-hdr-curves.py",
   "scene_sha256": "7ee3cd18a5f0d198fc2bc1200a5eceea8bf2802a8258274f3a4b0411f071669b",
   "set": {}
  },
  "hdr-file-formats": {
-  "app": "v1.1.0-2622-g39a3fc05e3-dirty",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.4-6-gd8f87200f9",
+  "build": "b2e4b52125d2ebef",
   "scene": "tools/tour-video/scenes/hdr/7-hdr-file-formats.py",
-  "scene_sha256": "3883707d3628bda00269e0dbe8efd44dc7c149c6fd27fb237f793e75f28761ac",
+  "scene_sha256": "82c2decfb76a33dabb3e1b16e0371cd4db2b1b338c701233811506000da350b8",
   "set": {}
  },
  "hdr-paint": {
-  "app": "v1.1.0-2623-gb475f61982",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.4-6-gd8f87200f9",
+  "build": "b2e4b52125d2ebef",
   "scene": "tools/tour-video/scenes/hdr/1-paint-in-hdr.py",
   "scene_sha256": "b45aacb7a2bfe604c9c92d53d95482b611f9d09e3157eda7217feab2fc768b8c",
   "set": {}

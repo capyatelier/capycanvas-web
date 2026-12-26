@@ -615,12 +615,22 @@ All the brush tabs, December 2026:
 - When a brush's engine changes, film its clip on the old and new builds side by side.
   Painterly Blender now drags paint much further, so its clip was made again with more
   Stretch and the same bands and shapes.
-- Zen mode's ensō is painted with Sumi Brush.
+- Pastel: "make the lines slightly imperfect and varying". Nine bars with one tilt,
+  spacing and outline look stamped. Give each its own lean, bow, ends and grip on the
+  stick, and check that wide and narrow don't alternate.
+- Zen mode's ensō is painted with Sumi Brush, "in the middle of the sky". Its first
+  path looked unreal, "not just the landing, but the whole path". When a video repeats
+  something an approved clip already does well, play that clip's own pen path
+  (`make.py trace`) instead of drawing a new one.
 - Titles: "Algorithmic blending", "From line art to illustration", "Native vector
   brushes", "Ink that acts like ink", "Physical graphite simulation", and "One layout
   for sketching, another for finishing". Name what the tab is, in few words. A list of
   effects ("pools, splits and runs dry") was replaced.
 - The first HDR chip is "Paint with HDR pigment", not "Paint directly in HDR".
+- HDR clips should really be HDR "on compatible screens". An `HDR = True` scene is
+  filmed twice, and its bright take is checked for what the normal one hides: in
+  32-bit float the white line between the halves was exposed with the picture and
+  shone through the filter bar.
 - Several Special effects and Photo clips had "a fine grey line" on the top or left: one
   row of the app's backdrop, because the app had centred the picture a pixel off the
   frame. `fit` now keeps the frame inside the picture. Look at all four edges.

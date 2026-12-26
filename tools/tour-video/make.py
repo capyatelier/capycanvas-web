@@ -28,9 +28,14 @@ HOLD_S = 0.15
 PHONE_X = (240, 1680)
 CAPTION_Y = 648
 sys.path.insert(0, str(KIT))
-from film import Film, Refused, stamp_dots  # noqa: E402
+from film import Film, Refused, pixels, shots, stamp_dots  # noqa: E402
 from motion import LEAD_S, Recording, check, late  # noqa: E402
 FADE_S = LEAD_S - HOLD_S
+WHITE_NITS, SCREEN_NITS, PEAK_NITS = 203, 1000, 10000
+SRGB_TO_WIDE = np.array([[0.627403896, 0.329283038, 0.043313066], [0.069097289, 0.919540395, 0.011362316], [0.016391439, 0.088013308, 0.895595253]], dtype=np.float32).T
+SDR_SOURCE, SDR_CODING = 'rgb24', ['-crf', '30', '-pix_fmt', 'yuv420p']
+HDR_SOURCE, HDR_CODING = 'rgb48le', ['-crf', '20', '-profile:v', '2', '-vf', 'scale=in_range=pc:out_range=tv:out_color_matrix=bt2020,format=yuv420p10le,'
+                                     'setparams=range=tv:colorspace=bt2020nc:color_primaries=bt2020:color_trc=smpte2084']
 
 
 def programs():
@@ -97,7 +102,7 @@ def painted(png):
 
 
 def laid(end, paper):
-    return np.abs(rgb(end) - rgb(paper)).sum(axis=2) > 30
+    return np.abs(pixels(end) - pixels(paper)).sum(axis=2) > 30
 
 
 def framing(mask):
@@ -131,22 +136,34 @@ def frames(out):
     return sorted(glob.glob(str(out / 'frames/*.png')))
 
 
-def rgb(path):
-    return np.asarray(Image.open(path).convert('RGB'), dtype=np.float32)
+def plain(image):
+    return np.clip(image, 0, 255).round().astype(np.uint8)
 
 
-def cut(files, loop_s, webm, poster):
+def bright(image):
+    code = np.abs(image) / 255
+    light = np.sign(image) * np.where(code <= 0.04045, code / 12.92, ((code + 0.055) / 1.055) ** 2.4)
+    wide = np.clip(light @ SRGB_TO_WIDE, 0, None)
+    top = SCREEN_NITS / WHITE_NITS
+    knee, peak = top * 0.75, np.maximum(wide.max(axis=2, keepdims=True), 1e-6)
+    shown = np.where(peak <= knee, peak, top - (top - knee) ** 2 / np.maximum(peak + top - 2 * knee, 1e-6))
+    power = (wide * shown / peak * WHITE_NITS / PEAK_NITS) ** 0.1593017578125
+    return (np.clip((0.8359375 + 18.8515625 * power) / (1 + 18.6875 * power), 0, 1) ** 78.84375 * 65535).round().astype('<u2')
+
+
+def cut(files, loop_s, webm):
     painting = files[:round((loop_s - LEAD_S) * FPS)]
-    finished, blank = rgb(files[len(painting)]), rgb(files[0])
+    finished, blank = pixels(files[len(painting)]), pixels(files[0])
     reading = ThreadPoolExecutor(8)
     height, width = finished.shape[:2]
-    ff = subprocess.Popen(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{width}x{height}', '-r', str(FPS), '-i', '-',
-                           '-c:v', 'libvpx-vp9', '-crf', '30', '-b:v', '1400k', '-deadline', 'good', '-cpu-used', '2', '-row-mt', '1', '-tile-columns', '2', '-threads', '16', '-g', '9999',
-                           '-pix_fmt', 'yuv420p', '-an', webm], stdin=subprocess.PIPE)
-    put = lambda image: ff.stdin.write(np.clip(image, 0, 255).round().astype(np.uint8).tobytes())
+    source, coding, encoded = (HDR_SOURCE, HDR_CODING, bright) if files[0].endswith('.npy') else (SDR_SOURCE, SDR_CODING, plain)
+    ff = subprocess.Popen(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', source, '-s', f'{width}x{height}', '-r', str(FPS), '-i', '-',
+                           '-c:v', 'libvpx-vp9', '-b:v', '1400k', '-deadline', 'good', '-cpu-used', '2', '-row-mt', '1', '-tile-columns', '2', '-threads', '16', '-g', '9999',
+                           *coding, '-an', webm], stdin=subprocess.PIPE)
+    put = lambda image: ff.stdin.write(encoded(image))
     fade = round(FADE_S * FPS)
-    for image in reading.map(rgb, painting, buffersize=24):
-        put(image)
+    for image in reading.map(lambda file: encoded(pixels(file)), painting, buffersize=24):
+        ff.stdin.write(image)
     for _ in range(round(loop_s * FPS) - fade - len(painting)):
         put(finished)
     for k in range(1, fade + 1):
@@ -156,7 +173,10 @@ def cut(files, loop_s, webm, poster):
     ff.stdin.close()
     if ff.wait():
         raise SystemExit('ffmpeg failed')
-    Image.fromarray(finished.astype(np.uint8)).resize((1600, 900), Image.Resampling.LANCZOS).save(poster, quality=84, method=6)
+
+
+def still(file, poster):
+    Image.open(file).convert('RGB').resize((1600, 900), Image.Resampling.LANCZOS).save(poster, quality=84, method=6)
 
 
 def sheet(files, path):
@@ -219,7 +239,10 @@ def render_one(path, args, tool):
             'set': dict(item.split('=', 1) for item in args.set), 'note': args.note, 'app': tool.revision, 'build': clip.build,
             'scene_sha256': clip.sha256, 'painting_ends_s': round(clip.ends_s, 2), 'seconds': clip.loop_s}
     (dest / 'meta.json').write_text(json.dumps(meta, indent=1))
-    cut(clip.files, clip.loop_s, str(dest / f'{name}.webm'), dest / 'poster.webp')
+    cut(clip.files, clip.loop_s, str(dest / f'{name}.webm'))
+    still(clip.files[-1], dest / 'poster.webp')
+    if getattr(module, 'HDR', False):
+        cut(filmed(module, plan, tool, dest, hdr=True).files, clip.loop_s, str(dest / f'{name}-hdr.webm'))
     sheet(clip.files, dest / 'sheet.png')
     row(clip.files, clip.ends_s, dest / 'row.png')
     Image.open(clip.files[-1]).convert('RGB').save(dest / 'end.png')
@@ -251,17 +274,17 @@ def painted_by_engine(module, plan, tool, dest):
                            sha256=hashlib.sha256(text.encode()).hexdigest(), build=tool.engine_build)
 
 
-def filmed(module, plan, tool, dest):
-    shots = dest / 'frames'
-    shutil.rmtree(shots, ignore_errors=True)
-    film = Film(tool.app, tool.picker, **getattr(module, 'WINDOW', {}))
-    film.frames = shots
+def filmed(module, plan, tool, dest, hdr=False):
+    folder = dest / ('frames-hdr' if hdr else 'frames')
+    shutil.rmtree(folder, ignore_errors=True)
+    film = Film(tool.app, tool.picker, hdr=hdr, **getattr(module, 'WINDOW', {}))
+    film.frames = folder
     try:
         module.film(film, plan)
         ends_s = film.finish()
     finally:
         film.close()
-    files = sorted(map(str, shots.glob('*.png')))
+    files = shots(folder)
     stamp_dots(files, film.dots, film.seen)
     if ends_s > film.loop_s - LEAD_S:
         return SimpleNamespace(problem=f'the action ends at {ends_s:.2f} s, but the {film.loop_s} s loop holds the finished picture from {film.loop_s - LEAD_S:.2f} s')
@@ -388,16 +411,31 @@ def review(args):
     print(page)
 
 
+def trace(args):
+    module, plan = load(chosen([args.scene])[0], [])
+    t, x, y, pressure, altitude, azimuth = np.array(module.build(plan, None).strokes[args.stroke]['samples']).T[:, ::2]
+    unit = max(np.ptp(x), np.ptp(y)) / 2
+    lean = 1 / np.tan(np.radians(altitude))
+    tilt = [np.degrees(np.arctan(lean * axis(np.radians(azimuth)))) for axis in (np.cos, np.sin)]
+    rows = np.column_stack([(x - (x.min() + x.max()) / 2) / unit, (y - (y.min() + y.max()) / 2) / unit, pressure, *tilt])
+    samples = ',\n'.join(f'  {json.dumps([round(v, n) for v, n in zip(row, (4, 4, 4, 1, 1))])}' for row in rows.tolist())
+    Path(args.out).write_text(f'{{\n "clip": "{module.CLIP}", "seconds": {t[-1]:.3f},\n "samples": [\n{samples}\n ]\n}}\n')
+    print(f'{args.out}: {len(rows)} samples over {t[-1]:.2f} s')
+
+
 def install(args):
     for name in args.names:
         meta = json.loads((WORK / name / 'meta.json').read_text())
         shutil.copy(WORK / name / f'{name}.webm', SITE / f"site/public/assets/landing/{meta['clip']}.webm")
         shutil.copy(WORK / name / 'poster.webp', SITE / f"site/public/assets/landing/{meta['clip']}.webp")
+        bright_take = WORK / name / f'{name}-hdr.webm'
+        if bright_take.exists():
+            shutil.copy(bright_take, SITE / f"site/public/assets/landing/{meta['clip']}-hdr.webm")
         approved = json.loads(APPROVED.read_text()) if APPROVED.exists() else {}
         approved[meta['clip']] = {k: meta[k] for k in ('scene', 'set', 'app', 'build', 'scene_sha256')}
         APPROVED.write_text(json.dumps(approved, indent=1, sort_keys=True) + '\n')
         footage = json.loads(FOOTAGE.read_text())
-        footage[f"landing/{meta['clip']}"] = {'seconds': int(meta['seconds']) if meta['seconds'] % 1 == 0 else meta['seconds'], 'fade': FADE_S}
+        footage[f"landing/{meta['clip']}"] = {'seconds': int(meta['seconds']) if meta['seconds'] % 1 == 0 else meta['seconds'], 'fade': FADE_S, **({'hdr': True} if bright_take.exists() else {})}
         FOOTAGE.write_text('{\n' + ',\n'.join(f' {json.dumps(clip)}: {json.dumps(facts)}' for clip, facts in sorted(footage.items())) + '\n}\n')
         print(f"site/public/assets/landing/{meta['clip']}.webm and .webp, recorded in {APPROVED.relative_to(SITE)} and {FOOTAGE.relative_to(SITE)}")
 
@@ -429,6 +467,11 @@ def main():
     p.add_argument('--tag', default='Not released yet')
     p.add_argument('--tagged', nargs='+', default=[], metavar='CLIP', help='clips that carry the tag')
     p.set_defaults(run=tour)
+    p = commands.add_parser('trace', help='write the pen path of one stroke, so an app recording can play it')
+    p.add_argument('scene', help='a clip or scene file of the engine')
+    p.add_argument('out')
+    p.add_argument('--stroke', type=int, default=0)
+    p.set_defaults(run=trace)
     p = commands.add_parser('install', help='copy approved videos into the site and record them')
     p.add_argument('names', nargs='+')
     p.set_defaults(run=install)

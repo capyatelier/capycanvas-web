@@ -36,12 +36,12 @@
  "landing/graphite-pastel": {"seconds": 7, "fade": 0.35},
  "landing/graphite-pencil-shading": {"seconds": 7, "fade": 0.35},
  "landing/graphite-tissue": {"seconds": 7, "fade": 0.35},
- "landing/hdr-32-bit-float": {"seconds": 7, "fade": 0.35},
+ "landing/hdr-32-bit-float": {"seconds": 7, "fade": 0.35, "hdr": true},
  "landing/hdr-color-spaces": {"seconds": 7.5, "fade": 0.35},
- "landing/hdr-color-wheel": {"seconds": 7, "fade": 0.35},
- "landing/hdr-curves": {"seconds": 7, "fade": 0.35},
- "landing/hdr-file-formats": {"seconds": 7, "fade": 0.35},
- "landing/hdr-paint": {"seconds": 7, "fade": 0.35},
+ "landing/hdr-color-wheel": {"seconds": 7, "fade": 0.35, "hdr": true},
+ "landing/hdr-curves": {"seconds": 7, "fade": 0.35, "hdr": true},
+ "landing/hdr-file-formats": {"seconds": 7, "fade": 0.35, "hdr": true},
+ "landing/hdr-paint": {"seconds": 7, "fade": 0.35, "hdr": true},
  "landing/hdr-tone-mapping": {"seconds": 7, "fade": 0.35},
  "landing/ink-antique-pen": {"seconds": 7, "fade": 0.35},
  "landing/ink-blotty-ink": {"seconds": 7, "fade": 0.35},
@@ -90,5 +90,5 @@
  "landing/workspace-hotkeys": {"seconds": 12.366, "fade": 0.5},
  "landing/workspace-toolbars": {"seconds": 11.9, "fade": 0.6},
  "landing/workspace-workspaces": {"seconds": 12, "fade": 0.3},
- "landing/workspace-zen": {"seconds": 12.587, "fade": 0.6}
+ "landing/workspace-zen": {"seconds": 14.043, "fade": 0.6}
 }

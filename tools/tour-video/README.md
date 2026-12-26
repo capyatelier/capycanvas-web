@@ -57,6 +57,17 @@ with numpy and Pillow, and ffmpeg with libvpx-vp9. Work files go to
    painting and fades back to its starting picture over its last `FADE_S`
    (0.35 s), so it loops seamlessly and the next chip starts without a still.
 
+## HDR takes
+
+Set `HDR = True` in an app scene and `render` films it twice: once for normal
+screens, and once with the app showing its HDR output. The second film's frames are
+half-float arrays in which 1.0 is normal white, so dots, bars and edits work the
+same in both. It is cut to `<CLIP>-hdr.webm`, 10-bit VP9 in BT.2020 PQ with normal
+white at 203 nits and brighter light eased off to fit a 1,000-nit screen, the way
+the app fits it. `install` copies it and marks the clip in `clips.json`. The page
+then plays it on a screen with extra brightness in a browser that can show it, and
+the normal video everywhere else.
+
 ## Scenes
 
 - `Scene(paper, tint, relief, paper_seed, loop_s=7.0)`: a 1920 × 1080 sheet.

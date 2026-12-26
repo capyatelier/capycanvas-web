@@ -21,13 +21,20 @@ const loop = ([x, y], radius, turns = 1.25, steps = 30) => Array.from({ length: 
   const angle = Math.PI + turns * 2 * Math.PI * i / steps;
   return [x + radius * Math.cos(angle), y + radius * .8 * Math.sin(angle)];
 });
-const enso = ([x, y], radius, { from = .75 * Math.PI, sweep = 1.82 * Math.PI, steps = 90, wobble = .035, drift = [6, -4] } = {}) => Array.from({ length: steps + 1 }, (_, i) => {
-  const u = i / steps, angle = from + sweep * u, r = radius * (1 + wobble * Math.sin(2 * angle + .7) + wobble * .6 * Math.sin(3 * angle + 2.1) - .05 * u);
-  return [x + drift[0] * u + r * Math.cos(angle), y + drift[1] * u + r * .96 * Math.sin(angle)];
-});
-const inked = width => { const s = 1 - Math.sqrt((1 - width) / .875); return .5 * s + .5 * s * s; };
-const brushed = t => inked(t < .07 ? .55 + .45 * t / .07 : t < .55 ? 1 - .1 * (t - .07) / .48 : .13 + .77 * (1 - ((t - .55) / .45) ** 2));
-const sweeping = t => (t < .15 ? t * t / .3 : t - .075) / .925;
+const ring = JSON.parse(await readFile(new URL('enso.json', import.meta.url), 'utf8'));
+const inked = width => { const s = 1 - Math.sqrt(Math.min(1, (1 - width) / .875)); return .5 * s + .5 * s * s; };
+const traced = ({ samples }, [x, y], size) => {
+  const between = (list, u) => {
+    const i = Math.min(list.length - 2, Math.floor(u * (list.length - 1))), s = u * (list.length - 1) - i;
+    return list[i].map((v, k) => v + (list[i + 1][k] - v) * s);
+  };
+  const lengths = [[0]];
+  samples.forEach((at, i) => i && lengths.push([lengths[i - 1][0] + Math.hypot(at[0] - samples[i - 1][0], at[1] - samples[i - 1][1])]));
+  return {
+    points: samples.map(([dx, dy]) => [x + size * dx, y + size * dy]),
+    pen: { ease: t => between(lengths, t)[0] / lengths.at(-1)[0], pressure: t => inked(between(samples, t)[2]), tilt: t => between(samples, t).slice(3) },
+  };
+};
 const cloud = [line([62, 262], [150, 262]), loop([82, 250], 9), loop([107, 237], 12), loop([131, 249], 9), loop([107, 243], 7, 1, 24), line([76, 256], [138, 254])];
 
 async function open(device, title) {
@@ -136,15 +143,15 @@ export const scenes = {
       await app.settle(1);
     },
     async record({ app, fingers: { hand }, hold, mark }) {
-      const ring = [1120, 640], bubble = [640, 230], path = enso([900, 260], 150);
+      const wheel = [1120, 640], bubble = [310, 245], enso = traced(ring, [640, 250], 150);
       await hold(.5);
       mark('color');
       await hand.glide(await app.center(/^Brush color$/), .6);
-      await hand.drag(ring, { seconds: .85, press: .15 });
+      await hand.drag(wheel, { seconds: .85, press: .15 });
       await hold(.2);
       mark('tool');
       await hand.glide(await app.center(/^Pencil · Brush$/), .6);
-      await hand.drag(bubble, { seconds: .8, press: .03, ease: 'early' });
+      await hand.drag(bubble, { seconds: .95, press: .03, ease: 'early' });
       await hold(.2);
       mark('zen');
       await hand.glide(await app.center(/^Zen mode$/), .6);
@@ -162,11 +169,10 @@ export const scenes = {
       await hand.tap();
       mark('picked');
       await hold(.15);
-      await hand.glide(path[0], .4);
+      await hand.glide(enso.points[0], .4);
       mark('enso');
-      await hand.stroke(path, { seconds: 1.3, pressure: brushed, ease: sweeping });
-      await hand.glide([930, 600], .5);
-      await hold(1.2);
+      await hand.stroke(enso.points, { seconds: 3.2, rest: 0, vanish: true, ...enso.pen });
+      await hold(1.3);
     },
   },
 
