@@ -76,24 +76,25 @@ export const additionalContent = {
     },
     "beta": {
       "title": "Programa beta",
-      "heading": "Pruebe las novedades antes que nadie",
+      "heading": "Pruebe la beta",
       "meta": "Pruebe la beta de {appName} en la web, Android, iPhone, iPad, Mac o Linux.",
-      "intro": "Las betas pueden fallar, así que {backup} antes. Si algo va mal, {feedback}.",
+      "intro": "Las betas pueden fallar, así que {backup} antes. {report}.",
+      "report": "Informe de los problemas en GitHub",
       "backup": "haga una copia de seguridad de sus dibujos",
       "openWeb": "Abrir la beta web",
       "joinPlay": "Unirse a la beta en Google Play",
       "joinTestFlight": "Unirse a la beta en TestFlight",
       "getFlatpak": "Descargar el Flatpak beta",
       "notes": {
-        "android": "Cuando se una, actualice {appName} en Google Play. La beta sustituye a la versión estable.",
-        "ipad": "Usa la app TestFlight de Apple. La beta sustituye a la versión de la App Store.",
+        "android": "Cuando se una, instale o actualice {appName} en Google Play. La beta sustituye a la versión estable.",
+        "ipad": "La beta sustituye a la versión de la App Store.",
         "mac": "Para Mac con Apple silicon. La beta sustituye a la versión de la App Store.",
         "linux": "Se instala junto a la versión estable y usa los mismos dibujos.",
-        "windows": "Aún no hay beta para Windows. La beta web tiene su propia galería.",
-        "other": "La beta web tiene su propia galería, aparte de la de la aplicación web."
+        "windows": "Aún no hay beta para Windows.",
+        "other": ""
       },
-      "regular": "Versión estable",
       "howToJoin": "Cómo unirse",
+      "drawings": "¿Dónde están mis dibujos?",
       "back": "Volver"
     },
     "betaSteps": {
@@ -104,45 +105,41 @@ export const additionalContent = {
       "backupLink": "Haga una copia de seguridad de sus dibujos.",
       "backup": {
         "title": "Antes de empezar",
-        "text": "Las betas reciben antes las novedades y se actualizan a menudo, así que puede haber errores. En Android, iPhone, iPad y Mac, la beta sustituye a la versión estable. En Linux, comparte los dibujos de la versión estable. Los dibujos que usen una novedad quizá solo se abran como vista previa en la versión estable.",
         "steps": [
           "Abra cada dibujo que quiera conservar y elija {saveCopy} para guardarlo como archivo. En Boceto, **Archivo** está en el {mainMenu}, o en la barra de menús en un Mac.",
           "Guarde las copias fuera de {appName}, por ejemplo en iCloud Drive o en la carpeta Descargas."
         ]
       },
       "web": {
-        "drawings": "**¿Dónde están mis dibujos?** La beta web tiene su propia galería. Sus dibujos siguen en la {webApp}. Para traer uno, elija {saveCopy} en la aplicación web y luego {openFile} en la beta.",
-        "updates": "**Actualizaciones.** La beta web es la que más se actualiza, a veces a diario. Recargue la página para tener la última versión.",
-        "back": "**Volver.** Abra la {webApp}. Para conservar un dibujo hecho en la beta, guarde allí una copia y ábrala en la aplicación web."
+        "drawings": "La beta web tiene su propia galería. Para pasar un dibujo entre ella y la {webApp}, elija {saveCopy} en una y luego {openFile} en la otra."
       },
       "android": {
         "steps": [
-          "{join} con la cuenta que usa en su teléfono o tableta.",
-          "Abra {listing} y toque **Actualizar** o **Instalar**. A partir de entonces, Google Play instalará las nuevas betas."
+          "{join} con la cuenta que usa en Play Store.",
+          "Abra {listing} y seleccione **Actualizar** o **Instalar**."
         ],
-        "join": "Únase a la prueba en Google Play",
+        "replaces": "La beta sustituye a la versión estable.",
+        "join": "Únase a la beta en Google Play",
         "listing": "{appName} en Google Play",
-        "noUpdate": "**¿Aún no hay actualización?** Compruebe que se unió con la misma cuenta. Una beta nueva puede tardar unas horas en aparecer mientras Google la revisa. El APK suele ser más reciente.",
-        "apk": "El APK se instala sobre la versión de Google Play y conserva sus dibujos. Descárguelo desde la {apkPage} y ábralo. Si Android lo pide, permita que su navegador instale aplicaciones. El APK no se actualiza solo: descargue cada uno nuevo desde la misma página o use Obtainium.",
+        "noUpdate": "**¿No hay actualización?** Una beta nueva puede tardar unas horas en aparecer.",
+        "apk": "Descargue el archivo .apk desde la página del APK y ábralo. Si Android lo pide, permita que su navegador instale aplicaciones. El APK no se actualiza solo.",
         "apkPage": "página del APK",
-        "obtainium": "{add}. Si el enlace no se abre, añada esta dirección en Obtainium:",
-        "add": "Añadir {appName} a Obtainium",
-        "back": "**Volver.** En la página de {appName} en Google Play, abandone la prueba. Conserve la app hasta que Google Play ofrezca la siguiente versión estable y actualícela entonces. Android no puede instalar una versión anterior sobre la beta. Para cambiar hoy mismo, haga una copia de seguridad de sus dibujos, desinstale {appName} y vuelva a instalarlo desde Google Play. Al desinstalar se borran los dibujos guardados en la app."
+        "obtainium": "Para recibir actualizaciones, {add} o añada esta dirección en Obtainium:",
+        "add": "añada {appName} a Obtainium",
+        "back": "**Para salir de la beta,** abandone la prueba en la página de {appName} en Google Play. Mantenga la app instalada hasta que Google Play ofrezca una versión estable más nueva."
       },
       "apple": {
         "steps": [
-          "Abra la {invitation} en el dispositivo que quiera usar. Si no tiene TestFlight, instálelo desde la App Store y vuelva a abrir la invitación.",
+          "Instale {testFlight} si no lo tiene y abra la {invitation} en el dispositivo que vaya a usar.",
           "Acepte la invitación e instale la beta."
         ],
         "invitation": "invitación de TestFlight",
-        "updates": "**Actualizaciones.** TestFlight instala las nuevas betas si tiene activadas las actualizaciones automáticas. Cada beta deja de funcionar a los 90 días, así que actualice antes.",
-        "back": "**Volver.** En TestFlight, abra {appName} y deje de probarlo. Después, instale {appName} desde la {appStore}."
+        "back": "**Para salir de la beta,** {backup}, deje de probar {appName} en TestFlight e instale {appName} desde la {appStore}."
       },
       "linux": {
-        "install": "Abra el {flatpak} en GNOME Software o KDE Discover, o instálelo desde el terminal:",
+        "install": "Abra el {flatpak} en su centro de software, o instálelo desde el terminal:",
         "flatpak": "Flatpak beta",
-        "shared": "La beta se instala junto a la versión estable y usa los mismos dibujos. El menú de aplicaciones abre la versión que instaló por última vez. Su centro de software la actualiza.",
-        "back": "**Volver.** Para que el menú de aplicaciones vuelva a abrir la versión estable:",
+        "back": "Si también tiene la versión estable, con esto el menú de aplicaciones vuelve a abrirla:",
         "remove": "Para quitar la beta:"
       }
     },
@@ -237,24 +234,25 @@ export const additionalContent = {
     },
     "beta": {
       "title": "Programa beta",
-      "heading": "Experimente as novidades primeiro",
+      "heading": "Experimente o beta",
       "meta": "Experimente o beta do {appName} na web, no Android, iPhone, iPad, Mac ou Linux.",
-      "intro": "Betas podem dar problema, então {backup} antes. Se algo der errado, {feedback}.",
+      "intro": "Betas podem dar problema, então {backup} antes. {report}.",
+      "report": "Relate problemas no GitHub",
       "backup": "faça backup dos seus desenhos",
       "openWeb": "Abrir o beta da web",
       "joinPlay": "Entrar no beta pelo Google Play",
       "joinTestFlight": "Entrar no beta pelo TestFlight",
       "getFlatpak": "Baixar o Flatpak beta",
       "notes": {
-        "android": "Depois de entrar, atualize o {appName} no Google Play. O beta substitui a versão estável.",
-        "ipad": "Usa o app TestFlight da Apple. O beta substitui a versão da App Store.",
+        "android": "Depois de entrar, instale ou atualize o {appName} no Google Play. O beta substitui a versão estável.",
+        "ipad": "O beta substitui a versão da App Store.",
         "mac": "Para Macs com Apple silicon. O beta substitui a versão da App Store.",
         "linux": "É instalado ao lado da versão estável e usa os mesmos desenhos.",
-        "windows": "Ainda não há beta para Windows. O beta da web tem uma galeria própria.",
-        "other": "O beta da web tem uma galeria própria, separada da do aplicativo da web."
+        "windows": "Ainda não há beta para Windows.",
+        "other": ""
       },
-      "regular": "Versão estável",
       "howToJoin": "Como participar",
+      "drawings": "Onde estão meus desenhos?",
       "back": "Voltar"
     },
     "betaSteps": {
@@ -265,45 +263,41 @@ export const additionalContent = {
       "backupLink": "Faça backup dos seus desenhos.",
       "backup": {
         "title": "Antes de começar",
-        "text": "Os betas recebem as novidades primeiro e são atualizados com frequência, então espere bugs. No Android, iPhone, iPad e Mac, o beta substitui a versão estável. No Linux, ele usa os mesmos desenhos da versão estável. Desenhos que usam um recurso novo podem abrir só como prévia na versão estável.",
         "steps": [
           "Abra cada desenho que você quer guardar e escolha {saveCopy} para salvá-lo como arquivo. Em Esboço, **Arquivo** fica no {mainMenu}, ou na barra de menus no Mac.",
           "Salve as cópias fora do {appName}, por exemplo no iCloud Drive ou na pasta Downloads."
         ]
       },
       "web": {
-        "drawings": "**Onde estão meus desenhos?** O beta da web tem uma galeria própria. Seus desenhos continuam no {webApp}. Para trazer um deles, escolha {saveCopy} no aplicativo da web e depois {openFile} no beta.",
-        "updates": "**Atualizações.** O beta da web é o que mais recebe atualizações, às vezes todo dia. Recarregue a página para ter a versão mais recente.",
-        "back": "**Voltar.** Abra o {webApp}. Para guardar um desenho feito no beta, salve uma cópia nele e abra no aplicativo da web."
+        "drawings": "O beta da web tem uma galeria própria. Para passar um desenho entre ele e o {webApp}, escolha {saveCopy} em um e depois {openFile} no outro."
       },
       "android": {
         "steps": [
-          "{join} com a conta que você usa no celular ou tablet.",
-          "Abra o {listing} e toque em **Atualizar** ou **Instalar**. Daí em diante, o Google Play instala os novos betas."
+          "{join} com a conta que você usa na Play Store.",
+          "Abra o {listing} e selecione **Atualizar** ou **Instalar**."
         ],
-        "join": "Participe do teste no Google Play",
+        "replaces": "O beta substitui a versão estável.",
+        "join": "Participe do beta no Google Play",
         "listing": "{appName} no Google Play",
-        "noUpdate": "**Nenhuma atualização ainda?** Confira se você entrou com a mesma conta. Um beta novo pode levar algumas horas para aparecer enquanto o Google o analisa. O APK costuma ser mais recente.",
-        "apk": "O APK é instalado por cima da versão do Google Play e mantém seus desenhos. Baixe na {apkPage} e abra o arquivo. Se o Android pedir, permita que o navegador instale apps. O APK não se atualiza sozinho: baixe cada novo na mesma página ou use o Obtainium.",
+        "noUpdate": "**Nenhuma atualização?** Um beta novo pode levar algumas horas para aparecer.",
+        "apk": "Baixe o arquivo .apk na página do APK e abra-o. Se o Android pedir, permita que o navegador instale apps. O APK não se atualiza sozinho.",
         "apkPage": "página do APK",
-        "obtainium": "{add}. Se o link não abrir, adicione este endereço no Obtainium:",
-        "add": "Adicionar o {appName} ao Obtainium",
-        "back": "**Voltar.** Na página do {appName} no Google Play, saia do teste. Mantenha o app até o Google Play oferecer a próxima versão estável e então atualize. O Android não instala uma versão mais antiga por cima do beta. Para trocar hoje, faça backup dos seus desenhos, desinstale o {appName} e instale de novo pelo Google Play. Desinstalar apaga os desenhos guardados no app."
+        "obtainium": "Para receber atualizações, {add} ou adicione este endereço no Obtainium:",
+        "add": "adicione o {appName} ao Obtainium",
+        "back": "**Para sair do beta,** saia do teste na página do {appName} no Google Play. Mantenha o app instalado até o Google Play oferecer uma versão estável mais nova."
       },
       "apple": {
         "steps": [
-          "Abra o {invitation} no dispositivo que você quer usar. Se não tiver o TestFlight, instale pela App Store e abra o convite de novo.",
+          "Instale o {testFlight} se você não o tiver e abra o {invitation} no dispositivo que vai usar.",
           "Aceite o convite e instale o beta."
         ],
         "invitation": "convite do TestFlight",
-        "updates": "**Atualizações.** O TestFlight instala os novos betas se as atualizações automáticas estiverem ativadas. Cada beta para de funcionar depois de 90 dias, então atualize antes disso.",
-        "back": "**Voltar.** No TestFlight, abra o {appName} e pare de testar. Depois, instale o {appName} pela {appStore}."
+        "back": "**Para sair do beta,** {backup}, pare de testar o {appName} no TestFlight e instale o {appName} pela {appStore}."
       },
       "linux": {
-        "install": "Abra o {flatpak} no GNOME Software ou no KDE Discover, ou instale pelo terminal:",
+        "install": "Abra o {flatpak} na sua central de programas, ou instale pelo terminal:",
         "flatpak": "Flatpak beta",
-        "shared": "O beta é instalado ao lado da versão estável e usa os mesmos desenhos. O menu de aplicativos abre a versão instalada por último. A central de programas cuida das atualizações.",
-        "back": "**Voltar.** Para o menu de aplicativos abrir a versão estável de novo:",
+        "back": "Se você também tem a versão estável, isto faz o menu de aplicativos abri-la de novo:",
         "remove": "Para remover o beta:"
       }
     },
@@ -398,24 +392,25 @@ export const additionalContent = {
     },
     "beta": {
       "title": "Program beta",
-      "heading": "Coba fitur baru lebih dulu",
+      "heading": "Coba beta",
       "meta": "Coba beta {appName} di web, Android, iPhone, iPad, Mac, atau Linux.",
-      "intro": "Beta bisa bermasalah, jadi {backup} lebih dulu. Jika ada yang tidak beres, {feedback}.",
+      "intro": "Beta bisa bermasalah, jadi {backup} lebih dulu. {report}.",
+      "report": "Laporkan masalah di GitHub",
       "backup": "cadangkan gambar Anda",
       "openWeb": "Buka beta web",
       "joinPlay": "Ikuti beta di Google Play",
       "joinTestFlight": "Ikuti beta di TestFlight",
       "getFlatpak": "Unduh Flatpak beta",
       "notes": {
-        "android": "Setelah bergabung, perbarui {appName} di Google Play. Beta menggantikan versi stabil.",
-        "ipad": "Menggunakan aplikasi TestFlight dari Apple. Beta menggantikan versi App Store.",
+        "android": "Setelah bergabung, instal atau perbarui {appName} di Google Play. Beta menggantikan versi stabil.",
+        "ipad": "Beta menggantikan versi App Store.",
         "mac": "Untuk Mac dengan Apple silicon. Beta menggantikan versi App Store.",
         "linux": "Terpasang di samping versi stabil dan memakai gambar yang sama.",
-        "windows": "Belum ada beta untuk Windows. Beta web memiliki galerinya sendiri.",
-        "other": "Beta web memiliki galerinya sendiri, terpisah dari aplikasi web."
+        "windows": "Belum ada beta untuk Windows.",
+        "other": ""
       },
-      "regular": "Versi stabil",
       "howToJoin": "Cara bergabung",
+      "drawings": "Di mana gambar saya?",
       "back": "Kembali"
     },
     "betaSteps": {
@@ -426,45 +421,41 @@ export const additionalContent = {
       "backupLink": "Cadangkan gambar Anda.",
       "backup": {
         "title": "Sebelum mulai",
-        "text": "Beta mendapat fitur baru lebih dulu dan sering diperbarui, jadi bersiaplah menemukan bug. Di Android, iPhone, iPad, dan Mac, beta menggantikan versi stabil. Di Linux, beta memakai gambar yang sama dengan versi stabil. Gambar yang memakai fitur baru mungkin hanya terbuka sebagai pratinjau di versi stabil.",
         "steps": [
           "Buka setiap gambar yang ingin Anda simpan, lalu pilih {saveCopy} untuk menyimpannya sebagai berkas. Di Sketsa, **Berkas** ada di {mainMenu}, atau di bar menu pada Mac.",
           "Simpan salinannya di luar {appName}, misalnya di iCloud Drive atau folder Unduhan."
         ]
       },
       "web": {
-        "drawings": "**Di mana gambar saya?** Beta web memiliki galerinya sendiri. Gambar Anda masih ada di {webApp}. Untuk memindahkannya, pilih {saveCopy} di aplikasi web, lalu {openFile} di beta.",
-        "updates": "**Pembaruan.** Beta web paling sering diperbarui, terkadang setiap hari. Muat ulang halaman untuk mendapatkan versi terbaru.",
-        "back": "**Kembali.** Buka {webApp}. Untuk menyimpan gambar yang Anda buat di beta, simpan salinannya di sana, lalu buka di aplikasi web."
+        "drawings": "Beta web memiliki galerinya sendiri. Untuk memindahkan gambar antara beta web dan {webApp}, pilih {saveCopy} di salah satunya, lalu {openFile} di yang lain."
       },
       "android": {
         "steps": [
-          "{join} dengan akun yang Anda pakai di ponsel atau tablet.",
-          "Buka {listing}, lalu instal atau perbarui aplikasinya. Setelah itu, Google Play akan memasang beta baru."
+          "{join} dengan akun yang Anda pakai di Play Store.",
+          "Buka {listing}, lalu instal atau perbarui aplikasinya."
         ],
-        "join": "Ikuti pengujian di Google Play",
+        "replaces": "Beta menggantikan versi stabil.",
+        "join": "Ikuti beta di Google Play",
         "listing": "{appName} di Google Play",
-        "noUpdate": "**Belum ada pembaruan?** Pastikan Anda bergabung dengan akun yang sama. Beta baru bisa butuh beberapa jam untuk muncul selama Google meninjaunya. APK sering kali lebih baru.",
-        "apk": "APK terpasang di atas versi Google Play dan gambar Anda tetap ada. Unduh dari {apkPage}, lalu buka. Jika Android meminta, izinkan browser Anda menginstal aplikasi. APK tidak memperbarui dirinya sendiri: unduh setiap versi baru dari halaman yang sama, atau gunakan Obtainium.",
+        "noUpdate": "**Tidak ada pembaruan?** Beta baru bisa butuh beberapa jam untuk muncul.",
+        "apk": "Unduh file .apk dari halaman APK, lalu buka. Jika Android meminta, izinkan browser Anda menginstal aplikasi. APK tidak memperbarui dirinya sendiri.",
         "apkPage": "halaman APK",
-        "obtainium": "{add}. Jika tautannya tidak terbuka, tambahkan alamat ini di Obtainium:",
-        "add": "Tambahkan {appName} ke Obtainium",
-        "back": "**Kembali.** Di halaman {appName} di Google Play, keluar dari pengujian. Biarkan aplikasinya terpasang sampai Google Play menawarkan versi stabil berikutnya, lalu perbarui. Android tidak bisa memasang versi lama di atas beta. Untuk beralih sekarang juga, cadangkan gambar Anda, copot {appName}, lalu instal lagi dari Google Play. Mencopot aplikasi akan menghapus gambar yang tersimpan di dalamnya."
+        "obtainium": "Untuk mendapatkan pembaruan, {add}, atau tambahkan alamat ini di Obtainium:",
+        "add": "tambahkan {appName} ke Obtainium",
+        "back": "**Untuk keluar dari beta,** keluar dari pengujian di halaman {appName} di Google Play. Biarkan aplikasinya terpasang sampai Google Play menawarkan versi stabil yang lebih baru."
       },
       "apple": {
         "steps": [
-          "Buka {invitation} di perangkat yang ingin Anda pakai. Jika belum punya TestFlight, instal dari App Store, lalu buka undangannya lagi.",
+          "Instal {testFlight} jika belum punya, lalu buka {invitation} di perangkat yang akan Anda pakai.",
           "Terima undangannya, lalu instal betanya."
         ],
         "invitation": "undangan TestFlight",
-        "updates": "**Pembaruan.** TestFlight memasang beta baru jika pembaruan otomatis aktif. Setiap beta berhenti berfungsi setelah 90 hari, jadi perbarui sebelum itu.",
-        "back": "**Kembali.** Di TestFlight, buka {appName}, lalu berhenti menguji. Setelah itu, instal {appName} dari {appStore}."
+        "back": "**Untuk keluar dari beta,** {backup}, lalu hentikan pengujian {appName} di TestFlight dan instal {appName} dari {appStore}."
       },
       "linux": {
-        "install": "Buka {flatpak} di GNOME Software atau KDE Discover, atau instal dari terminal:",
+        "install": "Buka {flatpak} di pusat perangkat lunak Anda, atau instal dari terminal:",
         "flatpak": "Flatpak beta",
-        "shared": "Beta terpasang di samping versi stabil dan memakai gambar yang sama. Menu aplikasi membuka versi yang terakhir Anda instal. Pusat perangkat lunak Anda yang memperbaruinya.",
-        "back": "**Kembali.** Agar menu aplikasi membuka versi stabil lagi:",
+        "back": "Jika Anda juga punya versi stabil, perintah ini membuat menu aplikasi membukanya lagi:",
         "remove": "Untuk menghapus beta:"
       }
     },
@@ -559,24 +550,25 @@ export const additionalContent = {
     },
     "beta": {
       "title": "Programme bêta",
-      "heading": "Essayez les nouveautés en avant-première",
+      "heading": "Essayez la bêta",
       "meta": "Essayez la bêta de {appName} sur le Web, Android, iPhone, iPad, Mac ou Linux.",
-      "intro": "Les bêtas peuvent avoir des bugs, alors {backup} d'abord. Si quelque chose ne va pas, {feedback}.",
+      "intro": "Les bêtas peuvent avoir des bugs, alors {backup} d'abord. {report}.",
+      "report": "Signalez les problèmes sur GitHub",
       "backup": "sauvegardez vos dessins",
       "openWeb": "Ouvrir la bêta Web",
       "joinPlay": "Rejoindre la bêta sur Google Play",
       "joinTestFlight": "Rejoindre la bêta dans TestFlight",
       "getFlatpak": "Télécharger le Flatpak bêta",
       "notes": {
-        "android": "Une fois inscrit, mettez à jour {appName} dans Google Play. La bêta remplace la version stable.",
-        "ipad": "Passe par l'app TestFlight d'Apple. La bêta remplace la version de l'App Store.",
+        "android": "Une fois inscrit, installez ou mettez à jour {appName} dans Google Play. La bêta remplace la version stable.",
+        "ipad": "La bêta remplace la version de l'App Store.",
         "mac": "Pour les Mac avec Apple silicon. La bêta remplace la version de l'App Store.",
         "linux": "S'installe à côté de la version stable et utilise les mêmes dessins.",
-        "windows": "Il n'y a pas encore de bêta pour Windows. La bêta Web a sa propre galerie.",
-        "other": "La bêta Web a sa propre galerie, distincte de celle de l'application Web."
+        "windows": "Il n'y a pas encore de bêta pour Windows.",
+        "other": ""
       },
-      "regular": "Version stable",
       "howToJoin": "Comment participer",
+      "drawings": "Où sont mes dessins ?",
       "back": "Retour"
     },
     "betaSteps": {
@@ -587,45 +579,41 @@ export const additionalContent = {
       "backupLink": "Sauvegardez vos dessins.",
       "backup": {
         "title": "Avant de commencer",
-        "text": "Les bêtas reçoivent les nouveautés en premier et sont mises à jour souvent, donc des bugs sont à prévoir. Sur Android, iPhone, iPad et Mac, la bêta remplace la version stable. Sur Linux, elle partage les dessins de la version stable. Un dessin qui utilise une nouveauté risque de ne s'ouvrir qu'en aperçu dans la version stable.",
         "steps": [
           "Ouvrez chaque dessin à conserver et choisissez {saveCopy} pour l'enregistrer dans un fichier. Dans Croquis, **Fichier** se trouve dans le {mainMenu}, ou dans la barre des menus sur Mac.",
           "Enregistrez les copies en dehors de {appName}, par exemple dans iCloud Drive ou dans le dossier Téléchargements."
         ]
       },
       "web": {
-        "drawings": "**Où sont mes dessins ?** La bêta Web a sa propre galerie. Vos dessins sont toujours dans l'{webApp}. Pour en apporter un, choisissez {saveCopy} dans l'application Web, puis {openFile} dans la bêta.",
-        "updates": "**Mises à jour.** La bêta Web est la plus souvent mise à jour, parfois tous les jours. Rechargez la page pour avoir la dernière version.",
-        "back": "**Revenir en arrière.** Ouvrez l'{webApp}. Pour garder un dessin fait dans la bêta, enregistrez-en une copie dans la bêta et ouvrez-la dans l'application Web."
+        "drawings": "La bêta Web a sa propre galerie. Pour passer un dessin entre elle et l'{webApp}, choisissez {saveCopy} dans l'une, puis {openFile} dans l'autre."
       },
       "android": {
         "steps": [
-          "{join} avec le compte que vous utilisez sur votre téléphone ou votre tablette.",
-          "Ouvrez {listing} et appuyez sur **Mettre à jour** ou **Installer**. Google Play installera ensuite les nouvelles bêtas."
+          "{join} avec le compte que vous utilisez dans le Play Store.",
+          "Ouvrez {listing} et sélectionnez **Mettre à jour** ou **Installer**."
         ],
-        "join": "Rejoignez le test sur Google Play",
+        "replaces": "La bêta remplace la version stable.",
+        "join": "Rejoignez la bêta sur Google Play",
         "listing": "{appName} dans Google Play",
-        "noUpdate": "**Pas encore de mise à jour ?** Vérifiez que vous avez rejoint le test avec le même compte. Une nouvelle bêta peut mettre quelques heures à apparaître pendant que Google l'examine. L'APK est souvent plus récent.",
-        "apk": "L'APK s'installe par-dessus la version Google Play et conserve vos dessins. Téléchargez-le depuis la {apkPage}, puis ouvrez-le. Si Android le demande, autorisez votre navigateur à installer des applications. L'APK ne se met pas à jour tout seul. Téléchargez chaque nouvelle version depuis la même page, ou utilisez Obtainium.",
+        "noUpdate": "**Pas de mise à jour ?** Une nouvelle bêta peut mettre quelques heures à apparaître.",
+        "apk": "Téléchargez le fichier .apk depuis la page de l'APK, puis ouvrez-le. Si Android le demande, autorisez votre navigateur à installer des applications. L'APK ne se met pas à jour tout seul.",
         "apkPage": "page de l'APK",
-        "obtainium": "{add}. Si le lien ne s'ouvre pas, ajoutez cette adresse dans Obtainium :",
-        "add": "Ajouter {appName} à Obtainium",
-        "back": "**Revenir en arrière.** Sur la page de {appName} dans Google Play, quittez le test. Gardez l'app jusqu'à ce que Google Play propose la prochaine version stable, puis mettez-la à jour. Android ne peut pas installer une version plus ancienne par-dessus la bêta. Pour changer dès maintenant, sauvegardez vos dessins, désinstallez {appName} et réinstallez-le depuis Google Play. La désinstallation supprime les dessins enregistrés dans l'app."
+        "obtainium": "Pour recevoir les mises à jour, {add}, ou ajoutez cette adresse dans Obtainium :",
+        "add": "ajoutez {appName} à Obtainium",
+        "back": "**Pour quitter la bêta,** quittez le test sur la page de {appName} dans Google Play. Gardez l'app installée jusqu'à ce que Google Play propose une version stable plus récente."
       },
       "apple": {
         "steps": [
-          "Ouvrez l'{invitation} sur l'appareil que vous voulez utiliser. Si vous n'avez pas TestFlight, installez-le depuis l'App Store, puis rouvrez l'invitation.",
+          "Installez {testFlight} si vous ne l'avez pas, puis ouvrez l'{invitation} sur l'appareil que vous allez utiliser.",
           "Acceptez l'invitation, puis installez la bêta."
         ],
         "invitation": "invitation TestFlight",
-        "updates": "**Mises à jour.** TestFlight installe les nouvelles bêtas si les mises à jour automatiques sont activées. Chaque bêta cesse de fonctionner au bout de 90 jours, alors mettez-la à jour avant.",
-        "back": "**Revenir en arrière.** Dans TestFlight, ouvrez {appName} et arrêtez le test. Installez ensuite {appName} depuis l'{appStore}."
+        "back": "**Pour quitter la bêta,** {backup}, puis arrêtez de tester {appName} dans TestFlight et installez {appName} depuis l'{appStore}."
       },
       "linux": {
-        "install": "Ouvrez le {flatpak} dans GNOME Logiciels ou KDE Discover, ou installez-le depuis le terminal :",
+        "install": "Ouvrez le {flatpak} dans votre logithèque, ou installez-le depuis le terminal :",
         "flatpak": "Flatpak bêta",
-        "shared": "La bêta s'installe à côté de la version stable et utilise les mêmes dessins. Le menu des applications ouvre la version installée en dernier. Votre logithèque se charge des mises à jour.",
-        "back": "**Revenir en arrière.** Pour que le menu des applications ouvre de nouveau la version stable :",
+        "back": "Si vous avez aussi la version stable, ceci permet au menu des applications de l'ouvrir de nouveau :",
         "remove": "Pour supprimer la bêta :"
       }
     },
@@ -720,24 +708,25 @@ export const additionalContent = {
     },
     "beta": {
       "title": "Betaprogramm",
-      "heading": "Neue Funktionen zuerst ausprobieren",
+      "heading": "Testen Sie die Beta",
       "meta": "Testen Sie die Beta von {appName} im Web, auf Android, iPhone, iPad, Mac oder Linux.",
-      "intro": "Betas können Fehler haben, also {backup}. Wenn etwas schiefgeht, {feedback}.",
+      "intro": "Betas können Fehler haben, also {backup}. {report}.",
+      "report": "Melden Sie Probleme auf GitHub",
       "backup": "sichern Sie vorher Ihre Zeichnungen",
       "openWeb": "Web-Beta öffnen",
       "joinPlay": "Bei Google Play an der Beta teilnehmen",
       "joinTestFlight": "In TestFlight an der Beta teilnehmen",
       "getFlatpak": "Beta-Flatpak herunterladen",
       "notes": {
-        "android": "Aktualisieren Sie {appName} nach der Teilnahme in Google Play. Die Beta ersetzt die stabile Version.",
-        "ipad": "Läuft über die TestFlight-App von Apple. Die Beta ersetzt die Version aus dem App Store.",
+        "android": "Installieren oder aktualisieren Sie {appName} nach der Teilnahme in Google Play. Die Beta ersetzt die stabile Version.",
+        "ipad": "Die Beta ersetzt die Version aus dem App Store.",
         "mac": "Für Macs mit Apple silicon. Die Beta ersetzt die Version aus dem App Store.",
         "linux": "Wird neben der stabilen Version installiert und verwendet dieselben Zeichnungen.",
-        "windows": "Für Windows gibt es noch keine Beta. Die Web-Beta hat eine eigene Galerie.",
-        "other": "Die Web-Beta hat eine eigene Galerie, getrennt von der Web-App."
+        "windows": "Für Windows gibt es noch keine Beta.",
+        "other": ""
       },
-      "regular": "Stabile Version",
       "howToJoin": "So nehmen Sie teil",
+      "drawings": "Wo sind meine Zeichnungen?",
       "back": "Zurück"
     },
     "betaSteps": {
@@ -748,45 +737,41 @@ export const additionalContent = {
       "backupLink": "Sichern Sie Ihre Zeichnungen.",
       "backup": {
         "title": "Bevor Sie beginnen",
-        "text": "Betas bekommen neue Funktionen zuerst und werden oft aktualisiert, rechnen Sie also mit Fehlern. Auf Android, iPhone, iPad und Mac ersetzt die Beta die stabile Version. Unter Linux verwendet sie dieselben Zeichnungen wie die stabile Version. Zeichnungen mit einer neuen Funktion lassen sich in der stabilen Version eventuell nur als Vorschau öffnen.",
         "steps": [
           "Öffnen Sie jede Zeichnung, die Sie behalten möchten, und wählen Sie {saveCopy}, um sie als Datei zu speichern. Im Arbeitsbereich Skizze finden Sie **Datei** im {mainMenu}, auf dem Mac in der Menüleiste.",
           "Speichern Sie die Kopien außerhalb von {appName}, zum Beispiel in iCloud Drive oder im Ordner Downloads."
         ]
       },
       "web": {
-        "drawings": "**Wo sind meine Zeichnungen?** Die Web-Beta hat eine eigene Galerie. Ihre Zeichnungen sind weiterhin in der {webApp}. Um eine mitzunehmen, wählen Sie {saveCopy} in der Web-App und dann {openFile} in der Beta.",
-        "updates": "**Updates.** Die Web-Beta wird am häufigsten aktualisiert, manchmal täglich. Laden Sie die Seite neu, um die neueste Version zu bekommen.",
-        "back": "**Zurückwechseln.** Öffnen Sie die {webApp}. Um eine Zeichnung aus der Beta zu behalten, speichern Sie dort eine Kopie und öffnen Sie sie in der Web-App."
+        "drawings": "Die Web-Beta hat eine eigene Galerie. Um eine Zeichnung zwischen ihr und der {webApp} zu übertragen, wählen Sie {saveCopy} in der einen und dann {openFile} in der anderen."
       },
       "android": {
         "steps": [
-          "{join}. Verwenden Sie dafür das Konto von Ihrem Smartphone oder Tablet.",
-          "Öffnen Sie {listing} und tippen Sie auf **Aktualisieren** oder **Installieren**. Ab dann installiert Google Play neue Betas."
+          "{join}. Verwenden Sie dafür das Konto, das Sie im Play Store nutzen.",
+          "Öffnen Sie {listing} und wählen Sie **Aktualisieren** oder **Installieren**."
         ],
-        "join": "Nehmen Sie bei Google Play am Test teil",
+        "replaces": "Die Beta ersetzt die stabile Version.",
+        "join": "Nehmen Sie bei Google Play an der Beta teil",
         "listing": "{appName} in Google Play",
-        "noUpdate": "**Noch kein Update?** Prüfen Sie, ob Sie mit demselben Konto teilgenommen haben. Während Google eine neue Beta prüft, kann es einige Stunden dauern, bis sie erscheint. Die APK ist oft neuer.",
-        "apk": "Die APK wird über die Version aus Google Play installiert, und Ihre Zeichnungen bleiben erhalten. Laden Sie sie von der {apkPage} herunter und öffnen Sie sie. Wenn Android fragt, erlauben Sie Ihrem Browser, Apps zu installieren. Die APK aktualisiert sich nicht selbst. Laden Sie jede neue Version von derselben Seite herunter oder verwenden Sie Obtainium.",
+        "noUpdate": "**Kein Update?** Es kann einige Stunden dauern, bis eine neue Beta erscheint.",
+        "apk": "Laden Sie die .apk-Datei von der APK-Seite herunter und öffnen Sie sie. Wenn Android fragt, erlauben Sie Ihrem Browser, Apps zu installieren. Die APK aktualisiert sich nicht selbst.",
         "apkPage": "APK-Seite",
-        "obtainium": "{add}. Wenn sich der Link nicht öffnet, fügen Sie diese Adresse in Obtainium hinzu:",
+        "obtainium": "Für Updates können Sie {add} oder diese Adresse in Obtainium eintragen:",
         "add": "{appName} zu Obtainium hinzufügen",
-        "back": "**Zurückwechseln.** Verlassen Sie auf der Seite von {appName} in Google Play den Test. Behalten Sie die App, bis Google Play die nächste stabile Version anbietet, und aktualisieren Sie dann. Android kann keine ältere Version über die Beta installieren. Um sofort zu wechseln, sichern Sie Ihre Zeichnungen, deinstallieren Sie {appName} und installieren Sie die App erneut aus Google Play. Beim Deinstallieren werden die in der App gespeicherten Zeichnungen gelöscht."
+        "back": "**So verlassen Sie die Beta:** Verlassen Sie auf der Seite von {appName} in Google Play den Test. Lassen Sie die App installiert, bis Google Play eine neuere stabile Version anbietet."
       },
       "apple": {
         "steps": [
-          "Öffnen Sie die {invitation} auf dem Gerät, das Sie verwenden möchten. Wenn Sie TestFlight nicht haben, installieren Sie es aus dem App Store und öffnen Sie die Einladung erneut.",
+          "Installieren Sie {testFlight}, falls Sie es nicht haben, und öffnen Sie dann die {invitation} auf dem Gerät, das Sie verwenden möchten.",
           "Nehmen Sie die Einladung an und installieren Sie die Beta."
         ],
         "invitation": "TestFlight-Einladung",
-        "updates": "**Updates.** TestFlight installiert neue Betas, wenn automatische Updates aktiviert sind. Jede Beta funktioniert nach 90 Tagen nicht mehr, aktualisieren Sie also vorher.",
-        "back": "**Zurückwechseln.** Öffnen Sie {appName} in TestFlight und beenden Sie den Test. Installieren Sie {appName} dann aus dem {appStore}."
+        "back": "**So verlassen Sie die Beta:** {backup}. Beenden Sie dann in TestFlight den Test von {appName} und installieren Sie {appName} aus dem {appStore}."
       },
       "linux": {
-        "install": "Öffnen Sie das {flatpak} in GNOME Software oder KDE Discover, oder installieren Sie es im Terminal:",
+        "install": "Öffnen Sie das {flatpak} in Ihrer Softwareverwaltung, oder installieren Sie es im Terminal:",
         "flatpak": "Beta-Flatpak",
-        "shared": "Die Beta wird neben der stabilen Version installiert und verwendet dieselben Zeichnungen. Das App-Menü öffnet die zuletzt installierte Version. Ihre Softwareverwaltung aktualisiert sie.",
-        "back": "**Zurückwechseln.** So öffnet das App-Menü wieder die stabile Version:",
+        "back": "Wenn Sie auch die stabile Version haben, öffnet das App-Menü damit wieder diese:",
         "remove": "So entfernen Sie die Beta:"
       }
     },
@@ -881,24 +866,25 @@ export const additionalContent = {
     },
     "beta": {
       "title": "Бета-программа",
-      "heading": "Новые функции раньше всех",
+      "heading": "Попробуйте бету",
       "meta": "Попробуйте бета-версию {appName} в браузере, на Android, iPhone, iPad, Mac или Linux.",
-      "intro": "Бета-версии бывают нестабильными, поэтому сначала {backup}. Если что-то пошло не так, {feedback}.",
+      "intro": "Бета-версии бывают нестабильными, поэтому сначала {backup}. {report}.",
+      "report": "Сообщайте о проблемах на GitHub",
       "backup": "сделайте резервную копию рисунков",
       "openWeb": "Открыть веб-бету",
       "joinPlay": "Присоединиться к бете в Google Play",
       "joinTestFlight": "Присоединиться к бете в TestFlight",
       "getFlatpak": "Скачать бета-версию Flatpak",
       "notes": {
-        "android": "После этого обновите {appName} в Google Play. Бета-версия заменит обычную.",
-        "ipad": "Через приложение Apple TestFlight. Бета-версия заменит версию из App Store.",
+        "android": "После этого установите или обновите {appName} в Google Play. Бета-версия заменит обычную.",
+        "ipad": "Бета-версия заменит версию из App Store.",
         "mac": "Для Mac с Apple silicon. Бета-версия заменит версию из App Store.",
         "linux": "Устанавливается рядом с обычной версией и использует те же рисунки.",
-        "windows": "Бета-версии для Windows пока нет. У веб-беты своя галерея.",
-        "other": "У веб-беты своя галерея, отдельная от веб-приложения."
+        "windows": "Бета-версии для Windows пока нет.",
+        "other": ""
       },
-      "regular": "Обычная версия",
       "howToJoin": "Как присоединиться",
+      "drawings": "Где мои рисунки?",
       "back": "Назад"
     },
     "betaSteps": {
@@ -909,45 +895,41 @@ export const additionalContent = {
       "backupLink": "Сделайте резервную копию рисунков.",
       "backup": {
         "title": "Прежде чем начать",
-        "text": "Бета-версии первыми получают новые функции и часто обновляются, поэтому в них бывают ошибки. На Android, iPhone, iPad и Mac бета-версия заменяет обычную. В Linux она использует те же рисунки, что и обычная версия. Рисунки с новыми функциями в обычной версии могут открыться только как превью.",
         "steps": [
           "Откройте каждый рисунок, который хотите сохранить, и выберите {saveCopy}, чтобы сохранить его в файл. В рабочем пространстве «Набросок» меню **Файл** находится в разделе {mainMenu}, а на Mac — в строке меню.",
           "Сохраните копии вне {appName}, например в iCloud Drive или в папке «Загрузки»."
         ]
       },
       "web": {
-        "drawings": "**Где мои рисунки?** У веб-беты своя галерея. Ваши рисунки по-прежнему в {webApp}. Чтобы перенести рисунок, выберите {saveCopy} в веб-приложении, а затем {openFile} в бета-версии.",
-        "updates": "**Обновления.** Веб-бета обновляется чаще всего, иногда каждый день. Обновите страницу, чтобы получить последнюю версию.",
-        "back": "**Как вернуться.** Продолжайте работать в {webApp}. Чтобы сохранить рисунок, сделанный в бета-версии, сохраните в ней копию и откройте её в веб-приложении."
+        "drawings": "У веб-беты своя галерея. Чтобы перенести рисунок между ней и галереей в {webApp}, выберите {saveCopy} в одной версии, а затем {openFile} в другой."
       },
       "android": {
         "steps": [
-          "{join} с аккаунтом, который вы используете на телефоне или планшете.",
-          "Откройте {listing} и нажмите **Обновить** или **Установить**. Дальше Google Play будет сам устанавливать новые бета-версии."
+          "{join} с аккаунтом, который вы используете в Play Маркете.",
+          "Откройте {listing} и выберите **Обновить** или **Установить**."
         ],
-        "join": "Присоединитесь к тесту в Google Play",
+        "replaces": "Бета-версия заменяет обычную.",
+        "join": "Присоединитесь к бете в Google Play",
         "listing": "{appName} в Google Play",
-        "noUpdate": "**Обновления всё нет?** Проверьте, что вы присоединились с тем же аккаунтом. Пока Google проверяет новую бета-версию, она может появиться только через несколько часов. APK часто бывает новее.",
-        "apk": "APK устанавливается поверх версии из Google Play, а рисунки сохраняются. Скачайте его со {apkPage} и откройте. Если Android спросит, разрешите браузеру устанавливать приложения. APK не обновляется сам: скачивайте каждую новую версию с той же страницы или используйте Obtainium.",
-        "apkPage": "страницы APK",
-        "obtainium": "{add}. Если ссылка не открывается, добавьте в Obtainium этот адрес:",
-        "add": "Добавить {appName} в Obtainium",
-        "back": "**Как вернуться.** На странице {appName} в Google Play выйдите из теста. Не удаляйте приложение, пока Google Play не предложит следующую обычную версию, а затем обновите его. Android не может установить более старую версию поверх бета-версии. Чтобы перейти прямо сейчас, сделайте резервную копию рисунков, удалите {appName} и установите заново из Google Play. При удалении стираются рисунки, хранящиеся в приложении."
+        "noUpdate": "**Нет обновления?** Новая бета-версия может появиться только через несколько часов.",
+        "apk": "Скачайте файл .apk со страницы APK и откройте его. Если Android спросит, разрешите браузеру устанавливать приложения. APK не обновляется сам.",
+        "apkPage": "страница APK",
+        "obtainium": "Чтобы получать обновления, {add} или добавьте в Obtainium этот адрес:",
+        "add": "добавьте {appName} в Obtainium",
+        "back": "**Чтобы выйти из беты,** выйдите из теста на странице {appName} в Google Play. Не удаляйте приложение, пока Google Play не предложит более новую обычную версию."
       },
       "apple": {
         "steps": [
-          "Откройте {invitation} на устройстве, которым хотите пользоваться. Если TestFlight нет, установите его из App Store и снова откройте приглашение.",
+          "Установите {testFlight}, если его нет, а затем откройте {invitation} на устройстве, которым будете пользоваться.",
           "Примите приглашение и установите бета-версию."
         ],
         "invitation": "приглашение TestFlight",
-        "updates": "**Обновления.** TestFlight устанавливает новые бета-версии, если включены автоматические обновления. Каждая бета-версия перестаёт работать через 90 дней, поэтому обновляйтесь заранее.",
-        "back": "**Как вернуться.** Откройте {appName} в TestFlight и прекратите тестирование. Затем установите {appName} из {appStore}."
+        "back": "**Чтобы выйти из беты,** {backup}, затем прекратите тестирование {appName} в TestFlight и установите {appName} из {appStore}."
       },
       "linux": {
-        "install": "Откройте {flatpak} в GNOME Software или KDE Discover либо установите её из терминала:",
+        "install": "Откройте {flatpak} в центре приложений или установите её из терминала:",
         "flatpak": "бета-версию Flatpak",
-        "shared": "Бета-версия устанавливается рядом с обычной и использует те же рисунки. Меню приложений открывает версию, установленную последней. Обновляет её центр приложений.",
-        "back": "**Как вернуться.** Чтобы меню приложений снова открывало обычную версию:",
+        "back": "Если у вас есть и обычная версия, так меню приложений снова будет открывать её:",
         "remove": "Чтобы удалить бета-версию:"
       }
     },
@@ -1042,24 +1024,25 @@ export const additionalContent = {
     },
     "beta": {
       "title": "โปรแกรมเบต้า",
-      "heading": "ลองฟีเจอร์ใหม่ก่อนใคร",
+      "heading": "ลองใช้เบต้า",
       "meta": "ลองใช้ {appName} เวอร์ชันเบต้าบนเว็บ, Android, iPhone, iPad, Mac หรือ Linux",
-      "intro": "เวอร์ชันเบต้าอาจมีปัญหาได้ จึงควร{backup}ก่อน หากเกิดปัญหา {feedback}",
+      "intro": "เวอร์ชันเบต้าอาจมีปัญหาได้ จึงควร{backup}ก่อน {report}",
+      "report": "รายงานปัญหาบน GitHub",
       "backup": "สำรองภาพของคุณ",
       "openWeb": "เปิดเบต้าบนเว็บ",
       "joinPlay": "เข้าร่วมเบต้าบน Google Play",
       "joinTestFlight": "เข้าร่วมเบต้าใน TestFlight",
       "getFlatpak": "ดาวน์โหลด Flatpak เวอร์ชันเบต้า",
       "notes": {
-        "android": "หลังเข้าร่วมแล้ว ให้อัปเดต {appName} ใน Google Play เวอร์ชันเบต้าจะแทนที่เวอร์ชันเสถียร",
-        "ipad": "ใช้แอป TestFlight ของ Apple เวอร์ชันเบต้าจะแทนที่เวอร์ชันจาก App Store",
+        "android": "หลังเข้าร่วมแล้ว ให้ติดตั้งหรืออัปเดต {appName} ใน Google Play เวอร์ชันเบต้าจะแทนที่เวอร์ชันเสถียร",
+        "ipad": "เวอร์ชันเบต้าจะแทนที่เวอร์ชันจาก App Store",
         "mac": "สำหรับ Mac ที่ใช้ Apple silicon เวอร์ชันเบต้าจะแทนที่เวอร์ชันจาก App Store",
         "linux": "ติดตั้งคู่กับเวอร์ชันเสถียรและใช้ภาพชุดเดียวกัน",
-        "windows": "ยังไม่มีเวอร์ชันเบต้าสำหรับ Windows เบต้าบนเว็บมีแกลเลอรีแยกต่างหาก",
-        "other": "เบต้าบนเว็บมีแกลเลอรีของตัวเอง แยกจากเว็บแอป"
+        "windows": "ยังไม่มีเวอร์ชันเบต้าสำหรับ Windows",
+        "other": ""
       },
-      "regular": "เวอร์ชันเสถียร",
       "howToJoin": "วิธีเข้าร่วม",
+      "drawings": "ภาพของฉันอยู่ที่ไหน",
       "back": "ย้อนกลับ"
     },
     "betaSteps": {
@@ -1070,45 +1053,41 @@ export const additionalContent = {
       "backupLink": "สำรองภาพของคุณ",
       "backup": {
         "title": "ก่อนเริ่มต้น",
-        "text": "เวอร์ชันเบต้าได้ฟีเจอร์ใหม่ก่อนและอัปเดตบ่อย จึงอาจมีข้อผิดพลาด บน Android, iPhone, iPad และ Mac เวอร์ชันเบต้าจะแทนที่เวอร์ชันเสถียร บน Linux เวอร์ชันเบต้าใช้ภาพชุดเดียวกับเวอร์ชันเสถียร ภาพที่ใช้ฟีเจอร์ใหม่อาจเปิดได้เพียงเป็นภาพตัวอย่างในเวอร์ชันเสถียร",
         "steps": [
           "เปิดภาพแต่ละภาพที่ต้องการเก็บไว้ แล้วเลือก {saveCopy} เพื่อบันทึกเป็นไฟล์ ในพื้นที่ทำงานร่างภาพ **ไฟล์**จะอยู่ใน {mainMenu} หรืออยู่ในแถบเมนูบน Mac",
           "บันทึกสำเนาไว้นอก {appName} เช่น ใน iCloud Drive หรือโฟลเดอร์ดาวน์โหลด"
         ]
       },
       "web": {
-        "drawings": "**ภาพของฉันอยู่ที่ไหน** เบต้าบนเว็บมีแกลเลอรีของตัวเอง ภาพของคุณยังอยู่ใน{webApp} หากต้องการย้ายภาพมา ให้เลือก {saveCopy} ในเว็บแอป แล้วเลือก {openFile} ในเวอร์ชันเบต้า",
-        "updates": "**การอัปเดต** เบต้าบนเว็บได้รับอัปเดตบ่อยที่สุด บางครั้งทุกวัน โหลดหน้าเว็บซ้ำเพื่อรับเวอร์ชันล่าสุด",
-        "back": "**กลับไปใช้เวอร์ชันเดิม** เปิด{webApp} หากต้องการเก็บภาพที่วาดในเวอร์ชันเบต้า ให้บันทึกสำเนาในเวอร์ชันเบต้า แล้วเปิดในเว็บแอป"
+        "drawings": "เบต้าบนเว็บมีแกลเลอรีของตัวเอง หากต้องการย้ายภาพระหว่างเบต้าบนเว็บกับ{webApp} ให้เลือก {saveCopy} ในที่หนึ่ง แล้วเลือก {openFile} ในอีกที่หนึ่ง"
       },
       "android": {
         "steps": [
-          "{join} ด้วยบัญชีที่คุณใช้บนโทรศัพท์หรือแท็บเล็ต",
-          "เปิด {listing} แล้วแตะ **อัปเดต** หรือ **ติดตั้ง** หลังจากนั้น Google Play จะติดตั้งเวอร์ชันเบต้าใหม่ให้"
+          "{join} ด้วยบัญชีที่คุณใช้ใน Play Store",
+          "เปิด {listing} แล้วเลือก **อัปเดต** หรือ **ติดตั้ง**"
         ],
-        "join": "เข้าร่วมการทดสอบบน Google Play",
+        "replaces": "เวอร์ชันเบต้าจะแทนที่เวอร์ชันเสถียร",
+        "join": "เข้าร่วมเบต้าบน Google Play",
         "listing": "{appName} ใน Google Play",
-        "noUpdate": "**ยังไม่มีอัปเดตใช่ไหม** ตรวจสอบว่าคุณเข้าร่วมด้วยบัญชีเดียวกัน เวอร์ชันเบต้าใหม่อาจใช้เวลาสองสามชั่วโมงกว่าจะปรากฏระหว่างที่ Google ตรวจสอบ APK มักจะใหม่กว่า",
-        "apk": "APK ติดตั้งทับเวอร์ชันจาก Google Play ได้ และภาพของคุณยังอยู่ครบ ดาวน์โหลดจาก{apkPage} แล้วเปิดไฟล์ หาก Android ถาม ให้อนุญาตให้เบราว์เซอร์ติดตั้งแอป APK ไม่อัปเดตเอง ต้องดาวน์โหลดไฟล์ใหม่แต่ละรุ่นจากหน้าเดิม หรือใช้ Obtainium",
+        "noUpdate": "**ไม่มีอัปเดตใช่ไหม** เวอร์ชันเบต้าใหม่อาจใช้เวลาสองสามชั่วโมงกว่าจะปรากฏ",
+        "apk": "ดาวน์โหลดไฟล์ .apk จากหน้า APK แล้วเปิดไฟล์ หาก Android ถาม ให้อนุญาตให้เบราว์เซอร์ติดตั้งแอป APK ไม่อัปเดตเอง",
         "apkPage": "หน้า APK",
-        "obtainium": "{add} หากลิงก์ไม่เปิด ให้เพิ่มที่อยู่นี้ใน Obtainium",
+        "obtainium": "หากต้องการรับอัปเดต ให้{add} หรือเพิ่มที่อยู่นี้ใน Obtainium",
         "add": "เพิ่ม {appName} ใน Obtainium",
-        "back": "**กลับไปใช้เวอร์ชันเดิม** ในหน้า {appName} บน Google Play ให้ออกจากการทดสอบ เก็บแอปไว้จนกว่า Google Play จะมีเวอร์ชันเสถียรรุ่นถัดไป แล้วจึงอัปเดต Android ติดตั้งเวอร์ชันที่เก่ากว่าทับเวอร์ชันเบต้าไม่ได้ หากต้องการเปลี่ยนทันที ให้สำรองภาพ ถอนการติดตั้ง {appName} แล้วติดตั้งใหม่จาก Google Play การถอนการติดตั้งจะลบภาพที่เก็บไว้ในแอป"
+        "back": "**หากต้องการออกจากเบต้า** ให้ออกจากการทดสอบในหน้า {appName} บน Google Play ติดตั้งแอปไว้ต่อไปจนกว่า Google Play จะมีเวอร์ชันเสถียรที่ใหม่กว่า"
       },
       "apple": {
         "steps": [
-          "เปิด{invitation}บนอุปกรณ์ที่ต้องการใช้ หากยังไม่มี TestFlight ให้ติดตั้งจาก App Store แล้วเปิดคำเชิญอีกครั้ง",
+          "ติดตั้ง {testFlight} หากยังไม่มี แล้วเปิด{invitation}บนอุปกรณ์ที่จะใช้",
           "ตอบรับคำเชิญ แล้วติดตั้งเวอร์ชันเบต้า"
         ],
         "invitation": "คำเชิญ TestFlight",
-        "updates": "**การอัปเดต** TestFlight จะติดตั้งเวอร์ชันเบต้าใหม่ให้หากเปิดการอัปเดตอัตโนมัติไว้ เวอร์ชันเบต้าแต่ละรุ่นจะใช้งานไม่ได้หลังผ่านไป 90 วัน จึงควรอัปเดตก่อนครบกำหนด",
-        "back": "**กลับไปใช้เวอร์ชันเดิม** ใน TestFlight ให้เปิด {appName} แล้วหยุดการทดสอบ จากนั้นติดตั้ง {appName} จาก {appStore}"
+        "back": "**หากต้องการออกจากเบต้า** ให้{backup} จากนั้นหยุดทดสอบ {appName} ใน TestFlight แล้วติดตั้ง {appName} จาก {appStore}"
       },
       "linux": {
-        "install": "เปิด {flatpak} ใน GNOME Software หรือ KDE Discover หรือติดตั้งจากเทอร์มินัล",
+        "install": "เปิด {flatpak} ในศูนย์ซอฟต์แวร์ของคุณ หรือติดตั้งจากเทอร์มินัล",
         "flatpak": "Flatpak เวอร์ชันเบต้า",
-        "shared": "เวอร์ชันเบต้าติดตั้งคู่กับเวอร์ชันเสถียรและใช้ภาพชุดเดียวกัน เมนูแอปจะเปิดเวอร์ชันที่คุณติดตั้งล่าสุด ศูนย์ซอฟต์แวร์จะอัปเดตให้",
-        "back": "**กลับไปใช้เวอร์ชันเดิม** หากต้องการให้เมนูแอปเปิดเวอร์ชันเสถียรอีกครั้ง ให้รันคำสั่งนี้",
+        "back": "หากคุณมีเวอร์ชันเสถียรด้วย คำสั่งนี้จะทำให้เมนูแอปเปิดเวอร์ชันนั้นอีกครั้ง",
         "remove": "หากต้องการลบเวอร์ชันเบต้า ให้รันคำสั่งนี้"
       }
     },
@@ -1203,24 +1182,25 @@ export const additionalContent = {
     },
     "beta": {
       "title": "Chương trình beta",
-      "heading": "Dùng thử tính năng mới trước",
+      "heading": "Dùng thử bản beta",
       "meta": "Dùng thử bản beta của {appName} trên web, Android, iPhone, iPad, Mac hoặc Linux.",
-      "intro": "Bản beta có thể gặp lỗi, nên hãy {backup} trước. Nếu có gì trục trặc, {feedback}.",
+      "intro": "Bản beta có thể gặp lỗi, nên hãy {backup} trước. {report}.",
+      "report": "Báo lỗi trên GitHub",
       "backup": "sao lưu các bản vẽ của bạn",
       "openWeb": "Mở bản beta web",
       "joinPlay": "Tham gia bản beta trên Google Play",
       "joinTestFlight": "Tham gia bản beta trong TestFlight",
       "getFlatpak": "Tải xuống Flatpak bản beta",
       "notes": {
-        "android": "Sau khi tham gia, hãy cập nhật {appName} trong Google Play. Bản beta sẽ thay thế bản ổn định.",
-        "ipad": "Dùng ứng dụng TestFlight của Apple. Bản beta sẽ thay thế bản trên App Store.",
+        "android": "Sau khi tham gia, hãy cài đặt hoặc cập nhật {appName} trong Google Play. Bản beta sẽ thay thế bản ổn định.",
+        "ipad": "Bản beta sẽ thay thế bản trên App Store.",
         "mac": "Dành cho máy Mac dùng Apple silicon. Bản beta sẽ thay thế bản trên App Store.",
         "linux": "Được cài cạnh bản ổn định và dùng chung các bản vẽ.",
-        "windows": "Chưa có bản beta cho Windows. Bản beta web có thư viện riêng.",
-        "other": "Bản beta web có thư viện riêng, tách biệt với ứng dụng web."
+        "windows": "Chưa có bản beta cho Windows.",
+        "other": ""
       },
-      "regular": "Bản ổn định",
       "howToJoin": "Cách tham gia",
+      "drawings": "Bản vẽ của tôi đâu?",
       "back": "Quay lại"
     },
     "betaSteps": {
@@ -1231,45 +1211,41 @@ export const additionalContent = {
       "backupLink": "Sao lưu các bản vẽ của bạn.",
       "backup": {
         "title": "Trước khi bắt đầu",
-        "text": "Bản beta có tính năng mới trước và được cập nhật thường xuyên, nên có thể có lỗi. Trên Android, iPhone, iPad và Mac, bản beta thay thế bản ổn định. Trên Linux, bản beta dùng chung bản vẽ với bản ổn định. Bản vẽ dùng tính năng mới có thể chỉ mở được dưới dạng bản xem trước trong bản ổn định.",
         "steps": [
           "Mở từng bản vẽ bạn muốn giữ và chọn {saveCopy} để lưu thành tệp. Trong Phác thảo, **Tệp** nằm trong {mainMenu}, hoặc trên thanh menu nếu dùng Mac.",
           "Lưu các bản sao bên ngoài {appName}, chẳng hạn trong iCloud Drive hoặc thư mục Tải về."
         ]
       },
       "web": {
-        "drawings": "**Bản vẽ của tôi đâu?** Bản beta web có thư viện riêng. Các bản vẽ của bạn vẫn nằm trong {webApp}. Để mang một bản vẽ sang, hãy chọn {saveCopy} trong ứng dụng web, rồi chọn {openFile} trong bản beta.",
-        "updates": "**Cập nhật.** Bản beta web được cập nhật nhiều nhất, có khi mỗi ngày. Tải lại trang để có phiên bản mới nhất.",
-        "back": "**Quay lại.** Mở {webApp}. Để giữ một bản vẽ đã làm trong bản beta, hãy lưu bản sao ở đó rồi mở nó trong ứng dụng web."
+        "drawings": "Bản beta web có thư viện riêng. Để chuyển bản vẽ giữa bản beta web và {webApp}, hãy chọn {saveCopy} ở bên này, rồi chọn {openFile} ở bên kia."
       },
       "android": {
         "steps": [
-          "{join} bằng tài khoản bạn dùng trên điện thoại hoặc máy tính bảng.",
-          "Mở {listing} và nhấn **Cập nhật** hoặc **Cài đặt**. Từ đó trở đi, Google Play sẽ cài các bản beta mới."
+          "{join} bằng tài khoản bạn dùng trong Cửa hàng Play.",
+          "Mở {listing} và chọn **Cập nhật** hoặc **Cài đặt**."
         ],
-        "join": "Tham gia thử nghiệm trên Google Play",
+        "replaces": "Bản beta thay thế bản ổn định.",
+        "join": "Tham gia bản beta trên Google Play",
         "listing": "{appName} trên Google Play",
-        "noUpdate": "**Chưa thấy bản cập nhật?** Hãy kiểm tra xem bạn đã tham gia bằng cùng một tài khoản chưa. Bản beta mới có thể mất vài giờ mới xuất hiện trong lúc Google xét duyệt. APK thường mới hơn.",
-        "apk": "APK cài đè lên bản trên Google Play và giữ nguyên các bản vẽ của bạn. Tải xuống từ {apkPage}, rồi mở tệp. Nếu Android hỏi, hãy cho phép trình duyệt cài đặt ứng dụng. APK không tự cập nhật: hãy tải từng bản mới từ cùng trang đó, hoặc dùng Obtainium.",
+        "noUpdate": "**Không thấy bản cập nhật?** Bản beta mới có thể mất vài giờ mới xuất hiện.",
+        "apk": "Tải tệp .apk từ trang APK rồi mở tệp. Nếu Android hỏi, hãy cho phép trình duyệt cài đặt ứng dụng. APK không tự cập nhật.",
         "apkPage": "trang APK",
-        "obtainium": "{add}. Nếu liên kết không mở được, hãy thêm địa chỉ này trong Obtainium:",
-        "add": "Thêm {appName} vào Obtainium",
-        "back": "**Quay lại.** Trên trang {appName} trong Google Play, hãy rời khỏi chương trình thử nghiệm. Giữ ứng dụng cho đến khi Google Play có bản ổn định tiếp theo, rồi cập nhật. Android không thể cài bản cũ hơn đè lên bản beta. Để chuyển ngay, hãy sao lưu bản vẽ, gỡ cài đặt {appName} và cài lại từ Google Play. Gỡ cài đặt sẽ xóa các bản vẽ lưu trong ứng dụng."
+        "obtainium": "Để nhận bản cập nhật, hãy {add}, hoặc thêm địa chỉ này trong Obtainium:",
+        "add": "thêm {appName} vào Obtainium",
+        "back": "**Để rời bản beta,** hãy rời khỏi chương trình thử nghiệm trên trang {appName} trong Google Play. Giữ ứng dụng đã cài cho đến khi Google Play có bản ổn định mới hơn."
       },
       "apple": {
         "steps": [
-          "Mở {invitation} trên thiết bị bạn muốn dùng. Nếu chưa có TestFlight, hãy cài đặt từ App Store rồi mở lại lời mời.",
+          "Cài đặt {testFlight} nếu bạn chưa có, rồi mở {invitation} trên thiết bị bạn sẽ dùng.",
           "Chấp nhận lời mời, rồi cài đặt bản beta."
         ],
         "invitation": "lời mời TestFlight",
-        "updates": "**Cập nhật.** TestFlight sẽ cài các bản beta mới nếu bạn bật cập nhật tự động. Mỗi bản beta ngừng hoạt động sau 90 ngày, nên hãy cập nhật trước thời hạn đó.",
-        "back": "**Quay lại.** Trong TestFlight, mở {appName} và ngừng thử nghiệm. Sau đó cài đặt {appName} từ {appStore}."
+        "back": "**Để rời bản beta,** hãy {backup}, rồi ngừng thử nghiệm {appName} trong TestFlight và cài đặt {appName} từ {appStore}."
       },
       "linux": {
-        "install": "Mở {flatpak} trong GNOME Software hoặc KDE Discover, hoặc cài đặt từ terminal:",
+        "install": "Mở {flatpak} trong trung tâm phần mềm, hoặc cài đặt từ terminal:",
         "flatpak": "Flatpak bản beta",
-        "shared": "Bản beta được cài cạnh bản ổn định và dùng chung các bản vẽ. Menu ứng dụng sẽ mở bản bạn cài sau cùng. Trung tâm phần mềm sẽ cập nhật nó.",
-        "back": "**Quay lại.** Để menu ứng dụng mở lại bản ổn định:",
+        "back": "Nếu bạn cũng có bản ổn định, lệnh này giúp menu ứng dụng mở lại bản đó:",
         "remove": "Để gỡ bản beta:"
       }
     },
@@ -1364,24 +1340,25 @@ export const additionalContent = {
     },
     "beta": {
       "title": "Beta programı",
-      "heading": "Yeni özellikleri ilk siz deneyin",
+      "heading": "Betayı deneyin",
       "meta": "{appName} betasını web'de, Android, iPhone, iPad, Mac veya Linux'ta deneyin.",
-      "intro": "Betalarda sorun çıkabilir, bu yüzden önce {backup}. Bir şeyler ters giderse {feedback}.",
+      "intro": "Betalarda sorun çıkabilir, bu yüzden önce {backup}. {report}.",
+      "report": "Sorunları GitHub'da bildirin",
       "backup": "çizimlerinizi yedekleyin",
       "openWeb": "Web betasını aç",
       "joinPlay": "Google Play'de betaya katıl",
       "joinTestFlight": "TestFlight'ta betaya katıl",
       "getFlatpak": "Beta Flatpak dosyasını indir",
       "notes": {
-        "android": "Katıldıktan sonra {appName} uygulamasını Google Play'de güncelleyin. Beta, kararlı sürümün yerini alır.",
-        "ipad": "Apple'ın TestFlight uygulamasını kullanır. Beta, App Store sürümünün yerini alır.",
+        "android": "Katıldıktan sonra {appName} uygulamasını Google Play'de yükleyin veya güncelleyin. Beta, kararlı sürümün yerini alır.",
+        "ipad": "Beta, App Store sürümünün yerini alır.",
         "mac": "Apple silicon işlemcili Mac'ler içindir. Beta, App Store sürümünün yerini alır.",
         "linux": "Kararlı sürümün yanına kurulur ve aynı çizimleri kullanır.",
-        "windows": "Henüz Windows betası yok. Web betasının kendi galerisi vardır.",
-        "other": "Web betasının, web uygulamasından ayrı kendi galerisi vardır."
+        "windows": "Henüz Windows betası yok.",
+        "other": ""
       },
-      "regular": "Kararlı sürüm",
       "howToJoin": "Nasıl katılınır",
+      "drawings": "Çizimlerim nerede?",
       "back": "Geri"
     },
     "betaSteps": {
@@ -1392,45 +1369,41 @@ export const additionalContent = {
       "backupLink": "Çizimlerinizi yedekleyin.",
       "backup": {
         "title": "Başlamadan önce",
-        "text": "Betalar yeni özellikleri ilk alır ve sık güncellenir, bu yüzden hatalarla karşılaşabilirsiniz. Android, iPhone, iPad ve Mac'te beta, kararlı sürümün yerini alır. Linux'ta beta, kararlı sürümün çizimlerini paylaşır. Yeni bir özellik kullanan çizimler kararlı sürümde yalnızca önizleme olarak açılabilir.",
         "steps": [
           "Saklamak istediğiniz her çizimi açın ve dosya olarak kaydetmek için {saveCopy} seçeneğini seçin. Eskiz'de **Dosya**, {mainMenu} içindedir; Mac'te menü çubuğundadır.",
           "Kopyaları {appName} dışına kaydedin, örneğin iCloud Drive'a veya İndirilenler klasörüne."
         ]
       },
       "web": {
-        "drawings": "**Çizimlerim nerede?** Web betasının kendi galerisi vardır. Çizimleriniz hâlâ {webApp}. Birini taşımak için web uygulamasında {saveCopy} seçeneğini, ardından betada {openFile} seçeneğini seçin.",
-        "updates": "**Güncellemeler.** Web betası en sık güncellenen sürümdür, bazen her gün. En yeni sürümü almak için sayfayı yenileyin.",
-        "back": "**Geri dönüş.** Çalışmaya {webApp} devam edin. Betada yaptığınız bir çizimi saklamak için betada bir kopyasını kaydedin ve web uygulamasında açın."
+        "drawings": "Web betasının kendi galerisi vardır. Bir çizimi beta ile {webApp}ki sürüm arasında taşımak için birinde {saveCopy}, ardından diğerinde {openFile} seçeneğini seçin."
       },
       "android": {
         "steps": [
-          "{join}. Telefonunuzda veya tabletinizde kullandığınız hesabı kullanın.",
-          "{listing} açın ve **Güncelle** veya **Yükle** düğmesine dokunun. Bundan sonra yeni betaları Google Play yükler."
+          "{join}. Play Store'da kullandığınız hesabı kullanın.",
+          "{listing} açın ve **Güncelle** veya **Yükle** seçeneğini seçin."
         ],
-        "join": "Google Play'de teste katılın",
+        "replaces": "Beta, kararlı sürümün yerini alır.",
+        "join": "Google Play'de betaya katılın",
         "listing": "Google Play'de {appName} sayfasını",
-        "noUpdate": "**Henüz güncelleme yok mu?** Aynı hesapla katıldığınızdan emin olun. Google yeni betayı incelerken görünmesi birkaç saat sürebilir. APK çoğu zaman daha yenidir.",
-        "apk": "APK, Google Play sürümünün üzerine kurulur ve çizimleriniz korunur. {apkPage} indirip açın. Android sorarsa tarayıcınızın uygulama yüklemesine izin verin. APK kendini güncellemez: her yeni sürümü aynı sayfadan indirin ya da Obtainium kullanın.",
-        "apkPage": "APK sayfasından",
-        "obtainium": "{add}. Bağlantı açılmazsa bu adresi Obtainium'a ekleyin:",
-        "add": "{appName} uygulamasını Obtainium'a ekle",
-        "back": "**Geri dönüş.** Google Play'deki {appName} sayfasında testten ayrılın. Google Play bir sonraki kararlı sürümü sunana kadar uygulamayı silmeyin, sonra güncelleyin. Android, betanın üzerine daha eski bir sürüm kuramaz. Hemen geçmek isterseniz çizimlerinizi yedekleyin, {appName} uygulamasını kaldırın ve Google Play'den yeniden yükleyin. Kaldırma işlemi uygulamada saklanan çizimleri siler."
+        "noUpdate": "**Güncelleme yok mu?** Yeni betaların görünmesi birkaç saat sürebilir.",
+        "apk": ".apk dosyasını APK sayfasından indirip açın. Android sorarsa tarayıcınızın uygulama yüklemesine izin verin. APK kendini güncellemez.",
+        "apkPage": "APK sayfası",
+        "obtainium": "Güncellemeleri almak için {add} veya bu adresi Obtainium'a ekleyin:",
+        "add": "{appName} uygulamasını Obtainium'a ekleyin",
+        "back": "**Betadan ayrılmak için** Google Play'deki {appName} sayfasında testten ayrılın. Google Play daha yeni bir kararlı sürüm sunana kadar uygulamayı silmeyin."
       },
       "apple": {
         "steps": [
-          "{invitation} kullanmak istediğiniz cihazda açın. TestFlight yoksa App Store'dan yükleyin ve daveti yeniden açın.",
+          "{testFlight} yoksa yükleyin, ardından {invitation} kullanacağınız cihazda açın.",
           "Daveti kabul edin, ardından betayı yükleyin."
         ],
         "invitation": "TestFlight davetini",
-        "updates": "**Güncellemeler.** Otomatik güncellemeler açıksa TestFlight yeni betaları yükler. Her beta 90 gün sonra çalışmayı bırakır, bu yüzden bu süre dolmadan güncelleyin.",
-        "back": "**Geri dönüş.** TestFlight'ta {appName} uygulamasını açın ve testi durdurun. Ardından {appName} uygulamasını {appStore}'dan yükleyin."
+        "back": "**Betadan ayrılmak için** {backup}, ardından TestFlight'ta {appName} uygulamasını test etmeyi bırakın ve {appName} uygulamasını {appStore}'dan yükleyin."
       },
       "linux": {
-        "install": "{flatpak} GNOME Software veya KDE Discover'da açın ya da terminalden kurun:",
+        "install": "{flatpak} yazılım merkezinizde açın ya da terminalden kurun:",
         "flatpak": "Beta Flatpak dosyasını",
-        "shared": "Beta, kararlı sürümün yanına kurulur ve aynı çizimleri kullanır. Uygulama menüsü en son kurduğunuz sürümü açar. Güncellemeleri yazılım merkeziniz yapar.",
-        "back": "**Geri dönüş.** Uygulama menüsünün yeniden kararlı sürümü açması için:",
+        "back": "Kararlı sürüm de sizde varsa, bu komut uygulama menüsünün yeniden onu açmasını sağlar:",
         "remove": "Betayı kaldırmak için:"
       }
     },
@@ -1525,24 +1498,25 @@ export const additionalContent = {
     },
     "beta": {
       "title": "Programma beta",
-      "heading": "Prova per primo le novità",
+      "heading": "Prova la beta",
       "meta": "Prova la beta di {appName} sul Web, su Android, iPhone, iPad, Mac o Linux.",
-      "intro": "Le beta possono avere problemi, quindi {backup} prima. Se qualcosa va storto, {feedback}.",
+      "intro": "Le beta possono avere problemi, quindi {backup} prima. {report}.",
+      "report": "Segnala i problemi su GitHub",
       "backup": "fai un backup dei tuoi disegni",
       "openWeb": "Apri la beta Web",
       "joinPlay": "Partecipa alla beta su Google Play",
       "joinTestFlight": "Partecipa alla beta in TestFlight",
       "getFlatpak": "Scarica il Flatpak beta",
       "notes": {
-        "android": "Dopo l'iscrizione, aggiorna {appName} su Google Play. La beta sostituisce la versione stabile.",
-        "ipad": "Usa l'app TestFlight di Apple. La beta sostituisce la versione dell'App Store.",
+        "android": "Dopo l'iscrizione, installa o aggiorna {appName} su Google Play. La beta sostituisce la versione stabile.",
+        "ipad": "La beta sostituisce la versione dell'App Store.",
         "mac": "Per Mac con Apple silicon. La beta sostituisce la versione dell'App Store.",
         "linux": "Si installa accanto alla versione stabile e usa gli stessi disegni.",
-        "windows": "Non c'è ancora una beta per Windows. La beta Web ha una galleria tutta sua.",
-        "other": "La beta Web ha una galleria tutta sua, separata da quella dell'app Web."
+        "windows": "Non c'è ancora una beta per Windows.",
+        "other": ""
       },
-      "regular": "Versione stabile",
       "howToJoin": "Come partecipare",
+      "drawings": "Dove sono i miei disegni?",
       "back": "Indietro"
     },
     "betaSteps": {
@@ -1553,45 +1527,41 @@ export const additionalContent = {
       "backupLink": "Fai un backup dei tuoi disegni.",
       "backup": {
         "title": "Prima di iniziare",
-        "text": "Le beta ricevono per prime le novità e si aggiornano spesso, quindi aspettati qualche bug. Su Android, iPhone, iPad e Mac la beta sostituisce la versione stabile. Su Linux usa gli stessi disegni della versione stabile. I disegni che usano una novità potrebbero aprirsi solo come anteprima nella versione stabile.",
         "steps": [
           "Apri ogni disegno che vuoi conservare e scegli {saveCopy} per salvarlo come file. In Schizzo, **File** si trova nel {mainMenu}, o nella barra dei menu su Mac.",
           "Salva le copie fuori da {appName}, per esempio in iCloud Drive o nella cartella Download."
         ]
       },
       "web": {
-        "drawings": "**Dove sono i miei disegni?** La beta Web ha una galleria tutta sua. I tuoi disegni sono ancora nell'{webApp}. Per portarne uno nella beta, scegli {saveCopy} nell'app Web, poi {openFile} nella beta.",
-        "updates": "**Aggiornamenti.** La beta Web è quella aggiornata più spesso, a volte ogni giorno. Ricarica la pagina per avere l'ultima versione.",
-        "back": "**Tornare indietro.** Apri l'{webApp}. Per tenere un disegno fatto nella beta, salvane una copia lì e aprila nell'app Web."
+        "drawings": "La beta Web ha una galleria tutta sua. Per spostare un disegno tra la beta e l'{webApp}, scegli {saveCopy} in una, poi {openFile} nell'altra."
       },
       "android": {
         "steps": [
-          "{join} con l'account che usi sul telefono o sul tablet.",
-          "Apri {listing} e tocca **Aggiorna** o **Installa**. Da quel momento Google Play installa le nuove beta."
+          "{join} con l'account che usi nel Play Store.",
+          "Apri {listing} e seleziona **Aggiorna** o **Installa**."
         ],
-        "join": "Partecipa al test su Google Play",
+        "replaces": "La beta sostituisce la versione stabile.",
+        "join": "Partecipa alla beta su Google Play",
         "listing": "{appName} su Google Play",
-        "noUpdate": "**Nessun aggiornamento?** Controlla di aver partecipato con lo stesso account. Una nuova beta può impiegare qualche ora a comparire mentre Google la esamina. Spesso l'APK è più recente.",
-        "apk": "L'APK si installa sopra la versione di Google Play e conserva i tuoi disegni. Scaricalo dalla {apkPage}, poi aprilo. Se Android lo chiede, consenti al browser di installare app. L'APK non si aggiorna da solo: scarica ogni nuova versione dalla stessa pagina oppure usa Obtainium.",
+        "noUpdate": "**Nessun aggiornamento?** Una nuova beta può impiegare qualche ora a comparire.",
+        "apk": "Scarica il file .apk dalla pagina dell'APK e aprilo. Se Android lo chiede, consenti al browser di installare app. L'APK non si aggiorna da solo.",
         "apkPage": "pagina dell'APK",
-        "obtainium": "{add}. Se il link non si apre, aggiungi questo indirizzo in Obtainium:",
-        "add": "Aggiungi {appName} a Obtainium",
-        "back": "**Tornare indietro.** Nella pagina di {appName} su Google Play, abbandona il test. Tieni l'app finché Google Play non offre la prossima versione stabile, poi aggiornala. Android non può installare una versione precedente sopra la beta. Per cambiare subito, fai un backup dei tuoi disegni, disinstalla {appName} e reinstallalo da Google Play. La disinstallazione elimina i disegni salvati nell'app."
+        "obtainium": "Per ricevere gli aggiornamenti, {add}, oppure aggiungi questo indirizzo in Obtainium:",
+        "add": "aggiungi {appName} a Obtainium",
+        "back": "**Per uscire dalla beta,** abbandona il test nella pagina di {appName} su Google Play. Tieni l'app installata finché Google Play non offre una versione stabile più recente."
       },
       "apple": {
         "steps": [
-          "Apri l'{invitation} sul dispositivo che vuoi usare. Se non hai TestFlight, installalo dall'App Store e riapri l'invito.",
+          "Installa {testFlight} se non ce l'hai, poi apri l'{invitation} sul dispositivo che userai.",
           "Accetta l'invito, poi installa la beta."
         ],
         "invitation": "invito di TestFlight",
-        "updates": "**Aggiornamenti.** TestFlight installa le nuove beta se gli aggiornamenti automatici sono attivi. Ogni beta smette di funzionare dopo 90 giorni, quindi aggiorna prima.",
-        "back": "**Tornare indietro.** In TestFlight, apri {appName} e interrompi il test. Poi installa {appName} dall'{appStore}."
+        "back": "**Per uscire dalla beta,** {backup}, poi interrompi il test di {appName} in TestFlight e installa {appName} dall'{appStore}."
       },
       "linux": {
-        "install": "Apri il {flatpak} in GNOME Software o KDE Discover, oppure installalo dal terminale:",
+        "install": "Apri il {flatpak} nel tuo centro software, oppure installalo dal terminale:",
         "flatpak": "Flatpak beta",
-        "shared": "La beta si installa accanto alla versione stabile e usa gli stessi disegni. Il menu delle app apre la versione installata per ultima. Il centro software si occupa degli aggiornamenti.",
-        "back": "**Tornare indietro.** Per far aprire di nuovo la versione stabile dal menu delle app:",
+        "back": "Se hai anche la versione stabile, così il menu delle app torna ad aprirla:",
         "remove": "Per rimuovere la beta:"
       }
     },

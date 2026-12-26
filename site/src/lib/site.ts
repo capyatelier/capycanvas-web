@@ -13,7 +13,7 @@ export const betaLinks = {
   web: { beta: 'https://beta.capycanvas.art/' },
   android: { test: 'https://play.google.com/apps/testing/art.capycanvas.editor' },
   apk: { page: 'https://downloads.capycanvas.art/beta-downloads/android/index.html' },
-  ipad: { invitation: 'https://testflight.apple.com/join/VBcE4Z8r' },
+  ipad: { invitation: 'https://testflight.apple.com/join/VBcE4Z8r', testFlight: 'https://apps.apple.com/app/testflight/id899247664' },
   linux: { flatpakref: 'https://flatpak-beta.capycanvas.art/capycanvas-beta.flatpakref' },
 };
 export const betaCommands = {

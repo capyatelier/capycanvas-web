@@ -14,8 +14,10 @@ export function initBetaPanels() {
   const slide = (element: HTMLElement, from: string) => {
     if (!still.matches) element.animate([{ opacity: 0, translate: from }, { opacity: 1, translate: '0 0' }], { duration: 200, easing: 'ease-out' });
   };
-  const choice = showPlatformPick();
-  page.querySelector('[data-join]')!.setAttribute('href', `#${choice?.dataset.panel ?? 'web'}`);
+  const join = page.querySelector<HTMLAnchorElement>('[data-join]')!;
+  const choice = showPlatformPick()?.dataset.panel ?? 'web';
+  join.href = `#${choice}`;
+  if (choice !== 'web') join.textContent = join.dataset.steps!;
   let opener: HTMLElement | null = null;
   let leaving = false;
 

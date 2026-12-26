@@ -108,10 +108,11 @@ try {
   ]) {
     const {identifier}=await b.call('Page.addScriptToEvaluateOnNewDocument',{source:`for(const [key,value] of Object.entries(${JSON.stringify({platform,userAgent,maxTouchPoints:touchPoints})})) Object.defineProperty(navigator,key,{get:()=>value,configurable:true});`});
     await b.navigate(host.url+'/download/beta/?lang=en');
-    check(await b.evaluate(`(()=>{const shown=[...document.querySelectorAll('[data-pick] [data-platform]')].filter(e=>e.getClientRects().length);const button=shown[0]?.querySelector('a.primary');return shown.length===1&&shown[0].dataset.platform===${JSON.stringify(expected)}&&button.getBoundingClientRect().right<=innerWidth&&document.documentElement.scrollWidth<=innerWidth&&document.querySelector('[data-join]').getAttribute('href')===${JSON.stringify('#'+steps)}})()`),`The beta page gives ${userAgent} the ${expected} button and the ${steps} steps`);
+    check(await b.evaluate(`(()=>{const shown=[...document.querySelectorAll('[data-pick] [data-platform]')].filter(e=>e.getClientRects().length);const button=shown[0]?.querySelector('a.primary');return shown.length===1&&shown[0].dataset.platform===${JSON.stringify(expected)}&&button.getBoundingClientRect().right<=innerWidth&&document.documentElement.scrollWidth<=innerWidth&&document.querySelector('[data-join]').getAttribute('href')===${JSON.stringify('#'+steps)}&&document.querySelector('[data-join]').textContent===${JSON.stringify(steps==='web'?'Where are my drawings?':'How to join')}})()`),`The beta page gives ${userAgent} the ${expected} button and the ${steps} steps`);
     await b.call('Page.removeScriptToEvaluateOnNewDocument',{identifier});
   }
   check(await b.evaluate("(()=>{const field=document.querySelector('[data-platform=\"linux\"] .command code');return field?.textContent==='flatpak install --from https://flatpak-beta.capycanvas.art/capycanvas-beta.flatpakref'})()"),'The Linux beta button has its install command');
+  check(await b.evaluate("['android','ipad','mac'].every(id=>!document.querySelector(`#${id} .button.primary`)&&document.querySelector(`#${id} ol li a`).getAttribute('href')==='#backup')"),'The Android and Apple steps start with the backup, not a join button');
   const tap = async element => {
     const [x, y] = JSON.parse(await b.evaluate(`JSON.stringify((r=>[r.x+r.width/2,r.y+r.height/2])(${element}.getBoundingClientRect()))`));
     for (const type of ['mousePressed', 'mouseReleased']) await b.call('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });

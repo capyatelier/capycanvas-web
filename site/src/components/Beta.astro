@@ -1,6 +1,6 @@
 ---
 import { content } from '../data/content.mjs';
-import { appUrl, betaCommands, betaLinks, feedbackUrl, platforms, route, type Locale, type Platform } from '../lib/site';
+import { appUrl, betaCommands, betaLinks, feedbackUrl, platforms, type Locale, type Platform } from '../lib/site';
 import { stores } from '../lib/stores';
 import type { paths } from '../lib/icons';
 import BetaButton, { type Action } from './BetaButton.astro';
@@ -45,18 +45,15 @@ const panels = [{ id: 'backup' as const, name: s.backup.title }, ...rows];
   <div class="download-main">
     <div class="beta-home">
       <h1>{t.heading}</h1>
-      <p class="lead"><Phrase text={t.intro} links={{ backup: link('#backup', t.backup), feedback: link(feedbackUrl, download.feedback) }} /></p>
+      <p class="lead"><Phrase text={t.intro} links={{ backup: link('#backup', t.backup), report: link(feedbackUrl, t.report) }} /></p>
       <div class="pick" data-pick>
         {picks.map(({ platform, panel, action, command }) => <div data-platform={platform} data-panel={panel} hidden={platform !== 'other'}>
           <BetaButton action={action} />
           {command && <Command text={command} {...copy} />}
-          <p class="pick-note">{t.notes[platform]}</p>
+          {t.notes[platform] && <p class="pick-note">{t.notes[platform]}</p>}
         </div>)}
       </div>
-      <p class="page-links">
-        <a class="button" href="#web" data-join>{t.howToJoin}</a>
-        <a class="button" href={route(locale, 'download')}>{t.regular}</a>
-      </p>
+      <p class="page-links"><a class="button" href="#web" data-join data-steps={t.howToJoin}>{t.drawings}</a></p>
     </div>
   </div>
   <section class="other-platforms" aria-labelledby="other-platforms">
@@ -69,9 +66,9 @@ const panels = [{ id: 'backup' as const, name: s.backup.title }, ...rows];
     {panels.map(panel => <section class="beta-panel" id={panel.id} aria-labelledby={`${panel.id}-title`}>
       <button type="button" class="button panel-back" data-back><Icon name="arrow" class="back-arrow" />{t.back}</button>
       <h2 id={`${panel.id}-title`} tabindex="-1">{panel.name}</h2>
-      {'action' in panel && <div class="pick"><BetaButton action={panel.action} /><p class="pick-note">{panel.note}</p></div>}
+      {(panel.id === 'web' || panel.id === 'linux') && <div class="pick"><BetaButton action={panel.action} />{panel.note && <p class="pick-note">{panel.note}</p>}</div>}
+      {(panel.id === 'ipad' || panel.id === 'mac') && <p>{panel.note}</p>}
       {panel.id === 'backup' && <>
-        <p>{s.backup.text}</p>
         <ol>
           <li><Phrase text={s.backup.steps[0]}><strong slot="saveCopy">{s.saveCopy}</strong><strong slot="mainMenu">{s.mainMenu}</strong></Phrase></li>
           <li>{s.backup.steps[1]}</li>
@@ -79,19 +76,17 @@ const panels = [{ id: 'backup' as const, name: s.backup.title }, ...rows];
       </>}
       {panel.id === 'web' && <>
         <p><Phrase text={s.web.drawings} links={{ webApp }}><strong slot="saveCopy">{s.saveCopy}</strong><strong slot="openFile">{s.openFile}</strong></Phrase></p>
-        <p><Phrase text={s.web.updates} /></p>
-        <p><Phrase text={s.web.back} links={{ webApp }} /></p>
       </>}
       {(panel.id === 'ipad' || panel.id === 'mac') && <>
         <ol>
           <li><a href="#backup">{s.backupLink}</a></li>
-          <li><Phrase text={s.apple.steps[0]} links={{ invitation: link(betaLinks.ipad.invitation, s.apple.invitation) }} /></li>
+          <li><Phrase text={s.apple.steps[0]} links={{ testFlight: link(betaLinks.ipad.testFlight, 'TestFlight'), invitation: link(betaLinks.ipad.invitation, s.apple.invitation) }} /></li>
           <li><Phrase text={s.apple.steps[1]} /></li>
         </ol>
-        <p><Phrase text={s.apple.updates} /></p>
-        <p><Phrase text={s.apple.back} links={{ appStore: link(appStore.url, appStore.name) }} /></p>
+        <p><Phrase text={s.apple.back} links={{ backup: link('#backup', t.backup), appStore: link(appStore.url, appStore.name) }} /></p>
       </>}
       {panel.id === 'android' && <>
+        <p>{s.android.replaces}</p>
         <h3>{play.name}</h3>
         <ol>
           <li><a href="#backup">{s.backupLink}</a></li>
@@ -101,8 +96,8 @@ const panels = [{ id: 'backup' as const, name: s.backup.title }, ...rows];
         <p><Phrase text={s.android.noUpdate} /></p>
         <p><Phrase text={s.android.back} /></p>
         <h3 id="apk" tabindex="-1">{download.variants.apk}</h3>
-        <p><Phrase text={s.android.apk} links={{ apkPage: link(betaLinks.apk.page, s.android.apkPage) }} /></p>
-        <p><a class="button panel-action" href={betaLinks.apk.page}>{download.variants.apk}<Icon name="external" /></a></p>
+        <p><Phrase text={s.android.apk} /></p>
+        <p><a class="button panel-action" href={betaLinks.apk.page}>{s.android.apkPage}<Icon name="external" /></a></p>
         <h3 id="obtainium" tabindex="-1">Obtainium</h3>
         <p id="obtainium-address"><Phrase text={s.android.obtainium} links={{ add: link(`obtainium://add/${betaLinks.apk.page}`, s.android.add) }} /></p>
         <Command text={betaCommands.address} prompt={false} describedBy="obtainium-address" {...copy} />
@@ -110,7 +105,6 @@ const panels = [{ id: 'backup' as const, name: s.backup.title }, ...rows];
       {panel.id === 'linux' && <>
         <p id="linux-install"><Phrase text={s.linux.install} links={{ flatpak: link(betaLinks.linux.flatpakref, s.linux.flatpak) }} /></p>
         <Command text={betaCommands.install} describedBy="linux-install" {...copy} />
-        <p>{s.linux.shared}</p>
         <p id="linux-stable"><Phrase text={s.linux.back} /></p>
         <Command text={betaCommands.stable} describedBy="linux-stable" {...copy} />
         <p id="linux-remove">{s.linux.remove}</p>

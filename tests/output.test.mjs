@@ -190,11 +190,11 @@ for(const locale of Object.keys(languages)) {
       const play='https://play.google.com/apps/testing/art.capycanvas.editor',testFlight='https://testflight.apple.com/join/VBcE4Z8r',flatpak='https://flatpak-beta.capycanvas.art/capycanvas-beta.flatpakref',webBeta='https://beta.capycanvas.art/',apk='https://downloads.capycanvas.art/beta-downloads/android/index.html';
       assert.ok(html.includes(`<meta name="description" content="${escape(t.meta)}">`));
       assert.doesNotMatch(main,/\*\*|\{\w+\}/,'Bold marks and placeholders resolve');
-      assert.ok(main.includes(`<h1>${escapeText(t.heading)}</h1><p class="lead">${escapeText(t.intro).replace('{backup}',`<a href="#backup">${escapeText(t.backup)}</a>`).replace('{feedback}',`<a href="https://github.com/capyatelier/capycanvas/issues">${escapeText(d.feedback)}</a>`)}</p><div class="beta-home"><div class="pick" data-pick>`),'The lead opens the backup steps and links GitHub issues');
+      assert.ok(main.includes(`<div class="beta-home"><h1>${escapeText(t.heading)}</h1><p class="lead">${escapeText(t.intro).replace('{backup}',`<a href="#backup">${escapeText(t.backup)}</a>`).replace('{report}',`<a href="https://github.com/capyatelier/capycanvas/issues">${escapeText(t.report)}</a>`)}</p><div class="pick" data-pick>`),'The lead opens the backup steps and links GitHub issues');
       const view=main.slice(0,main.indexOf('<div class="beta-panels">'));
       const pick=view.slice(view.indexOf('<div class="pick" data-pick>'),view.indexOf('<p class="page-links">'));
       const variants=pick.split('<div data-platform="').slice(1).map(chunk=>({platform:chunk.match(/^\w+/)[0],panel:chunk.match(/data-panel="(\w+)"/)[1],shown:!/^\w+" data-panel="\w+" hidden>/.test(chunk),primary:[...chunk.matchAll(/<a class="button primary[^"]*" href="([^"]+)">/g)].map(([,href])=>href),note:chunk.includes(`<p class="pick-note">${escapeText(t.notes[chunk.match(/^\w+/)[0]])}</p>`),commands:commands(chunk)}));
-      const variant=(platform,panel,href,commands=[])=>({platform,panel,shown:platform==='other',primary:[href],note:true,commands});
+      const variant=(platform,panel,href,commands=[])=>({platform,panel,shown:platform==='other',primary:[href],note:platform!=='other',commands});
       assert.deepEqual(variants,[
         variant('android','android',play),
         variant('ipad','ipad',testFlight),
@@ -204,7 +204,7 @@ for(const locale of Object.keys(languages)) {
         variant('other','web',webBeta),
       ],'Each device gets one big button, one line and its steps, and the web beta shows without JavaScript');
       assert.ok(modules.some(code=>code.includes('[data-pick]')&&code.includes('[data-beta]')),'Platform detection and the panels are bundled with the beta page');
-      assert.ok(view.includes(`<p class="page-links"><a class="button" href="#web" data-join>${escapeText(t.howToJoin)}</a><a class="button" href="/${route(locale,'download')}">${escapeText(t.regular)}</a></p>`),'How to join and the regular version sit under the button');
+      assert.ok(view.includes(`<p class="page-links"><a class="button" href="#web" data-join data-steps="${escape(t.howToJoin)}">${escapeText(t.drawings)}</a></p>`),'One link under the button opens the steps');
       const card=view.slice(view.indexOf('<section class="other-platforms"'));
       assert.ok(card.includes(`<h2 id="other-platforms">${escapeText(d.otherPlatforms)}</h2>`));
       assert.deepEqual([...card.matchAll(/<li class="platform"><a class="platform-row" href="#(\w+)"><svg[\s\S]*?<\/svg><span>([^<]+)<\/span><svg[^>]*class="chevron"[\s\S]*?<\/svg><\/a><\/li>/g)].map(([,id,label])=>[id,label]),[['web',escapeText(d.web)],['ipad',name('ipad')],['android',name('android')],['linux',name('linux')],['mac',name('mac')]],'Each platform row is one link to its steps, web first');
@@ -214,13 +214,15 @@ for(const locale of Object.keys(languages)) {
       assert.deepEqual(panels.map(({id,chunk})=>[id,chunk.match(/^\w+" aria-labelledby="(\w+)-title">/)?.[1],text(chunk.match(/<h2 id="\w+-title" tabindex="-1">([^<]+)<\/h2>/)[1]),[...chunk.matchAll(/<a class="button primary[^"]*" href="([^"]+)">/g)].map(([,href])=>href)]),[
         ['backup','backup',escapeText(s.backup.title),[]],
         ['web','web',escapeText(d.web),[webBeta]],
-        ['ipad','ipad',name('ipad'),[testFlight]],
-        ['android','android',name('android'),[play]],
+        ['ipad','ipad',name('ipad'),[]],
+        ['android','android',name('android'),[]],
         ['linux','linux',name('linux'),[flatpak]],
-        ['mac','mac',name('mac'),[testFlight]],
+        ['mac','mac',name('mac'),[]],
       ],'Every platform and the backup steps have a panel with its own address, shown as sections without JavaScript');
       const panel=Object.fromEntries(panels.map(({id,chunk})=>[id,chunk]));
-      for (const [id,note] of [['web',t.notes.other],['ipad',t.notes.ipad],['android',t.notes.android],['linux',t.notes.linux],['mac',t.notes.mac]]) assert.ok(panel[id].includes(`<p class="pick-note">${escapeText(note)}</p>`),`The ${id} panel repeats its one line`);
+      for (const [id,line] of [['ipad',`<p>${escapeText(t.notes.ipad)}</p>`],['mac',`<p>${escapeText(t.notes.mac)}</p>`],['android',`<p>${escapeText(s.android.replaces)}</p>`],['linux',`<p class="pick-note">${escapeText(t.notes.linux)}</p>`]]) assert.ok(panel[id].includes(line),`The ${id} panel says what the beta replaces`);
+      assert.doesNotMatch(panel.web,/pick-note/,'The web panel has no line under its button');
+      for (const id of ['ipad','mac']) assert.ok(panel[id].includes(`href="https://apps.apple.com/app/testflight/id899247664"`),`The ${id} steps link TestFlight in the App Store`);
       assert.deepEqual([...panel.android.matchAll(/<h3(?: id="(\w+)" tabindex="-1")?>([^<]+)<\/h3>/g)].map(([,id,label])=>[id??null,label]),[[null,'Google Play'],['apk',escapeText(d.variants.apk)],['obtainium','Obtainium']],'Android has Google Play, APK and Obtainium subheadings, the last two with their own addresses');
       assert.ok(panel.android.includes(`<a class="button panel-action" href="${apk}">`),'The Android panel has an APK button');
       assert.ok(panel.android.includes(`href="obtainium://add/${apk}"`),'The Android panel adds the APK page to Obtainium');
