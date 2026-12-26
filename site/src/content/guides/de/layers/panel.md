@@ -1,7 +1,7 @@
 ---
 title: "Bedienfeld Ebenen"
 description: "Was jeder Teil des Bedienfelds Ebenen zeigt und bewirkt, einschließlich des Ebenenmenüs."
-related: ["layers/working", "layers/settings", "layers/types", "layers/vector", "layers/masks"]
+related: ["layers/working", "layers/settings", "layers/locks", "layers/types", "layers/vector", "layers/masks"]
 ---
 
 Das Bedienfeld **Ebenen** listet die Ebenen der Zeichnung auf, die vorderste
@@ -47,7 +47,7 @@ Ebenen in einer Gruppe stehen eingerückt unter der Gruppe.
 4. Bei einer Ebene mit Maske legt die Verknüpfungsschaltfläche fest, ob sich die Maske mit der Ebene bewegt (**Maske von Ebene lösen**, **Maske mit Ebene verknüpfen**).
 5. Wählen Sie die Maskenminiatur aus, um auf der [Maske](/de/docs/layers/masks/) zu malen.
 6. Der Untertitel unter dem Namen zeigt Farbmodus, Verrechnungsmodus und Deckkraft, wenn diese nicht Vollfarbe, Normal und 100% sind, zum Beispiel „Multiplizieren · 60%“.
-7. Ein Schlosssymbol kennzeichnet eine gesperrte Ebene, ein Alphaschutzsymbol eine Ebene mit aktiviertem **Alphaschutz**.
+7. Ein Schlosssymbol kennzeichnet eine gesperrte Ebene, ein hohles Schlosssymbol eine Ebene mit aktiviertem **Position sperren** oder **Pixel sperren**, ein Alphaschutzsymbol eine Ebene mit aktiviertem **Alphaschutz**.
 8. Ziehen Sie am Griff, um [die Ebene zu verschieben](/de/docs/layers/working/).
 
 Wählen Sie eine Zeile aus, um sie zur aktiven Ebene und zur einzigen

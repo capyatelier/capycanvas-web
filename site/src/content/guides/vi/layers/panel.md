@@ -1,7 +1,7 @@
 ---
 title: "Bảng lớp"
 description: "Chức năng của từng phần trong bảng Lớp, kể cả trình đơn lớp."
-related: ["layers/working", "layers/settings", "layers/types", "layers/vector", "layers/masks"]
+related: ["layers/working", "layers/settings", "layers/locks", "layers/types", "layers/vector", "layers/masks"]
 ---
 
 Bảng **Lớp** liệt kê các lớp của bản vẽ, lớp nằm trước nhất ở trên cùng. Phần đầu
@@ -47,7 +47,7 @@ Các lớp trong nhóm được thụt vào bên dưới nhóm.
 4. Trên lớp có mặt nạ, nút liên kết quyết định mặt nạ có di chuyển cùng lớp hay không (**Bỏ liên kết mặt nạ với lớp**, **Liên kết mặt nạ với lớp**).
 5. Chọn hình thu nhỏ mặt nạ để vẽ lên [mặt nạ](/vi/docs/layers/masks/).
 6. Phụ đề dưới tên hiện chế độ màu, chế độ hòa trộn và độ đục khi chúng khác Đầy đủ màu, Bình thường và 100%, ví dụ “Nhân · 60%”.
-7. Biểu tượng ổ khóa đánh dấu lớp đã khóa, còn biểu tượng khóa alpha đánh dấu lớp đang bật **Khóa alpha**.
+7. Biểu tượng ổ khóa đánh dấu lớp đã khóa, biểu tượng ổ khóa rỗng đánh dấu lớp đang bật **Khóa vị trí** hoặc **Khóa điểm ảnh**, còn biểu tượng khóa alpha đánh dấu lớp đang bật **Khóa alpha**.
 8. Kéo tay cầm để [di chuyển lớp](/vi/docs/layers/working/).
 
 Chọn một hàng để lớp đó trở thành lớp hiện tại và là hàng duy nhất được chọn.

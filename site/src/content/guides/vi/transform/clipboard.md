@@ -12,7 +12,7 @@ Các lệnh bảng nhớ tạm nằm trong trình đơn **Chỉnh sửa** và t�
 
 **Sao chép** (**Ctrl+C**) sao chép pixel của lớp đang chọn trong vùng chọn, không gồm độ đục, mặt nạ hoặc bộ lọc đính kèm. Khi không có vùng chọn, lệnh sao chép lớp trong khung vẽ.
 
-**Cắt** (**Ctrl+X**) sao chép các pixel đó rồi xóa chúng. Lệnh không có trên lớp bị khóa hoặc có **Khóa alpha**.
+**Cắt** (**Ctrl+X**) sao chép các pixel đó rồi xóa chúng. Lệnh không có trên lớp bị khóa hoặc có **Khóa alpha** hay **Khóa điểm ảnh**.
 
 **Sao chép ảnh gộp** (**Ctrl+Shift+C**) sao chép kết quả đang hiện trong vùng chọn, gồm ánh sáng Giấy. Nhóm, lớp bộ lọc và lớp vùng chọn không có pixel riêng.
 

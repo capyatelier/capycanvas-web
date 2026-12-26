@@ -34,6 +34,7 @@ export const docTopics = [
   { slug: 'layers/paper', group: 'layers' },
   { slug: 'layers/working', group: 'layers' },
   { slug: 'layers/settings', group: 'layers' },
+  { slug: 'layers/locks', group: 'layers' },
   { slug: 'layers/blend-modes', group: 'layers' },
   { slug: 'layers/masks', group: 'layers' },
   { slug: 'layers/merging', group: 'layers' },

@@ -1,7 +1,7 @@
 ---
 title: "Impostazioni livello"
 description: "Le impostazioni del livello nell'intestazione del pannello Livelli, nel menu Impostazioni livello e nel pannello Proprietà."
-related: ["layers/panel", "layers/blend-modes", "layers/types", "filters/how-filters-apply"]
+related: ["layers/panel", "layers/blend-modes", "layers/types", "filters/how-filters-apply", "layers/locks"]
 ---
 
 Puoi cambiare queste impostazioni nell'intestazione del pannello Livelli o in
@@ -9,40 +9,6 @@ Puoi cambiare queste impostazioni nell'intestazione del pannello Livelli o in
 stesse voci.
 
 ![Il sottomenu Impostazioni livello di Ribbon shading, con Ritaglia al livello sottostante spuntato e «Ritagliato a Ribbon» a destra.](shot:layers/settings-menu)
-
-## Blocca alfa
-
-Puoi bloccare la trasparenza di un livello di pittura. I pennelli modificano
-allora solo i pixel già dipinti.
-
-Esegui una delle seguenti operazioni:
-
-- Seleziona il livello, poi seleziona **Blocca alfa** nell'intestazione del pannello Livelli.
-- Apri il menu del livello e scegli **Impostazioni livello > Blocca alfa**.
-- Scorri la riga verso destra con una penna o un dito.
-
-Mentre Blocca alfa è attivo, a destra della riga appare un'icona di blocco alfa.
-
-Anche **Riempi** e **Sfumatura** rispettano la trasparenza, e la **Gomma** non
-ha effetto.
-
-## Blocca modifica
-
-Puoi bloccare un livello in modo che non si possa dipingere su di esso né
-modificarlo.
-
-Esegui una delle seguenti operazioni:
-
-- Seleziona il livello, poi seleziona **Blocca modifica** nell'intestazione del pannello Livelli.
-- Apri il menu del livello e scegli **Impostazioni livello > Blocca modifica**.
-- Per un livello di selezione, scegli **Blocca modifica** dal suo menu.
-
-Quando un livello è bloccato, sulla sua riga appare un'icona a lucchetto.
-
-Non puoi dipingere su un livello bloccato, né rinominarlo, eliminarlo,
-aggiungergli una maschera, cambiarne l'opacità o il metodo di fusione o
-aggiungervi un filtro. Bloccare un gruppo blocca tutti i livelli al suo interno. Non puoi
-disattivare **Blocca modifica** su un livello che si trova in un gruppo bloccato.
 
 ## Ritaglia al livello sottostante
 
@@ -145,4 +111,4 @@ dipingi sulla maschera del livello.
 
 ## Altre voci di Impostazioni livello
 
-**Impostazioni livello** elenca anche **Applica trasformazione** (vedi [Spostamento e trasformazione](/it/docs/transform/move-transform/)). Su un livello Oggetto, scegli **Rasterizza livello** per convertirne l'origine in pixel modificabili (vedi [Tipi di livello](/it/docs/layers/types/)).
+**Impostazioni livello** elenca anche i [blocchi del livello](/it/docs/layers/locks/) e **Applica trasformazione** (vedi [Spostamento e trasformazione](/it/docs/transform/move-transform/)). Su un livello Oggetto, scegli **Rasterizza livello** per convertirne l'origine in pixel modificabili (vedi [Tipi di livello](/it/docs/layers/types/)).

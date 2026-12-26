@@ -1,7 +1,7 @@
 ---
 title: "Panel Lapisan"
 description: "Apa yang ditampilkan dan dilakukan setiap bagian panel Lapisan, termasuk menu lapisan."
-related: ["layers/working", "layers/settings", "layers/types", "layers/vector", "layers/masks"]
+related: ["layers/working", "layers/settings", "layers/locks", "layers/types", "layers/vector", "layers/masks"]
 ---
 
 Panel **Lapisan** mencantumkan lapisan gambar, dengan lapisan terdepan di posisi
@@ -47,7 +47,7 @@ Lapisan di dalam grup tampil menjorok di bawah grupnya.
 4. Pada lapisan yang memiliki mask, tombol tautan menentukan apakah mask ikut berpindah bersama lapisan (**Lepaskan tautan mask dari lapisan**, **Tautkan mask ke lapisan**).
 5. Pilih gambar mini mask untuk melukis di [mask](/id/docs/layers/masks/).
 6. Subjudul di bawah nama menampilkan mode warna, mode baur, dan opasitas jika nilainya bukan Warna penuh, Normal, dan 100%, misalnya "Perkalian · 60%".
-7. Ikon gembok menandai lapisan terkunci, dan ikon kunci alpha menandai lapisan dengan **Kunci alpha** aktif.
+7. Ikon gembok menandai lapisan terkunci, ikon gembok berongga menandai lapisan dengan **Kunci posisi** atau **Kunci piksel** aktif, dan ikon kunci alpha menandai lapisan dengan **Kunci alpha** aktif.
 8. Seret pegangan untuk [memindahkan lapisan](/id/docs/layers/working/).
 
 Pilih sebuah baris untuk menjadikannya lapisan aktif dan satu-satunya baris terpilih.

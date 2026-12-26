@@ -1,7 +1,7 @@
 ---
 title: "图层面板"
 description: "图层面板各部分显示的内容和作用，包括图层菜单。"
-related: ["layers/working", "layers/settings", "layers/types", "layers/vector", "layers/masks"]
+related: ["layers/working", "layers/settings", "layers/locks", "layers/types", "layers/vector", "layers/masks"]
 ---
 
 **图层**面板列出画作的图层，最前面的图层在最上方。顶部栏显示当前图层的设置。
@@ -44,7 +44,7 @@ related: ["layers/working", "layers/settings", "layers/types", "layers/vector", 
 4. 在带蒙版的图层上，链接按钮决定蒙版是否随图层移动（**取消蒙版与图层的链接**、**将蒙版链接到图层**）。
 5. 选择蒙版缩略图可在[蒙版](/zh/docs/layers/masks/)上绘画。
 6. 当颜色模式、混合模式和不透明度不是全彩、正常和 100% 时，名称下方的副标题会显示它们，例如“正片叠底 · 60%”。
-7. 锁图标标记已锁定的图层，透明度锁图标标记已打开**锁定透明度**的图层。
+7. 锁图标标记已锁定的图层，空心锁图标标记已打开**锁定位置**或**锁定像素**的图层，透明度锁图标标记已打开**锁定透明度**的图层。
 8. 拖动手柄可[移动图层](/zh/docs/layers/working/)。
 
 选择一行可将其设为当前图层，并成为唯一选中的行。[图层类型](/zh/docs/layers/types/)列出了每种类型的缩略图。

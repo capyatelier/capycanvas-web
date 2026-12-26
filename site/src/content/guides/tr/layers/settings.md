@@ -1,7 +1,7 @@
 ---
 title: "Katman ayarları"
 description: "Katmanlar paneli başlığındaki, Katman ayarları menüsündeki ve Özellikler panelindeki katman ayarları."
-related: ["layers/panel", "layers/blend-modes", "layers/types", "filters/how-filters-apply"]
+related: ["layers/panel", "layers/blend-modes", "layers/types", "filters/how-filters-apply", "layers/locks"]
 ---
 
 Bu ayarları Katmanlar paneli başlığında veya katman menüsündeki
@@ -9,39 +9,6 @@ Bu ayarları Katmanlar paneli başlığında veya katman menüsündeki
 öğeler bulunur.
 
 ![Ribbon shading katmanının Katman ayarları alt menüsü; Alttaki katmana kırp işaretli ve sağda “Ribbon katmanına kırpıldı” yazıyor.](shot:layers/settings-menu)
-
-## Alfa kilidi
-
-Bir boya katmanının saydamlığını kilitleyebilirsiniz. Bu durumda fırçalar
-yalnızca zaten boyanmış pikselleri değiştirir.
-
-Aşağıdakilerden birini yapın:
-
-- Katmanı seçin, ardından Katmanlar paneli başlığında **Alfa kilidi** düğmesini seçin.
-- Katmanın menüsünü açın ve **Katman ayarları > Alfa kilidi** komutunu seçin.
-- Satırı kalemle veya parmakla sağa kaydırın.
-
-Alfa kilidi açıkken satırın sağında bir alfa kilidi simgesi görünür.
-
-**Doldur** ve **Gradyan** da saydamlığı korur. **Silgi** ise hiçbir etki yapmaz.
-
-## Düzenlemeyi kilitle
-
-Bir katmanı, üzerine boyanamayacak ve değiştirilemeyecek şekilde
-kilitleyebilirsiniz.
-
-Aşağıdakilerden birini yapın:
-
-- Katmanı seçin, ardından Katmanlar paneli başlığında **Düzenlemeyi kilitle** düğmesini seçin.
-- Katmanın menüsünü açın ve **Katman ayarları > Düzenlemeyi kilitle** komutunu seçin.
-- Seçim katmanında, menüsünden **Düzenlemeyi kilitle** komutunu seçin.
-
-Kilitli bir katmanın satırında kilit simgesi görünür.
-
-Kilitli bir katmana boyayamaz, onu yeniden adlandıramaz, silemez veya
-maskeleyemez, opaklığını ya da karıştırma modunu değiştiremez, ona filtre
-ekleyemezsiniz. Bir grubu kilitlemek, içindeki her katmanı kilitler. Kilitli bir
-grubun içindeki katmanda **Düzenlemeyi kilitle** ayarını kapatamazsınız.
 
 ## Alttaki katmana kırp
 
@@ -137,4 +104,4 @@ da tamamen saydam yapar. Katmanın maskesine boyarken **Renk modu** gizlenir.
 
 ## Diğer Katman ayarları öğeleri
 
-**Katman ayarları** içinde **Dönüşümü uygula** de bulunur (bkz. [Taşıma ve Dönüştürme](/tr/docs/transform/move-transform/)). Nesne katmanının kaynağını düzenlenebilir piksellere dönüştürmek için **Katmanı pikselleştir** seçin (bkz. [Katman türleri](/tr/docs/layers/types/)).
+**Katman ayarları** içinde [katman kilitleri](/tr/docs/layers/locks/) ve **Dönüşümü uygula** de bulunur (bkz. [Taşıma ve Dönüştürme](/tr/docs/transform/move-transform/)). Nesne katmanının kaynağını düzenlenebilir piksellere dönüştürmek için **Katmanı pikselleştir** seçin (bkz. [Katman türleri](/tr/docs/layers/types/)).

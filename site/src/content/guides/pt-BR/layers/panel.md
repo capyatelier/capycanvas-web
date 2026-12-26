@@ -1,7 +1,7 @@
 ---
 title: "Painel Camadas"
 description: "O que cada parte do painel Camadas mostra e faz, incluindo o menu da camada."
-related: ["layers/working", "layers/settings", "layers/types", "layers/vector", "layers/masks"]
+related: ["layers/working", "layers/settings", "layers/locks", "layers/types", "layers/vector", "layers/masks"]
 ---
 
 O painel **Camadas** lista as camadas do desenho, com a camada da frente no
@@ -47,7 +47,7 @@ As camadas de um grupo aparecem recuadas abaixo do grupo.
 4. Em uma camada com máscara, o botão de vínculo define se a máscara se move junto com a camada (**Desvincular máscara da camada**, **Vincular máscara à camada**).
 5. Selecione a miniatura da máscara para pintar na [máscara](/pt-BR/docs/layers/masks/).
 6. O subtítulo abaixo do nome mostra o modo de cor, o modo de mesclagem e a opacidade quando eles não são Todas as cores, Normal e 100%, por exemplo "Multiplicar · 60%".
-7. Um ícone de cadeado marca uma camada bloqueada, e um ícone de bloqueio alfa marca uma camada com **Bloqueio alfa** ativado.
+7. Um ícone de cadeado marca uma camada bloqueada, um ícone de cadeado vazado marca uma camada com **Bloquear posição** ou **Bloquear pixels** ativado, e um ícone de bloqueio alfa marca uma camada com **Bloqueio alfa** ativado.
 8. Arraste a alça para [mover a camada](/pt-BR/docs/layers/working/).
 
 Selecione uma linha para torná-la a camada ativa e a única linha selecionada.

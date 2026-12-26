@@ -12,7 +12,7 @@ Os comandos da área de transferência ficam no menu **Editar** e na busca de co
 
 **Copiar** (**Ctrl+C**) copia os pixels da camada selecionada dentro da seleção, sem sua opacidade, máscara nem filtros anexados. Sem seleção, copia a camada dentro da tela.
 
-**Recortar** (**Ctrl+X**) copia os mesmos pixels e os apaga. Fica indisponível em uma camada bloqueada ou com **Bloqueio alfa**.
+**Recortar** (**Ctrl+X**) copia os mesmos pixels e os apaga. Fica indisponível em uma camada bloqueada ou com **Bloqueio alfa** ou **Bloquear pixels**.
 
 **Copiar mesclado** (**Ctrl+Shift+C**) copia o resultado visível dentro da seleção, incluindo a iluminação do Papel. Grupos, camadas de filtro e camadas de seleção não têm pixels próprios.
 

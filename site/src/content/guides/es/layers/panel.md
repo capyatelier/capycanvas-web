@@ -1,7 +1,7 @@
 ---
 title: "Panel de capas"
 description: "Qué muestra y qué hace cada parte del panel Capas, incluido el menú de capa."
-related: ["layers/working", "layers/settings", "layers/types", "layers/vector", "layers/masks"]
+related: ["layers/working", "layers/settings", "layers/locks", "layers/types", "layers/vector", "layers/masks"]
 ---
 
 El panel **Capas** muestra las capas del dibujo, con la capa que está más al
@@ -47,7 +47,7 @@ Las capas de un grupo aparecen con sangría debajo del grupo.
 4. En una capa con máscara, el botón de vínculo decide si la máscara se mueve con la capa (**Desvincular máscara de la capa**, **Vincular máscara a la capa**).
 5. Selecciona la miniatura de la máscara para pintar en la [máscara](/es/docs/layers/masks/).
 6. El subtítulo bajo el nombre muestra el modo de color, el modo de mezcla y la opacidad cuando no son Color completo, Normal y 100%, por ejemplo «Multiplicar · 60%».
-7. Un icono de candado marca una capa bloqueada, y un icono de bloqueo alfa marca una capa con **Bloquear alfa** activado.
+7. Un icono de candado marca una capa bloqueada, un icono de candado hueco marca una capa con **Bloquear posición** o **Bloquear píxeles** activado, y un icono de bloqueo alfa marca una capa con **Bloquear alfa** activado.
 8. Arrastra el asa para [mover la capa](/es/docs/layers/working/).
 
 Selecciona una fila para convertirla en la capa activa y en la única fila seleccionada.

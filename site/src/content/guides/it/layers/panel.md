@@ -1,7 +1,7 @@
 ---
 title: "Pannello Livelli"
 description: "Cosa mostra e cosa fa ogni parte del pannello Livelli, compreso il menu del livello."
-related: ["layers/working", "layers/settings", "layers/types", "layers/vector", "layers/masks"]
+related: ["layers/working", "layers/settings", "layers/locks", "layers/types", "layers/vector", "layers/masks"]
 ---
 
 Il pannello **Livelli** elenca i livelli del disegno, con il livello più in
@@ -47,7 +47,7 @@ I livelli di un gruppo appaiono rientrati sotto il gruppo.
 4. Su un livello con maschera, il pulsante di collegamento stabilisce se la maschera si sposta insieme al livello (**Scollega maschera dal livello**, **Collega maschera al livello**).
 5. Seleziona la miniatura della maschera per dipingere sulla [maschera](/it/docs/layers/masks/).
 6. Il sottotitolo sotto il nome mostra la modalità colore, il metodo di fusione e l'opacità quando non sono Colore pieno, Normale e 100%, per esempio «Moltiplica · 60%».
-7. Un'icona a lucchetto indica un livello bloccato, e un'icona di blocco alfa indica un livello con **Blocca alfa** attivo.
+7. Un'icona a lucchetto indica un livello bloccato, un'icona a lucchetto vuota indica un livello con **Blocca posizione** o **Blocca pixel** attivo, e un'icona di blocco alfa indica un livello con **Blocca alfa** attivo.
 8. Trascina la maniglia per [spostare il livello](/it/docs/layers/working/).
 
 Seleziona una riga per renderla il livello attivo e l'unica riga selezionata.

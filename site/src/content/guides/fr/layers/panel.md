@@ -1,7 +1,7 @@
 ---
 title: "Panneau Calques"
 description: "Ce que montre et fait chaque partie du panneau Calques, menu du calque compris."
-related: ["layers/working", "layers/settings", "layers/types", "layers/vector", "layers/masks"]
+related: ["layers/working", "layers/settings", "layers/locks", "layers/types", "layers/vector", "layers/masks"]
 ---
 
 Le panneau **Calques** liste les calques du dessin, le calque le plus en avant
@@ -47,7 +47,7 @@ Les calques d’un groupe sont en retrait sous le groupe.
 4. Sur un calque avec masque, le bouton de lien détermine si le masque se déplace avec le calque (**Délier le masque du calque**, **Lier le masque au calque**).
 5. Sélectionnez la miniature du masque pour peindre sur le [masque](/fr/docs/layers/masks/).
 6. Le sous-titre sous le nom indique le mode de couleur, le mode de fusion et l’opacité quand ils diffèrent de Couleur, Normal et 100 %, par exemple « Produit · 60% ».
-7. Une icône de cadenas signale un calque verrouillé, et une icône de verrouillage alpha un calque dont **Verrouillage alpha** est activé.
+7. Une icône de cadenas signale un calque verrouillé, une icône de cadenas évidé un calque dont **Verrouiller la position** ou **Verrouiller les pixels** est activé, et une icône de verrouillage alpha un calque dont **Verrouillage alpha** est activé.
 8. Faites glisser la poignée pour [déplacer le calque](/fr/docs/layers/working/).
 
 Sélectionnez une ligne pour en faire le calque actif et la seule ligne sélectionnée.

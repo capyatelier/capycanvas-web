@@ -1,47 +1,13 @@
 ---
 title: "Pengaturan lapisan"
 description: "Pengaturan lapisan di kepala panel Lapisan, menu Pengaturan Lapisan, dan panel Properti."
-related: ["layers/panel", "layers/blend-modes", "layers/types", "filters/how-filters-apply"]
+related: ["layers/panel", "layers/blend-modes", "layers/types", "filters/how-filters-apply", "layers/locks"]
 ---
 
 Anda dapat mengubah pengaturan ini di kepala panel Lapisan atau di bawah
 **Pengaturan Lapisan** pada menu lapisan. Menu **Lapisan** memuat item yang sama.
 
 ![Submenu Pengaturan Lapisan untuk Ribbon shading, dengan Klip ke lapisan di bawah dicentang dan "Diklip ke Ribbon" di sebelah kanan.](shot:layers/settings-menu)
-
-## Kunci alpha
-
-Anda dapat mengunci transparansi lapisan lukis. Kuas lalu hanya mengubah
-piksel yang sudah dilukis.
-
-Lakukan salah satu langkah berikut:
-
-- Pilih lapisan, lalu pilih **Kunci alpha** di kepala panel Lapisan.
-- Buka menu lapisan, lalu pilih **Pengaturan Lapisan > Kunci alpha**.
-- Usap baris ke kanan dengan pena atau jari.
-
-Selama Kunci alpha aktif, ikon kunci alpha muncul di sebelah kanan baris.
-
-**Isi** dan **Gradasi** juga mempertahankan transparansi, dan **Penghapus** tidak
-berpengaruh.
-
-## Kunci pengeditan
-
-Anda dapat mengunci lapisan agar tidak dapat dilukis atau diubah.
-
-Lakukan salah satu langkah berikut:
-
-- Pilih lapisan, lalu pilih **Kunci pengeditan** di kepala panel Lapisan.
-- Buka menu lapisan, lalu pilih **Pengaturan Lapisan > Kunci pengeditan**.
-- Untuk lapisan seleksi, pilih **Kunci Pengeditan** dari menunya.
-
-Saat lapisan terkunci, ikon gembok muncul di barisnya.
-
-Lapisan yang terkunci tidak dapat dilukis, diganti namanya, dihapus, atau diberi
-mask. Opasitas dan mode baurnya juga tidak dapat diubah, dan filter tidak dapat
-ditambahkan ke lapisan itu. Mengunci grup akan mengunci setiap lapisan di dalamnya.
-**Kunci pengeditan** tidak dapat dinonaktifkan pada lapisan di dalam grup yang
-terkunci.
 
 ## Klip ke lapisan di bawah
 
@@ -141,4 +107,4 @@ Anda melukis di mask lapisan.
 
 ## Item Pengaturan Lapisan lainnya
 
-**Pengaturan Lapisan** juga mencantumkan **Terapkan transformasi** (lihat [Pindah dan Transformasi](/id/docs/transform/move-transform/)). Pada lapisan Objek, pilih **Rasterisasi Lapisan** untuk mengonversi sumbernya ke piksel yang dapat disunting (lihat [Jenis lapisan](/id/docs/layers/types/)).
+**Pengaturan Lapisan** juga mencantumkan [kunci lapisan](/id/docs/layers/locks/) dan **Terapkan transformasi** (lihat [Pindah dan Transformasi](/id/docs/transform/move-transform/)). Pada lapisan Objek, pilih **Rasterisasi Lapisan** untuk mengonversi sumbernya ke piksel yang dapat disunting (lihat [Jenis lapisan](/id/docs/layers/types/)).

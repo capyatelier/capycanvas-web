@@ -12,7 +12,7 @@ Pano komutları **Düzenle** menüsünde ve komut aramasındadır.
 
 **Kopyala** (**Ctrl+C**), seçili katmanın seçim içindeki piksellerini opaklığı, maskesi veya ekli filtreleri olmadan kopyalar. Seçim yoksa katmanı tuval sınırları içinde kopyalar.
 
-**Kes** (**Ctrl+X**) aynı pikselleri kopyalar ve siler. Kilitli veya **Alfa kilidi** açık katmanda kullanılamaz.
+**Kes** (**Ctrl+X**) aynı pikselleri kopyalar ve siler. Kilitli ya da **Alfa kilidi** veya **Pikselleri kilitle** açık katmanda kullanılamaz.
 
 **Birleştirileni kopyala** (**Ctrl+Shift+C**), Kâğıt ışığı dahil seçim içindeki görünür sonucu kopyalar. Grupların, filtre katmanlarının ve seçim katmanlarının kendi pikselleri yoktur.
 

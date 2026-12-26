@@ -12,7 +12,7 @@ Die Zwischenablagebefehle befinden sich im Menü **Bearbeiten** und in der Befeh
 
 **Kopieren** (**Strg+C**) kopiert die Pixel der ausgewählten Ebene innerhalb der Auswahl ohne Deckkraft, Maske oder angehängte Filter. Ohne Auswahl wird die Ebene innerhalb der Leinwand kopiert.
 
-**Ausschneiden** (**Strg+X**) kopiert dieselben Pixel und löscht sie. Der Befehl ist auf einer gesperrten Ebene oder einer Ebene mit **Alphaschutz** nicht verfügbar.
+**Ausschneiden** (**Strg+X**) kopiert dieselben Pixel und löscht sie. Der Befehl ist auf einer gesperrten Ebene oder einer Ebene mit **Alphaschutz** oder **Pixel sperren** nicht verfügbar.
 
 **Sichtbares kopieren** (**Strg+Umschalt+C**) kopiert das sichtbare Ergebnis innerhalb der Auswahl einschließlich Papierbeleuchtung. Gruppen, Filterebenen und Auswahlebenen haben keine eigenen Pixel.
 

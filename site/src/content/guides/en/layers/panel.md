@@ -1,7 +1,7 @@
 ---
 title: "Layers panel"
 description: "What each part of the Layers panel shows and does, including the layer menu."
-related: ["layers/working", "layers/settings", "layers/types", "layers/vector", "layers/masks"]
+related: ["layers/working", "layers/settings", "layers/locks", "layers/types", "layers/vector", "layers/masks"]
 ---
 
 The **Layers** panel lists the layers of the drawing, with the front layer at
@@ -47,7 +47,7 @@ Layers in a group are indented below the group.
 4. On a layer with a mask, the link button sets whether the mask moves with the layer (**Unlink mask from layer**, **Link mask to layer**).
 5. Select the mask thumbnail to paint on the [mask](/docs/layers/masks/).
 6. The subtitle under the name shows the color mode, blend mode and opacity when they aren't Full color, Normal and 100%, for example "Multiply · 60%".
-7. A lock icon marks a locked layer, and an alpha lock icon marks a layer with **Alpha lock** on.
+7. A lock icon marks a locked layer, a hollow lock icon marks a layer with **Lock position** or **Lock pixels** on, and an alpha lock icon marks a layer with **Alpha lock** on.
 8. Drag the grip to [move the layer](/docs/layers/working/).
 
 Select a row to make it the active layer and the only selected row.

@@ -132,7 +132,7 @@ motivo:
 - Un gruppo o un livello di selezione.
 - Un livello di riempimento senza maschera.
 - Un livello vettoriale, per un pennello che non può disegnare tracciati.
-- Un livello con **Blocca modifica** attivo, o all'interno di un gruppo bloccato.
+- Un livello con **Blocca modifica** o **Blocca pixel** attivo, o all'interno di un gruppo bloccato.
 - Un livello filtro senza maschera, quando il livello sottostante è bloccato o assente.
 - Un livello scalato o ruotato, finché non scegli **Applica trasformazione** ([Spostamento e trasformazione](/it/docs/transform/move-transform/)).
 

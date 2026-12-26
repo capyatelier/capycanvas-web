@@ -1,45 +1,13 @@
 ---
 title: "Thiết lập lớp"
 description: "Các thiết lập lớp ở phần đầu bảng Lớp, trong trình đơn Thiết lập lớp và trong bảng Thuộc tính."
-related: ["layers/panel", "layers/blend-modes", "layers/types", "filters/how-filters-apply"]
+related: ["layers/panel", "layers/blend-modes", "layers/types", "filters/how-filters-apply", "layers/locks"]
 ---
 
 Bạn có thể đổi các thiết lập này ở phần đầu bảng Lớp hoặc trong **Thiết lập lớp**
 của trình đơn lớp. Trình đơn **Lớp** có các mục giống vậy.
 
 ![Trình đơn con Thiết lập lớp của Ribbon shading, với Cắt theo lớp bên dưới được đánh dấu và “Đã cắt theo Ribbon” ở bên phải.](shot:layers/settings-menu)
-
-## Khóa alpha
-
-Bạn có thể khóa độ trong suốt của lớp vẽ. Khi đó cọ chỉ thay đổi những pixel đã
-được vẽ.
-
-Thực hiện một trong các cách sau:
-
-- Chọn lớp, rồi chọn **Khóa alpha** ở phần đầu bảng Lớp.
-- Mở trình đơn của lớp rồi chọn **Thiết lập lớp > Khóa alpha**.
-- Vuốt hàng sang phải bằng bút hoặc ngón tay.
-
-Khi Khóa alpha đang bật, biểu tượng khóa alpha xuất hiện ở bên phải hàng.
-
-**Tô đầy** và **Chuyển màu** cũng giữ nguyên độ trong suốt, còn **Tẩy** không có tác
-dụng.
-
-## Khóa chỉnh sửa
-
-Bạn có thể khóa một lớp để không thể vẽ lên hay thay đổi lớp đó.
-
-Thực hiện một trong các cách sau:
-
-- Chọn lớp, rồi chọn **Khóa chỉnh sửa** ở phần đầu bảng Lớp.
-- Mở trình đơn của lớp rồi chọn **Thiết lập lớp > Khóa chỉnh sửa**.
-- Với lớp vùng chọn, chọn **Khóa chỉnh sửa** từ trình đơn của lớp đó.
-
-Khi lớp bị khóa, biểu tượng ổ khóa xuất hiện trên hàng của lớp.
-
-Bạn không thể vẽ lên, đổi tên, xóa hay thêm mặt nạ cho lớp đã khóa, cũng không thể
-đổi độ đục, chế độ hòa trộn hay thêm bộ lọc vào lớp đó. Khóa một nhóm sẽ khóa mọi
-lớp trong nhóm. Bạn không thể tắt **Khóa chỉnh sửa** trên lớp nằm trong nhóm đã khóa.
 
 ## Cắt theo lớp bên dưới
 
@@ -133,4 +101,4 @@ trong suốt hoàn toàn. **Chế độ màu** bị ẩn khi bạn vẽ lên m�
 
 ## Các mục khác trong Thiết lập lớp
 
-**Thiết lập lớp** còn có **Áp dụng biến đổi** (xem [Di chuyển và Biến đổi](/vi/docs/transform/move-transform/)). Trên lớp Đối tượng, chọn **Chuyển lớp thành ảnh điểm** để chuyển nguồn thành pixel có thể sửa (xem [Các loại lớp](/vi/docs/layers/types/)).
+**Thiết lập lớp** còn có [các khóa lớp](/vi/docs/layers/locks/) và **Áp dụng biến đổi** (xem [Di chuyển và Biến đổi](/vi/docs/transform/move-transform/)). Trên lớp Đối tượng, chọn **Chuyển lớp thành ảnh điểm** để chuyển nguồn thành pixel có thể sửa (xem [Các loại lớp](/vi/docs/layers/types/)).

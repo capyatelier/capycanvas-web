@@ -127,7 +127,7 @@ reason:
 - A group or a selection layer.
 - A fill layer without a mask.
 - A vector layer, for a brush that can't draw paths.
-- A layer with **Lock editing** on, or inside a locked group.
+- A layer with **Lock editing** or **Lock pixels** on, or inside a locked group.
 - A filter layer without a mask, when the layer below it is locked or missing.
 - A scaled or rotated layer, until you choose **Apply transform** ([Move and Transform](/docs/transform/move-transform/)).
 

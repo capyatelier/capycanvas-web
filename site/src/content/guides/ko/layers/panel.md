@@ -1,7 +1,7 @@
 ---
 title: "레이어 패널"
 description: "레이어 패널의 각 부분이 보여 주는 내용과 기능을 레이어 메뉴까지 포함해 설명합니다."
-related: ["layers/working", "layers/settings", "layers/types", "layers/vector", "layers/masks"]
+related: ["layers/working", "layers/settings", "layers/locks", "layers/types", "layers/vector", "layers/masks"]
 ---
 
 **레이어** 패널에는 그림의 레이어가 나열되며, 맨 앞의 레이어가 맨 위에
@@ -47,7 +47,7 @@ related: ["layers/working", "layers/settings", "layers/types", "layers/vector", 
 4. 마스크가 있는 레이어에서는 연결 버튼으로 마스크가 레이어와 함께 움직일지 정합니다(**마스크와 레이어 연결 해제**, **마스크를 레이어에 연결**).
 5. 마스크 썸네일을 선택하면 [마스크](/ko/docs/layers/masks/)에 그립니다.
 6. 이름 아래의 부제에는 색상 모드, 혼합 모드, 불투명도가 전체 색상, 표준, 100%가 아닐 때 그 값이 표시됩니다(예: “곱하기 · 60%”).
-7. 잠긴 레이어에는 잠금 아이콘이, **투명도 잠금**이 켜진 레이어에는 투명도 잠금 아이콘이 표시됩니다.
+7. 잠긴 레이어에는 잠금 아이콘이, **위치 잠금**이나 **픽셀 잠금**이 켜진 레이어에는 속이 빈 잠금 아이콘이, **투명도 잠금**이 켜진 레이어에는 투명도 잠금 아이콘이 표시됩니다.
 8. 그립을 드래그하면 [레이어를 옮길](/ko/docs/layers/working/) 수 있습니다.
 
 행을 선택하면 그 레이어가 활성 레이어가 되고, 선택된 행도 그 행 하나만 남습니다.

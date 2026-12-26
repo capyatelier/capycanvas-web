@@ -1,7 +1,7 @@
 ---
 title: "Configurações da camada"
 description: "As configurações da camada no cabeçalho do painel Camadas, no menu Configurações da camada e no painel Propriedades."
-related: ["layers/panel", "layers/blend-modes", "layers/types", "filters/how-filters-apply"]
+related: ["layers/panel", "layers/blend-modes", "layers/types", "filters/how-filters-apply", "layers/locks"]
 ---
 
 Você pode mudar estas configurações no cabeçalho do painel Camadas ou em
@@ -9,40 +9,6 @@ Você pode mudar estas configurações no cabeçalho do painel Camadas ou em
 itens.
 
 ![O submenu Configurações da camada de Ribbon shading, com Recortar pela camada abaixo marcado e "Recortado por Ribbon" à direita.](shot:layers/settings-menu)
-
-## Bloqueio alfa
-
-Você pode bloquear a transparência de uma camada de pintura. Assim, os pincéis
-mudam apenas os pixels que já estão pintados.
-
-Faça uma das seguintes ações:
-
-- Selecione a camada e depois selecione **Bloqueio alfa** no cabeçalho do painel Camadas.
-- Abra o menu da camada e escolha **Configurações da camada > Bloqueio alfa**.
-- Deslize a linha para a direita com uma caneta ou um dedo.
-
-Enquanto o Bloqueio alfa está ativado, um ícone de bloqueio alfa aparece à
-direita da linha.
-
-**Preencher** e **Degradê** também preservam a transparência, e a **Borracha**
-não tem efeito.
-
-## Bloquear edição
-
-Você pode bloquear uma camada para que ela não possa ser pintada nem alterada.
-
-Faça uma das seguintes ações:
-
-- Selecione a camada e depois selecione **Bloquear edição** no cabeçalho do painel Camadas.
-- Abra o menu da camada e escolha **Configurações da camada > Bloquear edição**.
-- Em uma camada de seleção, escolha **Bloquear edição** no menu dela.
-
-Quando uma camada está bloqueada, um ícone de cadeado aparece na linha dela.
-
-Não é possível pintar, renomear, excluir ou mascarar uma camada bloqueada, mudar
-a opacidade ou o modo de mesclagem dela, nem adicionar um filtro a ela. Bloquear
-um grupo bloqueia todas as camadas dentro dele. Não é possível desativar
-**Bloquear edição** em uma camada dentro de um grupo bloqueado.
 
 ## Recortar pela camada abaixo
 
@@ -142,4 +108,4 @@ enquanto você pinta na máscara da camada.
 
 ## Outros itens de Configurações da camada
 
-**Configurações da camada** também inclui **Aplicar transformação** (consulte [Mover e transformar](/pt-BR/docs/transform/move-transform/)). Em uma camada de objeto, escolha **Rasterizar camada** para converter sua origem em pixels editáveis (consulte [Tipos de camada](/pt-BR/docs/layers/types/)).
+**Configurações da camada** também inclui os [bloqueios de camada](/pt-BR/docs/layers/locks/) e **Aplicar transformação** (consulte [Mover e transformar](/pt-BR/docs/transform/move-transform/)). Em uma camada de objeto, escolha **Rasterizar camada** para converter sua origem em pixels editáveis (consulte [Tipos de camada](/pt-BR/docs/layers/types/)).

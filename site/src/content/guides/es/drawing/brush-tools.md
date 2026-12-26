@@ -128,7 +128,7 @@ En las siguientes capas, un trazo no pinta nada y un aviso indica el motivo:
 - Un grupo o una capa de selección.
 - Una capa de relleno sin máscara.
 - Una capa vectorial, con un pincel que no puede dibujar trazados.
-- Una capa con **Bloquear edición** activado o dentro de un grupo bloqueado.
+- Una capa con **Bloquear edición** o **Bloquear píxeles** activado, o dentro de un grupo bloqueado.
 - Una capa de filtro sin máscara cuando la capa de debajo está bloqueada o no existe.
 - Una capa escalada o girada, hasta que elijas **Aplicar transformación** ([Mover y transformar](/es/docs/transform/move-transform/)).
 

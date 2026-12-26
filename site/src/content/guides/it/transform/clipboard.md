@@ -12,7 +12,7 @@ I comandi degli appunti sono nel menu **Modifica** e nella ricerca comandi.
 
 **Copia** (**Ctrl+C**) copia i pixel del livello selezionato all'interno della selezione, senza opacità, maschera o filtri collegati. Senza selezione copia il livello entro la tela.
 
-**Taglia** (**Ctrl+X**) copia gli stessi pixel e li cancella. Non è disponibile su un livello bloccato o con **Blocca alfa**.
+**Taglia** (**Ctrl+X**) copia gli stessi pixel e li cancella. Non è disponibile su un livello bloccato o con **Blocca alfa** o **Blocca pixel**.
 
 **Copia elementi uniti** (**Ctrl+Shift+C**) copia il risultato visibile dentro la selezione, inclusa l'illuminazione della Carta. Gruppi, livelli filtro e livelli di selezione non hanno pixel propri.
 

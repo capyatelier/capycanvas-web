@@ -12,7 +12,7 @@ Les commandes du presse-papiers sont dans le menu **Édition** et la recherche d
 
 **Copier** (**Ctrl+C**) copie les pixels du calque sélectionné dans la sélection, sans son opacité, son masque ni ses filtres attachés. Sans sélection, la commande copie le calque dans les limites de la toile.
 
-**Couper** (**Ctrl+X**) copie les mêmes pixels et les efface. La commande est indisponible sur un calque verrouillé ou doté de **Verrouillage alpha**.
+**Couper** (**Ctrl+X**) copie les mêmes pixels et les efface. La commande est indisponible sur un calque verrouillé ou doté de **Verrouillage alpha** ou de **Verrouiller les pixels**.
 
 **Copier avec fusion** (**Ctrl+Maj+C**) copie le résultat visible dans la sélection, y compris l’éclairage du Papier. Les groupes, les calques de filtre et les calques de sélection n’ont pas de pixels propres.
 

@@ -1,7 +1,7 @@
 ---
 title: "Ebeneneinstellungen"
 description: "Die Ebeneneinstellungen im Kopfbereich des Bedienfelds Ebenen, im Menü Ebeneneinstellungen und im Bedienfeld Eigenschaften."
-related: ["layers/panel", "layers/blend-modes", "layers/types", "filters/how-filters-apply"]
+related: ["layers/panel", "layers/blend-modes", "layers/types", "filters/how-filters-apply", "layers/locks"]
 ---
 
 Sie können diese Einstellungen im Kopfbereich des Bedienfelds Ebenen oder unter
@@ -9,42 +9,6 @@ Sie können diese Einstellungen im Kopfbereich des Bedienfelds Ebenen oder unter
 dieselben Einträge.
 
 ![Das Untermenü Ebeneneinstellungen von Ribbon shading, mit abgehaktem Auf die Ebene darunter beschneiden und „Auf Ribbon beschnitten“ rechts.](shot:layers/settings-menu)
-
-## Alphaschutz
-
-Sie können die Transparenz einer Malebene schützen. Pinsel ändern dann nur
-Pixel, die bereits bemalt sind.
-
-Führen Sie eine der folgenden Aktionen aus:
-
-- Wählen Sie die Ebene aus und wählen Sie dann im Kopfbereich des Bedienfelds Ebenen **Alphaschutz** aus.
-- Öffnen Sie das Menü der Ebene und wählen Sie **Ebeneneinstellungen > Alphaschutz**.
-- Wischen Sie die Zeile mit einem Stift oder Finger nach rechts.
-
-Solange der Alphaschutz aktiviert ist, erscheint rechts in der Zeile ein
-Alphaschutzsymbol.
-
-**Füllung** und **Farbverlauf** erhalten die Transparenz ebenfalls, und der
-**Radierer** hat keine Wirkung.
-
-## Bearbeitung sperren
-
-Sie können eine Ebene sperren, damit sie weder bemalt noch verändert werden
-kann.
-
-Führen Sie eine der folgenden Aktionen aus:
-
-- Wählen Sie die Ebene aus und wählen Sie dann im Kopfbereich des Bedienfelds Ebenen **Bearbeitung sperren** aus.
-- Öffnen Sie das Menü der Ebene und wählen Sie **Ebeneneinstellungen > Bearbeitung sperren**.
-- Wählen Sie bei einer Auswahlebene in ihrem Menü **Bearbeitung sperren**.
-
-Ist eine Ebene gesperrt, erscheint in ihrer Zeile ein Schlosssymbol.
-
-Auf einer gesperrten Ebene können Sie nicht malen, Sie können sie nicht
-umbenennen, löschen oder maskieren, ihre Deckkraft und ihren Verrechnungsmodus
-nicht ändern und ihr keinen Filter hinzufügen. Das Sperren einer Gruppe sperrt
-jede Ebene darin. Bei einer Ebene in einer gesperrten Gruppe können Sie
-**Bearbeitung sperren** nicht deaktivieren.
 
 ## Auf die Ebene darunter beschneiden
 
@@ -151,4 +115,4 @@ Maske der Ebene malen.
 
 ## Weitere Einträge unter Ebeneneinstellungen
 
-**Ebeneneinstellungen** enthält auch **Transformation anwenden** (siehe [Verschieben und Transformieren](/de/docs/transform/move-transform/)). Wählen Sie bei einer Objektebene **Ebene rastern**, um ihre Quelle in bearbeitbare Pixel umzuwandeln (siehe [Ebenentypen](/de/docs/layers/types/)).
+**Ebeneneinstellungen** enthält auch die [Ebenensperren](/de/docs/layers/locks/) und **Transformation anwenden** (siehe [Verschieben und Transformieren](/de/docs/transform/move-transform/)). Wählen Sie bei einer Objektebene **Ebene rastern**, um ihre Quelle in bearbeitbare Pixel umzuwandeln (siehe [Ebenentypen](/de/docs/layers/types/)).

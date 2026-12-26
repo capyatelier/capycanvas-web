@@ -128,7 +128,7 @@ açıklar:
 - Grup veya seçim katmanı.
 - Maskesiz dolgu katmanı.
 - Yol çizemeyen bir fırça için vektör katmanı.
-- **Düzenlemeyi kilitle** açık olan ya da kilitli bir grubun içindeki katman.
+- **Düzenlemeyi kilitle** veya **Pikselleri kilitle** açık olan ya da kilitli bir grubun içindeki katman.
 - Alttaki katman kilitliyse veya yoksa maskesiz filtre katmanı.
 - **Dönüşümü uygula** komutunu seçene kadar ölçeklenmiş veya döndürülmüş katman ([Taşıma ve dönüştürme](/tr/docs/transform/move-transform/)).
 

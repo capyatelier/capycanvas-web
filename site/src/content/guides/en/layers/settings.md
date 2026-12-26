@@ -1,45 +1,13 @@
 ---
 title: "Layer settings"
 description: "The layer settings in the Layers panel header, the Layer Settings menu and the Properties panel."
-related: ["layers/panel", "layers/blend-modes", "layers/types", "filters/how-filters-apply"]
+related: ["layers/panel", "layers/blend-modes", "layers/types", "filters/how-filters-apply", "layers/locks"]
 ---
 
 You can change these settings in the Layers panel header or under
 **Layer Settings** in the layer's menu. The **Layer** menu has the same items.
 
 ![The Layer Settings submenu of Ribbon shading, with Clip to Layer Below checked and "Clipped to Ribbon" at the right.](shot:layers/settings-menu)
-
-## Alpha lock
-
-You can lock the transparency of a paint layer. Brushes then change only
-pixels that are already painted.
-
-Do one of the following:
-
-- Select the layer, then select **Alpha lock** in the Layers panel header.
-- Open the layer's menu and choose **Layer Settings > Alpha lock**.
-- Swipe the row to the right with a pen or a finger.
-
-While Alpha lock is on, an alpha lock icon appears at the right of the row.
-
-**Fill** and **Gradient** keep the transparency too, and the **Eraser** has no
-effect.
-
-## Lock editing
-
-You can lock a layer so that it can't be painted on or changed.
-
-Do one of the following:
-
-- Select the layer, then select **Lock editing** in the Layers panel header.
-- Open the layer's menu and choose **Layer Settings > Lock editing**.
-- For a selection layer, choose **Lock Editing** from its menu.
-
-When a layer is locked, a lock icon appears on its row.
-
-You can't paint on, rename, delete or mask a locked layer, change its opacity
-or blend mode, or add a filter to it. Locking a group locks every layer in it.
-You can't turn off **Lock editing** on a layer inside a locked group.
 
 ## Clip to Layer Below
 
@@ -136,6 +104,7 @@ paint on the layer's mask.
 
 ## Other Layer Settings items
 
-**Layer Settings** also lists **Apply transform** (see
-[Move and Transform](/docs/transform/move-transform/)). On an Object layer, choose
-**Rasterize Layer** to convert its source to editable pixels (see [Layer types](/docs/layers/types/)).
+**Layer Settings** also lists the [layer locks](/docs/layers/locks/) and
+**Apply transform** (see [Move and Transform](/docs/transform/move-transform/)).
+On an Object layer, choose **Rasterize Layer** to convert its source to editable
+pixels (see [Layer types](/docs/layers/types/)).

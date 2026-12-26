@@ -123,7 +123,7 @@ menyebutkan alasannya:
 - Grup atau lapisan seleksi.
 - Lapisan isian tanpa mask.
 - Lapisan vektor, untuk kuas yang tidak dapat menggambar jalur.
-- Lapisan dengan **Kunci pengeditan** aktif, atau yang berada di dalam grup terkunci.
+- Lapisan dengan **Kunci pengeditan** atau **Kunci piksel** aktif, atau yang berada di dalam grup terkunci.
 - Lapisan filter tanpa mask, jika lapisan di bawahnya terkunci atau tidak ada.
 - Lapisan yang diskalakan atau diputar, sampai Anda memilih **Terapkan transformasi** ([Pemindahan dan transformasi](/id/docs/transform/move-transform/)).
 

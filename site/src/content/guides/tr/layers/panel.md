@@ -1,7 +1,7 @@
 ---
 title: "Katmanlar paneli"
 description: "Katman menüsü dâhil, Katmanlar panelinin her bölümünün gösterdikleri ve yaptıkları."
-related: ["layers/working", "layers/settings", "layers/types", "layers/vector", "layers/masks"]
+related: ["layers/working", "layers/settings", "layers/locks", "layers/types", "layers/vector", "layers/masks"]
 ---
 
 **Katmanlar** paneli çizimin katmanlarını listeler. En öndeki katman en üsttedir.
@@ -47,7 +47,7 @@ Bir gruptaki katmanlar grubun altında içeriden başlar.
 4. Maskesi olan bir katmanda bağlantı düğmesi, maskenin katmanla birlikte taşınıp taşınmayacağını belirler (**Maskenin katmanla bağlantısını kaldır**, **Maskeyi katmana bağla**).
 5. [Maskeye](/tr/docs/layers/masks/) boyamak için maske küçük resmini seçin.
 6. Adın altındaki alt başlık; renk modu, karıştırma modu ve opaklık Tam renk, Normal ve %100 değilse bunları gösterir, örneğin “Çarp · %60”.
-7. Kilit simgesi kilitli bir katmanı, alfa kilidi simgesi de **Alfa kilidi** açık bir katmanı belirtir.
+7. Kilit simgesi kilitli bir katmanı, içi boş kilit simgesi **Konumu kilitle** veya **Pikselleri kilitle** açık olan bir katmanı, alfa kilidi simgesi de **Alfa kilidi** açık bir katmanı belirtir.
 8. [Katmanı taşımak](/tr/docs/layers/working/) için tutamacı sürükleyin.
 
 Bir satırı seçtiğinizde o satır etkin katman ve tek seçili satır olur.

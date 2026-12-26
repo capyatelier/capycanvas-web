@@ -12,7 +12,7 @@ Perintah papan klip ada di menu **Edit** dan pencarian perintah.
 
 **Salin** (**Ctrl+C**) menyalin piksel lapisan terpilih di dalam seleksi, tanpa opasitas, mask, atau filter terlampir. Tanpa seleksi, perintah ini menyalin lapisan di dalam kanvas.
 
-**Potong** (**Ctrl+X**) menyalin piksel yang sama dan menghapusnya. Perintah ini tidak tersedia pada lapisan terkunci atau lapisan dengan **Kunci alpha**.
+**Potong** (**Ctrl+X**) menyalin piksel yang sama dan menghapusnya. Perintah ini tidak tersedia pada lapisan terkunci atau lapisan dengan **Kunci alpha** atau **Kunci piksel**.
 
 **Salin Gabungan** (**Ctrl+Shift+C**) menyalin hasil yang terlihat di dalam seleksi, termasuk pencahayaan Kertas. Grup, lapisan filter, dan lapisan seleksi tidak memiliki piksel sendiri.
 

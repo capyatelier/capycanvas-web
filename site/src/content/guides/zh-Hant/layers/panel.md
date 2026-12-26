@@ -1,7 +1,7 @@
 ---
 title: "圖層面板"
 description: "圖層面板各部分顯示的內容和作用，包括圖層選單。"
-related: ["layers/working", "layers/settings", "layers/types", "layers/vector", "layers/masks"]
+related: ["layers/working", "layers/settings", "layers/locks", "layers/types", "layers/vector", "layers/masks"]
 ---
 
 **圖層**面板列出畫作的圖層，最前面的圖層在最上方。頂部欄顯示目前圖層的設定。
@@ -44,7 +44,7 @@ related: ["layers/working", "layers/settings", "layers/types", "layers/vector", 
 4. 在帶遮罩的圖層上，連結按鈕決定遮罩是否隨圖層移動（**取消遮罩與圖層的連結**、**將遮罩連結至圖層**）。
 5. 選擇遮罩縮圖可在[遮罩](/zh-Hant/docs/layers/masks/)上繪畫。
 6. 當色彩模式、混合模式和不透明度不是全綵、正常和 100% 時，名稱下方的副標題會顯示它們，例如「色彩增值 · 60%」。
-7. 鎖圖示標記已鎖定的圖層，透明度鎖圖示標記已開啟**鎖定透明度**的圖層。
+7. 鎖圖示標記已鎖定的圖層，空心鎖圖示標記已開啟**鎖定位置**或**鎖定像素**的圖層，透明度鎖圖示標記已開啟**鎖定透明度**的圖層。
 8. 拖動手柄可[移動圖層](/zh-Hant/docs/layers/working/)。
 
 選擇一行可將其設為目前圖層，並成為唯一選取的行。[圖層型別](/zh-Hant/docs/layers/types/)列出了每種型別的縮圖。

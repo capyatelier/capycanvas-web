@@ -1,7 +1,7 @@
 ---
 title: "Réglages du calque"
 description: "Les réglages du calque dans l’en-tête du panneau Calques, le menu Réglages du calque et le panneau Propriétés."
-related: ["layers/panel", "layers/blend-modes", "layers/types", "filters/how-filters-apply"]
+related: ["layers/panel", "layers/blend-modes", "layers/types", "filters/how-filters-apply", "layers/locks"]
 ---
 
 Vous pouvez modifier ces réglages dans l’en-tête du panneau Calques ou sous
@@ -9,41 +9,6 @@ Vous pouvez modifier ces réglages dans l’en-tête du panneau Calques ou sous
 mêmes éléments.
 
 ![Le sous-menu Réglages du calque de Ribbon shading, avec Écrêter sur le calque inférieur coché et « Écrêté sur Ribbon » à droite.](shot:layers/settings-menu)
-
-## Verrouillage alpha
-
-Vous pouvez verrouiller la transparence d’un calque de peinture. Les pinceaux ne
-modifient alors que les pixels déjà peints.
-
-Effectuez l’une des opérations suivantes :
-
-- Sélectionnez le calque, puis sélectionnez **Verrouillage alpha** dans l’en-tête du panneau Calques.
-- Ouvrez le menu du calque et choisissez **Réglages du calque > Verrouillage alpha**.
-- Balayez la ligne vers la droite avec un stylet ou un doigt.
-
-Quand le verrouillage alpha est activé, une icône de verrouillage alpha apparaît à
-droite de la ligne.
-
-**Remplissage** et **Dégradé** conservent aussi la transparence, et la **Gomme**
-reste sans effet.
-
-## Verrouiller la modification
-
-Vous pouvez verrouiller un calque pour qu’on ne puisse ni peindre dessus ni le
-modifier.
-
-Effectuez l’une des opérations suivantes :
-
-- Sélectionnez le calque, puis sélectionnez **Verrouiller la modification** dans l’en-tête du panneau Calques.
-- Ouvrez le menu du calque et choisissez **Réglages du calque > Verrouiller la modification**.
-- Pour un calque de sélection, choisissez **Verrouiller la modification** dans son menu.
-
-Quand un calque est verrouillé, une icône de cadenas apparaît sur sa ligne.
-
-Sur un calque verrouillé, vous ne pouvez pas peindre, renommer, supprimer,
-ajouter de masque ou de filtre, ni changer l’opacité ou le mode de fusion.
-Verrouiller un groupe verrouille tous ses calques. Vous ne pouvez pas désactiver
-**Verrouiller la modification** sur un calque situé dans un groupe verrouillé.
 
 ## Écrêter sur le calque inférieur
 
@@ -146,4 +111,4 @@ pendant que vous peignez sur le masque du calque.
 
 ## Autres éléments de Réglages du calque
 
-**Réglages du calque** propose aussi **Appliquer la transformation** (voir [Déplacer et transformer](/fr/docs/transform/move-transform/)). Sur un calque Objet, choisissez **Pixelliser le calque** pour convertir sa source en pixels modifiables (voir [Types de calques](/fr/docs/layers/types/)).
+**Réglages du calque** propose aussi les [verrouillages de calque](/fr/docs/layers/locks/) et **Appliquer la transformation** (voir [Déplacer et transformer](/fr/docs/transform/move-transform/)). Sur un calque Objet, choisissez **Pixelliser le calque** pour convertir sa source en pixels modifiables (voir [Types de calques](/fr/docs/layers/types/)).

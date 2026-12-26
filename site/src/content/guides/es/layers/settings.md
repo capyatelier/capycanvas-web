@@ -1,7 +1,7 @@
 ---
 title: "Ajustes de capa"
 description: "Los ajustes de capa de la cabecera del panel Capas, el menú Ajustes de capa y el panel Propiedades."
-related: ["layers/panel", "layers/blend-modes", "layers/types", "filters/how-filters-apply"]
+related: ["layers/panel", "layers/blend-modes", "layers/types", "filters/how-filters-apply", "layers/locks"]
 ---
 
 Puedes cambiar estos ajustes en la cabecera del panel Capas o en
@@ -9,40 +9,6 @@ Puedes cambiar estos ajustes en la cabecera del panel Capas o en
 mismos elementos.
 
 ![El submenú Ajustes de capa de Ribbon shading, con Recortar a la capa inferior marcado y «Recortado a Ribbon» a la derecha.](shot:layers/settings-menu)
-
-## Bloquear alfa
-
-Puedes bloquear la transparencia de una capa de pintura. Los pinceles solo
-cambian entonces los píxeles que ya están pintados.
-
-Haz una de las siguientes acciones:
-
-- Selecciona la capa y después selecciona **Bloquear alfa** en la cabecera del panel Capas.
-- Abre el menú de la capa y elige **Ajustes de capa > Bloquear alfa**.
-- Desliza la fila hacia la derecha con un lápiz o un dedo.
-
-Mientras Bloquear alfa está activado, aparece un icono de bloqueo alfa a la
-derecha de la fila.
-
-**Rellenar** y **Degradado** también respetan la transparencia, y el **Borrador**
-no tiene efecto.
-
-## Bloquear edición
-
-Puedes bloquear una capa para que no se pueda pintar en ella ni cambiarla.
-
-Haz una de las siguientes acciones:
-
-- Selecciona la capa y después selecciona **Bloquear edición** en la cabecera del panel Capas.
-- Abre el menú de la capa y elige **Ajustes de capa > Bloquear edición**.
-- En una capa de selección, elige **Bloquear edición** en su menú.
-
-Cuando una capa está bloqueada, aparece un icono de candado en su fila.
-
-No puedes pintar en una capa bloqueada, ni cambiarle el nombre, eliminarla,
-añadirle una máscara, cambiar su opacidad o su modo de mezcla ni añadirle un
-filtro. Al bloquear un grupo se bloquean todas sus capas. No puedes desactivar
-**Bloquear edición** en una capa que está dentro de un grupo bloqueado.
 
 ## Recortar a la capa inferior
 
@@ -141,4 +107,4 @@ mientras pintas en la máscara de la capa.
 
 ## Otros elementos de Ajustes de capa
 
-**Ajustes de capa** también incluye **Aplicar transformación** (consulta [Mover y transformar](/es/docs/transform/move-transform/)). En una capa de objeto, elige **Rasterizar capa** para convertir su origen en píxeles editables (consulta [Tipos de capa](/es/docs/layers/types/)).
+**Ajustes de capa** también incluye los [bloqueos de capa](/es/docs/layers/locks/) y **Aplicar transformación** (consulta [Mover y transformar](/es/docs/transform/move-transform/)). En una capa de objeto, elige **Rasterizar capa** para convertir su origen en píxeles editables (consulta [Tipos de capa](/es/docs/layers/types/)).

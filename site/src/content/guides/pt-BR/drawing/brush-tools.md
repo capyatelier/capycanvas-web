@@ -126,7 +126,7 @@ Nas camadas a seguir, um traço não pinta nada e um aviso informa o motivo:
 - Um grupo ou uma camada de seleção.
 - Uma camada de preenchimento sem máscara.
 - Uma camada vetorial, com um pincel que não pode desenhar caminhos.
-- Uma camada com **Bloquear edição** ativado ou dentro de um grupo bloqueado.
+- Uma camada com **Bloquear edição** ou **Bloquear pixels** ativado, ou dentro de um grupo bloqueado.
 - Uma camada de filtro sem máscara quando a camada abaixo está bloqueada ou ausente.
 - Uma camada redimensionada ou girada, até você escolher **Aplicar transformação** ([Mover e transformar](/pt-BR/docs/transform/move-transform/)).
 

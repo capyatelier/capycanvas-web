@@ -121,7 +121,7 @@ Trên các lớp sau, nét vẽ không vẽ gì và một thông báo nêu lý d
 - Nhóm hoặc lớp vùng chọn.
 - Lớp tô màu không có mặt nạ.
 - Lớp vector, với cọ không vẽ được đường.
-- Lớp đang bật **Khóa chỉnh sửa**, hoặc nằm trong nhóm đã khóa.
+- Lớp đang bật **Khóa chỉnh sửa** hoặc **Khóa điểm ảnh**, hoặc nằm trong nhóm đã khóa.
 - Lớp bộ lọc không có mặt nạ, khi lớp bên dưới đã khóa hoặc không tồn tại.
 - Lớp đã đổi tỷ lệ hoặc đã xoay, cho đến khi bạn chọn **Áp dụng biến đổi** ([Di chuyển và biến đổi](/vi/docs/transform/move-transform/)).
 

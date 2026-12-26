@@ -126,7 +126,7 @@ Auf den folgenden Ebenen malt ein Strich nichts, und ein Hinweis nennt den Grund
 - Eine Gruppe oder Auswahlebene.
 - Eine Füllebene ohne Maske.
 - Eine Vektorebene, bei einem Pinsel, der keine Pfade zeichnen kann.
-- Eine Ebene mit aktiviertem **Bearbeitung sperren** oder in einer gesperrten Gruppe.
+- Eine Ebene mit aktiviertem **Bearbeitung sperren** oder **Pixel sperren** oder in einer gesperrten Gruppe.
 - Eine Filterebene ohne Maske, wenn die darunterliegende Ebene gesperrt ist oder fehlt.
 - Eine skalierte oder gedrehte Ebene, bis Sie **Transformation anwenden** wählen ([Verschieben und Transformieren](/de/docs/transform/move-transform/)).
 

@@ -1,40 +1,12 @@
 ---
 title: "圖層設定"
 description: "圖層面板頂部欄、圖層設定選單和屬性面板中的圖層設定。"
-related: ["layers/panel", "layers/blend-modes", "layers/types", "filters/how-filters-apply"]
+related: ["layers/panel", "layers/blend-modes", "layers/types", "filters/how-filters-apply", "layers/locks"]
 ---
 
 可以在圖層面板頂部欄中更改這些設定，也可以在圖層選單的**圖層設定**下更改。**圖層**選單中有相同的項目。
 
 ![Ribbon shading 的圖層設定子選單，剪裁至下方圖層已勾選，右側顯示「已剪貼到 Ribbon」。](shot:layers/settings-menu)
-
-## 鎖定透明度
-
-可以鎖定繪畫圖層的透明度。之後筆刷只更改已有顏料的像素。
-
-執行以下任一操作：
-
-- 選擇該圖層，然後選擇圖層面板頂部欄中的**鎖定透明度**。
-- 開啟該圖層的選單，選擇**圖層設定 > 鎖定透明度**。
-- 用數位筆或手指向右輕掃該行。
-
-鎖定透明度開啟時，該行右側會出現透明度鎖圖示。
-
-**填色**和**漸層**同樣保持透明度，**橡皮擦**不起作用。
-
-## 鎖定編輯
-
-可以鎖定圖層，使其無法被繪畫或更改。
-
-執行以下任一操作：
-
-- 選擇該圖層，然後選擇圖層面板頂部欄中的**鎖定編輯**。
-- 開啟該圖層的選單，選擇**圖層設定 > 鎖定編輯**。
-- 對於選取範圍圖層，從其選單中選擇**鎖定編輯**。
-
-圖層鎖定後，其圖層列上會出現鎖圖示。
-
-已鎖定的圖層不能繪畫、重新命名、刪除或新增遮罩，不能更改其不透明度或混合模式，也不能為其新增濾鏡。鎖定圖層群組會鎖定其中的所有圖層。在已鎖定的圖層群組中，不能關閉圖層的**鎖定編輯**。
 
 ## 剪裁至下方圖層
 
@@ -107,4 +79,4 @@ related: ["layers/panel", "layers/blend-modes", "layers/types", "filters/how-fil
 
 ## 其他圖層設定項
 
-**圖層設定** 還列出 **套用變形**（參見[移動和變換](/zh-Hant/docs/transform/move-transform/)）。在物件圖層上，選擇 **點陣化圖層** 可將源影像轉換為可編輯像素（參見[圖層類型](/zh-Hant/docs/layers/types/)）。
+**圖層設定** 還列出 [圖層鎖定](/zh-Hant/docs/layers/locks/)和 **套用變形**（參見[移動和變換](/zh-Hant/docs/transform/move-transform/)）。在物件圖層上，選擇 **點陣化圖層** 可將源影像轉換為可編輯像素（參見[圖層類型](/zh-Hant/docs/layers/types/)）。

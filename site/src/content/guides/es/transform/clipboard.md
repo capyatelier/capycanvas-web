@@ -12,7 +12,7 @@ Los comandos del portapapeles están en el menú **Editar** y en la búsqueda de
 
 **Copiar** (**Ctrl+C**) copia los píxeles de la capa seleccionada dentro de la selección, sin su opacidad, máscara ni filtros adjuntos. Sin selección, copia la capa dentro del lienzo.
 
-**Cortar** (**Ctrl+X**) copia los mismos píxeles y los borra. No está disponible en una capa bloqueada o con **Bloquear alfa**.
+**Cortar** (**Ctrl+X**) copia los mismos píxeles y los borra. No está disponible en una capa bloqueada o con **Bloquear alfa** o **Bloquear píxeles**.
 
 **Copiar combinado** (**Ctrl+Shift+C**) copia el resultado visible dentro de la selección, incluida la iluminación del Papel. Los grupos, las capas de filtro y las capas de selección no tienen píxeles propios.
 

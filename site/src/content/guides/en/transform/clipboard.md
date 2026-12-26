@@ -12,7 +12,7 @@ Clipboard commands are in the **Edit** menu and command search.
 
 **Copy** (**Ctrl+C**) copies the selected layer's pixels inside the selection, without its opacity, mask or attached filters. With no selection, it copies the layer within the canvas.
 
-**Cut** (**Ctrl+X**) copies the same pixels and erases them. It is unavailable on a locked layer or one with **Alpha lock**.
+**Cut** (**Ctrl+X**) copies the same pixels and erases them. It is unavailable on a locked layer or one with **Alpha lock** or **Lock pixels** on.
 
 **Copy Merged** (**Ctrl+Shift+C**) copies the visible result inside the selection, including Paper lighting. Groups, filter layers and selection layers have no pixels of their own.
 

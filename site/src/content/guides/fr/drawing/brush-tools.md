@@ -129,7 +129,7 @@ Sur les calques suivants, un trait ne peint rien et un avis en donne la raison 
 - Un groupe ou un calque de sélection.
 - Un calque de remplissage sans masque.
 - Un calque vectoriel, pour un pinceau qui ne peut pas dessiner de tracés.
-- Un calque avec **Verrouiller la modification** activé, ou situé dans un groupe verrouillé.
+- Un calque avec **Verrouiller la modification** ou **Verrouiller les pixels** activé, ou situé dans un groupe verrouillé.
 - Un calque de filtre sans masque, quand le calque du dessous est verrouillé ou absent.
 - Un calque mis à l’échelle ou pivoté, tant que vous n’avez pas choisi **Appliquer la transformation** ([Déplacer et transformer](/fr/docs/transform/move-transform/)).
 
