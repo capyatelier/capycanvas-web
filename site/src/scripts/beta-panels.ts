@@ -52,8 +52,10 @@ export function initBetaPanels() {
     }
     if (!focus) return;
     if (!panel) {
-      opener?.focus();
+      const returnTo = opener;
       opener = null;
+      if (wasOpen) sheet.addEventListener('close', () => returnTo?.focus(), { once: true });
+      else returnTo?.focus();
       return;
     }
     const target = found!.target ?? (modal ? sheetTitle : panel.querySelector<HTMLElement>('h2')!);
