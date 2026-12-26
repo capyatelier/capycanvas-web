@@ -43,9 +43,9 @@ const panels = [{ id: 'backup' as const, name: s.backup.title }, ...rows];
 ---
 <main id="main" class="page download-page beta-page" data-beta>
   <div class="download-main">
-    <h1>{t.heading}</h1>
-    <p class="lead"><Phrase text={t.intro} links={{ backup: link('#backup', t.backup), feedback: link(feedbackUrl, download.feedback) }} /></p>
     <div class="beta-home">
+      <h1>{t.heading}</h1>
+      <p class="lead"><Phrase text={t.intro} links={{ backup: link('#backup', t.backup), feedback: link(feedbackUrl, download.feedback) }} /></p>
       <div class="pick" data-pick>
         {picks.map(({ platform, panel, action, command }) => <div data-platform={platform} data-panel={panel} hidden={platform !== 'other'}>
           <BetaButton action={action} />
