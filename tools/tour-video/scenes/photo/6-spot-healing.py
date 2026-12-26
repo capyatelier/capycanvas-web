@@ -1,0 +1,29 @@
+from art import ASSETS
+from pens import trace
+
+TAB = 'photo'
+CLIP = 'photo-spot-healing'
+CHIP = 'Spot healing'
+SHOWS = 'A few strokes over a wooden ladder, and the blue wall closes behind each one, rough plaster and all.'
+PLAN = {'rung': 116, 'rail': 172, 'hardness': 0.88, 'rungs': [238, 634, 1030], 'ends': [292, 988], 'rails': [[346, 354], [934, 926]],
+        'rung_s': [0.62, 0.52, 0.56], 'rail_s': [0.95, 0.9], 'gap': [0.2, 0.16, 0.24, 0.26, 0.1], 'opening': 0.1}
+
+
+def film(app, plan):
+    app.open(ASSETS / 'photo/ladder.jpg')
+    app.show()
+    app.invoke('spot_heal')
+    app.act('set_brush_size', value=plan['rung'])
+    app.show(('tool_settings', (1200, 60), (600, 960)))
+    app.press('set_tool_setting', id='hardness', value=plan['hardness'])
+    app.show()
+    app.fit()
+    app.wait(plan['opening'])
+    left, right = plan['ends']
+    for k, (y, seconds) in enumerate(zip(plan['rungs'], plan['rung_s'])):
+        path = [(left, y), ((left + right) / 2, y + 3), (right, y + 1)][::-1 if k % 2 else 1]
+        app.pen(trace(path, seconds=seconds, force=1, thin=0, land=0.01, lift=0.02), gap=plan['gap'][k])
+    app.later('set_brush_size', at=app.t - 0.05, value=plan['rail'])
+    for k, ((top, bottom), seconds) in enumerate(zip(plan['rails'], plan['rail_s'])):
+        path = [(top + (bottom - top) * y / 1080, y) for y in (3, 360, 760, 1076)][::1 if k % 2 else -1]
+        app.pen(trace(path, seconds=seconds, force=1, thin=0, land=0.01, lift=0.02), gap=plan['gap'][3 + k])

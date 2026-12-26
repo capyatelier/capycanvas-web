@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
+import { availableParallelism } from 'node:os';
 import { browser } from '../site/scripts/browser.mjs';
 import { serve } from '../site/scripts/serve.mjs';
 import { checkDocumentation } from './docs-browser.mjs';
@@ -16,22 +17,29 @@ const segments = { documentation: 'docs', versions: 'download/past-versions', be
 
 await mkdir('artifacts/review',{recursive:true});
 const host=await serve();
-const b=await browser();
 const navigating=/Inspected target navigated or closed|Execution context was destroyed|Cannot find context with specified id/;
-const {until}=b;
-b.until=async(expression,timeout)=>{for(let attempt=1;;attempt++){try{return await until(expression,timeout);}catch(error){if(attempt===5||!navigating.test(error.message))throw error;}}};
-b.navigate=async url=>{await b.call('Page.navigate',{url});await b.until("document.readyState === 'complete' && location.href !== 'about:blank'");};
-let checks=0;
+const open=async()=>{
+  const b=await browser(),{until}=b;
+  b.until=async(expression,timeout)=>{for(let attempt=1;;attempt++){try{return await until(expression,timeout);}catch(error){if(attempt===5||!navigating.test(error.message))throw error;}}};
+  b.navigate=async url=>{await b.call('Page.navigate',{url});await b.until("document.readyState === 'complete' && location.href !== 'about:blank'");};
+  await b.call('Page.addScriptToEvaluateOnNewDocument',{source:"Object.defineProperty(navigator,'languages',{get:()=>['en-US','en'],configurable:true})"});
+  return b;
+};
+const b=await open();
+const crew=await Promise.all(Array.from({length:Math.min(8,availableParallelism())},open));
+const share=async(jobs,work)=>{const left=[...jobs];await Promise.all(crew.map(async b=>{while(left.length)await work(b,left.shift());}));};
+let checks=0,postersSeen=false;
 const report=[];
 const check=(value,message)=>{assert.ok(value,message);checks++;};
 try {
-  await b.call('Page.addScriptToEvaluateOnNewDocument',{source:"Object.defineProperty(navigator,'languages',{get:()=>['en-US','en'],configurable:true})"});
-  const layouts=async (site,pages,name='')=>{for(const [width,height] of [[1440,900],[1280,720],[1024,600],[768,1024],[390,844],[320,568],[844,390]]) for(const theme of ['light','dark']) for(const locale of locales) for(const page of pages) {
+  const sizes=[[1440,900],[1280,720],[1024,600],[768,1024],[390,844],[320,568],[844,390]];
+  const layouts=(site,pages,name='')=>share(sizes.flatMap(size=>['light','dark'].flatMap(theme=>locales.flatMap(locale=>pages.map(page=>[size,theme,locale,page])))),async(b,[[width,height],theme,locale,page])=>{
     await b.call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
     await b.theme(theme);
     const path=`${locale==='en'?'':'/'+locale}/${page==='home'?'':(segments[page]??page)+'/'}`;
     await b.navigate(site.url+path);
-    await b.evaluate('document.querySelectorAll("img[loading=lazy]").forEach(image=>{image.loading="eager"}); Promise.all([...document.images].map(i=>i.decode())).then(()=>null)');
+    const pictures=`[...document.images].filter(image=>${postersSeen}?!image.closest('.stage-media'):true)`;
+    await b.evaluate(`${pictures}.forEach(image=>{image.loading='eager'}); Promise.all(${pictures}.map(i=>i.decode())).then(()=>null)`);
     await b.settle();
     const metrics=await b.evaluate(`(() => {
       const visible=e=>e.getClientRects().length>0;
@@ -40,7 +48,7 @@ try {
       return { title: document.title, brand: document.querySelector('.brand span')?.textContent, brandLabel: document.querySelector('.brand')?.getAttribute('aria-label'), siteName: document.querySelector('[property="og:site_name"]')?.content, unresolved: document.body.textContent.includes('{appName}'), height:innerHeight, borders, width:innerWidth, scroll:document.documentElement.scrollWidth, lang:document.documentElement.dataset.locale, bg:getComputedStyle(document.body).backgroundColor, bounds,
         labels:[...document.querySelectorAll('a,summary')].filter(visible).every(e=>(e.getAttribute('aria-label')||e.textContent||e.querySelector('img[alt]')?.alt||'').trim()),
         headings:document.querySelectorAll('h1').length,
-        broken:[...document.images].some(i=>!i.complete||!i.naturalWidth)
+        broken:${pictures}.some(i=>!i.complete||!i.naturalWidth)
       };
     })()`);
     const label=`${name}${width}x${height}/${theme}/${locale}/${page}`;
@@ -53,6 +61,7 @@ try {
     check(metrics.labels&&metrics.headings===1&&!metrics.broken,`Accessibility/asset basics ${label}`);
     check(metrics.borders.length===0,`Unexpected borders ${label}: ${metrics.borders}`);
     if(page==='home') {
+      postersSeen=true;
       const hero=await b.evaluate(`(()=>{const reel=document.querySelector('.reel'),buttons=[...reel.querySelectorAll('.reel-actions a')],header=document.querySelector('header').getBoundingClientRect().bottom,title=document.querySelector('h1').getBoundingClientRect().top,bottom=Math.max(...buttons.map(a=>a.getBoundingClientRect().bottom));return {ok:document.querySelector('header').classList.contains('over-reel')&&reel.querySelectorAll('.reel-media video').length===8&&buttons.length===2&&buttons[0].classList.contains('primary')&&bottom<=innerHeight+1&&title>=header-1,header:Math.round(header),title:Math.round(title),bottom:Math.round(bottom),height:innerHeight}})()`);
       check(hero.ok,`Hero shows its scenes, title and both actions above the fold ${label}: ${JSON.stringify(hero)}`);
       check(await b.evaluate("[...document.querySelectorAll('[role=tablist]')].map(list=>list.querySelectorAll('[role=tab][aria-selected=true]').length).join()==='1,1'&&document.querySelectorAll('.stage-info:not([hidden])').length===1&&document.querySelectorAll('.tabshow-text [role=tabpanel]:not([hidden])').length===1&&document.querySelectorAll('.compat-rows [aria-pressed=true]').length===1"),`One item of each control is shown ${label}`);
@@ -60,11 +69,11 @@ try {
     }
     if(page==='download') check(await b.evaluate("[...document.querySelectorAll('.pick .button,.platform .button')].filter(button=>button.getClientRects().length).every(button=>{const s=getComputedStyle(button),icon=button.querySelector('svg'),start=parseFloat(s.paddingInlineStart),end=parseFloat(s.paddingInlineEnd);return icon?end-start===8&&parseFloat(s.gap)===8:start===end})"),'Download icons use a smaller leading inset without changing label gaps or text-only buttons');
     if(page==='documentation') {
-      check(await b.evaluate(`(()=>{const cards=[...document.querySelectorAll('.docs-tour a')];return cards.length===17&&cards.every(card=>{const image=card.querySelector('img').getBoundingClientRect();return image.width>100&&Math.abs(image.width/image.height-1.6)<.02})&&document.querySelectorAll('.docs-manual a').length===${docTopicCount}&&document.querySelector('.docs-search input').getBoundingClientRect().width>200})()`),`Docs home shows the tour, search and full manual ${label}`);
+      check(await b.evaluate(`(()=>{const cards=[...document.querySelectorAll('.docs-tour a')];return cards.length===18&&cards.every(card=>{const image=card.querySelector('img').getBoundingClientRect();return image.width>100&&Math.abs(image.width/image.height-1.6)<.02})&&document.querySelectorAll('.docs-manual a').length===${docTopicCount}&&document.querySelector('.docs-search input').getBoundingClientRect().width>200})()`),`Docs home shows the tour, search and full manual ${label}`);
     }
     if((width===1440&&locale==='en')||(width===390&&(locale==='en'||theme==='dark'))) await b.screenshot(`artifacts/review/${name.replace('/','-')}${width}-${theme}-${locale}-${page}.png`,true);
     report.push(label);
-  }};
+  });
   await layouts(host,['home','download','versions','beta','documentation','privacy','gaps','credits']);
   const releaseHost=await serve(0,await buildReleaseSite('releases'));
   try {
@@ -89,7 +98,10 @@ try {
   } finally { await releaseHost.close(); }
   await b.navigate(host.url+'/download/?lang=en');
   check(await b.evaluate("(()=>{const shown=document.querySelector('[data-pick] [data-platform]:not([hidden])');const released=!!document.querySelector('a[aria-describedby=\"platform-linux\"]');return !document.querySelector('[data-pick]').hidden&&shown.dataset.platform===(released?'linux':'other')})()"),'Without a Linux release, the big button opens the web app');
-  const guideLayouts = await checkDocumentation(b,host,check);
+  const guideLayouts = await checkDocumentation(b,host,check,share);
+  const crewErrors=crew.flatMap(b=>b.errors);
+  check(crewErrors.length===0,`Browser console errors: ${crewErrors.join('\n')}`);
+  await Promise.all(crew.splice(0).map(b=>b.close()));
   await b.call('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
   await b.navigate(host.url+'/?lang=en'); await b.settle();
   const scenes = "[...document.querySelectorAll('.reel-media video')]";
@@ -110,22 +122,22 @@ try {
   const tabs = "[...document.querySelectorAll('.stage-tabs [role=tab]')]";
   const clips = "[...document.querySelectorAll('.stage-media .clip video')]";
   const parts = "[...document.querySelectorAll('.stage-media figure')[0].querySelectorAll('video')]";
-  const blend = "document.querySelectorAll('.stage-media figure')[1].querySelector('video')";
+  const paint = "document.querySelectorAll('.stage-media figure')[1].querySelector('video')";
   const picks = "[...document.querySelectorAll('#engine-watercolor [data-chip]')]";
-  check(await b.evaluate(`${parts}.length===7&&${clips}.length===9&&${clips}.every(clip=>!clip.getAttribute('src'))`),'The brush clips wait until their section is on screen');
+  check(await b.evaluate(`${parts}.length===7&&${clips}.length===77&&${clips}.every(clip=>!clip.getAttribute('src'))`),'The brush clips wait until their section is on screen');
   check(await b.evaluate(`${clips}.every(clip=>clip.preload==='none')`),'The brush clips start with nothing preloaded');
   check(await b.evaluate(`${picks}.every(chip=>{const button=chip.getBoundingClientRect(),pill=chip.parentElement.getBoundingClientRect();return Math.abs(button.width-pill.width)<1&&Math.abs(button.height-pill.height)<1;})`),'Each watercolor chip button fills its chip');
-  check(await b.evaluate(`(()=>{const plain=getComputedStyle(document.querySelector('#engine-graphite .chips li'));return ${picks}.every(chip=>{const look=getComputedStyle(chip),behind=getComputedStyle(chip.parentElement);return look.getPropertyValue('corner-shape')===plain.getPropertyValue('corner-shape')&&look.borderRadius===plain.borderRadius&&behind.backgroundColor==='rgba(0, 0, 0, 0)'&&/background-color/.test(look.transitionProperty);});})()`),'Each watercolor chip has the same corners as the other chips, nothing behind it, and eases its colour');
+  check(await b.evaluate(`(()=>{const plain=getComputedStyle(document.querySelector('.device-groups .chips li'));return ${picks}.every(chip=>{const look=getComputedStyle(chip),behind=getComputedStyle(chip.parentElement);return look.getPropertyValue('corner-shape')===plain.getPropertyValue('corner-shape')&&look.borderRadius===plain.borderRadius&&behind.backgroundColor==='rgba(0, 0, 0, 0)'&&/background-color/.test(look.transitionProperty);});})()`),'Each watercolor chip has the same corners as the other chips, nothing behind it, and eases its colour');
   await b.evaluate("document.getElementById('brushes').scrollIntoView()");
   await b.until(`${parts}[0].hasAttribute('data-shown')&&${parts}[0].currentSrc.endsWith('/assets/landing/watercolor.webm')&&${parts}[0].currentTime>.05`, 20000); checks++;
   check(await b.evaluate(`Math.abs(parseFloat(getComputedStyle(${tabs}[0].querySelector('i')).animationDuration)-${parts}[0].duration)<.01`),'The watercolor tab fills its bar over the length of the clip');
   const figures = "[...document.querySelectorAll('.stage-media figure')]";
-  await b.until(`${parts}[0].duration>0&&${blend}.readyState>=2&&!${blend}.hasAttribute('data-shown')&&${figures}[1].classList.contains('live')`, 20000); checks++;
-  await b.evaluate(`(()=>{const frame=${figures}[1];new MutationObserver((_,watch)=>{if(!frame.classList.contains('on'))return;window.blendOpened=${blend}.readyState>=2&&${blend}.currentTime===0&&frame.classList.contains('live')&&${figures}[0].classList.contains('back');watch.disconnect();}).observe(frame,{attributes:true,attributeFilter:['class']});})()`);
+  await b.until(`${parts}[0].duration>0&&${paint}.readyState>=2&&!${paint}.hasAttribute('data-shown')&&${figures}[1].classList.contains('live')`, 20000); checks++;
+  await b.evaluate(`(()=>{const frame=${figures}[1];new MutationObserver((_,watch)=>{if(!frame.classList.contains('on'))return;window.paintOpened=${paint}.readyState>=2&&${paint}.currentTime===0&&frame.classList.contains('live')&&${figures}[0].classList.contains('back');watch.disconnect();}).observe(frame,{attributes:true,attributeFilter:['class']});})()`);
   await b.evaluate(`${parts}[0].currentTime=${parts}[0].duration-.2`);
   await b.until(`${tabs}[1].getAttribute('aria-selected')==='true'&&${parts}.every(clip=>clip.paused)&&${parts}.slice(1).every(clip=>!clip.getAttribute('src'))`, 5000); checks++;
-  check(await b.evaluate('window.blendOpened===true'),'The next tab opens over the last picture with its clip already loaded, not on its still image');
-  await b.until(`${blend}.hasAttribute('data-shown')&&!${figures}.some(frame=>frame.classList.contains('back'))&&getComputedStyle(${figures}[0]).opacity==='0'&&${parts}.every(clip=>!clip.hasAttribute('data-shown')&&!clip.getAttribute('src'))`, 10000); checks++;
+  check(await b.evaluate('window.paintOpened===true'),'The next tab opens over the last picture with its clip already loaded, not on its still image');
+  await b.until(`${paint}.hasAttribute('data-shown')&&!${figures}.some(frame=>frame.classList.contains('back'))&&getComputedStyle(${figures}[0]).opacity==='0'&&${parts}.every(clip=>!clip.hasAttribute('data-shown')&&!clip.getAttribute('src'))`, 10000); checks++;
   const tap = async element => {
     const [x, y] = JSON.parse(await b.evaluate(`JSON.stringify((r=>[r.x+r.width/2,r.y+r.height/2])(${element}.getBoundingClientRect()))`));
     for (const type of ['mousePressed', 'mouseReleased']) await b.call('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
@@ -146,7 +158,7 @@ try {
   check(await b.evaluate('window.rigger[0]<.1&&window.rigger[1]>=2'),'A chip that follows another opens its clip at its first frame, already loaded');
   await finish(6);
   await b.until(`${tabs}[1].getAttribute('aria-selected')==='true'&&${parts}.every(clip=>clip.paused)&&!document.querySelector('.studio-grid').classList.contains('held')`, 5000); checks++;
-  await b.until(`${blend}.hasAttribute('data-shown')&&${blend}.currentSrc.endsWith('/assets/landing/blending-bristle-blender.webm')&&${blend}.currentTime>.05`, 20000); checks++;
+  await b.until(`${paint}.hasAttribute('data-shown')&&${paint}.currentSrc.endsWith('/assets/landing/paint-alla-prima.webm')&&${paint}.currentTime>.05`, 20000); checks++;
   await b.evaluate(`${tabs}[0].click()`);
   await b.evaluate(`${picks}[3].click()`);
   await b.until(`${parts}[3].hasAttribute('data-shown')&&!${parts}[3].paused&&${parts}[3].currentTime<1&&${picks}[3].getAttribute('aria-pressed')==='true'&&document.querySelector('.studio-grid').classList.contains('held')`, 10000); checks++;
@@ -204,30 +216,18 @@ try {
   check(await b.evaluate(`window.present(${parts}[1])>0`),'The dropped clip still had a frame callback waiting');
   await b.evaluate('new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))');
   check(await b.evaluate(`${shownParts}==='0,5'&&${figures}[0].classList.contains('back')`),'A late frame callback from the tab you left changes nothing');
-  await b.until(`${blend}.hasAttribute('data-shown')&&!${blend}.paused`, 10000); checks++;
+  await b.until(`${paint}.hasAttribute('data-shown')&&!${paint}.paused`, 10000); checks++;
   await b.evaluate('new Promise(done=>setTimeout(done,1200))');
   check(await b.evaluate(`${figures}[0].classList.contains('back')&&getComputedStyle(${figures}[0]).opacity==='1'`),'The backdrop stays until the new tab\'s clip has painted');
-  await b.evaluate(`window.present(${blend})`);
+  await b.evaluate(`window.present(${paint})`);
   await b.until(`!${figures}.some(frame=>frame.classList.contains('back'))&&getComputedStyle(${figures}[0]).opacity==='0'&&${shownParts}===''&&!${parts}[0].getAttribute('src')`, 10000); checks++;
   await b.evaluate('HTMLVideoElement.prototype.requestVideoFrameCallback=window.realFrame');
-  const held = [];
-  const stopHolding = b.on('Fetch.requestPaused', ({ requestId }) => held.push(requestId));
-  await b.call('Fetch.enable', { patterns: [{ urlPattern: '*sketch-light.webp?slow*', requestStage: 'Request' }] });
-  await b.evaluate(`(async()=>{const img=${figures}[2].querySelector('img');img.removeAttribute('src');await new Promise(done=>setTimeout(done,50));img.src='/assets/landing/sketch-light.webp?slow';})()`);
-  await b.until(`${figures}[2].querySelector('img').getAttribute('src').endsWith('?slow')`, 5000); checks++;
-  await b.evaluate(`${tabs}[0].click();${tabs}[2].click()`);
-  check(await b.evaluate(`(()=>{const z=${figures}.map(frame=>getComputedStyle(frame).zIndex);return ${figures}[1].classList.contains('back')&&${figures}[2].classList.contains('on')&&z[1]==='1'&&z[2]==='2'&&z.every((value,n)=>n===1||n===2||value==='auto');})()`),'A third quick tab change keeps the settled picture as the backdrop, above the tab fading out');
-  await b.evaluate('new Promise(done=>setTimeout(done,1200))');
-  check(held.length > 0 && await b.evaluate(`!${figures}[2].querySelector('img').complete&&${figures}[1].classList.contains('back')&&getComputedStyle(${figures}[1]).opacity==='1'&&getComputedStyle(${figures}[2]).opacity==='1'`),'A still tab whose picture has not loaded keeps the backdrop');
-  for (const requestId of held) await b.call('Fetch.continueRequest', { requestId });
-  await b.until(`${figures}[2].querySelector('img').complete&&!${figures}.some(frame=>frame.classList.contains('back'))&&getComputedStyle(${figures}[1]).opacity==='0'`, 10000); checks++;
-  await b.call('Fetch.disable'); stopHolding();
   await b.evaluate(`${tabs}[1].click()`);
-  await b.until(`${blend}.hasAttribute('data-shown')&&!${figures}.some(frame=>frame.classList.contains('back'))&&getComputedStyle(${figures}[2]).opacity==='0'`, 10000); checks++;
+  await b.until(`${paint}.hasAttribute('data-shown')&&!${figures}.some(frame=>frame.classList.contains('back'))&&getComputedStyle(${figures}[2]).opacity==='0'`, 10000); checks++;
   await b.evaluate(`${tabs}[2].click()`);
   await b.until(`!${figures}.some(frame=>frame.classList.contains('back'))&&getComputedStyle(${figures}[2]).opacity==='1'`, 10000); checks++;
   check(await b.evaluate(`(()=>{const fading=getComputedStyle(${figures}[1]).opacity;${tabs}[1].click();return fading!=='0'&&${figures}[1].classList.contains('live')&&!${figures}[1].querySelector('video[data-shown]')&&${figures}[2].classList.contains('back');})()`),'Going back to a tab that is still fading out behind another starts it clean over the backdrop');
-  await b.until(`${blend}.hasAttribute('data-shown')&&!${figures}.some(frame=>frame.classList.contains('back'))`, 10000); checks++;
+  await b.until(`${paint}.hasAttribute('data-shown')&&!${figures}.some(frame=>frame.classList.contains('back'))`, 10000); checks++;
   await b.evaluate(`${tabs}[3].click()`);
   await b.evaluate('scrollTo(0, 0)');
   check(await b.evaluate(`${tabs}[3].getAttribute('aria-selected')==='true'&&!document.getElementById(${tabs}[3].getAttribute('aria-controls')).hidden&&document.querySelectorAll('.stage-info:not([hidden])').length===1&&document.querySelectorAll('.stage-media figure.on').length===1&&[...document.querySelectorAll('.stage-media figure')].indexOf(document.querySelector('.stage-media figure.on'))===3&&document.querySelector('.studio-grid').classList.contains('held')`),'Choosing a brush category shows it and stops the slideshow');
@@ -239,7 +239,7 @@ try {
   await b.evaluate('scrollTo(0, 0)');
   await b.evaluate('new Promise(done=>setTimeout(done,300))');
   await b.evaluate(`${tabs}[1].click()`);
-  await b.until(`!${figures}[1].classList.contains('live')&&${figures}[1].querySelector('img').currentSrc.endsWith('/assets/landing/blending-bristle-blender.webp')&&!${figures}.some(frame=>frame.classList.contains('back'))&&!${blend}.getAttribute('src')`, 10000); checks++;
+  await b.until(`!${figures}[1].classList.contains('live')&&${figures}[1].querySelector('img').currentSrc.endsWith('/assets/landing/paint-alla-prima.webp')&&!${figures}.some(frame=>frame.classList.contains('back'))&&!${paint}.getAttribute('src')`, 10000); checks++;
   const files = "document.querySelector('#compatibility video')";
   check(await b.evaluate(`!${files}.getAttribute('src')`),'The Files video waits until its section is on screen');
   await b.evaluate("document.getElementById('compatibility').scrollIntoView()");
@@ -249,6 +249,21 @@ try {
   await b.until(`document.querySelectorAll('.compat-rows button')[1].getAttribute('aria-pressed')==='true'&&${files}.paused&&getComputedStyle(document.querySelectorAll('.compat-rows button i')[1]).animationDuration==='12s'`, 5000); checks++;
   await b.evaluate("document.querySelectorAll('.compat-rows button')[2].click()");
   check(await b.evaluate("document.querySelectorAll('.compat-rows button')[2].getAttribute('aria-pressed')==='true'&&[...document.querySelectorAll('#compatibility figure')].indexOf(document.querySelector('#compatibility figure.on'))===2"),'Choosing a compatibility row shows its picture');
+  const rows = "document.querySelectorAll('.compat-rows button')";
+  const slides = "[...document.querySelectorAll('#compatibility figure')]";
+  await b.until(`!${slides}.some(frame=>frame.classList.contains('back'))&&getComputedStyle(${slides}[2]).opacity==='1'`, 10000); checks++;
+  const held = [];
+  const stopHolding = b.on('Fetch.requestPaused', ({ requestId }) => held.push(requestId));
+  await b.call('Fetch.enable', { patterns: [{ urlPattern: '*dry-media.webp?slow*', requestStage: 'Request' }] });
+  await b.evaluate(`(async()=>{const img=${slides}[1].querySelector('img');img.removeAttribute('src');await new Promise(done=>setTimeout(done,50));img.src='/assets/landing/dry-media.webp?slow';})()`);
+  await b.until(`${slides}[1].querySelector('img').getAttribute('src').endsWith('?slow')`, 5000); checks++;
+  await b.evaluate(`${rows}[0].click();${rows}[1].click()`);
+  check(await b.evaluate(`(()=>{const z=${slides}.map(frame=>getComputedStyle(frame).zIndex);return ${slides}[2].classList.contains('back')&&${slides}[1].classList.contains('on')&&z[2]==='1'&&z[1]==='2'&&z.every((value,n)=>n===1||n===2||value==='auto');})()`),'A third quick tab change keeps the settled picture as the backdrop, above the tab fading out');
+  await b.evaluate('new Promise(done=>setTimeout(done,1200))');
+  check(held.length > 0 && await b.evaluate(`!${slides}[1].querySelector('img').complete&&${slides}[2].classList.contains('back')&&getComputedStyle(${slides}[2]).opacity==='1'&&getComputedStyle(${slides}[1]).opacity==='1'`),'A still tab whose picture has not loaded keeps the backdrop');
+  for (const requestId of held) await b.call('Fetch.continueRequest', { requestId });
+  await b.until(`${slides}[1].querySelector('img').complete&&!${slides}.some(frame=>frame.classList.contains('back'))&&getComputedStyle(${slides}[2]).opacity==='0'`, 10000); checks++;
+  await b.call('Fetch.disable'); stopHolding();
   await b.evaluate('scrollTo(0, 0)');
   await b.evaluate("document.getElementById('workspace-tab-gallery').click()");
   check(await b.evaluate("!document.getElementById('workspace-gallery').hidden&&document.querySelectorAll('.tabshow-text [role=tabpanel]:not([hidden])').length===1"),'Choosing a workspace tab shows its text');
@@ -372,4 +387,4 @@ try {
   check(b.errors.length===0,`Browser console errors: ${b.errors.join('\n')}`);
   await writeFile('artifacts/review/report.json',JSON.stringify({checks,layouts:report.length+guideLayouts.length,report,guideLayouts},null,2)+'\n');
   console.log(`PASS: ${checks} checks across ${report.length+guideLayouts.length} responsive/theme/locale/page combinations, plus language, device, keyboard, no-JS, storage and 404 flows.`);
-} finally {await b.close();await host.close();}
+} finally {await Promise.all([b,...crew].map(b=>b.close()));await host.close();}

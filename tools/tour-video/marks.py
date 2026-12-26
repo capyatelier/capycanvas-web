@@ -5,7 +5,7 @@ import numpy as np
 from motion import catmull
 
 CREAM = dict(paper='cold_press', tint=[0.946, 0.92, 0.855], relief=50, paper_seed=7)
-BLEED = {'water_load': 1.0, 'transport.wet_flow': 1.0, 'transport.distance': 96.0}
+BLEED = {'water_load': 1.0}
 
 
 def srgb(code):
@@ -280,7 +280,7 @@ def circling(cx, cy, radius, turns, seed, wander=0.25, inner=0.35, rate=(0.7, 1.
         g = radius * (inner + (1 - inner) * (0.5 + 0.5 * size(k * 3.1, 0.4)))
         ox, oy = radius * wander * drift(k * 2.3, 0.0), radius * wander * drift(0.0, k * 2.3 + 5)
         pts.append((cx + ox + g * math.cos(a), cy + oy + 0.92 * g * math.sin(a)))
-        da = 0.06 * (rate[0] + (rate[1] - rate[0]) * (0.5 + 0.5 * speed(k * 4.0, 1.0)))
+        da = 0.06 * max(0.1, rate[0] + (rate[1] - rate[0]) * (0.5 + 0.5 * speed(k * 4.0, 1.0)))
         a += da
         u += da
     return pts

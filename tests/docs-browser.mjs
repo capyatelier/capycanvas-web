@@ -2,7 +2,7 @@ import { docTopics } from '../site/src/data/docs-nav.mjs';
 import { content, languages } from '../site/src/data/content.mjs';
 import { capturePair } from '../site/src/lib/captures.mjs';
 
-export async function checkDocumentation(b, host, check) {
+export async function checkDocumentation(b, host, check, share) {
   const route = (locale, slug) => `${locale === 'en' ? '' : '/' + locale}/docs/${slug}/`;
   const results = [];
   await b.evaluate('localStorage.clear()');
@@ -21,7 +21,8 @@ export async function checkDocumentation(b, host, check) {
   check(await b.evaluate("document.documentElement.lang === 'ja' && !!document.querySelector('.guide-prose')"), 'Legacy guide redirects without JavaScript');
   await b.call('Emulation.setScriptExecutionDisabled', { value: false });
   const views = locale => locale === 'en' ? [[1440, 900, 'light'], [1440, 900, 'dark'], [390, 844, 'light'], [390, 844, 'dark']] : [[1440, 900, 'dark'], [390, 844, 'light']];
-  for (const locale of Object.keys(languages)) for (const [width, height, theme] of views(locale)) for (const { slug } of docTopics) {
+  const guides = Object.keys(languages).flatMap(locale => views(locale).flatMap(view => docTopics.map(({ slug }) => [locale, view, slug])));
+  await share(guides, async (b, [locale, [width, height, theme], slug]) => {
     await b.call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
     await b.theme(theme);
     await b.navigate(host.url + route(locale, slug));
@@ -64,7 +65,7 @@ export async function checkDocumentation(b, host, check) {
       await b.screenshot(`artifacts/review/guide-${width}-${theme}-${locale}-${slug.replaceAll('/', '-')}.png`, true);
     }
     results.push(label);
-  }
+  });
   // The narrowest supported width and a long translated title.
   await b.call('Emulation.setDeviceMetricsOverride', { width: 320, height: 568, deviceScaleFactor: 1, mobile: false });
   await b.navigate(host.url + '/ko/docs/input/pen/');

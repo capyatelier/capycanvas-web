@@ -95,18 +95,22 @@ for(const locale of Object.keys(languages)) {
       for(const [,clip,,still] of scenes) for(const file of [clip,still]) assert.ok(existsSync(new URL(`../site/public${file}`,import.meta.url)),`${file} exists`);
       assert.match(html,/<noscript><img src="\/assets\/hero\/hare\.webp" width="1920" height="1440" alt=""/,'The hero shows a still without JavaScript');
       assert.doesNotMatch(html,/<video[^>]+\scontrols(?:\s|=|>)/,'Home page videos have no visible controls');
-      const watercolorClips=['watercolor','watercolor-clear-water','watercolor-broad-wash','watercolor-glaze','watercolor-lifting','watercolor-dry-brush','watercolor-rigger'];
-      assert.ok(html.includes(`<figure data-frame class="on clip"><img src="/assets/landing/watercolor.webp" width="1600" height="900" alt="" loading="lazy" decoding="async">${watercolorClips.map(clip=>`<video muted playsinline preload="none" data-src="/assets/landing/${clip}.webm" data-poster="/assets/landing/${clip}.webp"></video>`).join('')}</figure>`), 'The Watercolor tab paints a clip for each chip over a still of the finished drop');
+      const stage=[...html.match(/<div class="stage-media"[\s\S]*?<\/div>/)[0].matchAll(/<figure data-frame class="(on clip|clip)"><img src="\/assets\/landing\/([\w-]+)\.webp" width="1600" height="900" alt="" loading="lazy" decoding="async">([\s\S]*?)<\/figure>/g)].map(([,look,still,videos])=>({look,still,clips:[...videos.matchAll(/<video muted playsinline preload="none" data-src="\/assets\/landing\/([\w-]+)\.webm" data-poster="\/assets\/landing\/\1\.webp"><\/video>/g)].map(([,clip])=>clip)}));
+      assert.deepEqual(stage.map(({look})=>look),['on clip',...Array(10).fill('clip')],'The stage has one picture for each brush tab and opens on Watercolor');
+      Object.entries(t.engines.items).forEach(([key,{chips}],n)=>{
+        const {still,clips}=stage[n];
+        assert.ok(clips.every(clip=>clip===key||clip.startsWith(`${key}-`))&&new Set(clips).size===7&&still===clips[0],`The ${key} tab paints seven clips of its own over a still of the first`);
+        const pressed=[...html.match(new RegExp(`id="engine-${key}"[\\s\\S]*?</ul>`))[0].matchAll(/<button type="button" data-chip aria-pressed="(true|false)">([^<]*)</g)];
+        assert.deepEqual(pressed.map(([,state,text])=>[state,text]),chips.map((chip,index)=>[String(index===0),escapeText(chip)]),`Each ${key} chip picks its clip, starting with the first`);
+      });
       assert.ok(html.includes('<div class="compat-body" data-tabs data-seconds="12">'), 'Each compatibility slide stays as long as the Files video');
       assert.ok(html.includes('<figure data-frame class="on"><img src="/assets/landing/files.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async"><video muted playsinline preload="none" data-src="/assets/landing/files.webm" data-poster="/assets/landing/files.webp"></video></figure>'), 'The Files slide plays its video over its first frame');
-      const watercolorChips=[...html.match(/id="engine-watercolor"[\s\S]*?<\/ul>/)[0].matchAll(/<button type="button" data-chip aria-pressed="(true|false)">/g)].map(([,pressed])=>pressed);
-      assert.deepEqual(watercolorChips,watercolorClips.map((_,n)=>String(n===0)),'Each Watercolor chip picks its clip, starting with the first');
-      for(const clip of [...watercolorClips,'files']) for(const type of ['webm','webp']) assert.ok(existsSync(new URL(`../site/public/assets/landing/${clip}.${type}`,import.meta.url)),`${clip}.${type} is published`);
+      for(const clip of [...stage.flatMap(({clips})=>clips),'files']) for(const type of ['webm','webp']) assert.ok(existsSync(new URL(`../site/public/assets/landing/${clip}.${type}`,import.meta.url)),`${clip}.${type} is published`);
       for(const text of [t.hero.text,t.hero.platforms,...t.engines.title,t.speed.title,t.speed.caption,t.compat.title,t.compat.text,...t.compat.note.split('{gaps}'),t.workspace.title,t.free.title,t.free.budget]) assert.ok(html.includes(escapeText(text)),`Home shows "${text}"`);
       for(const item of Object.values(t.engines.items)) for(const text of [item.label,item.title,...item.chips]) assert.ok(html.includes(escapeText(text)),`Home shows brush engine text "${text}"`);
       for(const item of Object.values(t.workspace.items)) for(const text of [item.label,item.title,item.text]) assert.ok(html.includes(escapeText(text)),`Home shows workspace text "${text}"`);
       const tablists=[...html.matchAll(/<div class="(stage-tabs|tabstrip)" role="tablist"[\s\S]*?<\/div>/g)];
-      assert.deepEqual(tablists.map(([list])=>[(list.match(/role="tab" /g)||[]).length,(list.match(/aria-selected="true"/g)||[]).length]),[[10,1],[6,1]],'Each tab list has one chosen tab without JavaScript');
+      assert.deepEqual(tablists.map(([list])=>[(list.match(/role="tab" /g)||[]).length,(list.match(/aria-selected="true"/g)||[]).length]),[[11,1],[6,1]],'Each tab list has one chosen tab without JavaScript');
       for(const [,id] of html.matchAll(/aria-controls="([^"]+)"/g)) assert.match(html,new RegExp(`role="tabpanel" id="${id}"`),`Tab ${id} controls a panel`);
       const devices=html.match(/<div class="device-groups">([\s\S]*?)<\/section>/)[1];
       assert.deepEqual([...devices.matchAll(/<ul class="chips"[^>]*>([\s\S]*?)<\/ul>/g)].map(([,list])=>[...list.matchAll(/<li>([^<]+)<\/li>/g)].map(([,name])=>name)),[
@@ -214,7 +218,7 @@ for(const locale of Object.keys(languages)) {
       assert.ok(index.some(([,,href,headings])=>href===`/${route(locale,'documentation')}drawing/fill/`&&headings.length>3),'Search covers section headings');
       assert.equal((html.match(/class="docs-tour"/g)||[]).length,3,'The tour has the landing page groups');
       const cards=[...html.matchAll(/<ul class="docs-tour">([\s\S]*?)<\/ul>/g)].flatMap(([,list])=>[...list.matchAll(/<a href="([^"]+)"/g)].map(([,href])=>href.replace(`/${route(locale,'documentation')}`,'')));
-      assert.deepEqual(cards,['brushes/wet-media/','drawing/blend-liquify/','brushes/dry-media/','brushes/wet-media/','illustration/ink/','layers/vector/','drawing/blend-liquify/','filters/artistic-texture/','retouch/dodge-burn/','color-management/hdr/','input/pen/','customize/zen/','start/device-support/','customize/toolbars/','customize/workspaces/','input/keyboard/','files/open-save/'],'Each tour card opens its manual page');
+      assert.deepEqual(cards,['brushes/wet-media/','brushes/wet-media/','illustration/ink/','brushes/dry-media/','drawing/blend-liquify/','layers/masks/','layers/vector/','drawing/blend-liquify/','filters/artistic-texture/','retouch/dodge-burn/','color-management/hdr/','input/pen/','customize/zen/','start/device-support/','customize/toolbars/','customize/workspaces/','input/keyboard/','files/open-save/'],'Each tour card opens its manual page');
       assert.match(html,/<input type="search" role="combobox"[^>]*aria-controls="docs-results" aria-expanded="false"/);
       for(const [,,href,headings] of index){
         const target=await read(href.slice(1)+'index.html');

@@ -1,9 +1,17 @@
 # Tour videos
 
-Each chip of a brush engine tab on the home page plays a 7-second loop of the
-app's own engine painting at human speed. A scene script generates the pen input,
-the app replays it (`gpu-bench --replay`) and `make.py` checks the motion and
-framing, cuts the loop and builds review pages.
+Each chip of a tab on the home page plays a 7-second loop made by the app itself.
+There are two kinds of scene, and `make.py` renders, checks, cuts and reviews
+both the same way:
+
+- An **engine scene** has `build(plan, mask)`. It returns pen strokes, and the
+  app's engine paints them (`gpu-bench --replay`). Use it for brushes on paper.
+- An **app scene** has `film(app, plan)`. It drives the real app off screen
+  (`capy-film`): layers, filters, tools, panels and sliders. Use it for
+  everything else.
+
+Both run on the app's stepped clock, so a render takes seconds and never drops a
+frame.
 
 Read [GUIDE.md](GUIDE.md) first: it covers which brushes a tab shows, the bar for
 the picture and the motion, how to check your own renders and the owner's
@@ -23,17 +31,21 @@ with numpy and Pillow, and ffmpeg with libvpx-vp9. Work files go to
    `build(plan, mask)`, which returns a `Scene`. `surveys/` holds scenes that put
    many presets side by side on the same start, for choosing a tab's chips;
    they are never installed.
-2. `python3 tools/tour-video/make.py render tools/tour-video/scenes/watercolor/*.py --note "what changed"`
-   renders each scene into `$TOUR_VIDEO_WORK/<CLIP>`, about 30 seconds each when
-   a GPU is free. Try a value with `--set relief=80`, and keep a variant apart
+2. `python3 tools/tour-video/make.py render watercolor ink-smoothing --note "what changed"`
+   takes tabs, clips or scene files and renders each scene into
+   `$TOUR_VIDEO_WORK/<CLIP>`, about 10 seconds each and six at a time (`--jobs`). `make.py` first builds both programs from `CAPY_APP`
+   with quick link settings; set `TOUR_VIDEO_BIN` to a folder that already holds
+   `gpu-bench` and `capy-film` to skip that. Try a value with `--set relief=80`, and keep a variant apart
    with `--name`. Fix every `CHECK` line.
-3. `make.py peek <scene> [<scene> …]` renders only each scene's first and
+3. `make.py peek <tab or clip> […]` renders only each scene's first and
    finished frames into `peek.png`, with its checks, for trying ideas quickly.
 4. `make.py contact <clip> [<clip> …]` stacks a row per clip: the finished frame
    with the phone crop and caption lines, then the painting at 20, 40, 60 and 80%.
    Check each against GUIDE.md before anyone else sees it.
-5. `make.py tour watercolor` writes a page with every clip of the tab in chip
-   order, marked approved or draft. Publish that folder for the owner.
+5. `make.py tour` writes one page with every clip on the site in chip order, from
+   your renders where you have them and the installed clips otherwise. Name tabs to
+   show only those, add lines above the clips with `--intro`, and mark clips with
+   `--tag "Not released yet" --tagged <clip> […]`. Publish that folder for the owner.
    `make.py review <clip> [<variant> …]` shows one clip on the landing stage
    with its variants beside it.
 6. Once the owner approves, `make.py install <clip> [<clip> …]` copies each WebM
@@ -65,6 +77,72 @@ with numpy and Pillow, and ffmpeg with libvpx-vp9. Work files go to
 - `s.painted()` returns the paint laid so far as a mask, or `None` on the first pass.
   `make.py` then renders the strokes before that point and builds the scene again.
   `follow_edge(mask, centre, points, inset)` moves points onto the painted edge.
+
+## Pen strokes
+
+`pens.py` puts a painter's recorded pen timing, pressure and tilt on any path.
+Both kinds of scene take its strokes: `s.lay(preset, diameter, colour, samples,
+gap)` in an engine scene and `app.pen(samples, gap)` in an app scene. Prefer it to
+`s.add`, which generates its timing.
+
+- `trace(points, speed=1100, seconds=None, like=142, thin=0.3, force=0.9, pressure=None)`
+  draws a smooth line through a few points. It slows into bends and lifts while
+  still moving. `like` picks the recorded stroke whose rhythm it follows, `thin`
+  is how much speed thins the line, and `pressure(share, x, y)` shapes the force.
+- `replay(number, start, end)` puts a recorded stroke between two points.
+- `fit(number, at, size, turn=0)` puts a recorded stroke at a place and size.
+- `knead(at, degrees, long, wide, passes)` scrubs back and forth the way the
+  painter kneaded wet paint.
+- `RECORDED` holds all 170 strokes, from `assets/pen/strokes.json.gz`.
+
+## App scenes
+
+`film(app, plan)` gets a running app with every bar hidden. Coordinates are stage
+pixels, 1920 × 1080, and the canvas covers the stage. A module can set
+`WINDOW = {'scale': 2, 'theme': 'light', 'loop_s': 7.0}`; `scale` is how large the
+interface looks. `side`, `above` and `below` make the window larger than the stage,
+in window points, so a panel can stand outside the picture.
+
+Set up first. These calls act at once and aren't filmed:
+
+- `app.open(file)`, `app.canvas(width, height)` and `app.place(file)` open a
+  picture, start a drawing and add an image as a layer. Use a picture with a bleed
+  when a tool drags its edges into view.
+- `app.show(('color', (60, 90)), ('layers', (1200, 60), (480, 620)))` shows only
+  these panels, floating at a stage position and optional size. `app.show()`
+  hides them all. `app.fit()` puts the canvas on the stage.
+- `app.act(type, **fields)` sends any app action as JSON, `app.invoke(command)` a
+  command, `app.layer(op, …)` and `app.effect(op, …)` layer and filter actions,
+  and `app.color('#…' as srgb)` the brush color. `app.press(type, …)` presses a
+  control that is on screen, for actions the app takes only from a control.
+- `app.state()` returns layers, the filter's properties, tool settings, camera and
+  layout. `app.find('Smoothing', 'Slider')` returns a control's place on screen
+  and `app.controls()` lists them all.
+- `app.run()` plays the strokes queued so far without filming them.
+
+Then queue what the clip shows. Each call moves `app.t` on:
+
+- `app.pen(samples, gap)` draws, `app.hold(at, seconds)` presses in one spot.
+- `app.touch([(0, [x, y]), (1.2, [x2, y2])])` drags a finger along window points
+  from `app.find`, and `app.tap(point)` taps. A dot shows the finger.
+- `app.sweep(lambda v: {…action…}, [(0, 6), (2, 40)])` changes a value over time.
+- `app.later(type, …)` sends one action at the current time, `app.wait(seconds)`
+  waits.
+- `app.film()` films what is queued and carries on, so a scene can read the state
+  between two filmed parts. `make.py` films the rest and holds the finish.
+  `app.film(hold=True)` waits for every frame to finish drawing; use it for heavy
+  filters, not for drawing.
+
+A refused action stops the render and names the action.
+
+Setup that several scenes of a tab share lives in `kits/`, one file per tab: a
+slider drag, a floating panel, a filter's mask, a lasso along a shape. Look there
+before you write a new step.
+
+`art.py` draws the patterns that clips start from, so they need no image files:
+`picture(stripes, bleed=240)` returns a file. Photos and artwork live in
+`assets/`, each with its author, source and licence in
+[assets/SOURCES.md](assets/SOURCES.md).
 
 ## Recorded scenes
 

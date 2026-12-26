@@ -9,7 +9,9 @@ import re
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -19,37 +21,43 @@ SITE = KIT.parent.parent
 APP = Path(os.environ.get('CAPY_APP', Path.home() / 'code/capycanvas'))
 WORK = Path(os.environ.get('TOUR_VIDEO_WORK', '/mnt/localssd/tour-video'))
 APPROVED = KIT / 'approved.json'
+QUICK_BUILD = {'CARGO_PROFILE_RELEASE_LTO': 'off', 'CARGO_PROFILE_RELEASE_CODEGEN_UNITS': '64', 'CARGO_PROFILE_RELEASE_INCREMENTAL': 'true', 'CARGO_PROFILE_RELEASE_DEBUG': '0'}
 FPS = 30
 HOLD_S = 0.15
 PHONE_X = (240, 1680)
 CAPTION_Y = 648
 sys.path.insert(0, str(KIT))
+from film import Film, Refused, stamp_dots  # noqa: E402
 from motion import LEAD_S, Recording, check, late  # noqa: E402
 FADE_S = LEAD_S - HOLD_S
 
 
-def bench():
-    target = Path(os.environ.get('CARGO_TARGET_DIR', APP / 'target'))
-    subprocess.run(['cargo', 'build', '--locked', '--release', '-p', 'layer-bench', '--bin', 'gpu-bench'], cwd=APP, check=True,
-                   env={**os.environ, 'CARGO_TARGET_DIR': str(target)})
-    binary = target / 'release/gpu-bench'
+def programs():
+    if built := os.environ.get('TOUR_VIDEO_BIN'):
+        folder = Path(built)
+    else:
+        target = Path(os.environ.get('CARGO_TARGET_DIR', APP / 'target'))
+        subprocess.run(['cargo', 'build', '--locked', '--release', '-p', 'layer-bench', '--bin', 'gpu-bench', '-p', 'layer-ui-driver', '--bin', 'capy-film'],
+                       cwd=APP, check=True, env={**os.environ, **QUICK_BUILD, 'CARGO_TARGET_DIR': str(target)})
+        folder = target / 'release'
     revision = subprocess.run(['git', 'describe', '--always', '--dirty'], cwd=APP, capture_output=True, text=True).stdout.strip()
     listed = subprocess.run([APP / 'tools/gpu-pick', 'list'], capture_output=True, text=True).stdout
     gpus = '\n'.join(sorted('\t'.join(line.split('\t')[:3]) for line in listed.splitlines()))
-    return binary, revision, hashlib.sha256(binary.read_bytes()).hexdigest()[:16], hashlib.sha256(gpus.encode()).hexdigest()[:16]
+    digest = lambda name: hashlib.sha256((folder / name).read_bytes()).hexdigest()[:16]
+    return SimpleNamespace(engine=folder / 'gpu-bench', app=folder / 'capy-film', revision=revision, engine_build=digest('gpu-bench'),
+                           app_build=digest('capy-film'), gpus=hashlib.sha256(gpus.encode()).hexdigest()[:16], picker=APP / 'tools/gpu-pick')
 
 
 def replay(scene, tool):
-    binary, _, build, gpus = tool
     text = json.dumps(scene, sort_keys=True)
     recorded = hashlib.sha256(Path(scene['recording']).read_bytes()).hexdigest() if 'recording' in scene else ''
-    out = WORK / 'cache' / hashlib.sha256((text + recorded + build + gpus).encode()).hexdigest()[:20]
+    out = WORK / 'cache' / hashlib.sha256((text + recorded + tool.engine_build + tool.gpus).encode()).hexdigest()[:20]
     if not out.exists():
         partial = out.with_name(f'{out.name}.{os.getpid()}')
         shutil.rmtree(partial, ignore_errors=True)
         partial.mkdir(parents=True)
         (partial / 'scene.json').write_text(text)
-        subprocess.run([APP / 'tools/gpu-pick', 'run', 'bench', '--', binary, '--replay', partial / 'scene.json', partial], check=True)
+        subprocess.run([tool.picker, 'run', 'test', '--', tool.engine, '--replay', partial / 'scene.json', partial], check=True, stdout=subprocess.DEVNULL)
         try:
             partial.rename(out)
         except OSError:
@@ -57,6 +65,21 @@ def replay(scene, tool):
                 raise
             shutil.rmtree(partial)
     return out
+
+
+def chosen(names):
+    clips = {re.search(r"^CLIP = '(.+)'", path.read_text(), re.M).group(1): path for path in sorted((KIT / 'scenes').glob('*/*.py'))}
+    paths = []
+    for name in names:
+        if (KIT / 'scenes' / name).is_dir():
+            paths += sorted((KIT / 'scenes' / name).glob('*.py'))
+        elif name in clips:
+            paths.append(clips[name])
+        elif Path(name).is_file():
+            paths.append(Path(name))
+        else:
+            raise SystemExit(f'{name} is not a tab, a clip or a scene file')
+    return paths
 
 
 def load(path, sets):
@@ -114,14 +137,15 @@ def rgb(path):
 def cut(files, loop_s, webm, poster):
     painting = files[:round((loop_s - LEAD_S) * FPS)]
     finished, blank = rgb(files[len(painting)]), rgb(files[0])
+    reading = ThreadPoolExecutor(8)
     height, width = finished.shape[:2]
     ff = subprocess.Popen(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{width}x{height}', '-r', str(FPS), '-i', '-',
-                           '-c:v', 'libvpx-vp9', '-crf', '30', '-b:v', '1400k', '-deadline', 'good', '-cpu-used', '2', '-row-mt', '1', '-g', '9999',
+                           '-c:v', 'libvpx-vp9', '-crf', '30', '-b:v', '1400k', '-deadline', 'good', '-cpu-used', '2', '-row-mt', '1', '-tile-columns', '2', '-threads', '16', '-g', '9999',
                            '-pix_fmt', 'yuv420p', '-an', webm], stdin=subprocess.PIPE)
     put = lambda image: ff.stdin.write(np.clip(image, 0, 255).round().astype(np.uint8).tobytes())
     fade = round(FADE_S * FPS)
-    for path in painting:
-        put(rgb(path))
+    for image in reading.map(rgb, painting, buffersize=24):
+        put(image)
     for _ in range(round(loop_s * FPS) - fade - len(painting)):
         put(finished)
     for k in range(1, fade + 1):
@@ -166,10 +190,14 @@ def table(rows):
 
 
 def render(args):
-    if args.name and len(args.scenes) > 1:
+    paths = chosen(args.scenes)
+    if args.name and len(paths) > 1:
         raise SystemExit('--name needs a single scene')
-    tool = bench()
-    refused = [problem for path in args.scenes if (problem := render_one(Path(path), args, tool))]
+    tool, refused = programs(), []
+    with ProcessPoolExecutor(min(args.jobs, len(paths))) as pool:
+        for report, problem in pool.map(render_one, paths, [args] * len(paths), [tool] * len(paths)):
+            print(report, flush=True)
+            refused += [problem] if problem else []
     if refused:
         raise SystemExit('\n'.join(refused))
 
@@ -177,45 +205,80 @@ def render(args):
 def render_one(path, args, tool):
     module, plan = load(path, args.set)
     name = args.name or module.CLIP
-    scene = build(module, plan, tool)
-    if problem := late(scene):
-        return f'{path}: {problem}'
-    data = scene.json()
-    rows, problems = check(data)
-    out = replay(data, tool)
-    shot = frames(out)
-    files = shot[round(scene.rolls_s * FPS):]
     dest = WORK / name
     dest.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(data, sort_keys=True)
-    (dest / 'scene.json').write_text(text)
-    summary, framed = framing(laid(files[-1], shot[0]))
-    report = table(rows) + f'\n\n{summary}\n' + ''.join(f'\nCHECK: {p}' for p in problems + framed)
-    (dest / 'check.txt').write_text(report + '\n')
+    try:
+        clip = (filmed if hasattr(module, 'film') else painted_by_engine)(module, plan, tool, dest)
+    except (Refused, subprocess.CalledProcessError) as problem:
+        return '', f'{path}: {problem}'
+    if clip.problem:
+        return '', f'{path}: {clip.problem}'
+    (dest / 'check.txt').write_text(clip.report + '\n')
     meta = {'tab': module.TAB, 'clip': module.CLIP, 'chip': module.CHIP, 'shows': module.SHOWS, 'scene': str(path.resolve().relative_to(SITE)),
-            'set': dict(item.split('=', 1) for item in args.set), 'note': args.note, 'app': tool[1], 'build': tool[2],
-            'scene_sha256': hashlib.sha256(text.encode()).hexdigest(), 'painting_ends_s': round(scene.painting_ends() - scene.rolls_s, 2)}
+            'set': dict(item.split('=', 1) for item in args.set), 'note': args.note, 'app': tool.revision, 'build': clip.build,
+            'scene_sha256': clip.sha256, 'painting_ends_s': round(clip.ends_s, 2)}
     (dest / 'meta.json').write_text(json.dumps(meta, indent=1))
-    cut(files, scene.loop_s, str(dest / f'{name}.webm'), dest / 'poster.webp')
-    sheet(files, dest / 'sheet.png')
-    row(files, scene.painting_ends() - scene.rolls_s, dest / 'row.png')
-    Image.open(files[-1]).convert('RGB').save(dest / 'end.png')
+    cut(clip.files, clip.loop_s, str(dest / f'{name}.webm'), dest / 'poster.webp')
+    sheet(clip.files, dest / 'sheet.png')
+    row(clip.files, clip.ends_s, dest / 'row.png')
+    Image.open(clip.files[-1]).convert('RGB').save(dest / 'end.png')
     approved = json.loads(APPROVED.read_text()).get(module.CLIP) if APPROVED.exists() else None
-    print(f'{name}\n{report}')
+    lines = [name, clip.report]
     if approved and approved['set'] == meta['set']:
         if approved['scene_sha256'] != meta['scene_sha256']:
-            print('\nNOTE: the pen input differs from the approved video; check the motion before installing.')
+            lines.append('\nNOTE: the input differs from the approved video; check the motion before installing.')
         elif approved['build'] != meta['build']:
-            print('\nNOTE: the pen input matches the approved video but another app build painted it; compare the look before installing.')
-    print(f"\n{dest}: {meta['painting_ends_s']} s of painting, WebM {os.path.getsize(dest / f'{name}.webm') / 1e6:.2f} MB, "
-          f"poster {os.path.getsize(dest / 'poster.webp') / 1e3:.0f} KB, app {tool[1]}\n")
+            lines.append('\nNOTE: the input matches the approved video but another app build painted it; compare the look before installing.')
+    lines.append(f"\n{dest}: {meta['painting_ends_s']} s of action, WebM {os.path.getsize(dest / f'{name}.webm') / 1e6:.2f} MB, "
+                 f"poster {os.path.getsize(dest / 'poster.webp') / 1e3:.0f} KB, app {tool.revision}\n")
+    return '\n'.join(lines), None
+
+
+def painted_by_engine(module, plan, tool, dest):
+    scene = build(module, plan, tool)
+    if problem := late(scene):
+        return SimpleNamespace(problem=problem)
+    data = scene.json()
+    rows, problems = check(data, scene.rolls_s)
+    shot = frames(replay(data, tool))
+    files = shot[1:] if scene.rolls_s else shot
+    text = json.dumps({k: v for k, v in data.items() if k != 'capture_from_s'}, sort_keys=True)
+    (dest / 'scene.json').write_text(json.dumps(data, sort_keys=True))
+    summary, framed = framing(laid(files[-1], shot[0]))
+    report = table(rows) + f'\n\n{summary}\n' + ''.join(f'\nCHECK: {p}' for p in problems + framed)
+    return SimpleNamespace(problem=None, files=files, loop_s=scene.loop_s, report=report, ends_s=scene.painting_ends() - scene.rolls_s,
+                           sha256=hashlib.sha256(text.encode()).hexdigest(), build=tool.engine_build)
+
+
+def filmed(module, plan, tool, dest):
+    shots = dest / 'frames'
+    shutil.rmtree(shots, ignore_errors=True)
+    film = Film(tool.app, tool.picker, **getattr(module, 'WINDOW', {}))
+    film.frames = shots
+    try:
+        module.film(film, plan)
+        ends_s = film.finish()
+    finally:
+        film.close()
+    files = sorted(map(str, shots.glob('*.png')))
+    stamp_dots(files, film.dots, film.seen)
+    if ends_s > film.loop_s - LEAD_S:
+        return SimpleNamespace(problem=f'the action ends at {ends_s:.2f} s, but the {film.loop_s} s loop holds the finished picture from {film.loop_s - LEAD_S:.2f} s')
+    used = {str(f): hashlib.sha256(Path(f).read_bytes()).hexdigest() for entry in film.log for f in entry.get('files', [])}
+    text = json.dumps(film.log, sort_keys=True)
+    for file, digest in used.items():
+        text = text.replace(json.dumps(file), json.dumps(digest))
+    return SimpleNamespace(problem=None, files=files, loop_s=film.loop_s, report=f'{film.shown} frames of the app', ends_s=ends_s,
+                           sha256=hashlib.sha256(text.encode()).hexdigest(), build=tool.app_build)
 
 
 def peek(args):
-    tool = bench()
+    tool = programs()
     tiles = []
-    for path in args.scenes:
-        module, plan = load(Path(path), args.set)
+    for path in chosen(args.scenes):
+        module, plan = load(path, args.set)
+        if hasattr(module, 'film'):
+            raise SystemExit(f'{path} films the app; render it')
         scene = build(module, plan, tool)
         data = scene.json()
         start, end = round(scene.rolls_s + 0.05, 2), round(scene.painting_ends() + 0.3, 2)
@@ -235,10 +298,13 @@ def peek(args):
 
 
 def stack(names, path):
-    rows = [Image.open(WORK / n / 'row.png') for n in names]
-    out = Image.new('RGB', (rows[0].width, sum(r.height + 8 for r in rows)), 'white')
-    for k, image in enumerate(rows):
-        out.paste(image, (0, k * (image.height + 8)))
+    rows = [Image.open(WORK / n / 'row.png').convert('RGB') for n in names]
+    out = Image.new('RGB', (rows[0].width, sum(r.height + 24 for r in rows)), 'white')
+    d, y = ImageDraw.Draw(out), 0
+    for name, row in zip(names, rows):
+        d.text((8, y + 6), name, fill=(0, 0, 0))
+        out.paste(row, (0, y + 24))
+        y += row.height + 24
     out.save(path)
 
 
@@ -248,41 +314,46 @@ def contact(args):
     print(path)
 
 
-def tab_content(tab):
-    items = json.loads(subprocess.run(['node', '--input-type=module', '-e', "import('./site/src/data/landing-content.mjs')"
-                                       ".then(m => console.log(JSON.stringify(m.landingContent.en.engines.items)))"],
-                                      cwd=SITE, capture_output=True, text=True, check=True).stdout)
-    return items[tab]
+def tab_contents():
+    return json.loads(subprocess.run(['node', '--input-type=module', '-e', "import('./site/src/data/landing-content.mjs')"
+                                      ".then(m => console.log(JSON.stringify(m.landingContent.en.engines.items)))"],
+                                     cwd=SITE, capture_output=True, text=True, check=True).stdout)
 
 
-def scenes(tab):
-    return sorted((KIT / 'scenes' / tab).glob('*.py'), key=lambda p: int(p.name.split('-', 1)[0]))
+def scenes(tab, chips):
+    found = {}
+    for path in sorted((KIT / 'scenes' / tab).glob('*.py')):
+        module, _ = load(path, [])
+        found[module.CHIP] = module
+    missing = [chip for chip in chips if chip not in found]
+    if missing:
+        raise SystemExit(f"scenes/{tab} has no scene for {', '.join(missing)}")
+    return [found[chip] for chip in chips]
+
+
+def rendered(clip):
+    work, live = WORK / clip, SITE / 'site/public/assets/landing'
+    return (work / f'{clip}.webm', work / 'poster.webp') if (work / f'{clip}.webm').exists() else (live / f'{clip}.webm', live / f'{clip}.webp')
 
 
 def tour(args):
-    approved = json.loads(APPROVED.read_text()) if APPROVED.exists() else {}
-    page = WORK / 'tour' / args.tab
+    page = WORK / 'tour'
     shutil.rmtree(page, ignore_errors=True)
     page.mkdir(parents=True)
-    cards, clips = [], []
-    for path in scenes(args.tab):
-        module, _ = load(path, [])
-        dest = WORK / module.CLIP
-        if not (dest / 'meta.json').exists():
-            raise SystemExit(f'render {path.relative_to(SITE)} first')
-        meta = json.loads((dest / 'meta.json').read_text())
-        clips.append(module.CLIP)
-        shutil.copy(dest / f'{module.CLIP}.webm', page / f'{module.CLIP}.webm')
-        shutil.copy(dest / 'poster.webp', page / f'{module.CLIP}.webp')
-        done = approved.get(module.CLIP, {}).get('scene_sha256') == meta['scene_sha256']
-        changed = f'<p class="note">{html.escape(meta["note"])}</p>' if meta['note'] and not done else ''
-        cards.append(f'<figure><div class="frame"><video src="{module.CLIP}.webm" poster="{module.CLIP}.webp" autoplay muted loop playsinline></video></div>'
-                     f'<figcaption><h2>{html.escape(module.CHIP)}<span class="{"done" if done else "draft"}">{"Approved" if done else "Draft"}</span></h2>'
-                     f'<p>{html.escape(module.SHOWS)}</p>{changed}</figcaption></figure>')
-    stack(clips, page / 'contact.webp')
-    label = tab_content(args.tab)['label']
-    intro = f'<p class="lede">{html.escape(args.intro)}</p>' if args.intro else ''
-    fill = {'TITLE': html.escape(f'{label} tour videos'), 'LABEL': html.escape(label), 'INTRO': intro, 'CARDS': '\n'.join(cards)}
+    content = tab_contents()
+    nav, sections = [], []
+    for tab in args.tabs or content:
+        label, cards = html.escape(content[tab]['label']), []
+        for module in scenes(tab, content[tab]['chips']):
+            clip = module.CLIP
+            for source, kind in zip(rendered(clip), ('webm', 'webp')):
+                shutil.copy(source, page / f'{clip}.{kind}')
+            tag = f'<span>{html.escape(args.tag)}</span>' if clip in args.tagged else ''
+            cards.append(f'<figure id="{clip}"><button type="button" aria-label="Pause {html.escape(module.CHIP)}"><video data-clip="{clip}" poster="{clip}.webp" muted loop playsinline></video></button>'
+                         f'<figcaption><h3>{html.escape(module.CHIP)}{tag}</h3><p>{html.escape(module.SHOWS)}</p></figcaption></figure>')
+        nav.append(f'<a href="#{tab}">{label}</a>')
+        sections.append(f'<section id="{tab}"><h2>{label}</h2><p class="title">{html.escape(content[tab]["title"])}</p><div class="grid">{"".join(cards)}</div></section>')
+    fill = {'TITLE': html.escape(args.title), 'INTRO': ''.join(f'<p class="lede">{html.escape(line)}</p>' for line in args.intro), 'NAV': ''.join(nav), 'SECTIONS': '\n'.join(sections)}
     (page / 'index.html').write_text(re.sub(r'\{\{(\w+)\}\}', lambda m: fill[m.group(1)], (KIT / 'tour.html').read_text()))
     print(page)
 
@@ -293,7 +364,7 @@ def review(args):
     shutil.rmtree(page, ignore_errors=True)
     page.mkdir(parents=True)
     metas = [json.loads((WORK / n / 'meta.json').read_text()) for n in names]
-    content = tab_content(metas[0]['tab'])
+    content = tab_contents()[metas[0]['tab']]
     fade = re.search(r'\.stage-media::after\s*\{([^}]*)\}', (SITE / 'site/src/styles/landing.css').read_text()).group(1)
     cards = []
     for n, meta in zip(names, metas):
@@ -331,13 +402,14 @@ def main():
     parser = argparse.ArgumentParser(description='Make a landing tour video from a scene with the app engine.')
     commands = parser.add_subparsers(required=True)
     p = commands.add_parser('render', help='render scenes, check their motion and framing, cut the loops')
-    p.add_argument('scenes', nargs='+')
+    p.add_argument('scenes', nargs='+', help='tabs, clips or scene files')
     p.add_argument('--set', action='append', default=[], metavar='KEY=JSON', help='override a PLAN value')
     p.add_argument('--name', help='work folder for a variant; defaults to the scene\'s CLIP')
     p.add_argument('--note', default='', help='what changed, shown on the review page')
+    p.add_argument('--jobs', type=int, default=6, help='clips to render at once')
     p.set_defaults(run=render)
     p = commands.add_parser('peek', help='render only the first and finished frames of scenes, side by side, for a quick look')
-    p.add_argument('scenes', nargs='+')
+    p.add_argument('scenes', nargs='+', help='tabs, clips or scene files')
     p.add_argument('--set', action='append', default=[], metavar='KEY=JSON', help='override a PLAN value')
     p.set_defaults(run=peek)
     p = commands.add_parser('review', help='build a review page; the first name is the main video, the rest are options')
@@ -346,9 +418,12 @@ def main():
     p = commands.add_parser('contact', help='stack the renders\' rows (finished frame with guides, then the painting at 20–80%%) for a self-check')
     p.add_argument('names', nargs='+')
     p.set_defaults(run=contact)
-    p = commands.add_parser('tour', help='build a page of every clip of a tab in chip order, for the owner')
-    p.add_argument('tab')
-    p.add_argument('--intro', default='', help='a paragraph under the title, such as why these chips')
+    p = commands.add_parser('tour', help='build a page of every clip in chip order, for the owner')
+    p.add_argument('tabs', nargs='*', help='tabs to show; all of them by default')
+    p.add_argument('--title', default='Brush tab videos')
+    p.add_argument('--intro', action='append', default=[], help='a line above the clips')
+    p.add_argument('--tag', default='Not released yet')
+    p.add_argument('--tagged', nargs='+', default=[], metavar='CLIP', help='clips that carry the tag')
     p.set_defaults(run=tour)
     p = commands.add_parser('install', help='copy approved videos into the site and record them')
     p.add_argument('names', nargs='+')

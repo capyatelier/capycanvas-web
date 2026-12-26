@@ -10,7 +10,7 @@ CLIP = 'watercolor-clear-water'
 CHIP = 'Clear Water'
 SHOWS = 'Clear water goes down first, invisible. One rose stroke stays crisp on dry paper, feathers out where it meets the water, and is crisp again as it leaves.'
 PLAN = {'rose': [0.55, 0.03, 0.08], 'water': 300, 'size': 120, 'speed': 760}
-CHARGED = {'water_load': 1.0, 'wet_mix.amount_of_paint': 1.0, 'transport.wet_flow': 1.0, 'transport.distance': 96.0}
+CHARGED = {'water_load': 1.0, 'wet_mix.amount_of_paint': 1.0}
 
 
 def build(plan, mask):

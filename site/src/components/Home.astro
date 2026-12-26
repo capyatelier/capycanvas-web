@@ -10,25 +10,31 @@ const scenes = [
   ['flower', '50%'], ['hare', '62%'], ['jellyfish', '67%'], ['paint', '57%'], ['watercolor', '62%'], ['capybara', '66%'], ['riparium', '43%'], ['rocket', '71%'],
 ] as const;
 const sizes: Record<string, [number, number]> = {
-  'art-house': [1000, 1000], watercolor: [1600, 900], 'art-terrarium': [1400, 933], 'art-train': [1400, 933], blenders: [1800, 600], 'blending-bristle-blender': [1600, 900], 'blending-dither-blender': [1600, 900], devices: [1800, 600], files: [1920, 1080],
-  'dry-media': [1600, 1112], 'paint-dark': [1600, 900], 'paint-light': [1600, 900], 'photo-dark': [1600, 900], 'sketch-light': [1600, 900],
-  'speed-dark': [1800, 600], speed: [1800, 600], 'tool-bubbles': [1800, 600], 'vector-layers': [1800, 600],
+  devices: [1800, 600], files: [1920, 1080], 'dry-media': [1600, 1112],
   'workspace-zen': [1920, 1200], 'workspace-devices': [1920, 1200], 'workspace-toolbars': [1920, 1200], 'workspace-workspaces': [1920, 1200], 'workspace-hotkeys': [1920, 1200], 'workspace-gallery': [1920, 1200],
 };
 const tails: Partial<Record<string, number>> = {
   'workspace-zen': .6, 'workspace-devices': .6, 'workspace-toolbars': .6, 'workspace-workspaces': .3, 'workspace-hotkeys': .5, 'workspace-gallery': .6,
 };
-const picture = (name: string) => ({ src: `/assets/landing/${name}.webp`, width: sizes[name][0], height: sizes[name][1] });
-const clips: Partial<Record<string, string[]>> = {
+const picture = (name: string) => { const [width, height] = sizes[name] ?? [1600, 900]; return { src: `/assets/landing/${name}.webp`, width, height }; };
+const brushes = {
   watercolor: ['watercolor', 'watercolor-clear-water', 'watercolor-broad-wash', 'watercolor-glaze', 'watercolor-lifting', 'watercolor-dry-brush', 'watercolor-rigger'],
-  blending: ['blending-bristle-blender', 'blending-dither-blender'],
+  paint: ['paint-alla-prima', 'paint-impasto', 'paint-gouache', 'paint-scumbling', 'paint-pigment-mixing', 'paint-double-loading', 'paint-glazing'],
+  ink: ['ink-sumi-brush', 'ink-smoothing', 'ink-antique-pen', 'ink-blotty-ink', 'ink-dry-ink', 'ink-watery-ink', 'ink-brush-pen'],
+  graphite: ['graphite-pencil-shading', 'graphite-paper-tooth', 'graphite-chalk', 'graphite-colored-pencil', 'graphite-tissue', 'graphite-crayon', 'graphite-pastel'],
+  blending: ['blending-marbling', 'blending-smearing', 'blending-dither-blender', 'blending-watercolor-blender', 'blending-painterly-blender', 'blending-bristle-blender', 'blending-crystal-blender'],
+  comic: ['comic-auto-flatting', 'comic-clipping-mask', 'comic-layer-mask', 'comic-lasso-fill', 'comic-alpha-lock', 'comic-symmetry-ruler', 'comic-focus-lines'],
+  vector: ['vector-erase-to-intersection', 'vector-flood-fill', 'vector-line-weight', 'vector-bezier-handles', 'vector-simplify-path', 'vector-live-shapes', 'vector-compound-path'],
+  liquify: ['liquify-several-layers', 'liquify-push', 'liquify-twirl', 'liquify-expand', 'liquify-pinch', 'liquify-edge', 'liquify-reconstruct'],
+  effects: ['effects-live-halftone', 'effects-kaleidoscope', 'effects-pencil', 'effects-posterize', 'effects-pixel-mosaic', 'effects-vhs', 'effects-moving-water'],
+  photo: ['photo-frequency-separation', 'photo-luminosity-masks', 'photo-dodge-and-burn', 'photo-on-image-curves', 'photo-dehaze', 'photo-spot-healing', 'photo-selective-hue'],
+  hdr: ['hdr-paint', 'hdr-color-wheel', 'hdr-tone-mapping', 'hdr-32-bit-float', 'hdr-curves', 'hdr-color-spaces', 'hdr-file-formats'],
+};
+const engines = Object.entries(brushes) as [keyof typeof brushes, string[]][];
+const clips: Partial<Record<string, string[]>> = {
   files: ['files'],
   zen: ['workspace-zen'], devices: ['workspace-devices'], toolbars: ['workspace-toolbars'], workspaces: ['workspace-workspaces'], hotkeys: ['workspace-hotkeys'], gallery: ['workspace-gallery'],
 };
-const engines = [
-  ['watercolor', 'watercolor'], ['blending', 'blending-bristle-blender'], ['graphite', 'sketch-light'], ['paint', 'art-house'], ['inking', 'art-train'],
-  ['vector', 'vector-layers'], ['liquify', 'paint-dark'], ['effects', 'photo-dark'], ['retouching', 'art-terrarium'], ['hdr', 'speed-dark'],
-] as const;
 const devices = {
   desktop: ['Mac mini', 'Surface Pro', 'Wacom Cintiq Pro 27', 'AMD Radeon 780M', 'Intel Iris Xe', 'NVIDIA RTX PRO'],
   mobile: ['iPad Pro', 'iPad Air', 'iPhone 11', 'Samsung Galaxy Tab S7', 'Samsung Galaxy Note10', 'Wacom MovinkPad Pro 14', 'Wacom MovinkPad 11', 'Huion Kamvas Pad 12', 'XP-Pen Magic Note Pad', 'TCL NXTPAPER 14', 'TCL NXTPAPER 11', 'RubensTab T8'],
@@ -69,11 +75,11 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
         </div>
         <div class="stage">
           <div class="stage-media" aria-hidden="true">
-            {engines.map(([key, image], index) => <figure data-frame class:list={{ on: index === 0, clip: !!clips[key] }}><img {...picture(image)} alt="" loading="lazy" decoding="async" />{clips[key]?.map(clip => <video muted playsinline preload="none" data-src={`/assets/landing/${clip}.webm`} data-poster={`/assets/landing/${clip}.webp`}></video>)}</figure>)}
+            {engines.map(([, clips], index) => <figure data-frame class:list={{ on: index === 0, clip: true }}><img {...picture(clips[0])} alt="" loading="lazy" decoding="async" />{clips.map(clip => <video muted playsinline preload="none" data-src={`/assets/landing/${clip}.webm`} data-poster={`/assets/landing/${clip}.webp`}></video>)}</figure>)}
           </div>
           {engines.map(([key], index) => <div class="stage-info" role="tabpanel" id={`engine-${key}`} aria-labelledby={`engine-tab-${key}`} tabindex="0" hidden={index !== 0}>
             <h3>{t.engines.items[key].title}</h3>
-            <ul class="chips">{t.engines.items[key].chips.map((chip, n) => <li>{clips[key] ? <button type="button" data-chip aria-pressed={n === 0 ? 'true' : 'false'}>{chip}</button> : chip}</li>)}</ul>
+            <ul class="chips">{t.engines.items[key].chips.map((chip, n) => <li><button type="button" data-chip aria-pressed={n === 0 ? 'true' : 'false'}>{chip}</button></li>)}</ul>
           </div>)}
         </div>
       </div>

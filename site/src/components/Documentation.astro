@@ -20,10 +20,10 @@ const page = (slug: string) => {
 };
 const tour = [
   { id: 'engines', cards: ([
-    ['watercolor', 'watercolor', 'brushes/wet-media'], ['blending', 'blenders', 'drawing/blend-liquify'], ['graphite', 'sketch-light', 'brushes/dry-media'],
-    ['paint', 'art-house', 'brushes/wet-media'], ['inking', 'art-train', 'illustration/ink'], ['vector', 'vector-layers', 'layers/vector'],
-    ['liquify', 'paint-dark', 'drawing/blend-liquify'], ['effects', 'photo-dark', 'filters/artistic-texture'], ['retouching', 'art-terrarium', 'retouch/dodge-burn'],
-    ['hdr', 'speed-dark', 'color-management/hdr'],
+    ['watercolor', 'watercolor', 'brushes/wet-media'], ['paint', 'paint-gouache', 'brushes/wet-media'], ['ink', 'ink-sumi-brush', 'illustration/ink'],
+    ['graphite', 'graphite-tissue', 'brushes/dry-media'], ['blending', 'blending-marbling', 'drawing/blend-liquify'], ['comic', 'comic-layer-mask', 'layers/masks'],
+    ['vector', 'vector-flood-fill', 'layers/vector'], ['liquify', 'liquify-push', 'drawing/blend-liquify'], ['effects', 'effects-live-halftone', 'filters/artistic-texture'],
+    ['photo', 'photo-dodge-and-burn', 'retouch/dodge-burn'], ['hdr', 'hdr-paint', 'color-management/hdr'],
   ] as const).map(([key, image, slug]) => ({ label: copy.engines.items[key].label, image, ...page(slug) })) },
   { id: 'compat', cards: [{ label: copy.compat.controllers, image: 'devices', ...page('input/pen') }] },
   { id: 'workspace', cards: ([

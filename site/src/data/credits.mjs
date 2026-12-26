@@ -10,7 +10,7 @@ export const licenses = {
 const fedora = 'Fedora Design Team';
 const owner = 'Zack Drach';
 
-/** @type {{ id: 'licensed' | 'publicDomain' | 'starter' | 'photos', items: { title: string, image: string, artist: string, date?: string, license?: keyof typeof licenses, source?: string }[] }[]} */
+/** @type {{ id: 'licensed' | 'publicDomain' | 'starter' | 'stock' | 'photos', items: { title: string, image: string, artist: string, date?: string, license?: keyof typeof licenses, source?: string }[] }[]} */
 export const creditGroups = [
   { id: 'licensed', items: [
     { title: 'Green Valley (Fedora 37 wallpaper)', image: 'green-valley', artist: fedora, date: '2022', license: 'CC BY-SA 4.0', source: 'https://src.fedoraproject.org/rpms/f37-backgrounds' },
@@ -40,6 +40,17 @@ export const creditGroups = [
     { title: 'The Suspension Bridge on the Border of Hida and Etchū Provinces', image: 'suspension-bridge', artist: 'Katsushika Hokusai', date: 'c. 1830', license: 'CC0 1.0', source: 'https://www.metmuseum.org/art/collection/search/53192' },
     { title: 'Painterly Architectonic', image: 'architectonic', artist: 'Lyubov Popova', date: '1917', license: 'publicDomain', source: 'https://commons.wikimedia.org/wiki/File:NY_Moma_popova_architectonic.JPG' },
     { title: 'Quince, Cabbage, Melon, and Cucumber', image: 'still-life', artist: 'Juan Sánchez Cotán', date: 'c. 1602', license: 'publicDomain', source: 'https://commons.wikimedia.org/wiki/File:S%C3%A1nchez_Cot%C3%A1n_(Bodeg%C3%B3n_con_membrillo,_repollo,_mel%C3%B3n_y_pepino).jpg' },
+  ] },
+  { id: 'stock', items: [
+    { title: 'Portrait Head of a Youth', image: 'portrait-head-of-a-youth', artist: 'Roman, The Art Institute of Chicago', date: '14–68', license: 'CC0 1.0', source: 'https://www.artic.edu/artworks/262' },
+    { title: 'Macro Flower', image: 'macro-flower', artist: 'Kelly Ishmael', license: 'CC0 1.0', source: 'https://stocksnap.io/photo/macro-flower-LBA8TQASNP' },
+    { title: 'Food Bowl', image: 'food-bowl', artist: 'Peter Hershey', license: 'CC0 1.0', source: 'https://stocksnap.io/photo/food-bowl-MAV40P63HW' },
+    { title: 'Old Door', image: 'old-door', artist: 'Nathalie E. Julien', license: 'CC0 1.0', source: 'https://stocksnap.io/photo/old-door-GQVQESD35N' },
+    { title: 'Vintage Car', image: 'vintage-car', artist: 'Kace Rodriguez', license: 'CC0 1.0', source: 'https://stocksnap.io/photo/vintage-car-7S5XVTZ2OU' },
+    ...[
+      ['Neon Photostudio', 'Sergej Majboroda', '2022'], ['Cobblestone Street Night', 'Greg Zaal', '2024'], ['Venice Sunset', 'Greg Zaal', '2018'],
+      ['Shanghai Bund', 'Greg Zaal', '2018'], ['The Sky Is On Fire', 'Greg Zaal', '2017'], ['Table Mountain 1', 'Greg Zaal', '2017'], ['Cape Hill', 'Greg Zaal', '2018'],
+    ].map(([title, artist, date]) => ({ title, image: title.toLowerCase().replaceAll(' ', '-'), artist: `${artist}, Poly Haven`, date, license: /** @type {const} */ ('CC0 1.0'), source: `https://polyhaven.com/a/${title.toLowerCase().replaceAll(' ', '_')}` })),
   ] },
   { id: 'photos', items: [
     'Driftwood Riparium', 'Driftwood Riparium Wide', 'Moss Tower', 'Moss Tower Corner', 'Moss Tower Close-Up', 'Stone and Fern', 'Tall Planted Tank', 'Leaves Up Close',

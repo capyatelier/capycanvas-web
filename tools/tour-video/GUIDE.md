@@ -47,6 +47,13 @@ Watercolor, for reference:
 
 ## The picture
 
+The later verdicts in the log win over this section where they differ. Patterns,
+plain shapes and geometric layouts that fill the frame are welcome when they are "not
+totally random and slightly geometric and interesting", and a tab that isn't about
+brushes can start from a real photo or artwork with a compatible licence. `make.py`
+still flags such clips for paint outside the phone crop and under the caption; that's
+fine as long as the action stays inside the crop and above the caption.
+
 - **Abstract marks, never things.** People are wary of AI art, and a script
   painting a pear looks like AI art. Drops and a branch passed because painters
   practise them. A pear, a leaf, mountain peaks and water were rejected outright.
@@ -163,7 +170,7 @@ what follows.
 2. Draft straight in the engine with `make.py render`. Don't mock clips up as
    sketches: they never look like the engine's paint, and paint is what the
    owner judges.
-3. Try ideas quickly with `make.py peek <scenes>`: it renders only the first
+3. Try ideas quickly with `make.py peek <clips>`: it renders only the first
    and finished frames, side by side with the checks, in a fraction of the time.
 4. Check every render yourself before showing it:
    - fix every `CHECK` line;
@@ -171,7 +178,8 @@ what follows.
      the crop and caption guides, then the painting at 20, 40, 60 and 80%;
    - look at each poster as a stranger would, then hold it against the bar above
      and the verdicts below.
-5. Show the whole tab at once: `make.py tour <tab>`, publish that folder, and ask
+5. Show the whole tab at once: `make.py tour <tab>`, or every tab with
+   `make.py tour`, publish that folder, and ask
    which clips are approved and what to change in the rest. Redo only what they
    rejected, and log their verdicts here.
 6. Redo the rejected clips, then brief Astra (or another reviewer) with the
@@ -230,6 +238,11 @@ what follows.
   On wet paint (`surveys/paint-mixing.py`), Mixing Brush at a light touch mixes
   the strokes into new colours as real paint does, with brush marks; Natural
   Blender gives the same mixes smoothly; Color Mixer flattens them to mud.
+- Painting Knife carries the paint it touches first all the way along the pull, in bands
+  across the blade, and picks up almost nothing it crosses later. To mix, dab several
+  colours side by side where the pull starts, thinner and more ragged than the blade is
+  wide (`Spotter` dabs do well), and drag them all off in one pull at `wet_mix.pull`
+  0.93. At the preset's 0.7 the slab reads as the loaded colour.
 - With `wet_mix.mix_space` Paint (`surveys/paint-mix-blenders.py`, yellow
   gouache over blue), Natural Blender, Soft Blender and Blending Stump mix the
   seam into a smooth green band and Smudge into streaky green swirls; Wet and
@@ -567,6 +580,13 @@ All the brush tabs, December 2026:
 - Photo and HDR: every chip needs its own subject, from photos with a compatible
   license. Paint directly in HDR should be an illustration, such as HDR tentacles on
   the approved jellyfish with a similar brush.
+- The fifth plan: every chip is approved except Impasto, which "should show more
+  paint mixing. try a new pattern". The herringbone of clean slabs is out. The new
+  pattern is a row of fans: nine dabs in four colors, one pull of the knife, then a
+  bristle brush flicked outward through the bands. The knife alone leaves separate
+  stripes; it takes a second brush across them to show paint mixing. The clips
+  were made from this plan without another round, from recipes and source pictures
+  kept in the repository.
 
 Files video, December 2026 (a recording of the app, not an engine clip; see
 [the capture guide](../../site/scripts/capture/README.md#files-demonstration)):

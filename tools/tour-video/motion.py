@@ -153,6 +153,11 @@ class Scene:
         self.strokes.append({'start_s': round(self.t, 4), 'brush': brush, 'color_linear': list(colour), 'samples': samples})
         self.t += samples[-1][0] + self.hand.pause(gap)
 
+    def lay(self, preset, diameter, colour, samples, gap=0.0, **settings):
+        brush = {'preset': preset, 'diameter_px': diameter, 'overrides': settings}
+        self.strokes.append({'start_s': round(self.t, 4), 'brush': brush, 'color_linear': list(colour), 'samples': samples})
+        self.t += samples[-1][0] + self.hand.pause(gap)
+
     def roll(self, gap=0.3):
         self.t += gap
         self.rolls_s = self.t
@@ -167,7 +172,8 @@ class Scene:
         return self.rolls_s + self.loop_s - LEAD_S
 
     def json(self, capture_fps=30):
-        return {'canvas': self.canvas, 'frames_per_second': 60, 'capture_fps': capture_fps,
+        rolls = round(self.rolls_s * (capture_fps or 30)) / (capture_fps or 30)
+        return {'canvas': self.canvas, 'frames_per_second': 60, 'capture_fps': capture_fps, 'capture_from_s': max(0.0, round(rolls - 0.002, 4)),
                 'until_s': round(self.finished_s() + 1 / capture_fps, 4), 'strokes': self.strokes}
 
 
@@ -243,9 +249,11 @@ def liveliness(pressure, s):
     return (swells(np.interp(grid, s, pressure), 0.12) + swells(np.interp(grid, s, speed), 0.15)) * 400 / s[-1]
 
 
-def check(scene):
+def check(scene, from_s=0.0):
     rows, problems = [], []
     for i, st in enumerate(scene.get('strokes', [])):
+        if st['start_s'] < from_s:
+            continue
         a = np.array(st['samples'])
         xy = a[:, 1:3]
         velocity = np.gradient(xy, axis=0) * HZ
