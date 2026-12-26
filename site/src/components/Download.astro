@@ -33,7 +33,7 @@ const pickLabel = (platform: Platform, file: PlatformFile & { version: string })
     })}
     <div data-platform="other" hidden><a class="button primary" href={appUrl}><Icon name="globe" />{t.openWebApp}</a></div>
   </div>
-  <p class="release-links">
+  <p class="page-links">
     <a class="button" href={route(locale, 'versions')}>{t.pastVersions}</a>
     <a class="button" href={route(locale, 'beta')}>{content[locale].beta.title}</a>
     <a class="button" href={releasesUrl}>{t.allReleases}<Icon name="external" /></a>
@@ -58,20 +58,6 @@ const pickLabel = (platform: Platform, file: PlatformFile & { version: string })
 </main>
 
 <script>
-  import { currentPlatform } from '../scripts/docs-platform';
-  const pick = document.querySelector<HTMLElement>('[data-pick]');
-  if (pick) {
-    const platform = currentPlatform();
-    const choice = pick.querySelector<HTMLElement>(`[data-platform="${platform}"]`) ?? pick.querySelector<HTMLElement>('[data-platform="other"]');
-    if (choice) { choice.hidden = false; pick.hidden = false; }
-  }
+  import { showPlatformPick } from '../scripts/docs-platform';
+  showPlatformPick();
 </script>
-
-<style>
-  .release-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 36px 0 0; }
-  .release-links .button { gap: 4px; font-weight: 600; }
-  .release-links :global(svg) { width: 12px; height: 12px; }
-  @media (max-width: 540px) {
-    .release-links { margin-top: 28px; }
-  }
-</style>

@@ -1,116 +1,85 @@
 ---
 import { content } from '../data/content.mjs';
-import { appUrl, betaCommands, betaLinks, feedbackUrl, platforms, testFlightAppUrl, type Locale, type Platform } from '../lib/site';
+import { betaCommands, betaLinks, feedbackUrl, platforms, route, type Locale, type Platform } from '../lib/site';
+import type { paths } from '../lib/icons';
 import Command from './Command.astro';
 import Icon from './Icon.astro';
 import Phrase from './Phrase.astro';
-import StoreBadge from './StoreBadge.astro';
 import '../styles/download.css';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = content[locale].beta;
 const download = content[locale].download;
+const help = route(locale, 'betaHelp');
 const name = (platform: Platform) => download.platforms[platforms.indexOf(platform)];
-const copy = { copy: download.copy, copied: download.copied };
+interface Action { label: string; href: string; icon?: keyof typeof paths; external?: boolean; id?: string }
+const web: Action = { label: t.openWeb, href: betaLinks.web.beta, icon: 'globe' };
+const play: Action = { label: t.joinPlay, href: betaLinks.android.test, external: true };
+const testFlight: Action = { label: t.joinTestFlight, href: betaLinks.ipad.invitation, external: true };
+const flatpak: Action = { label: t.getFlatpak, href: betaLinks.linux.flatpakref, icon: 'download' };
+const picks: { platform: keyof typeof t.notes; action: Action; command?: string }[] = [
+  { platform: 'android', action: play },
+  { platform: 'ipad', action: testFlight },
+  { platform: 'mac', action: testFlight },
+  { platform: 'linux', action: flatpak, command: betaCommands.install },
+  { platform: 'windows', action: web },
+  { platform: 'other', action: web },
+];
+const rows: { id: 'web' | Platform; name: string; actions: Action[] }[] = [
+  { id: 'web', name: download.web, actions: [{ label: t.openWeb, href: betaLinks.web.beta }] },
+  { id: 'ipad', name: name('ipad'), actions: [{ label: 'TestFlight', href: betaLinks.ipad.invitation, external: true }] },
+  { id: 'android', name: name('android'), actions: [
+    { label: 'Google Play', href: betaLinks.android.test, external: true },
+    { label: download.variants.apk, href: betaLinks.apk.page, external: true, id: 'apk' },
+  ] },
+  { id: 'linux', name: name('linux'), actions: [{ label: download.variants.flatpak, href: betaLinks.linux.flatpakref, icon: 'download' }] },
+  { id: 'mac', name: name('mac'), actions: [{ label: 'TestFlight', href: betaLinks.ipad.invitation, external: true }] },
+];
 ---
 <main id="main" class="page download-page beta-page">
-  <div class="download-main" id="web">
-    <h1>{t.title}</h1>
-    <p class="lead">{t.intro}</p>
-    <div class="pick"><a class="button primary" href={betaLinks.web.beta}><Icon name="globe" />{t.web.open}</a></div>
-    <p class="web-note"><Phrase text={t.web.note} links={{ webApp: { href: appUrl, text: t.web.webApp } }}><strong slot="saveCopy">{t.web.saveCopy}</strong><strong slot="openFile">{t.web.openFile}</strong></Phrase></p>
-    <p class="report"><a href={feedbackUrl}>{t.report}</a></p>
+  <div class="download-main">
+    <h1>{t.heading}</h1>
+    <p class="lead"><Phrase text={t.intro} links={{ backup: { href: `${help}#backup`, text: t.backup }, feedback: { href: feedbackUrl, text: download.feedback } }} /></p>
+    <div class="pick" data-pick>
+      {picks.map(({ platform, action, command }) => <div data-platform={platform} hidden={platform !== 'other'}>
+        <a class:list={['button primary', { external: action.external }]} href={action.href}>{action.icon && <Icon name={action.icon} />}{action.external ? <span>{action.label}&#x2060;<Icon name="external" /></span> : action.label}</a>
+        {command && <Command text={command} copy={download.copy} copied={download.copied} />}
+        <p class="pick-note">{t.notes[platform]}</p>
+      </div>)}
+    </div>
+    <p class="page-links">
+      <a class="button" href={help}>{content[locale].betaHelp.title}</a>
+      <a class="button" href={route(locale, 'download')}>{t.regular}</a>
+    </p>
   </div>
-  <div class="other-platforms">
+  <section class="other-platforms" aria-labelledby="other-platforms">
+    <h2 id="other-platforms">{download.otherPlatforms}</h2>
     <ul class="platform-list">
-      <li class="platform" id="android">
-        <div class="platform-name"><Icon name="android" /><h2 id="android-name">{name('android')}</h2></div>
-        <div class="platform-actions"><a class="button external" id="apk" href={betaLinks.apk.page} aria-describedby="android-name">{t.android.apk}<Icon name="external" /></a></div>
-        <div class="platform-details">
-          <p>{t.android.apkNote}</p>
-          <details>
-            <summary id="obtainium">{t.android.obtainium}&#x2060;<Icon name="chevron" class="chevron" /></summary>
-            <p>{t.android.obtainiumNote}</p>
-            <Command text={betaCommands.address} prompt={false} describedBy="obtainium" {...copy} />
-          </details>
-          <div class="option">
-            <div>
-              <p id="google-play-test"><Phrase text={t.android.play} links={{ join: { href: betaLinks.android.test, text: t.android.join } }} /></p>
-              <p>{t.android.playNote}</p>
-            </div>
-            <div class="platform-actions"><StoreBadge locale={locale} platform="android" describedBy="google-play-test" /></div>
-          </div>
+      {rows.map(row => <li class="platform" id={row.id}>
+        <div class="platform-name"><Icon name={row.id === 'web' ? 'globe' : row.id} /><h3 id={`platform-${row.id}`}>{row.name}</h3></div>
+        <div class="platform-actions">
+          {row.actions.map(action => <a class:list={['button', { external: action.external }]} id={action.id} href={action.href} aria-describedby={`platform-${row.id}`}>{action.icon && <Icon name={action.icon} />}{action.label}{action.external && <Icon name="external" />}</a>)}
         </div>
-      </li>
-      <li class="platform" id="ipad">
-        <div class="platform-name"><Icon name="ipad" /><h2 id="ipad-name">{t.ipad.title}</h2></div>
-        <div class="platform-details">
-          <div class="option">
-            <p id="testflight">{t.ipad.testFlight}</p>
-            <div class="sequence">
-              <div class="platform-actions">
-                <StoreBadge locale={locale} platform="ipad" href={testFlightAppUrl} describedBy="testflight" />
-                <span class="next"><Icon name="arrow" /><a class="button" href={betaLinks.ipad.invitation} aria-describedby="ipad-name">{t.ipad.invitation}</a></span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </li>
-      <li class="platform" id="linux">
-        <div class="platform-name"><Icon name="linux" /><h2 id="linux-name">{name('linux')}</h2></div>
-        <div class="platform-actions"><a class="button" href={betaLinks.linux.flatpakref} aria-describedby="linux-name"><Icon name="download" />{download.variants.flatpak}</a></div>
-        <div class="platform-details">
-          <p>{t.linux.note}</p>
-          <details>
-            <summary id="flatpak-install">{t.linux.install}&#x2060;<Icon name="chevron" class="chevron" /></summary>
-            <Command text={betaCommands.install} describedBy="flatpak-install" {...copy} />
-          </details>
-          <details>
-            <summary id="flatpak-stable">{t.linux.stable}&#x2060;<Icon name="chevron" class="chevron" /></summary>
-            <Command text={betaCommands.stable} describedBy="flatpak-stable" {...copy} />
-          </details>
-        </div>
-      </li>
+      </li>)}
     </ul>
-  </div>
+  </section>
 </main>
 
+<script>
+  import { showPlatformPick } from '../scripts/docs-platform';
+  showPlatformPick();
+</script>
+
 <style>
-  .beta-page { row-gap: 24px; }
   .beta-page [id] { scroll-margin-top: 24px; }
-  .web-note { max-width: 34em; margin: 12px 0 0; color: var(--muted); font-size: 14px; line-height: 20px; }
-  .web-note :global(a) { display: inline-block; max-inline-size: 100%; }
-  .report { margin: 24px 0 0; font-size: 14px; line-height: 20px; }
-  .web-note :global(a), .report a, .option p :global(a) { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-  .platform { row-gap: 6px; }
+  .lead { text-wrap: pretty; }
+  .pick-note { max-width: 34em; margin: 12px 0 0; color: var(--muted); font-size: 15px; line-height: 22px; text-wrap: pretty; }
+  .pick-note:lang(ja) { word-break: auto-phrase; }
+  .pick .external { padding-inline-start: var(--button-padding-inline); }
+  .pick .external :global(svg) { display: inline-block; width: 16px; height: 16px; margin-inline-start: 10px; vertical-align: -1px; }
   .platform-actions .external { gap: 4px; padding-inline-start: var(--button-padding-inline); }
   .platform-actions .external :global(svg) { width: 12px; height: 12px; }
-  .platform-details { flex-basis: 100%; display: grid; gap: 6px; padding-inline-start: 38px; font-size: 14px; line-height: 20px; }
-  .platform-details p { margin: 0; color: var(--muted); }
-  .lead, .web-note, .platform-details p { text-wrap: pretty; }
-  .web-note:lang(ja), .platform-details p:lang(ja) { word-break: auto-phrase; }
-  .web-note strong { white-space: nowrap; }
-  .platform-details > * + .option { margin-top: 6px; }
-  .option { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; }
-  .option > :first-child { flex: 1 1 9em; }
-  .option > :last-child { flex: 0 1 auto; }
-  summary { display: block; width: fit-content; margin-inline-start: -10px; padding: 4px 10px; border-radius: var(--control-radius); color: var(--ink); font-weight: 600; cursor: pointer; list-style: none; }
-  summary::-webkit-details-marker { display: none; }
-  summary:hover { background: var(--hover); }
-  summary:active { background: var(--pressed); }
-  summary :global(.chevron) { display: inline-block; width: 12px; height: 12px; margin-inline-start: 6px; vertical-align: -1px; color: var(--muted); }
-  details[open] summary :global(.chevron) { rotate: 180deg; }
-  details > :global(:not(summary)) { margin-top: 6px; }
-  .sequence { margin-inline: -4px; padding-inline: 4px; overflow-x: clip; }
-  .sequence .platform-actions { column-gap: 0; margin-inline-start: -32px; }
-  .sequence .platform-actions > :global(*) { margin-inline-start: 32px; }
-  .next { position: relative; display: flex; }
-  .next > :global(svg) { position: absolute; inset-inline-end: calc(100% + 8px); top: calc(50% - 8px); width: 16px; height: 16px; color: var(--muted); }
-  @media (prefers-color-scheme: dark) {
-    .web-note :global(a), .report a, .option p :global(a) { color: var(--ink); }
-  }
   @media (max-width: 540px) {
-    .platform-details { padding-inline-start: 34px; }
-    .option > :first-child { flex-basis: 100%; }
+    .pick-note { font-size: 14px; line-height: 20px; }
   }
 </style>

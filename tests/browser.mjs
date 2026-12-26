@@ -13,7 +13,7 @@ import { gapGroups } from '../site/src/data/known-gaps.mjs';
 const docTopicCount = docTopics.length;
 
 const locales = Object.keys(languages);
-const segments = { documentation: 'docs', versions: 'download/past-versions', beta: 'download/beta', gaps: 'known-gaps' };
+const segments = { documentation: 'docs', versions: 'download/past-versions', beta: 'download/beta', betaHelp: 'download/beta/help', gaps: 'known-gaps' };
 
 await mkdir('artifacts/review',{recursive:true});
 const host=await serve();
@@ -74,7 +74,7 @@ try {
     if((width===1440&&locale==='en')||(width===390&&(locale==='en'||theme==='dark'))) await b.screenshot(`artifacts/review/${name.replace('/','-')}${width}-${theme}-${locale}-${page}.png`,true);
     report.push(label);
   });
-  await layouts(host,['home','download','versions','beta','documentation','privacy','gaps','credits']);
+  await layouts(host,['home','download','versions','beta','betaHelp','documentation','privacy','gaps','credits']);
   const releaseHost=await serve(0,await buildReleaseSite('releases'));
   try {
     await layouts(releaseHost,['download','versions'],'releases/');
@@ -96,6 +96,22 @@ try {
       await b.call('Page.removeScriptToEvaluateOnNewDocument',{identifier});
     }
   } finally { await releaseHost.close(); }
+  await b.call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});
+  for (const [platform, userAgent, touchPoints, expected] of [
+    ['Linux armv8l','Linux; Android 15',5,'android'],
+    ['iPhone','iPhone; CPU iPhone OS 18_0 like Mac OS X',5,'ipad'],
+    ['MacIntel','Macintosh',5,'ipad'],
+    ['MacIntel','Macintosh',0,'mac'],
+    ['Linux x86_64','X11; Linux x86_64',0,'linux'],
+    ['Win32','Windows NT 10.0',0,'windows'],
+    ['Linux x86_64','X11; CrOS x86_64 16002.0.0',0,'other'],
+  ]) {
+    const {identifier}=await b.call('Page.addScriptToEvaluateOnNewDocument',{source:`for(const [key,value] of Object.entries(${JSON.stringify({platform,userAgent,maxTouchPoints:touchPoints})})) Object.defineProperty(navigator,key,{get:()=>value,configurable:true});`});
+    await b.navigate(host.url+'/download/beta/?lang=en');
+    check(await b.evaluate(`(()=>{const shown=[...document.querySelectorAll('[data-pick] [data-platform]')].filter(e=>e.getClientRects().length);const button=shown[0]?.querySelector('a.primary');return shown.length===1&&shown[0].dataset.platform===${JSON.stringify(expected)}&&button.getBoundingClientRect().right<=innerWidth&&document.documentElement.scrollWidth<=innerWidth})()`),`The beta page gives ${userAgent} the ${expected} button`);
+    await b.call('Page.removeScriptToEvaluateOnNewDocument',{identifier});
+  }
+  check(await b.evaluate("(()=>{const field=document.querySelector('[data-platform=\"linux\"] .command code');return field?.textContent==='flatpak install --from https://flatpak-beta.capycanvas.art/capycanvas-beta.flatpakref'})()"),'The Linux beta button has its install command');
   await b.navigate(host.url+'/download/?lang=en');
   check(await b.evaluate("(()=>{const shown=document.querySelector('[data-pick] [data-platform]:not([hidden])');const released=!!document.querySelector('a[aria-describedby=\"platform-linux\"]');return !document.querySelector('[data-pick]').hidden&&shown.dataset.platform===(released?'linux':'other')})()"),'Without a Linux release, the big button opens the web app');
   const guideLayouts = await checkDocumentation(b,host,check,share);
@@ -387,11 +403,13 @@ try {
   check(await b.evaluate("document.documentElement.lang==='ja'&&document.querySelectorAll('.platform').length===6"),'No-JS page content');
   check(await b.evaluate("document.querySelectorAll('.platform .store-badge').length===3&&document.querySelector('[data-pick]').hidden&&!document.querySelector('.pwa')"),'No-JS store and direct download list remains available');
   await b.screenshot('artifacts/review/no-js-japanese.png',true);
+  await b.navigate(host.url+'/fr/download/beta/');
+  check(await b.evaluate("(()=>{const shown=[...document.querySelectorAll('[data-pick] [data-platform]')].filter(e=>e.getClientRects().length);return shown.length===1&&shown[0].dataset.platform==='other'&&shown[0].querySelector('a.primary').href==='https://beta.capycanvas.art/'&&document.querySelectorAll('.platform').length===5})()"),'Without JavaScript the beta page offers the web beta and lists every platform');
   await b.navigate(host.url+'/de/download/ipad-beta/');
-  await b.until("location.pathname === '/de/download/beta/' && location.hash === '#ipad'");
+  await b.until("location.pathname === '/de/download/beta/' && location.hash === '#ipad' && document.readyState !== 'loading'");
   check(await b.evaluate("!!document.getElementById('ipad')"),'Legacy localized beta URL redirects without JavaScript');
   await b.navigate(host.url+'/ja/download/android-beta/');
-  await b.until("location.pathname === '/ja/download/beta/' && location.hash === '#android'");
+  await b.until("location.pathname === '/ja/download/beta/' && location.hash === '#android' && document.readyState !== 'loading'");
   check(await b.evaluate("!!document.getElementById('android')"),'Legacy Android beta URL redirects to its section');
   await b.navigate(host.url+'/ko/');
   check(await b.evaluate("document.querySelectorAll('.stage-info:not([hidden])').length===1&&document.querySelector('.reel h1').getClientRects().length===1&&[...document.querySelectorAll('.device-groups li')].map(li=>li.textContent).join()==='Mac mini,NVIDIA RTX PRO,AMD Radeon 780M,Intel Iris Xe,Surface Pro,Wacom Cintiq Pro,iPad Pro,Samsung Galaxy Tab S7,Wacom MovinkPad Pro 14,Huion Kamvas Pad 12,XP-Pen Magic Note Pad,TCL NXTPAPER 14,Lenovo Idea Tab,RubensTab T8,iPhone 11,iPad Air,Wacom MovinkPad 11,TCL NXTPAPER 11,Samsung Galaxy Note10'"),'The home page shows its first brush category and every device without JavaScript');

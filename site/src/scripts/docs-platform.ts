@@ -9,6 +9,17 @@ export function currentPlatform() {
   });
 }
 
+export function showPlatformPick() {
+  const pick = document.querySelector<HTMLElement>('[data-pick]');
+  if (!pick) return;
+  const options = [...pick.querySelectorAll<HTMLElement>('[data-platform]')];
+  const platform = currentPlatform();
+  const choice = options.find(option => option.dataset.platform === platform) ?? options.find(option => option.dataset.platform === 'other');
+  if (!choice) return;
+  for (const option of options) option.hidden = option !== choice;
+  pick.hidden = false;
+}
+
 export function initPlatformNotes() {
   const picker = document.querySelector<HTMLDetailsElement>('.docs-platform');
   if (!picker) return;

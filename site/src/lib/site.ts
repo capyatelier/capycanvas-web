@@ -3,13 +3,12 @@ import { languages } from '../data/content.mjs';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 
 export type Locale = keyof typeof languages;
-export type Page = 'home' | 'download' | 'versions' | 'beta' | 'documentation' | 'privacy' | 'gaps' | 'credits';
+export type Page = 'home' | 'download' | 'versions' | 'beta' | 'betaHelp' | 'documentation' | 'privacy' | 'gaps' | 'credits';
 export type SitePage = Page | '404';
 export const locales = Object.keys(languages) as Locale[];
-export const pages = ['home', 'download', 'versions', 'beta', 'documentation', 'privacy', 'gaps', 'credits'] as const;
+export const pages = ['home', 'download', 'versions', 'beta', 'betaHelp', 'documentation', 'privacy', 'gaps', 'credits'] as const;
 export const platforms = ['ipad', 'android', 'linux', 'windows', 'mac'] as const;
 export type Platform = (typeof platforms)[number];
-export const testFlightAppUrl = 'https://apps.apple.com/app/testflight/id899247664';
 export const betaLinks = {
   web: { beta: 'https://beta.capycanvas.art/' },
   android: { test: 'https://play.google.com/apps/testing/art.capycanvas.editor' },
@@ -21,12 +20,13 @@ export const betaCommands = {
   address: betaLinks.apk.page,
   install: `flatpak install --from ${betaLinks.linux.flatpakref}`,
   stable: 'flatpak make-current art.capycanvas.CapyCanvas stable',
+  uninstall: 'flatpak uninstall art.capycanvas.CapyCanvas//beta',
 };
 export const origin = 'https://capycanvas.art';
 export const appUrl = 'https://editor.capycanvas.art/';
 export const repositoryUrl = 'https://github.com/capyatelier/capycanvas';
 export const feedbackUrl = `${repositoryUrl}/issues`;
-const segments: Partial<Record<SitePage, string>> = { versions: 'download/past-versions', beta: 'download/beta', documentation: 'docs', gaps: 'known-gaps' };
+const segments: Partial<Record<SitePage, string>> = { versions: 'download/past-versions', beta: 'download/beta', betaHelp: 'download/beta/help', documentation: 'docs', gaps: 'known-gaps' };
 
 export function route(locale: Locale, page: SitePage = 'home', slug = '') {
   const segment = segments[page] ?? page;

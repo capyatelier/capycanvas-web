@@ -12,7 +12,7 @@ const t = content[locale];
 const name = appName(locale);
 const brandSvg = capybara.replace('<svg ', '<svg aria-hidden="true" ');
 const navPages = ['download', 'documentation'] as const;
-const section = page === 'versions' || page === 'beta' ? 'download' : page;
+const section = page === 'versions' || page === 'beta' || page === 'betaHelp' ? 'download' : page;
 ---
 <header class:list={['site-header', { 'over-reel': page === 'home' }]}>
   <div class="nav-inner">

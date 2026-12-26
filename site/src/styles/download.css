@@ -11,6 +11,9 @@
 .pick .command { margin-top: 12px; }
 .pick [hidden], .pick[hidden] { display: none; }
 .pick .store-badge img { height: 56px; }
+.page-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 36px 0 0; }
+.page-links .button { gap: 4px; font-weight: 600; }
+.page-links svg { width: 12px; height: 12px; }
 .other-platforms { --field: var(--bg); padding: 8px; border-radius: var(--frame-radius); background: var(--raised); }
 .other-platforms > h2 { margin: 12px 12px 8px; font-size: 20px; font-weight: 700; letter-spacing: -.3px; }
 .platform-list { list-style: none; margin: 0; padding: 0; }
@@ -34,6 +37,7 @@
   .download-page h1 { font-size: 30px; }
   .download-page:lang(ja) h1 { font-size: 26px; }
   .download-page .lead { margin-bottom: 24px; font-size: 15px; }
+  .page-links { margin-top: 28px; }
   .pick .button { --button-padding-inline: 24px; min-height: 52px; font-size: 17px; }
   .pick .store-badge img { height: 48px; }
   .other-platforms { padding: 4px; }

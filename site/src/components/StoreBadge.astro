@@ -1,11 +1,11 @@
 ---
 import type { Locale, Platform } from '../lib/site';
 import { stores } from '../lib/stores';
-interface Props { locale: Locale; platform: Platform; href?: string; describedBy?: string }
-const { locale, platform, href, describedBy } = Astro.props;
+interface Props { locale: Locale; platform: Platform; describedBy?: string }
+const { locale, platform, describedBy } = Astro.props;
 const store = stores[platform];
 if (!store) throw new Error(`Missing store: ${platform}`);
 ---
-<a class="store-badge" data-store={platform} href={href ?? store.url} aria-describedby={describedBy}>
+<a class="store-badge" data-store={platform} href={store.url} aria-describedby={describedBy}>
   <img src={`/assets/badges/${store.badge}-${locale}.${store.extension}`} alt={store.name} />
 </a>

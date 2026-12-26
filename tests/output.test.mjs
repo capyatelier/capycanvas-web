@@ -22,11 +22,11 @@ const videoSeconds=file=>{
   return (size===8?head.readDoubleBE(at+3):head.readFloatBE(at+3))/1000;
 };
 const read=path=>readFile(join(root,path),'utf8');
-const pages=['home','download','versions','beta','documentation','privacy','gaps','credits'];
+const pages=['home','download','versions','beta','betaHelp','documentation','privacy','gaps','credits'];
 const escape=text=>text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const escapeText=text=>escape(text).replaceAll("'",'&#39;');
 const lead=t=>escapeText(t.intro).replace('{feedback}',`<a href="https://github.com/capyatelier/capycanvas/issues">${escapeText(t.feedback)}</a>`);
-const segments={documentation:'docs',versions:'download/past-versions',beta:'download/beta',gaps:'known-gaps'};
+const segments={documentation:'docs',versions:'download/past-versions',beta:'download/beta',betaHelp:'download/beta/help',gaps:'known-gaps'};
 const route=(l,p)=>`${l==='en'?'':l+'/'}${p==='home'?'':(segments[p]??p)+'/'}`;
 const releaseFile=/^https:\/\/downloads\.capycanvas\.art\/v([^/]+)\/capycanvas-\1-(?:android\.apk|linux-x86_64\.flatpak|windows-(?:x64|arm64)-setup\.exe|macos-arm64\.dmg)$/;
 function shape(value) { return Array.isArray(value)?value.map(shape):value && typeof value==='object'?Object.fromEntries(Object.entries(value).map(([k,v])=>[k,shape(v)])):typeof value; }
@@ -43,9 +43,13 @@ for(const locale of Object.keys(languages)) {
   });
   for(const page of pages) test(`${locale}/${page}: static content, metadata and navigation`,async()=>{
     const html=await read(route(locale,page)+'index.html');
+    const bundle=async url=>{
+      const code=await read(url.pathname);
+      return [code,...await Promise.all([...code.matchAll(/from\s*"(\.\/[^"]+)"/g)].map(([,path])=>bundle(new URL(path,url))))].join('\n');
+    };
     const modules=await Promise.all([...html.matchAll(/<script type="module"([^>]*)>([\s\S]*?)<\/script>/g)].map(async ([,attributes,code])=>{
       const source=attributes.match(/src="([^"]+)"/)?.[1];
-      return source?read(new URL(source,'https://capycanvas.art').pathname):code;
+      return source?bundle(new URL(source,'https://capycanvas.art')):code;
     }));
     assert.match(html,new RegExp(`<html lang="${content[locale].lang}"`));
     assert.ok(html.includes(`<meta property="og:site_name" content="${appName(locale)}">`));
@@ -176,40 +180,64 @@ for(const locale of Object.keys(languages)) {
       assert.ok(html.includes(`href="${releasesUrl}"`));
       assert.ok(html.includes(escapeText(html.includes('<article class="release"')?content[locale].versions.intro:content[locale].versions.empty)));
     }
-    if(page==='beta') {
-      const t=content[locale].beta,d=content[locale].download;
+    if(page==='beta'||page==='betaHelp') {
       const main=html.slice(html.indexOf('<main '),html.indexOf('</main>')).replace(/ data-astro-cid-\w+/g,'');
       const text=markup=>markup.replace(/<[^>]+>/g,'').trim();
-      assert.ok(html.includes(`<meta name="description" content="${escape(t.meta)}">`));
-      assert.ok(main.includes(`<h1>${escapeText(t.title)}</h1><p class="lead">${escapeText(t.intro)}</p><div class="pick"><a class="button primary" href="https://beta.capycanvas.art/">`),'The web beta gets the one big button, without platform detection');
-      assert.deepEqual([...main.matchAll(/ id="(web|android|apk|ipad|linux)"/g)].map(([,id])=>id),['web','android','apk','ipad','linux'],'Every beta anchor stays, with the web beta first');
-      const actions=[...main.matchAll(/<a ([^>]*)>([\s\S]*?)<\/a>/g)].map(([,attributes,label])=>[attributes.match(/href="([^"]+)"/)[1],attributes.match(/data-store="(\w+)"/)?.[1]??text(label)]);
-      assert.deepEqual(actions,[
-        ['https://beta.capycanvas.art/',escapeText(t.web.open)],
-        ['https://editor.capycanvas.art/',escapeText(t.web.webApp)],
-        ['https://github.com/capyatelier/capycanvas/issues',escapeText(t.report)],
-        ['https://downloads.capycanvas.art/beta-downloads/android/index.html',escapeText(t.android.apk)],
-        ['https://play.google.com/apps/testing/art.capycanvas.editor',escapeText(t.android.join)],
-        ['https://play.google.com/store/apps/details?id=art.capycanvas.editor','android'],
-        ['https://apps.apple.com/app/testflight/id899247664','ipad'],
-        ['https://testflight.apple.com/join/VBcE4Z8r',escapeText(t.ipad.invitation)],
-        ['https://flatpak-beta.capycanvas.art/capycanvas-beta.flatpakref',escapeText(d.variants.flatpak)],
-      ],'The beta page offers each action once, in this order');
-      assert.ok(main.includes(`<p class="web-note">${escapeText(t.web.note).replace('{saveCopy}',`<strong>${escapeText(t.web.saveCopy)}</strong>`).replace('{webApp}',`<a href="https://editor.capycanvas.art/">${escapeText(t.web.webApp)}</a>`).replace('{openFile}',`<strong>${escapeText(t.web.openFile)}</strong>`)}</p>`),'The drawing note names the menu commands in bold');
-      assert.ok(main.includes(`<p id="google-play-test">${escapeText(t.android.play).replace('{join}',`<a href="https://play.google.com/apps/testing/art.capycanvas.editor">${escapeText(t.android.join)}</a>`)}</p><p>${escapeText(t.android.playNote)}</p>`),'Painters join the Google Play test before the badge');
-      for (const note of [t.android.apkNote,t.ipad.testFlight,t.linux.note]) assert.ok(main.includes(`>${escapeText(note)}</p>`),note);
-      const boxes=[...main.matchAll(/<details><summary id="([\w-]+)">([^<]+?)&#x2060;<svg[\s\S]*?<div class="command( no-prompt)?"><code>([\s\S]*?)<\/code><button type="button" data-copy="([^"]*)" data-copied="([^"]*)"[^>]* aria-describedby="([\w-]+)">[\s\S]*?<\/details>/g)].map(([,id,summary,bare,code,copy,copied,describedBy])=>({summary,prompt:!bare,command:text(code),labels:[copy,copied],described:describedBy===id}));
-      const box=(summary,prompt,command)=>({summary:escapeText(summary),prompt,command,labels:[escape(d.copy),escape(d.copied)],described:true});
-      assert.deepEqual(boxes,[
-        box(t.android.obtainium,false,'https://downloads.capycanvas.art/beta-downloads/android/index.html'),
-        box(t.linux.install,true,'flatpak install --from https://flatpak-beta.capycanvas.art/capycanvas-beta.flatpakref'),
-        box(t.linux.stable,true,'flatpak make-current art.capycanvas.CapyCanvas stable'),
-      ],'Each closed extra opens one copy box, described by its summary');
-      for (const platform of ['ipad','android']) {
-        const redirect=await read(`${locale==='en'?'':locale+'/'}download/${platform}-beta/index.html`);
-        assert.ok(redirect.includes(`http-equiv="refresh" content="0;url=/${route(locale,'beta')}#${platform}"`));
-        assert.ok(redirect.includes('name="robots" content="noindex"'));
-        assert.ok(redirect.includes(`href="https://capycanvas.art/${route(locale,'beta')}#${platform}"`));
+      const commands=markup=>[...markup.matchAll(/<div class="command( no-prompt)?"><code>([\s\S]*?)<\/code><button type="button" data-copy="([^"]*)" data-copied="([^"]*)"/g)].map(([,bare,code,copy,copied])=>({prompt:!bare,command:text(code),labels:[copy,copied]}));
+      const box=(prompt,command)=>({prompt,command,labels:[escape(content[locale].download.copy),escape(content[locale].download.copied)]});
+      const help=`/${route(locale,'betaHelp')}`;
+      assert.ok(html.includes(`<meta name="description" content="${escape(content[locale][page].meta)}">`));
+      assert.doesNotMatch(main,/\*\*|\{\w+\}/,'Bold marks and placeholders resolve');
+      if(page==='beta') {
+        const t=content[locale].beta,d=content[locale].download;
+        assert.ok(main.includes(`<h1>${escapeText(t.heading)}</h1><p class="lead">${escapeText(t.intro).replace('{backup}',`<a href="${help}#backup">${escapeText(t.backup)}</a>`).replace('{feedback}',`<a href="https://github.com/capyatelier/capycanvas/issues">${escapeText(d.feedback)}</a>`)}</p><div class="pick" data-pick>`),'The lead links the backup steps and GitHub issues');
+        const pick=main.slice(main.indexOf('<div class="pick" data-pick>'),main.indexOf('<p class="page-links">'));
+        const variants=pick.split('<div data-platform="').slice(1).map(chunk=>({platform:chunk.match(/^\w+/)[0],shown:!/^\w+" hidden>/.test(chunk),primary:[...chunk.matchAll(/<a class="button primary[^"]*" href="([^"]+)">/g)].map(([,href])=>href),note:chunk.includes(`<p class="pick-note">${escapeText(t.notes[chunk.match(/^\w+/)[0]])}</p>`),commands:commands(chunk)}));
+        const variant=(platform,href,commands=[])=>({platform,shown:platform==='other',primary:[href],note:true,commands});
+        assert.deepEqual(variants,[
+          variant('android','https://play.google.com/apps/testing/art.capycanvas.editor'),
+          variant('ipad','https://testflight.apple.com/join/VBcE4Z8r'),
+          variant('mac','https://testflight.apple.com/join/VBcE4Z8r'),
+          variant('linux','https://flatpak-beta.capycanvas.art/capycanvas-beta.flatpakref',[box(true,'flatpak install --from https://flatpak-beta.capycanvas.art/capycanvas-beta.flatpakref')]),
+          variant('windows','https://beta.capycanvas.art/'),
+          variant('other','https://beta.capycanvas.art/'),
+        ],'Each device gets one big button and one line, and the web beta shows without JavaScript');
+        assert.ok(modules.some(code=>code.includes('[data-pick]')),'Platform detection is bundled with the beta page');
+        assert.ok(main.includes(`<p class="page-links"><a class="button" href="${help}">${escapeText(content[locale].betaHelp.title)}</a><a class="button" href="/${route(locale,'download')}">${escapeText(t.regular)}</a></p>`),'Beta help and the regular version sit under the button');
+        const card=main.slice(main.indexOf('<section class="other-platforms"'));
+        assert.ok(card.includes(`<h2 id="other-platforms">${escapeText(d.otherPlatforms)}</h2>`));
+        const rows=[...card.matchAll(/<li class="platform" id="(\w+)">([\s\S]*?)<\/li>/g)].map(([,id,row])=>[id,text(row.match(/<h3[^>]*>([\s\S]*?)<\/h3>/)[1]),...[...row.matchAll(/<a class="button( external)?"(?: id="(\w+)")? href="([^"]+)" aria-describedby="platform-(\w+)">([\s\S]*?)<\/a>/g)].map(([,external,anchor,href,describedBy,label])=>[text(label),href,!!external,anchor??null,describedBy===id])]);
+        const name=platform=>escapeText(d.platforms[['ipad','android','linux','windows','mac'].indexOf(platform)]);
+        assert.deepEqual(rows,[
+          ['web',escapeText(d.web),[escapeText(t.openWeb),'https://beta.capycanvas.art/',false,null,true]],
+          ['ipad',name('ipad'),['TestFlight','https://testflight.apple.com/join/VBcE4Z8r',true,null,true]],
+          ['android',name('android'),['Google Play','https://play.google.com/apps/testing/art.capycanvas.editor',true,null,true],[escapeText(d.variants.apk),'https://downloads.capycanvas.art/beta-downloads/android/index.html',true,'apk',true]],
+          ['linux',name('linux'),[escapeText(d.variants.flatpak),'https://flatpak-beta.capycanvas.art/capycanvas-beta.flatpakref',false,null,true]],
+          ['mac',name('mac'),['TestFlight','https://testflight.apple.com/join/VBcE4Z8r',true,null,true]],
+        ],'Other platforms lists every beta, web first, with external links marked');
+        assert.doesNotMatch(main,/obtainium/i,'Obtainium stays on Beta help');
+        for (const platform of ['ipad','android']) {
+          const redirect=await read(`${locale==='en'?'':locale+'/'}download/${platform}-beta/index.html`);
+          assert.ok(redirect.includes(`http-equiv="refresh" content="0;url=/${route(locale,'beta')}#${platform}"`));
+          assert.ok(redirect.includes('name="robots" content="noindex"'));
+          assert.ok(redirect.includes(`href="https://capycanvas.art/${route(locale,'beta')}#${platform}"`));
+        }
+      } else {
+        const t=content[locale].betaHelp;
+        assert.ok(main.includes(`<h1>${escapeText(t.title)}</h1>`));
+        assert.deepEqual([...main.matchAll(/ id="(backup|web|android|apk|obtainium|apple|linux|feedback)"/g)].map(([,id])=>id),['backup','web','android','apk','obtainium','apple','linux','feedback'],'Beta help has every section address, in order');
+        const links=new Set([...main.matchAll(/<a href="([^"]+)">/g)].map(([,href])=>href));
+        assert.deepEqual([...links].sort(),['#backup','https://apps.apple.com/app/id6819141246','https://beta.capycanvas.art/','https://downloads.capycanvas.art/beta-downloads/android/index.html','https://editor.capycanvas.art/','https://flatpak-beta.capycanvas.art/capycanvas-beta.flatpakref','https://github.com/capyatelier/capycanvas/issues','https://play.google.com/apps/testing/art.capycanvas.editor','https://play.google.com/store/apps/details?id=art.capycanvas.editor','https://testflight.apple.com/join/VBcE4Z8r','obtainium://add/https://downloads.capycanvas.art/beta-downloads/android/index.html'].filter(href=>href!=='https://beta.capycanvas.art/'),'Beta help links each store, file and page it names');
+        assert.equal((main.match(/<a href="#backup">/g)||[]).length,2,'Android and Apple steps start with the backup');
+        for (const label of [t.saveCopy,t.openFile,t.mainMenu]) assert.ok(main.includes(`<strong>${escapeText(label)}</strong>`),`Beta help names ${label} in bold`);
+        assert.deepEqual([...main.matchAll(/<h3[^>]*>([^<]+)<\/h3>/g)].map(([,name])=>name),['Google Play','APK','Obtainium'],'Google Play, the APK and Obtainium each have a subheading');
+        assert.ok(!/…<\/strong>\./.test(main),'No menu path ending in an ellipsis is followed by a period');
+        assert.deepEqual(commands(main),[
+          box(false,'https://downloads.capycanvas.art/beta-downloads/android/index.html'),
+          box(true,'flatpak install --from https://flatpak-beta.capycanvas.art/capycanvas-beta.flatpakref'),
+          box(true,'flatpak make-current art.capycanvas.CapyCanvas stable'),
+          box(true,'flatpak uninstall art.capycanvas.CapyCanvas//beta'),
+        ],'Each command has a copy button');
       }
     }
     if(page==='download') {

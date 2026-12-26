@@ -36,8 +36,8 @@ grants. See <https://github.com/logos> and
 
 The "Download on the App Store" badges in `site/public/assets/badges/` are Apple's
 official artwork, downloaded unmodified in each site language from
-<https://toolbox.marketingtools.apple.com/>. They link to Capy Canvas on the App Store, and Apple's TestFlight app on
-the Beta program page. Apple owns the App Store mark and badge; their use does not imply
+<https://toolbox.marketingtools.apple.com/>. They link to Capy Canvas on the App Store.
+Apple owns the App Store mark and badge; their use does not imply
 endorsement, and they are excluded from this project's MIT/Apache and branding
 grants. See <https://developer.apple.com/app-store/marketing/guidelines/>.
 
