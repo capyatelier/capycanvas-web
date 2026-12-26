@@ -1,1 +1,1 @@
-A free painting and photo app that's blazing fast on every device.
+A free painting and photo app with a crazy powerful brush engine.

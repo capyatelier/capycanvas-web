@@ -2,7 +2,7 @@
   "schema": 1,
   "languages": {
     "en": {
-      "summary": "A free painting and photo app that's blazing fast on every device.",
+      "summary": "A free painting and photo app with a crazy powerful brush engine.",
       "about": "Capy Canvas is a cross-platform app for sketching, illustration and photography, with a powerful GPU-accelerated painting engine. Its brushes simulate real pencil, ink and paint, and it comes with the tools you need for professional line art and comics. Import Photoshop, Clip Studio and Procreate files with their layers, effects, masks and blend modes. Use all of your favorite brushes from other apps. Best of all, it's 100% free and all of the code is open source.",
       "features": [
         "Live watercolor brushes, plus pencil, charcoal, ink, gouache, oil and airbrush",
@@ -35,7 +35,7 @@
       "credit": "Thank you to the Fedora Design Team, axo1otl and David Revoy for the artwork in our screenshots. The rest are public domain paintings and our own work, with full credits at {url}."
     },
     "ja": {
-      "summary": "すべての端末ですばやく動く、無料のペイント・写真編集アプリ。",
+      "summary": "とびきりパワフルなブラシエンジンを搭載した無料のペイント・写真編集アプリ。",
       "about": "カピカンは、強力なGPU加速ペイントエンジンを備えた、スケッチ・イラスト・写真編集のためのクロスプラットフォームアプリです。ブラシは本物の鉛筆やインク、絵の具を再現し、本格的な線画や漫画制作に必要なツールもそろっています。Photoshop、Clip Studio、Procreateのファイルを、レイヤー、効果、マスク、合成モードを保ったまま読み込めます。他のアプリのお気に入りのブラシもすべて使えます。しかも完全無料で、コードはすべてオープンソースです。",
       "features": [
         "リアルタイム水彩ブラシに加え、鉛筆、木炭、墨・インク、ガッシュ、油彩、エアブラシ",
@@ -68,7 +68,7 @@
       "credit": "スクリーンショットで作品を使わせていただいた Fedora Design Team、axo1otl、David Revoy に感謝します。そのほかはパブリックドメインの絵画と、私たち自身の作品です。すべてのクレジットは {url} に載せています。"
     },
     "zh": {
-      "summary": "在所有设备上都能流畅运行的免费绘画和照片编辑应用。",
+      "summary": "一款笔刷引擎超强的免费绘画和照片编辑应用。",
       "about": "水豚画布是一款跨平台应用，配备强大的 GPU 加速绘画引擎，适用于速写、插画和照片编辑。画笔能模拟真实的铅笔、墨水和颜料，也提供专业线稿与漫画创作所需的工具。导入 Photoshop、Clip Studio 和 Procreate 文件，保留图层、效果、蒙版和混合模式。其他应用里你喜欢的笔刷也都能用。最棒的是，它完全免费，所有代码都已开源。",
       "features": [
         "实时水彩画笔，以及铅笔、炭笔、墨水、水粉、油画和喷枪",
@@ -101,7 +101,7 @@
       "credit": "感谢 Fedora Design Team、axo1otl 和 David Revoy，我们的截图中用到了他们的作品。其余是公有领域的画作和我们自己的作品，完整的致谢名单见 {url}。"
     },
     "zh-Hant": {
-      "summary": "在所有裝置上都能流暢運作的免費繪畫與相片編輯應用程式。",
+      "summary": "一款筆刷引擎超強的免費繪畫與相片編輯應用程式。",
       "about": "水豚畫布是一款跨平台應用程式，配備強大的 GPU 加速繪畫引擎，適用於速寫、插畫和照片編輯。筆刷能模擬真實的鉛筆、墨水和顏料，也提供專業線稿與漫畫創作所需的工具。匯入 Photoshop、Clip Studio 和 Procreate 檔案，保留圖層、效果、遮色片和混合模式。其他應用程式裡喜愛的筆刷也都能使用。最棒的是，它完全免費，所有程式碼都是開源的。",
       "features": [
         "即時水彩筆刷，以及鉛筆、炭筆、墨水、水粉、油畫和噴槍",
@@ -134,7 +134,7 @@
       "credit": "感謝 Fedora Design Team、axo1otl 和 David Revoy，我們的截圖中使用了他們的作品。其餘是公有領域的畫作和我們自己的作品，完整的致謝名單請見 {url}。"
     },
     "ko": {
-      "summary": "모든 기기에서 빠르게 동작하는 무료 페인팅 및 사진 편집 앱.",
+      "summary": "브러시 엔진이 정말 강력한 무료 페인팅 및 사진 편집 앱.",
       "about": "카피 캔버스는 강력한 GPU 가속 페인팅 엔진을 갖춘, 스케치·일러스트·사진 편집용 크로스 플랫폼 앱입니다. 브러시가 실제 연필과 잉크, 물감을 재현하고, 전문적인 선화와 만화 작업에 필요한 도구도 모두 갖췄습니다. Photoshop, Clip Studio 및 Procreate 파일을 레이어, 효과, 마스크, 혼합 모드와 함께 가져올 수 있습니다. 다른 앱에서 즐겨 쓰는 브러시도 모두 사용할 수 있습니다. 무엇보다 100% 무료이고 모든 코드가 오픈 소스입니다.",
       "features": [
         "실시간 수채화 브러시에 연필, 목탄, 잉크, 과슈, 유화, 에어브러시까지",
@@ -167,7 +167,7 @@
       "credit": "스크린샷에 쓰인 작품을 만든 Fedora Design Team, axo1otl, David Revoy께 감사드립니다. 나머지는 퍼블릭 도메인 그림과 저희가 직접 만든 작품입니다. 전체 크레딧은 {url}에서 볼 수 있습니다."
     },
     "es": {
-      "summary": "Una app gratuita para pintar y editar fotos que vuela en todos los dispositivos.",
+      "summary": "App gratuita para pintar y editar fotos con un motor de pinceles potentísimo.",
       "about": "Capy Canvas es una aplicación multiplataforma para bocetos, ilustración y edición de fotos, con un potente motor de pintura acelerado por GPU. Sus pinceles simulan lápiz, tinta y pintura reales, e incluye las herramientas que necesitas para entintado profesional y cómics. Importa archivos de Photoshop, Clip Studio y Procreate con sus capas, efectos, máscaras y modos de mezcla. Usa todos tus pinceles favoritos de otras apps. Y lo mejor: es 100 % gratis y todo el código es abierto.",
       "features": [
         "Acuarela en vivo, además de lápiz, carboncillo, tinta, gouache, óleo y aerógrafo",
@@ -200,7 +200,7 @@
       "credit": "Gracias al Fedora Design Team, a axo1otl y a David Revoy por las obras de nuestras capturas. El resto son pinturas de dominio público y obras nuestras. Tienes todos los créditos en {url}."
     },
     "pt-BR": {
-      "summary": "Um app grátis para pintar e editar fotos que roda rápido em qualquer aparelho.",
+      "summary": "App grátis para pintar e editar fotos com um motor de pincéis potente pra valer.",
       "about": "O Capy Canvas é um aplicativo multiplataforma para esboços, ilustração e edição de fotos, com um poderoso motor de pintura acelerado por GPU. Os pincéis simulam lápis, nanquim e tinta de verdade, e ele traz as ferramentas de que você precisa para line art profissional e quadrinhos. Importe arquivos do Photoshop, do Clip Studio e do Procreate com as camadas, efeitos, máscaras e modos de mesclagem. Use todos os seus pincéis favoritos de outros apps. E o melhor: é 100% gratuito e todo o código é aberto.",
       "features": [
         "Aquarela ao vivo, além de lápis, carvão vegetal, nanquim, guache, óleo e aerógrafo",
@@ -233,7 +233,7 @@
       "credit": "Obrigado ao Fedora Design Team, a axo1otl e a David Revoy pelas obras nas nossas capturas de tela. As demais são pinturas em domínio público e trabalhos nossos. Veja todos os créditos em {url}."
     },
     "id": {
-      "summary": "Aplikasi lukis dan edit foto gratis yang melaju cepat di setiap perangkat.",
+      "summary": "Aplikasi lukis dan edit foto gratis dengan mesin kuas yang luar biasa kuat.",
       "about": "Capy Canvas adalah aplikasi lintas platform untuk sketsa, ilustrasi, dan edit foto, dengan mesin lukis canggih yang dipercepat GPU. Kuasnya meniru pensil, tinta, dan cat sungguhan, dan dilengkapi alat yang Anda butuhkan untuk line art profesional dan komik. Impor berkas Photoshop, Clip Studio, dan Procreate dengan lapisan, efek, masker, dan mode baurnya. Gunakan semua kuas favorit Anda dari aplikasi lain. Yang terbaik, aplikasi ini 100% gratis dan seluruh kodenya open source.",
       "features": [
         "Kuas cat air real-time, ditambah pensil, arang, tinta, gouache, cat minyak, dan kuas semprot halus",
@@ -266,7 +266,7 @@
       "credit": "Terima kasih kepada Fedora Design Team, axo1otl, dan David Revoy atas karya di tangkapan layar kami. Sisanya adalah lukisan domain publik dan karya kami sendiri. Kredit lengkapnya ada di {url}."
     },
     "fr": {
-      "summary": "Une appli gratuite de peinture et de retouche photo, rapide sur tout appareil.",
+      "summary": "Appli gratuite de peinture et retouche photo au moteur de pinceaux surpuissant.",
       "about": "Capy Canvas est une application multiplateforme de croquis, d’illustration et de retouche photo, dotée d’un puissant moteur de peinture accéléré par GPU. Ses pinceaux reproduisent le crayon, l’encre et la peinture réels, et elle offre tous les outils nécessaires pour l’encrage professionnel et la BD. Importez les fichiers Photoshop, Clip Studio et Procreate en conservant leurs calques, effets, masques et modes de fusion. Utilisez tous vos pinceaux préférés d’autres applis. Le meilleur ? Elle est 100 % gratuite et tout son code est open source.",
       "features": [
         "Aquarelle en direct, ainsi que crayon, fusain, encre, gouache, huile et aérographe",
@@ -299,7 +299,7 @@
       "credit": "Merci à la Fedora Design Team, à axo1otl et à David Revoy pour les œuvres de nos captures d’écran. Les autres sont des peintures du domaine public et nos propres créations. Retrouvez tous les crédits sur {url}."
     },
     "de": {
-      "summary": "Eine kostenlose Mal- und Foto-App, die auf jedem Gerät blitzschnell läuft.",
+      "summary": "Eine kostenlose Mal- und Foto-App mit einer richtig starken Pinsel-Engine.",
       "about": "Capy Canvas ist eine plattformübergreifende App zum Skizzieren, Illustrieren und Bearbeiten von Fotos, mit einer leistungsstarken GPU-beschleunigten Mal-Engine. Die Pinsel simulieren echten Bleistift, Tinte und Farbe, und für professionelle Lineart und Comics sind alle nötigen Werkzeuge dabei. Importiere Dateien aus Photoshop, Clip Studio und Procreate mit Ebenen, Effekten, Masken und Verrechnungsmodi. Verwende all deine Lieblingspinsel aus anderen Apps. Das Beste daran: Capy Canvas ist zu 100 % kostenlos, und der gesamte Code ist Open Source.",
       "features": [
         "Aquarell in Echtzeit, dazu Bleistift, Kohle, Tusche, Gouache, Ölfarbe und Airbrush",
@@ -332,7 +332,7 @@
       "credit": "Danke an das Fedora Design Team, axo1otl und David Revoy für die Werke in unseren Screenshots. Alles andere sind gemeinfreie Gemälde und unsere eigenen Arbeiten. Alle Bildnachweise findest du unter {url}."
     },
     "ru": {
-      "summary": "Бесплатное приложение для рисования и фото, которое летает на любом устройстве.",
+      "summary": "Бесплатное приложение для рисования и фото с невероятно мощным движком кистей.",
       "about": "Капи Канвас — кроссплатформенное приложение для скетчей, иллюстрации и обработки фото с мощным движком рисования с ускорением на GPU. Кисти имитируют настоящий карандаш, тушь и краски, а для профессионального лайнарта и комиксов есть все нужные инструменты. Импортируйте файлы Photoshop, Clip Studio и Procreate с их слоями, эффектами, масками и режимами наложения. Пользуйтесь всеми любимыми кистями из других приложений. А главное — оно на 100% бесплатное, и весь его код открыт.",
       "features": [
         "Живые акварельные кисти, а также карандаш, уголь, тушь, гуашь, масло и аэрограф",
@@ -365,7 +365,7 @@
       "credit": "Спасибо Fedora Design Team, axo1otl и David Revoy за работы на наших скриншотах. Ещё на них есть картины из общественного достояния и то, что мы сделали сами. Полный список авторов и лицензий: {url}."
     },
     "th": {
-      "summary": "แอปวาดภาพและแต่งภาพฟรีที่ทำงานฉับไวบนทุกอุปกรณ์",
+      "summary": "แอปวาดภาพและแต่งภาพฟรีที่มีเอนจินพู่กันทรงพลังสุด ๆ",
       "about": "คาปิ แคนวาส เป็นแอปข้ามแพลตฟอร์มสำหรับสเก็ตช์ วาดภาพประกอบ และแต่งรูป พร้อมกลไกการลงสีอันทรงพลังที่เร่งความเร็วด้วย GPU แปรงจำลองดินสอ หมึก และสีจริง และมีเครื่องมือครบสำหรับงานลายเส้นและการ์ตูนระดับมืออาชีพ นำเข้าไฟล์ Photoshop, Clip Studio และ Procreate พร้อมเลเยอร์ เอฟเฟกต์ มาสก์ และโหมดผสม ใช้แปรงโปรดทั้งหมดจากแอปอื่นได้ ที่ดีที่สุดคือใช้ฟรี 100% และโค้ดทั้งหมดเป็นโอเพนซอร์ส",
       "features": [
         "แปรงสีน้ำแบบเรียลไทม์ พร้อมดินสอ ถ่านวาดภาพ หมึก สีกวอช สีน้ำมัน และแอร์บรัช",
@@ -398,7 +398,7 @@
       "credit": "ขอบคุณ Fedora Design Team, axo1otl และ David Revoy สำหรับผลงานในภาพหน้าจอของเรา ภาพที่เหลือเป็นภาพวาดสาธารณสมบัติและผลงานของเราเอง ดูเครดิตทั้งหมดได้ที่ {url}"
     },
     "vi": {
-      "summary": "Ứng dụng vẽ và chỉnh ảnh miễn phí, chạy nhanh trên mọi thiết bị.",
+      "summary": "Ứng dụng vẽ và chỉnh ảnh miễn phí với engine cọ cực mạnh.",
       "about": "Capy Canvas là ứng dụng đa nền tảng để phác thảo, minh họa và chỉnh sửa ảnh, với công cụ vẽ tăng tốc GPU mạnh mẽ. Cọ vẽ mô phỏng bút chì, mực và màu vẽ thật, kèm đủ công cụ cho line art chuyên nghiệp và truyện tranh. Nhập tệp Photoshop, Clip Studio và Procreate với lớp, hiệu ứng, mặt nạ và chế độ hòa trộn. Dùng tất cả cọ yêu thích của bạn từ các ứng dụng khác. Tuyệt nhất là ứng dụng miễn phí 100% và toàn bộ mã nguồn đều mở.",
       "features": [
         "Cọ màu nước tức thì, cùng bút chì, than vẽ, mực, màu bột, sơn dầu và bút phun",
@@ -431,7 +431,7 @@
       "credit": "Cảm ơn Fedora Design Team, axo1otl và David Revoy vì các tác phẩm trong ảnh chụp màn hình của chúng tôi. Phần còn lại là tranh thuộc phạm vi công cộng và tác phẩm của chính chúng tôi. Xem đầy đủ phần ghi công tại {url}."
     },
     "tr": {
-      "summary": "Her cihazda ışık hızında çalışan ücretsiz boyama ve fotoğraf uygulaması.",
+      "summary": "İnanılmaz güçlü bir fırça motoruna sahip ücretsiz boyama ve fotoğraf uygulaması.",
       "about": "Capy Canvas, güçlü bir GPU hızlandırmalı boyama motoruna sahip, eskiz, illüstrasyon ve fotoğraf düzenleme için çapraz platformlu bir uygulamadır. Fırçaları gerçek kurşun kalem, mürekkep ve boyayı taklit eder; profesyonel çizgi çalışması ve çizgi roman için gereken tüm araçlar da içinde. Photoshop, Clip Studio ve Procreate dosyalarını katmanları, efektleri, maskeleri ve karıştırma modlarıyla içe aktar. Başka uygulamalardaki favori fırçalarının hepsini kullan. En güzeli de %100 ücretsiz olması ve tüm kodunun açık kaynak olması.",
       "features": [
         "Canlı sulu boya, ayrıca kurşun kalem, kömür, mürekkep, guaj, yağlı boya ve pistole",
@@ -464,7 +464,7 @@
       "credit": "Ekran görüntülerimizdeki eserler için Fedora Design Team, axo1otl ve David Revoy’a teşekkür ederiz. Diğerleri kamu malı resimler ve kendi çalışmalarımız. Tam listeyi {url} adresinde bulabilirsin."
     },
     "it": {
-      "summary": "Un’app gratuita per dipingere e ritoccare foto, velocissima su ogni dispositivo.",
+      "summary": "Un’app gratuita di pittura e fotoritocco con un motore di pennelli potentissimo.",
       "about": "Capy Canvas è un’app multipiattaforma per schizzi, illustrazione e fotoritocco, con un potente motore di pittura accelerato dalla GPU. I suoi pennelli simulano matita, inchiostro e colori veri, e include tutti gli strumenti che servono per l’inchiostrazione professionale e i fumetti. Importa i file di Photoshop, Clip Studio e Procreate con i livelli, gli effetti, le maschere e i metodi di fusione. Usa tutti i tuoi pennelli preferiti delle altre app. E la cosa migliore: è gratis al 100% e tutto il codice è open source.",
       "features": [
         "Acquerelli dal vivo, oltre a matita, carboncino, inchiostro, gouache, olio e aerografo",
