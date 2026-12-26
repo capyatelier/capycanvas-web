@@ -1,0 +1,37 @@
+---
+import Icon from './Icon.astro';
+interface Props { text: string; copy: string; copied: string; prompt?: boolean; describedBy?: string }
+const { text, copy, copied, prompt = true, describedBy } = Astro.props;
+const urlParts = (url: string) => url.split(/(?<=:\/\/|[^/:]\/)(?=.)/);
+---
+<div class:list={['command', { 'no-prompt': !prompt }]}>
+  <code>{text.split(' ').map((word, i) => <>{i > 0 && ' '}{word.includes('://') ? <span class="command-url">{urlParts(word).map((part, j) => <>{j > 0 && <wbr />}<span>{part}</span></>)}</span> : word}</>)}</code>
+  <button type="button" data-copy={copy} data-copied={copied} title={copy} aria-label={copy} aria-describedby={describedBy}><Icon name="copy" /><Icon name="check" /></button>
+</div>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.command button')) {
+    const command = button.previousElementSibling as HTMLElement;
+    const label = (text = '') => { button.title = text; button.setAttribute('aria-label', text); };
+    let reset: ReturnType<typeof setTimeout>;
+    button.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(command.textContent ?? ''); } catch { getSelection()?.selectAllChildren(command); return; }
+      button.classList.add('copied'); label(button.dataset.copied);
+      clearTimeout(reset);
+      reset = setTimeout(() => { button.classList.remove('copied'); label(button.dataset.copy); }, 1200);
+    });
+  }
+</script>
+
+<style>
+  .command { display: flex; align-items: flex-start; width: fit-content; max-width: 100%; min-height: var(--control-height); box-sizing: border-box; padding: 3px 3px 3px 12px; border-radius: var(--control-radius); background: var(--field); font: 12px/20px 'Adwaita Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
+  .command::before { content: '$'; content: '$' / ''; padding-block: 4px; margin-right: 1ch; color: var(--muted); user-select: none; }
+  .command.no-prompt::before { content: none; }
+  .command code { min-width: 0; padding-block: 4px; font: inherit; overflow-wrap: anywhere; user-select: all; }
+  .command-url, .command-url > span { display: inline-block; }
+  .command button { flex: none; display: grid; align-self: center; margin-left: 8px; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--control-radius); background: transparent; color: var(--muted); cursor: pointer; }
+  .command button:hover { background: var(--hover); color: var(--ink); }
+  .command button:active { background: var(--pressed); }
+  .command button :global(svg) { width: 16px; height: 16px; }
+  .command button:not(.copied) :global(svg + svg), .command button.copied :global(svg:first-child) { display: none; }
+</style>

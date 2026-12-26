@@ -76,39 +76,34 @@ export const additionalContent = {
     },
     "beta": {
       "title": "Programa beta",
-      "intro": "Pruebe la próxima versión de {appName} antes de su lanzamiento.",
-      "feedback": "Cuéntenos sus problemas e ideas {github} y ayúdenos a mejorar {appName}.",
-      "github": "en GitHub",
-      "meta": "Cómo instalar las versiones beta de {appName} en iPhone, iPad y Android.",
-      "ipad": {
-        "steps": [
-          "Instale la app TestFlight de Apple desde el App Store.",
-          "En su iPhone o iPad, abra la {invitation}.",
-          "Acepte la invitación e instale {appName}."
-        ],
-        "links": {
-          "invitation": "invitación a la beta de {appName}"
-        }
+      "meta": "Pruebe la beta de {appName} en la web, Android, iPhone, iPad, Mac o Linux.",
+      "intro": "La beta web es la que más se actualiza, a menudo una vez al día.",
+      "report": "Informar de un problema en GitHub",
+      "web": {
+        "open": "Abrir la beta web",
+        "note": "La beta tiene su propia galería. Para seguir con un dibujo, elija {saveCopy} en la {webApp} y luego {openFile} en la beta.",
+        "webApp": "aplicación web",
+        "saveCopy": "Archivo > Guardar una copia…",
+        "openFile": "Archivo > Abrir…"
       },
       "android": {
-        "note": "Inicie sesión con la cuenta de Google que usa en su teléfono o tableta.",
-        "steps": [
-          "Abra la {test} y únase a la prueba.",
-          "Instale {appName} desde Google Play."
-        ],
-        "links": {
-          "test": "página de la beta en Google Play"
-        }
+        "apk": "Último APK",
+        "apkNote": "El APK actualiza la versión de Google Play y conserva sus dibujos.",
+        "obtainium": "Actualizar con Obtainium",
+        "obtainiumNote": "Añada esta dirección a Obtainium para recibir cada beta nueva como actualización.",
+        "play": "O {join} y luego instale {appName}.",
+        "join": "únase a la prueba",
+        "playNote": "A veces Google Play tiene una beta más antigua."
       },
-      "web": {
-        "title": "Web",
-        "steps": [
-          "Abra {beta}.",
-          "Para seguir con un dibujo de la aplicación web, guárdelo allí con Archivo > Guardar como… y luego elija Archivo > Abrir… en la beta."
-        ],
-        "links": {
-          "beta": "beta.capycanvas.art"
-        }
+      "ipad": {
+        "title": "iPhone, iPad y Mac",
+        "testFlight": "Primero instale TestFlight.",
+        "invitation": "Abrir invitación"
+      },
+      "linux": {
+        "note": "Abra el archivo en su centro de software. En el menú de aplicaciones, la beta ocupa el lugar de la versión estable.",
+        "install": "Instalar desde el terminal",
+        "stable": "Volver a la versión estable"
       }
     },
     "documentation": {
@@ -202,39 +197,34 @@ export const additionalContent = {
     },
     "beta": {
       "title": "Programa beta",
-      "intro": "Experimente a próxima versão do {appName} antes do lançamento.",
-      "feedback": "Conte-nos sobre problemas e ideias {github} e ajude a melhorar o {appName}.",
-      "github": "no GitHub",
-      "meta": "Como instalar versões beta do {appName} no iPhone, iPad e Android.",
-      "ipad": {
-        "steps": [
-          "Instale o app TestFlight, da Apple, pela App Store.",
-          "No iPhone ou iPad, abra o {invitation}.",
-          "Aceite o convite e instale o {appName}."
-        ],
-        "links": {
-          "invitation": "convite para o beta do {appName}"
-        }
+      "meta": "Experimente o beta do {appName} na web, no Android, iPhone, iPad, Mac ou Linux.",
+      "intro": "O beta da web é o que mais recebe atualizações, muitas vezes uma por dia.",
+      "report": "Relatar um problema no GitHub",
+      "web": {
+        "open": "Abrir o beta da web",
+        "note": "O beta tem uma galeria própria. Para continuar um desenho, escolha {saveCopy} no {webApp} e depois {openFile} no beta.",
+        "webApp": "aplicativo da web",
+        "saveCopy": "Arquivo > Salvar uma cópia…",
+        "openFile": "Arquivo > Abrir…"
       },
       "android": {
-        "note": "Entre com a conta do Google que você usa no celular ou tablet.",
-        "steps": [
-          "Abra a {test} e participe do teste.",
-          "Instale o {appName} pelo Google Play."
-        ],
-        "links": {
-          "test": "página do beta no Google Play"
-        }
+        "apk": "Último APK",
+        "apkNote": "O APK atualiza a versão do Google Play e mantém seus desenhos.",
+        "obtainium": "Atualizar pelo Obtainium",
+        "obtainiumNote": "Adicione este endereço ao Obtainium para receber cada novo beta como atualização.",
+        "play": "Ou {join} e depois instale o {appName}.",
+        "join": "participe do teste",
+        "playNote": "Às vezes o Google Play tem um beta mais antigo."
       },
-      "web": {
-        "title": "Web",
-        "steps": [
-          "Abra {beta}.",
-          "Para continuar um desenho do aplicativo da web, salve-o lá com Arquivo > Salvar como… e depois escolha Arquivo > Abrir… no beta."
-        ],
-        "links": {
-          "beta": "beta.capycanvas.art"
-        }
+      "ipad": {
+        "title": "iPhone, iPad e Mac",
+        "testFlight": "Instale o TestFlight primeiro.",
+        "invitation": "Abrir convite"
+      },
+      "linux": {
+        "note": "Abra o arquivo na central de programas. No menu de aplicativos, o beta fica no lugar da versão estável.",
+        "install": "Instalar pelo terminal",
+        "stable": "Voltar à versão estável"
       }
     },
     "documentation": {
@@ -328,39 +318,34 @@ export const additionalContent = {
     },
     "beta": {
       "title": "Program beta",
-      "intro": "Coba versi berikutnya dari {appName} sebelum dirilis.",
-      "feedback": "Sampaikan masalah dan ide Anda {github} untuk membantu meningkatkan {appName}.",
-      "github": "di GitHub",
-      "meta": "Cara memasang versi beta {appName} di iPhone, iPad, dan Android.",
-      "ipad": {
-        "steps": [
-          "Instal aplikasi TestFlight dari Apple melalui App Store.",
-          "Di iPhone atau iPad, buka {invitation}.",
-          "Terima undangan, lalu instal {appName}."
-        ],
-        "links": {
-          "invitation": "undangan beta {appName}"
-        }
+      "meta": "Coba beta {appName} di web, Android, iPhone, iPad, Mac, atau Linux.",
+      "intro": "Beta web paling banyak mendapat pembaruan, sering kali sekali sehari.",
+      "report": "Laporkan masalah di GitHub",
+      "web": {
+        "open": "Buka beta web",
+        "note": "Beta memiliki galerinya sendiri. Untuk melanjutkan gambar, pilih {saveCopy} di {webApp} lalu {openFile} di beta.",
+        "webApp": "aplikasi web",
+        "saveCopy": "Berkas > Simpan Salinan…",
+        "openFile": "Berkas > Buka…"
       },
       "android": {
-        "note": "Masuk dengan akun Google yang Anda gunakan di ponsel atau tablet.",
-        "steps": [
-          "Buka {test} lalu ikuti pengujiannya.",
-          "Instal {appName} dari Google Play."
-        ],
-        "links": {
-          "test": "halaman beta di Google Play"
-        }
+        "apk": "APK terbaru",
+        "apkNote": "APK ini memperbarui versi Google Play tanpa menghapus gambar Anda.",
+        "obtainium": "Pembaruan via Obtainium",
+        "obtainiumNote": "Tambahkan alamat ini ke Obtainium agar setiap beta baru masuk sebagai pembaruan.",
+        "play": "Atau {join}, lalu instal {appName}.",
+        "join": "ikuti pengujiannya",
+        "playNote": "Google Play terkadang masih memiliki beta yang lebih lama."
       },
-      "web": {
-        "title": "Web",
-        "steps": [
-          "Buka {beta}.",
-          "Untuk melanjutkan gambar dari aplikasi web, simpan gambar itu di sana dengan Berkas > Simpan Sebagai…, lalu pilih Berkas > Buka… di beta."
-        ],
-        "links": {
-          "beta": "beta.capycanvas.art"
-        }
+      "ipad": {
+        "title": "iPhone, iPad, dan Mac",
+        "testFlight": "Instal TestFlight terlebih dahulu.",
+        "invitation": "Buka undangan"
+      },
+      "linux": {
+        "note": "Buka berkas ini di pusat perangkat lunak. Di menu aplikasi, beta menggantikan versi stabil.",
+        "install": "Instal dari terminal",
+        "stable": "Kembali ke versi stabil"
       }
     },
     "documentation": {
@@ -454,39 +439,34 @@ export const additionalContent = {
     },
     "beta": {
       "title": "Programme bêta",
-      "intro": "Essayez la prochaine version de {appName} avant sa sortie.",
-      "feedback": "Faites-nous part de vos problèmes et idées {github} et aidez-nous à améliorer {appName}.",
-      "github": "sur GitHub",
-      "meta": "Comment installer les versions bêta de {appName} sur iPhone, iPad et Android.",
-      "ipad": {
-        "steps": [
-          "Installez l'app TestFlight d'Apple depuis l'App Store.",
-          "Sur votre iPhone ou iPad, ouvrez l'{invitation}.",
-          "Acceptez l'invitation, puis installez {appName}."
-        ],
-        "links": {
-          "invitation": "invitation à la bêta de {appName}"
-        }
+      "meta": "Essayez la bêta de {appName} sur le Web, Android, iPhone, iPad, Mac ou Linux.",
+      "intro": "La bêta Web reçoit le plus de mises à jour, souvent une par jour.",
+      "report": "Signaler un problème sur GitHub",
+      "web": {
+        "open": "Ouvrir la bêta Web",
+        "note": "La bêta a sa propre galerie. Pour continuer un dessin, choisissez {saveCopy} dans l'{webApp} puis {openFile} dans la bêta.",
+        "webApp": "application Web",
+        "saveCopy": "Fichier > Enregistrer une copie…",
+        "openFile": "Fichier > Ouvrir…"
       },
       "android": {
-        "note": "Connectez-vous avec le compte Google que vous utilisez sur votre téléphone ou votre tablette.",
-        "steps": [
-          "Ouvrez la {test} et rejoignez le test.",
-          "Installez {appName} depuis Google Play."
-        ],
-        "links": {
-          "test": "page de la bêta sur Google Play"
-        }
+        "apk": "Dernier APK",
+        "apkNote": "L'APK met à jour la version Google Play et conserve vos dessins.",
+        "obtainium": "Mises à jour via Obtainium",
+        "obtainiumNote": "Ajoutez cette adresse dans Obtainium pour recevoir chaque nouvelle bêta comme une mise à jour.",
+        "play": "Ou {join}, puis installez {appName}.",
+        "join": "rejoignez le test",
+        "playNote": "Google Play propose parfois une bêta plus ancienne."
       },
-      "web": {
-        "title": "Web",
-        "steps": [
-          "Ouvrez {beta}.",
-          "Pour continuer un dessin de l'application Web, enregistrez-le avec Fichier > Enregistrer sous…, puis choisissez Fichier > Ouvrir… dans la bêta."
-        ],
-        "links": {
-          "beta": "beta.capycanvas.art"
-        }
+      "ipad": {
+        "title": "iPhone, iPad et Mac",
+        "testFlight": "Installez d'abord TestFlight.",
+        "invitation": "Ouvrir l'invitation"
+      },
+      "linux": {
+        "note": "Ouvrez le fichier dans votre logithèque. Dans le menu des applications, la bêta remplace la version stable.",
+        "install": "Installer depuis le terminal",
+        "stable": "Revenir à la version stable"
       }
     },
     "documentation": {
@@ -580,39 +560,34 @@ export const additionalContent = {
     },
     "beta": {
       "title": "Betaprogramm",
-      "intro": "Testen Sie die nächste Version von {appName} schon vor der Veröffentlichung.",
-      "feedback": "Melden Sie uns Probleme und Ideen {github} und helfen Sie, {appName} zu verbessern.",
-      "github": "auf GitHub",
-      "meta": "So installieren Sie Betaversionen von {appName} auf iPhone, iPad und Android.",
-      "ipad": {
-        "steps": [
-          "Installieren Sie die App TestFlight von Apple aus dem App Store.",
-          "Öffnen Sie auf Ihrem iPhone oder iPad die {invitation}.",
-          "Nehmen Sie die Einladung an und installieren Sie {appName}."
-        ],
-        "links": {
-          "invitation": "Einladung zur Beta von {appName}"
-        }
+      "meta": "Testen Sie die Beta von {appName} im Web, auf Android, iPhone, iPad, Mac oder Linux.",
+      "intro": "Die Web-Beta bekommt die meisten Updates, oft eines pro Tag.",
+      "report": "Problem auf GitHub melden",
+      "web": {
+        "open": "Web-Beta öffnen",
+        "note": "Die Beta hat eine eigene Galerie. Um an einer Zeichnung weiterzuarbeiten, wählen Sie {saveCopy} in der {webApp} und dann {openFile} in der Beta.",
+        "webApp": "Web-App",
+        "saveCopy": "Datei > Kopie speichern…",
+        "openFile": "Datei > Öffnen…"
       },
       "android": {
-        "note": "Melden Sie sich mit dem Google-Konto an, das Sie auf Ihrem Smartphone oder Tablet verwenden.",
-        "steps": [
-          "Öffnen Sie die {test} und nehmen Sie am Test teil.",
-          "Installieren Sie {appName} über Google Play."
-        ],
-        "links": {
-          "test": "Beta-Seite bei Google Play"
-        }
+        "apk": "Neueste APK",
+        "apkNote": "Die APK aktualisiert die Version aus Google Play, und Ihre Zeichnungen bleiben erhalten.",
+        "obtainium": "Updates mit Obtainium",
+        "obtainiumNote": "Fügen Sie diese Adresse in Obtainium hinzu, um jede neue Beta als Update zu erhalten.",
+        "play": "Oder {join} und installieren Sie dann {appName}.",
+        "join": "nehmen Sie am Test teil",
+        "playNote": "Bei Google Play gibt es manchmal eine ältere Beta."
       },
-      "web": {
-        "title": "Web",
-        "steps": [
-          "Öffnen Sie {beta}.",
-          "Um an einer Zeichnung aus der Web-App weiterzuarbeiten, speichern Sie sie dort mit Datei > Speichern unter… und wählen Sie dann Datei > Öffnen… in der Beta."
-        ],
-        "links": {
-          "beta": "beta.capycanvas.art"
-        }
+      "ipad": {
+        "title": "iPhone, iPad und Mac",
+        "testFlight": "Installieren Sie zuerst TestFlight.",
+        "invitation": "Einladung öffnen"
+      },
+      "linux": {
+        "note": "Öffnen Sie die Datei in Ihrer Softwareverwaltung. Im App-Menü tritt die Beta an die Stelle der stabilen Version.",
+        "install": "Im Terminal installieren",
+        "stable": "Zur stabilen Version"
       }
     },
     "documentation": {
@@ -706,39 +681,34 @@ export const additionalContent = {
     },
     "beta": {
       "title": "Бета-программа",
-      "intro": "Попробуйте следующую версию {appName} до её выхода.",
-      "feedback": "Расскажите нам о проблемах и идеях {github} и помогите улучшить {appName}.",
-      "github": "на GitHub",
-      "meta": "Как установить бета-версии {appName} на iPhone, iPad и Android.",
-      "ipad": {
-        "steps": [
-          "Установите приложение Apple TestFlight из App Store.",
-          "Откройте на iPhone или iPad {invitation}.",
-          "Примите приглашение и установите {appName}."
-        ],
-        "links": {
-          "invitation": "приглашение в бета-тест {appName}"
-        }
+      "meta": "Попробуйте бета-версию {appName} в браузере, на Android, iPhone, iPad, Mac или Linux.",
+      "intro": "Веб-бета обновляется чаще всего, нередко каждый день.",
+      "report": "Сообщить о проблеме на GitHub",
+      "web": {
+        "open": "Открыть веб-бету",
+        "note": "У бета-версии своя галерея. Чтобы продолжить рисунок, выберите {saveCopy} в {webApp} и затем {openFile} в бета-версии.",
+        "webApp": "веб-приложении",
+        "saveCopy": "Файл > Сохранить копию…",
+        "openFile": "Файл > Открыть…"
       },
       "android": {
-        "note": "Войдите в тот же аккаунт Google, что и на телефоне или планшете.",
-        "steps": [
-          "Откройте {test} и присоединитесь к тестированию.",
-          "Установите {appName} из Google Play."
-        ],
-        "links": {
-          "test": "страницу бета-теста в Google Play"
-        }
+        "apk": "Свежий APK",
+        "apkNote": "APK обновит версию из Google Play, а ваши рисунки сохранятся.",
+        "obtainium": "Обновления в Obtainium",
+        "obtainiumNote": "Добавьте этот адрес в Obtainium, чтобы получать каждую новую бета-версию как обновление.",
+        "play": "Или {join}, а затем установите {appName}.",
+        "join": "присоединитесь к тесту",
+        "playNote": "В Google Play иногда бывает более старая бета-версия."
       },
-      "web": {
-        "title": "Веб",
-        "steps": [
-          "Откройте {beta}.",
-          "Чтобы продолжить рисунок из веб-приложения, сохраните его там через Файл > Сохранить как…, затем выберите Файл > Открыть… в бета-версии."
-        ],
-        "links": {
-          "beta": "beta.capycanvas.art"
-        }
+      "ipad": {
+        "title": "iPhone, iPad и Mac",
+        "testFlight": "Сначала установите TestFlight.",
+        "invitation": "Открыть приглашение"
+      },
+      "linux": {
+        "note": "Откройте файл в центре приложений. В меню приложений бета-версия заменит обычную.",
+        "install": "Установка из терминала",
+        "stable": "Вернуть обычную версию"
       }
     },
     "documentation": {
@@ -832,39 +802,34 @@ export const additionalContent = {
     },
     "beta": {
       "title": "โปรแกรมเบต้า",
-      "intro": "ลองใช้ {appName} เวอร์ชันถัดไปก่อนเปิดตัว",
-      "feedback": "บอกปัญหาและไอเดียของคุณ{github} เพื่อช่วยปรับปรุง {appName}",
-      "github": "บน GitHub",
-      "meta": "วิธีติดตั้ง {appName} เวอร์ชันเบต้าบน iPhone, iPad และ Android",
-      "ipad": {
-        "steps": [
-          "ติดตั้งแอป TestFlight ของ Apple จาก App Store",
-          "เปิด{invitation}บน iPhone หรือ iPad",
-          "ยอมรับคำเชิญ แล้วติดตั้ง {appName}"
-        ],
-        "links": {
-          "invitation": "ลิงก์เชิญเข้าร่วมเบต้า {appName}"
-        }
+      "meta": "ลองใช้ {appName} เวอร์ชันเบต้าบนเว็บ, Android, iPhone, iPad, Mac หรือ Linux",
+      "intro": "เบต้าบนเว็บได้รับอัปเดตบ่อยที่สุด และมักมีรุ่นใหม่ทุกวัน",
+      "report": "รายงานปัญหาบน GitHub",
+      "web": {
+        "open": "เปิดเบต้าบนเว็บ",
+        "note": "เวอร์ชันเบต้ามีแกลเลอรีแยกต่างหาก หากต้องการวาดภาพต่อ ให้เลือก {saveCopy} ใน{webApp} แล้วเลือก {openFile} ในเวอร์ชันเบต้า",
+        "webApp": "เว็บแอป",
+        "saveCopy": "ไฟล์ > บันทึกสำเนา…",
+        "openFile": "ไฟล์ > เปิด…"
       },
       "android": {
-        "note": "ลงชื่อเข้าใช้ด้วยบัญชี Google เดียวกับที่ใช้บนโทรศัพท์หรือแท็บเล็ต",
-        "steps": [
-          "เปิด{test} แล้วเข้าร่วมการทดสอบ",
-          "ติดตั้ง {appName} จาก Google Play"
-        ],
-        "links": {
-          "test": "หน้าเบต้าบน Google Play"
-        }
+        "apk": "APK ล่าสุด",
+        "apkNote": "APK จะอัปเดตเวอร์ชันจาก Google Play ให้ และภาพของคุณยังอยู่ครบ",
+        "obtainium": "อัปเดตผ่าน Obtainium",
+        "obtainiumNote": "เพิ่มที่อยู่นี้ใน Obtainium เพื่อรับเบต้าใหม่แต่ละรุ่นเป็นอัปเดต",
+        "play": "หรือ{join} แล้วติดตั้ง {appName}",
+        "join": "เข้าร่วมการทดสอบ",
+        "playNote": "บางครั้งเบต้าบน Google Play อาจเป็นรุ่นเก่ากว่า"
       },
-      "web": {
-        "title": "เว็บ",
-        "steps": [
-          "เปิด {beta}",
-          "หากต้องการวาดภาพจากเว็บแอปต่อ ให้บันทึกภาพในเว็บแอปด้วย ไฟล์ > บันทึกเป็น… แล้วเลือก ไฟล์ > เปิด… ในเวอร์ชันเบต้า"
-        ],
-        "links": {
-          "beta": "beta.capycanvas.art"
-        }
+      "ipad": {
+        "title": "iPhone, iPad และ Mac",
+        "testFlight": "ติดตั้ง TestFlight ก่อน",
+        "invitation": "เปิดคำเชิญ"
+      },
+      "linux": {
+        "note": "เปิดไฟล์ในศูนย์ซอฟต์แวร์ เวอร์ชันเบต้าจะแทนที่เวอร์ชันเสถียรในเมนูแอป",
+        "install": "ติดตั้งจากเทอร์มินัล",
+        "stable": "กลับไปใช้เวอร์ชันเสถียร"
       }
     },
     "documentation": {
@@ -958,39 +923,34 @@ export const additionalContent = {
     },
     "beta": {
       "title": "Chương trình beta",
-      "intro": "Trải nghiệm phiên bản tiếp theo của {appName} trước khi phát hành.",
-      "feedback": "Chia sẻ vấn đề và ý tưởng {github}, giúp cải thiện {appName}.",
-      "github": "trên GitHub",
-      "meta": "Cách cài đặt phiên bản beta của {appName} trên iPhone, iPad và Android.",
-      "ipad": {
-        "steps": [
-          "Cài đặt ứng dụng TestFlight của Apple từ App Store.",
-          "Trên iPhone hoặc iPad, mở {invitation}.",
-          "Chấp nhận lời mời rồi cài đặt {appName}."
-        ],
-        "links": {
-          "invitation": "lời mời tham gia bản beta {appName}"
-        }
+      "meta": "Dùng thử bản beta của {appName} trên web, Android, iPhone, iPad, Mac hoặc Linux.",
+      "intro": "Bản beta web được cập nhật nhiều nhất, thường mỗi ngày một lần.",
+      "report": "Báo lỗi trên GitHub",
+      "web": {
+        "open": "Mở bản beta web",
+        "note": "Bản beta có thư viện riêng. Để vẽ tiếp một bản vẽ, hãy chọn {saveCopy} trong {webApp} rồi chọn {openFile} trong bản beta.",
+        "webApp": "ứng dụng web",
+        "saveCopy": "Tệp > Lưu bản sao…",
+        "openFile": "Tệp > Mở…"
       },
       "android": {
-        "note": "Đăng nhập bằng tài khoản Google bạn dùng trên điện thoại hoặc máy tính bảng.",
-        "steps": [
-          "Mở {test} và tham gia thử nghiệm.",
-          "Cài đặt {appName} từ Google Play."
-        ],
-        "links": {
-          "test": "trang beta trên Google Play"
-        }
+        "apk": "APK mới nhất",
+        "apkNote": "APK sẽ cập nhật bản trên Google Play và giữ nguyên các bản vẽ của bạn.",
+        "obtainium": "Cập nhật qua Obtainium",
+        "obtainiumNote": "Thêm địa chỉ này vào Obtainium để nhận mỗi bản beta mới dưới dạng bản cập nhật.",
+        "play": "Hoặc {join}, rồi cài đặt {appName}.",
+        "join": "tham gia thử nghiệm",
+        "playNote": "Đôi khi Google Play có bản beta cũ hơn."
       },
-      "web": {
-        "title": "Web",
-        "steps": [
-          "Mở {beta}.",
-          "Để vẽ tiếp một bản vẽ từ ứng dụng web, hãy lưu nó ở đó bằng Tệp > Lưu thành…, rồi chọn Tệp > Mở… trong bản beta."
-        ],
-        "links": {
-          "beta": "beta.capycanvas.art"
-        }
+      "ipad": {
+        "title": "iPhone, iPad và Mac",
+        "testFlight": "Hãy cài đặt TestFlight trước.",
+        "invitation": "Mở lời mời"
+      },
+      "linux": {
+        "note": "Mở tệp trong trung tâm phần mềm. Trong menu ứng dụng, bản beta sẽ thay cho bản ổn định.",
+        "install": "Cài đặt từ terminal",
+        "stable": "Quay lại bản ổn định"
       }
     },
     "documentation": {
@@ -1084,39 +1044,34 @@ export const additionalContent = {
     },
     "beta": {
       "title": "Beta programı",
-      "intro": "{appName}'in bir sonraki sürümünü yayımlanmadan önce deneyin.",
-      "feedback": "Sorunları ve fikirlerinizi {github} bize iletin, {appName}'i geliştirmemize yardımcı olun.",
-      "github": "GitHub'da",
-      "meta": "{appName}'in beta sürümlerini iPhone, iPad ve Android'e yükleme.",
-      "ipad": {
-        "steps": [
-          "App Store'dan Apple'ın TestFlight uygulamasını yükleyin.",
-          "iPhone veya iPad'inizde {invitation} açın.",
-          "Daveti kabul edin ve {appName} uygulamasını yükleyin."
-        ],
-        "links": {
-          "invitation": "{appName} beta davetini"
-        }
+      "meta": "{appName} betasını web'de, Android, iPhone, iPad, Mac veya Linux'ta deneyin.",
+      "intro": "Web betası en sık güncellenen sürümdür, çoğu zaman günde bir güncelleme alır.",
+      "report": "GitHub'da sorun bildir",
+      "web": {
+        "open": "Web betasını aç",
+        "note": "Betanın kendi galerisi vardır. Bir çizime devam etmek için {webApp} {saveCopy} seçeneğini, ardından betada {openFile} seçeneğini seçin.",
+        "webApp": "web uygulamasında",
+        "saveCopy": "Dosya > Kopyasını Kaydet…",
+        "openFile": "Dosya > Aç…"
       },
       "android": {
-        "note": "Telefonunuzda veya tabletinizde kullandığınız Google hesabıyla oturum açın.",
-        "steps": [
-          "{test} açın ve teste katılın.",
-          "{appName} uygulamasını Google Play'den yükleyin."
-        ],
-        "links": {
-          "test": "Google Play beta sayfasını"
-        }
+        "apk": "En yeni APK",
+        "apkNote": "APK, Google Play sürümünü günceller ve çizimleriniz korunur.",
+        "obtainium": "Obtainium ile güncelleme",
+        "obtainiumNote": "Her yeni betayı güncelleme olarak almak için bu adresi Obtainium'a ekleyin.",
+        "play": "Ya da {join}, ardından {appName} uygulamasını yükleyin.",
+        "join": "teste katılın",
+        "playNote": "Google Play'deki beta bazen daha eski olabilir."
       },
-      "web": {
-        "title": "Web",
-        "steps": [
-          "{beta} adresini açın.",
-          "Web uygulamasındaki bir çizime devam etmek için onu orada Dosya > Farklı kaydet… ile kaydedin, sonra betada Dosya > Aç… seçeneğini seçin."
-        ],
-        "links": {
-          "beta": "beta.capycanvas.art"
-        }
+      "ipad": {
+        "title": "iPhone, iPad ve Mac",
+        "testFlight": "Önce TestFlight'ı yükleyin.",
+        "invitation": "Daveti aç"
+      },
+      "linux": {
+        "note": "Dosyayı yazılım merkezinde açın. Uygulama menüsünde beta, kararlı sürümün yerini alır.",
+        "install": "Terminalden yükle",
+        "stable": "Kararlı sürüme geri dön"
       }
     },
     "documentation": {
@@ -1210,39 +1165,34 @@ export const additionalContent = {
     },
     "beta": {
       "title": "Programma beta",
-      "intro": "Prova la prossima versione di {appName} prima della pubblicazione.",
-      "feedback": "Segnalaci problemi e idee {github} e aiutaci a migliorare {appName}.",
-      "github": "su GitHub",
-      "meta": "Come installare le versioni beta di {appName} su iPhone, iPad e Android.",
-      "ipad": {
-        "steps": [
-          "Installa l'app TestFlight di Apple dall'App Store.",
-          "Sul tuo iPhone o iPad, apri {invitation}.",
-          "Accetta l'invito e installa {appName}."
-        ],
-        "links": {
-          "invitation": "invito alla beta di {appName}"
-        }
+      "meta": "Prova la beta di {appName} sul Web, su Android, iPhone, iPad, Mac o Linux.",
+      "intro": "La beta Web riceve più aggiornamenti di tutte, spesso uno al giorno.",
+      "report": "Segnala un problema su GitHub",
+      "web": {
+        "open": "Apri la beta Web",
+        "note": "La beta ha una galleria tutta sua. Per continuare un disegno, scegli {saveCopy} nell'{webApp} e poi {openFile} nella beta.",
+        "webApp": "app Web",
+        "saveCopy": "File > Salva una copia…",
+        "openFile": "File > Apri…"
       },
       "android": {
-        "note": "Accedi con l'account Google che usi sul telefono o sul tablet.",
-        "steps": [
-          "Apri la {test} e partecipa al test.",
-          "Installa {appName} da Google Play."
-        ],
-        "links": {
-          "test": "pagina della beta su Google Play"
-        }
+        "apk": "Ultimo APK",
+        "apkNote": "L'APK aggiorna la versione di Google Play e conserva i tuoi disegni.",
+        "obtainium": "Aggiorna con Obtainium",
+        "obtainiumNote": "Aggiungi questo indirizzo a Obtainium per ricevere ogni nuova beta come aggiornamento.",
+        "play": "Oppure {join}, poi installa {appName}.",
+        "join": "partecipa al test",
+        "playNote": "A volte su Google Play c'è una beta meno recente."
       },
-      "web": {
-        "title": "Web",
-        "steps": [
-          "Apri {beta}.",
-          "Per continuare un disegno dell'app Web, salvalo lì con File > Salva con nome…, poi scegli File > Apri… nella beta."
-        ],
-        "links": {
-          "beta": "beta.capycanvas.art"
-        }
+      "ipad": {
+        "title": "iPhone, iPad e Mac",
+        "testFlight": "Prima installa TestFlight.",
+        "invitation": "Apri l'invito"
+      },
+      "linux": {
+        "note": "Apri il file nel centro software. Nel menu delle app, la beta prende il posto della versione stabile.",
+        "install": "Installa dal terminale",
+        "stable": "Torna alla versione stabile"
       }
     },
     "documentation": {

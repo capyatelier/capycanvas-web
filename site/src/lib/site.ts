@@ -11,9 +11,16 @@ export const platforms = ['ipad', 'android', 'linux', 'windows', 'mac'] as const
 export type Platform = (typeof platforms)[number];
 export const testFlightAppUrl = 'https://apps.apple.com/app/testflight/id899247664';
 export const betaLinks = {
-  ipad: { invitation: 'https://testflight.apple.com/join/VBcE4Z8r' },
-  android: { test: 'https://play.google.com/apps/testing/art.capycanvas.editor' },
   web: { beta: 'https://beta.capycanvas.art/' },
+  android: { test: 'https://play.google.com/apps/testing/art.capycanvas.editor' },
+  apk: { page: 'https://downloads.capycanvas.art/beta-downloads/android/index.html' },
+  ipad: { invitation: 'https://testflight.apple.com/join/VBcE4Z8r' },
+  linux: { flatpakref: 'https://flatpak-beta.capycanvas.art/capycanvas-beta.flatpakref' },
+};
+export const betaCommands = {
+  address: betaLinks.apk.page,
+  install: `flatpak install --from ${betaLinks.linux.flatpakref}`,
+  stable: 'flatpak make-current art.capycanvas.CapyCanvas stable',
 };
 export const origin = 'https://capycanvas.art';
 export const appUrl = 'https://editor.capycanvas.art/';

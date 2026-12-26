@@ -13,7 +13,7 @@ const pattern = new RegExp(names.sort((a, b) => b.length - a.length).map(name =>
 }).join('|'), 'giu');
 
 export function checkBrandingSource(source, location) {
-  const prose = source.replace(/https?:\/\/[^\s<>"')]+/g, '').replace(/(?:editor\.)?capycanvas\.art/gi, '');
+  const prose = source.replace(/https?:\/\/[^\s<>"')]+/g, '').replace(/(?:editor\.)?capycanvas\.art/gi, '').replace(/\bart\.capycanvas\.CapyCanvas\b/g, '');
   const literal = prose.replace(/\s+/g, ' ').match(pattern)?.[0];
   assert.ok(!literal, `${location}: use {appName} instead of the literal brand "${literal}"`);
   for (const token of source.match(/\{app[_\s-]*name\}/gi) ?? []) assert.equal(token, '{appName}', `${location}: keep the {appName} placeholder unchanged`);

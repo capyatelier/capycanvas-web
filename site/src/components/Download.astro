@@ -4,16 +4,17 @@ import { displayVersion, newestPlatformFiles, releasesUrl } from '../lib/release
 import { releases, type PlatformFile } from '../lib/release-data';
 import { appUrl, feedbackUrl, platforms, route, type Locale, type Platform } from '../lib/site';
 import { stores } from '../lib/stores';
+import Command from './Command.astro';
 import Icon from './Icon.astro';
 import Phrase from './Phrase.astro';
 import StoreBadge from './StoreBadge.astro';
+import '../styles/download.css';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = content[locale].download;
 const files = newestPlatformFiles(releases) as Partial<Record<Platform, (PlatformFile & { version: string; date: string })[]>>;
 const name = (platform: Platform) => t.platforms[platforms.indexOf(platform)];
 const href = (file: PlatformFile) => file.install?.url ?? file.url;
-const folderAndFile = (url: string) => [url.slice(0, url.lastIndexOf('/') + 1), url.slice(url.lastIndexOf('/') + 1)];
 const pickLabel = (platform: Platform, file: PlatformFile & { version: string }) => t.downloadFor.replace('{version}', displayVersion(file.version)).replace('{platform}', `${name(platform)} ${t.variants[file.variant]}`);
 ---
 <main id="main" class="page download-page">
@@ -26,10 +27,7 @@ const pickLabel = (platform: Platform, file: PlatformFile & { version: string })
       return (stores[platform] || file) && <div data-platform={platform} hidden>
         {stores[platform] ? <StoreBadge locale={locale} platform={platform} /> : file && <>
           <a class="button primary" href={href(file)}><Icon name="download" />{pickLabel(platform, file)}</a>
-          {file.variant === 'flatpak' && <div class="command">
-            <code>flatpak install --from <span class="command-url">{folderAndFile(href(file))[0]}<wbr />{folderAndFile(href(file))[1]}</span></code>
-            <button type="button" data-copy={t.copy} data-copied={t.copied} title={t.copy} aria-label={t.copy}><Icon name="copy" /><Icon name="check" /></button>
-          </div>}
+          {file.variant === 'flatpak' && <Command text={`flatpak install --from ${href(file)}`} copy={t.copy} copied={t.copied} />}
         </>}
       </div>;
     })}
@@ -67,78 +65,13 @@ const pickLabel = (platform: Platform, file: PlatformFile & { version: string })
     const choice = pick.querySelector<HTMLElement>(`[data-platform="${platform}"]`) ?? pick.querySelector<HTMLElement>('[data-platform="other"]');
     if (choice) { choice.hidden = false; pick.hidden = false; }
   }
-  for (const button of document.querySelectorAll<HTMLButtonElement>('.command button')) {
-    const command = button.previousElementSibling as HTMLElement;
-    const label = (text = '') => { button.title = text; button.setAttribute('aria-label', text); };
-    let reset: ReturnType<typeof setTimeout>;
-    button.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(command.textContent ?? ''); } catch { getSelection()?.selectAllChildren(command); return; }
-      button.classList.add('copied'); label(button.dataset.copied);
-      clearTimeout(reset);
-      reset = setTimeout(() => { button.classList.remove('copied'); label(button.dataset.copy); }, 1200);
-    });
-  }
 </script>
 
 <style>
-  :global(:root[data-page="download"] .nav-inner), .download-page { max-width: 1248px; }
-  .download-page { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px); align-content: center; align-items: center; gap: 48px; }
-  .download-page h1 { margin-bottom: 14px; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
-  .download-page .lead { max-width: 34em; margin-bottom: 32px; font-size: 17px; }
-  .download-page:lang(ja) :is(h1, .lead) { word-break: auto-phrase; }
-  .lead :global(a) { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-  .pick { margin: 0; }
-  .pick .button { --button-padding-inline: 34px; min-height: 64px; padding-block: 12px; font-size: 20px; line-height: 1.25; text-wrap: balance; }
-  .pick .button, .platform .button:has(> svg) { padding-inline-start: calc(var(--button-padding-inline) - 8px); }
-  .pick .button :global(svg) { flex: none; width: 22px; height: 22px; }
-  .command { display: flex; align-items: flex-start; width: fit-content; max-width: 100%; min-height: var(--control-height); box-sizing: border-box; margin-top: 12px; padding: 3px 3px 3px 12px; border-radius: var(--control-radius); background: var(--field); font: 12px/20px 'Adwaita Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
-  .command::before { content: '$'; content: '$' / ''; padding-block: 4px; margin-right: 1ch; color: var(--muted); user-select: none; }
-  .command code { min-width: 0; padding-block: 4px; font: inherit; overflow-wrap: anywhere; user-select: all; }
-  .command-url { display: inline-block; }
-  .command button { flex: none; display: grid; align-self: center; margin-left: 8px; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--control-radius); background: transparent; color: var(--muted); cursor: pointer; }
-  .command button:hover { background: var(--hover); color: var(--ink); }
-  .command button:active { background: var(--pressed); }
-  .command button :global(svg) { width: 16px; height: 16px; }
-  .command button:not(.copied) :global(svg + svg), .command button.copied :global(svg:first-child) { display: none; }
-  .pick [hidden], .pick[hidden] { display: none; }
-  .pick :global(.store-badge img) { height: 56px; }
   .release-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 36px 0 0; }
   .release-links .button { gap: 4px; font-weight: 600; }
   .release-links :global(svg) { width: 12px; height: 12px; }
-  .other-platforms { padding: 20px 8px 8px; border-radius: var(--frame-radius); background: var(--raised); }
-  .other-platforms h2 { margin: 0 12px 8px; font-size: 20px; font-weight: 700; letter-spacing: -.3px; }
-  .platform-list { list-style: none; margin: 0; padding: 0; }
-  .platform { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; min-height: 64px; padding: 8px 12px; box-sizing: border-box; }
-  .platform + .platform { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 9%, transparent); }
-  .platform-name { flex: 1 0 auto; display: flex; align-items: center; gap: 14px; min-height: 40px; }
-  .platform-name > :global(svg) { flex: none; width: 24px; height: 24px; }
-  .platform h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 22px; }
-  .platform-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .platform-actions :global(.store-badge img) { height: 40px; }
-  .platform-actions .button { min-height: 40px; white-space: nowrap; background: color-mix(in srgb, var(--ink) 14%, transparent); }
-  .platform-actions .button:hover { background: color-mix(in srgb, var(--ink) 20%, transparent); }
-  .platform-actions .button:active { background: color-mix(in srgb, var(--ink) 26%, transparent); }
-  @media (min-width: 541px) {
-    .download-page { padding-block: clamp(24px, 5vh, 48px) clamp(32px, 8vh, 72px); }
-  }
-  @media (max-width: 1100px) {
-    .download-page { max-width: 808px; grid-template-columns: minmax(0, 1fr); }
-  }
   @media (max-width: 540px) {
-    .download-page h1 { font-size: 30px; }
-    .download-page:lang(ja) h1 { font-size: 26px; }
-    .download-page .lead { margin-bottom: 24px; font-size: 15px; }
-    .pick .button { --button-padding-inline: 24px; min-height: 52px; font-size: 17px; }
-    .pick :global(.store-badge img) { height: 48px; }
     .release-links { margin-top: 28px; }
-    .other-platforms { padding: 16px 4px 4px; }
-    .other-platforms h2 { margin-bottom: 6px; font-size: 18px; }
-    .platform { gap: 8px 12px; min-height: 56px; padding: 6px 12px; }
-    .platform-name { gap: 12px; min-height: 34px; }
-    .platform-name > :global(svg) { width: 22px; height: 22px; }
-    .platform h3 { font-size: 15px; }
-    .platform-actions { gap: 6px; }
-    .platform-actions :global(.store-badge img) { height: 34px; }
-    .platform-actions .button { --button-padding-inline: 15px; min-height: 34px; font-size: 13px; }
   }
 </style>

@@ -1,0 +1,48 @@
+:root:is([data-page="download"], [data-page="beta"]) .nav-inner, .download-page { max-width: 1248px; }
+.download-page { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px); align-content: center; align-items: center; gap: 48px; }
+.download-page h1 { margin-bottom: 14px; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+.download-page .lead { max-width: 34em; margin-bottom: 32px; font-size: 17px; }
+.download-page:lang(ja) :is(h1, .lead) { word-break: auto-phrase; }
+.download-page .lead a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.pick { margin: 0; }
+.pick .button { --button-padding-inline: 34px; min-height: 64px; padding-block: 12px; font-size: 20px; line-height: 1.25; text-wrap: balance; }
+.pick .button, .platform .button:has(> svg) { padding-inline-start: calc(var(--button-padding-inline) - 8px); }
+.pick .button svg { flex: none; width: 22px; height: 22px; }
+.pick .command { margin-top: 12px; }
+.pick [hidden], .pick[hidden] { display: none; }
+.pick .store-badge img { height: 56px; }
+.other-platforms { --field: var(--bg); padding: 8px; border-radius: var(--frame-radius); background: var(--raised); }
+.other-platforms > h2 { margin: 12px 12px 8px; font-size: 20px; font-weight: 700; letter-spacing: -.3px; }
+.platform-list { list-style: none; margin: 0; padding: 0; }
+.platform { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; min-height: 64px; padding: 8px 12px; box-sizing: border-box; }
+.platform + .platform { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 9%, transparent); }
+.platform-name { flex: 1 0 auto; display: flex; align-items: center; gap: 14px; min-height: 40px; }
+.platform-name > svg { flex: none; width: 24px; height: 24px; }
+.platform-name :is(h2, h3) { margin: 0; font-size: 16px; font-weight: 600; line-height: 22px; }
+.platform-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.platform-actions .store-badge img { height: 40px; }
+.platform-actions .button { min-height: 40px; white-space: nowrap; background: color-mix(in srgb, var(--ink) 14%, transparent); }
+.platform-actions .button:hover { background: color-mix(in srgb, var(--ink) 20%, transparent); }
+.platform-actions .button:active { background: color-mix(in srgb, var(--ink) 26%, transparent); }
+@media (min-width: 541px) {
+  .download-page { padding-block: clamp(24px, 5vh, 48px) clamp(32px, 8vh, 72px); }
+}
+@media (max-width: 1100px) {
+  .download-page { max-width: 808px; grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 540px) {
+  .download-page h1 { font-size: 30px; }
+  .download-page:lang(ja) h1 { font-size: 26px; }
+  .download-page .lead { margin-bottom: 24px; font-size: 15px; }
+  .pick .button { --button-padding-inline: 24px; min-height: 52px; font-size: 17px; }
+  .pick .store-badge img { height: 48px; }
+  .other-platforms { padding: 4px; }
+  .other-platforms > h2 { margin-bottom: 6px; font-size: 18px; }
+  .platform { gap: 8px 12px; min-height: 56px; padding: 6px 12px; }
+  .platform-name { gap: 12px; min-height: 34px; }
+  .platform-name > svg { width: 22px; height: 22px; }
+  .platform-name :is(h2, h3) { font-size: 15px; }
+  .platform-actions { gap: 6px; }
+  .platform-actions .store-badge img { height: 34px; }
+  .platform-actions .button { --button-padding-inline: 15px; min-height: 34px; font-size: 13px; }
+}
