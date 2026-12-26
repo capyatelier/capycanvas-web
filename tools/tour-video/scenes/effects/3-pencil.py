@@ -1,27 +1,23 @@
 from art import ASSETS
-from kits.effects import add_filter
-from kits.photo import edit, still
-from film import key_values
+from kits.bars import bars, dragged, tapped, trial
 
 TAB = 'effects'
 CLIP = 'effects-pencil'
 CHIP = 'Pencil'
-SHOWS = 'A marble head, part photo and part pencil drawing. The line between them slides across it and back, and stops down the middle.'
-PLAN = {'sigma': 12, 'contrast': 88, 'line': [[0, 1690], [0.1, 1690], [1.9, 330], [2.4, 330], [4.0, 1500], [4.35, 1500], [5.7, 960]]}
+SHOWS = "A photo of a marble head turns into a pencil drawing. Radius and Contrast are dragged up on the filter's bar, and the lines grow soft, then dark."
+WINDOW = {'scale': 2.4, 'side': 200}
+PLAN = {'photo_s': 0.7, 'radius': [[0, 0.31], [0.15, 0.31], [1.4, 0.8], [1.55, 0.76]], 'contrast': [[0, 0.4], [0.15, 0.4], [1.3, 0.92], [1.5, 0.88]]}
 
 
 def film(app, plan):
+    bars(app)
     app.open(ASSETS / 'effects/marble-head.jpg')
     app.show()
     app.fit()
-    photo = still(app, 'photo').picture(0)
-    add_filter(app, 'pencil', sigma=plan['sigma'], contrast=plan['contrast'])
-    pencil = still(app, 'pencil').picture(0)
-    line = key_values(plan['line'])
-
-    def picture(t, _):
-        image, x = photo.copy(), round(line(t))
-        image[:, x:] = pencil[:, x:]
-        return image
-
-    edit(app, plan['line'][-1][0], picture)
+    app.wait(plan['photo_s'])
+    app.film()
+    trial(app, 'pencil', sigma=2)
+    dragged(app, 'Radius', [0, 1], plan['radius'], glide_s=0.3)
+    dragged(app, 'Contrast', [0, 1], plan['contrast'], glide_s=0.3)
+    app.wait(0.3)
+    tapped(app, 'Apply', glide_s=0.3)

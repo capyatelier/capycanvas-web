@@ -4,7 +4,6 @@ import zlib
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageFilter
 
 from film import HEIGHT, WIDTH
 
@@ -17,7 +16,7 @@ OKLAB_CONES = np.array([[0.8189330101, 0.3618667424, -0.1288597137], [0.03298454
 OKLAB = np.array([[0.2104542553, 0.7936177850, -0.0040720468], [1.9779984951, -2.4285922050, 0.4505937099], [0.0259040371, 0.7827717662, -0.8086757660]])
 GAMMA = 1.8
 BACKDROP = 0.006
-CENTRE = (0.485, 0.525)
+CENTRE = (0.53, 0.56)
 
 
 def tristimulus(xy):
@@ -78,46 +77,14 @@ def write_deep_png(path, linear, icc):
                      + chunk(b'IDAT', zlib.compress(rows, 4)) + chunk(b'IEND', b''))
 
 
-def chart(name, lines=None):
+def chart():
     big = (2 * WIDTH, 2 * HEIGHT)
-    xyz = hue_plane(*big, 0.72, CENTRE, 0.265)
+    xyz = hue_plane(*big, 0.72, CENTRE, 0.29)
     colours = xyz @ adapt(D65, D50).T @ np.linalg.inv(to_xyz('prophoto', D50)).T
     colours[~inside(xyz, 'prophoto')] = BACKDROP
     small = colours.reshape(HEIGHT, 2, WIDTH, 2, 3).mean((1, 3))
-    if lines is not None:
-        small[lines] = 0.95
     folder = Path(os.environ.get('TOUR_VIDEO_WORK', '/mnt/localssd/tour-video')) / 'art'
     folder.mkdir(parents=True, exist_ok=True)
-    file = folder / f'gamut-{name}.png'
+    file = folder / 'gamut.png'
     write_deep_png(file, small, profile('prophoto', 'ProPhoto RGB'))
     return file
-
-
-def grown(shape, reach):
-    kind = ImageFilter.MaxFilter if reach > 0 else ImageFilter.MinFilter
-    return np.asarray(Image.fromarray(shape.astype(np.uint8) * 255).filter(kind(2 * abs(reach) + 1))) > 127
-
-
-def smoothed(shape, radius):
-    return np.asarray(Image.fromarray(shape.astype(np.uint8) * 255).filter(ImageFilter.GaussianBlur(radius))) > 127
-
-
-def rim(shape, turns=1440):
-    height, width = shape.shape
-    x, y = width * CENTRE[0], height * CENTRE[1]
-    angles = np.linspace(-np.pi, np.pi, turns, endpoint=False)
-    radii = np.arange(0, width)
-    across = np.round(x + np.cos(angles)[:, None] * radii).astype(int)
-    down = np.round(y + np.sin(angles)[:, None] * radii).astype(int)
-    held = (across >= 0) & (across < width) & (down >= 0) & (down < height)
-    held[held] = shape[down[held], across[held]]
-    return np.cumprod(held, axis=1).sum(1).astype(float)
-
-
-def outward(inner, outer):
-    height, width = inner.shape
-    y, x = np.mgrid[0:height, 0:width]
-    x, y = x - width * CENTRE[0], y - height * CENTRE[1]
-    turn = (np.arctan2(y, x) + np.pi) / (2 * np.pi)
-    near, far = (np.interp(turn, np.arange(len(r) + 1) / len(r), [*r, r[0]]) for r in (rim(inner), rim(outer)))
-    return (np.hypot(x, y) - near) / np.maximum(far - near, 1)

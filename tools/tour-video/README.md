@@ -136,8 +136,27 @@ Then queue what the clip shows. Each call moves `app.t` on:
 A refused action stops the render and names the action.
 
 Setup that several scenes of a tab share lives in `kits/`, one file per tab: a
-slider drag, a floating panel, a filter's mask, a lasso along a shape. Look there
-before you write a new step.
+floating panel, a filter's mask, a lasso along a shape. Look there before you write
+a new step.
+
+`kits/bars.py` shows the app's controls being used, for any tab:
+
+- `bars(app, actions=False, tools=False)` before the picture opens switches to the
+  layout where filters and tools have a bar at the top of the canvas. `actions` adds
+  the bar for selected paths, points and guides, and `tools` the tool's own bar. The
+  bar only stands inside the picture with `'side': 200` in `WINDOW`.
+- `trial(app, 'posterize', levels=40)` tries a filter, which opens its bar, and
+  `dragged(app, 'Levels', (2, 256), stops)` drags a slider in it, in the slider's
+  own units. `on_bar(app, 'filter/halftone', shown, hidden)` chooses its settings.
+  A bar must fit in 1440 stage pixels, the width phones show.
+- `tapped` taps a control by its label. `chosen` films up to now first, for a control
+  that a tap has only just opened. `press` taps without filming.
+- `searched(app, 'flat', 'Flat All Areas')` types into command search and picks a
+  command. `tool_drawer(app, 'Fill', 'Lasso fill')` picks a tool from the toolbar.
+- `palette(app, name, colours)` adds a palette, so colors can be tapped in the
+  Palettes panel. `named(app, *names)` names the layers, top first.
+- `finger_edits(app)` lets a finger work on the canvas, for fills and handles.
+- A finger that rests on the canvas picks up its color, so start moving at once.
 
 `art.py` draws the patterns that clips start from, so they need no image files:
 `picture(stripes, bleed=240)` returns a file. Photos and artwork live in

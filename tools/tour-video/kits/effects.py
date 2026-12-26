@@ -3,7 +3,6 @@ from PIL import Image
 
 from art import ASSETS, HEIGHT, WIDTH, grid
 from film import CLOCK
-from kits.liquify import floated
 from pens import trace
 
 
@@ -32,61 +31,6 @@ def shaded_ball(centre=(960, 520), radius=360, ramp=((0.23, 0.06, 0.33), (0.62, 
     behind = (np.array(sky) * (1 - depth) + np.array(floor) * depth) * (1 - shadow)
     cover = np.clip((1 - out) * radius + 0.5, 0, 1)[..., None]
     return 255 * (ball * cover + behind * (1 - cover))
-
-
-def value_of(layer, key, value, kind='number'):
-    return {'type': 'effect', 'action': {'op': 'set', 'layer': layer, 'key': key, 'value': {'kind': kind, 'value': value}}}
-
-
-def add_filter(app, effect, **values):
-    app.effect('insert', effect=effect)
-    layer = app.layers()[0]['id']
-    set_values(app, layer, **values)
-    app.show()
-    app.fit()
-    return layer
-
-
-def add_moving_filter(app, effect, **values):
-    app.effect('insert', effect='posterize')
-    spare = app.layers()[0]['id']
-    app.layer('delete', id=spare)
-    layer = spare + 1
-    app.cue(0.0, act={'type': 'effect', 'action': {'op': 'insert', 'effect': effect}})
-    app.cue(0.1, press=value_of(layer, 'animate', False, 'toggle'))
-    app.wait(0.15)
-    app.run()
-    set_values(app, layer, **values)
-    app.show()
-    app.fit()
-    return layer
-
-
-def set_values(app, layer, **values):
-    for key, value in values.items():
-        app.press(**value_of(layer, key, value))
-
-
-def turn(app, layer, key, stops, every=2):
-    began = app.t
-    app.sweep(lambda v: value_of(layer, key, round(v, 4)), stops, every, by='press')
-    app.t = began
-
-
-def slider_panel(app, label, at, size=(484, 212)):
-    floated(app, ('properties', at, size))
-    return app.find(label, 'Slider')
-
-
-def drag(app, slider, limits, stops, **finger):
-    x, y, w, h = slider
-    low, high = limits
-    app.touch([(t, [x + w * (value - low) / (high - low), y + h / 2]) for t, value in stops], **finger)
-
-
-def run_clock(app, layer, seconds, start=0.0, every=2):
-    for k in range(0, round(seconds * CLOCK) + 1, every):
-        app.cue(app.t + k / CLOCK, press=value_of(layer, 'time', round(start + k / CLOCK, 4)))
 
 
 def coil(centre, reach, turns, start_deg=200, squash=1.0, points=16):

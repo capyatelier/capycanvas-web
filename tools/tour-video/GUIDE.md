@@ -587,6 +587,22 @@ All the brush tabs, December 2026:
   stripes; it takes a second brush across them to show paint mixing. The clips
   were made from this plan without another round, from recipes and source pictures
   kept in the repository.
+- The first full set of clips: Impasto's ink, pink, teal and apricot "clash too much,
+  pick a better palette". It now has blues with butter yellow. Double loading's
+  strokes were "too perfect and uniform, keep the same pattern but make it less
+  perfect, more natural", and Impasto's fans too. Give every strand and fan its own
+  size, lean, pace and paint, and keep the rows.
+- Smoothing: "just the 1 black stroke is enough", with no second one to compare.
+- Comic "should also show the UI actions that are happening, or else it looks like
+  magic ... this is also like a tutorial". Show the panel, menu or bar, and the tap in
+  it. A change nobody touched a control for is a fault, colors included.
+- Vector, Special effects and Photo "should show the action bar and settings being
+  changed in realtime", because the tabs from Comic on "are less about the brushes
+  themselves and more about the capabilities of our interface". Use a filter's bar
+  rather than its panel wherever it has one, "since it looks nicer".
+- Color spaces was a picture made from several recordings, and the owner couldn't see
+  "how Color spaces is done through the UI". From Comic on, prefer one unbroken
+  recording of the app to an edit.
 
 Files video, December 2026 (a recording of the app, not an engine clip; see
 [the capture guide](../../site/scripts/capture/README.md#files-demonstration)):

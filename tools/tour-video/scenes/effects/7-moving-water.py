@@ -1,30 +1,29 @@
 from art import ASSETS
-from kits.effects import add_moving_filter, load, run_clock, turn
-from pens import trace
+from kits.bars import bars, dragged, trial
+from kits.photo import lasso
 
 TAB = 'effects'
 CLIP = 'effects-moving-water'
 CHIP = 'Moving water'
-SHOWS = 'Rings spread over a lake under one dark tree. The reflection breaks up and the tree stands still.'
-PLAN = {'height': [[0, 0], [1.1, 22], [6.2, 22]], 'wavelength': 80, 'speed': 1.0, 'centre': [47.7, 57.4], 'acrylic': 105, 'brush': 240, 'shore': 628, 'seconds': 6.3}
+SHOWS = "Rings spread over a lake under one dark tree. Amplitude, then Wavelength is dragged on the filter's bar, the reflection breaks up and the tree stands still."
+WINDOW = {'scale': 2.4, 'side': 200}
+PLAN = {'speed': 1.0, 'wavelength': 60, 'centre': [47.7, 57.4], 'shore': 646, 'height': [[0, 0], [0.2, 0], [1.6, 0.62], [2.0, 0.5]], 'width': [[0, 0.23], [0.15, 0.23], [1.5, 0.52], [1.8, 0.42]]}
 
 
 def film(app, plan):
+    bars(app)
     app.open(ASSETS / 'effects/misty-island.jpg')
     app.show()
-    app.fit()
-    layer = add_moving_filter(app, 'ripple', distance=0, wavelength=plan['wavelength'], speed=plan['speed'], center_x=plan['centre'][0], center_y=plan['centre'][1])
-    app.layer('add_mask', id=layer, replace=False)
-    app.invoke('invert_layer_mask')
-    app.act('select_brush', id=plan['acrylic'])
-    load(app, '#ffffff', plan['brush'])
-    for k in range(4):
-        y = plan['shore'] + plan['brush'] / 2 + k * 100
-        app.pen(trace([[-10, y], [960, y + 4], [1930, y]][::(-1) ** k], seconds=0.5, force=0.9, thin=0.02))
-    app.run()
-    app.layer('select', id=layer, mask=False)
-    app.fit()
-    turn(app, layer, 'distance', plan['height'])
-    run_clock(app, layer, plan['seconds'])
-    app.wait(plan['seconds'])
-    app.film(hold=True)
+    app.fit(zoom=1.01)
+    lake = app.layers()[0]['id']
+    app.invoke('copy_selection_to_layer')
+    lasso(app, ('New selection', [(-60, plan['shore']), (1980, plan['shore']), (1980, 1130), (-60, 1130)]))
+    app.invoke('clear_selected')
+    app.invoke('deselect')
+    app.layer('select', id=lake, mask=False)
+    app.layer('tool', tool='hand')
+    trial(app, 'ripple', distance=0, wavelength=plan['wavelength'], speed=plan['speed'], center_x=plan['centre'][0], center_y=plan['centre'][1])
+    app.wait(0.2)
+    dragged(app, 'Amplitude', [0, 1], plan['height'], glide_s=0.3)
+    app.wait(0.2)
+    dragged(app, 'Wavelength', [0, 1], plan['width'], glide_s=0.3)

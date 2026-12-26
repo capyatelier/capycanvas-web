@@ -1,18 +1,20 @@
 from art import ASSETS
-from kits.photo import adjust, slide
+from kits.bars import bars, dragged, trial
 
 TAB = 'photo'
 CLIP = 'photo-dehaze'
 CHIP = 'Dehaze'
-SHOWS = 'The mist lifts off a bay, and the city and the mountains behind it come back.'
-PLAN = {'amount': 100, 'stops': [(0, 0), (0.35, 0), (2.6, 0.55), (2.9, 0.55), (4.6, 1)]}
-WINDOW = {'side': 330}
+SHOWS = 'A finger drags the one Dehaze slider. The mist lifts off a bay, and the city and the mountains behind it come back.'
+WINDOW = {'scale': 2.8, 'side': 200}
+PLAN = {'stops': [(0, 0), (0.3, 0), (2.4, 60), (2.7, 58), (4.4, 100), (4.6, 100)]}
 
 
 def film(app, plan):
+    bars(app)
     app.open(ASSETS / 'photo/bay.jpg')
     app.show()
     app.fit()
-    clear = adjust(app, 'dehaze')
-    slide(app, clear, 'amount', [(t, share * plan['amount']) for t, share in plan['stops']])
-    app.film(hold=True)
+    trial(app, 'dehaze', amount=0)
+    app.run()
+    name = next(row['label'] for row in app.controls() if row['role'] == 'Slider')
+    dragged(app, name, (-100, 100), plan['stops'], glide_s=0.3)

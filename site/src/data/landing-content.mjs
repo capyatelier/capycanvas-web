@@ -7,7 +7,7 @@ export const landingContent = brandTranslations({
       text: 'A free painting and photo app with a crazy powerful brush engine. Pro-level features and 100% open source.',
       download: 'Download',
       browser: 'Try it in your browser',
-      platforms: 'iPad, Android, Windows, Mac, Linux and the web',
+      platforms: 'Linux, Android, iOS, Windows, Mac and the web',
       more: 'Scroll to the details',
     },
     engines: {
@@ -77,7 +77,7 @@ export const landingContent = brandTranslations({
       text: 'とびきりパワフルなブラシエンジンを搭載した無料のペイント・写真編集アプリ。プロ向けの機能を備え、100%オープンソースです。',
       download: 'ダウンロード',
       browser: 'ブラウザで試す',
-      platforms: 'iPad、Android、Windows、Mac、Linux、ウェブ',
+      platforms: 'Linux、Android、iOS、Windows、Mac、ウェブ',
       more: '下へスクロールして詳細を見る',
     },
     engines: {
@@ -136,7 +136,7 @@ export const landingContent = brandTranslations({
       text: '一款笔刷引擎超强的免费绘画和照片编辑应用。功能专业，100% 开源。',
       download: '下载',
       browser: '在浏览器中试用',
-      platforms: 'iPad、Android、Windows、Mac、Linux 和网页',
+      platforms: 'Linux、Android、iOS、Windows、Mac 和网页',
       more: '向下滚动查看详情',
     },
     engines: {
@@ -195,7 +195,7 @@ export const landingContent = brandTranslations({
       text: '一款筆刷引擎超強的免費繪畫與相片編輯應用程式。具備專業功能，100% 開源。',
       download: '下載',
       browser: '在瀏覽器中試用',
-      platforms: 'iPad、Android、Windows、Mac、Linux 和網頁',
+      platforms: 'Linux、Android、iOS、Windows、Mac 和網頁',
       more: '向下捲動查看詳細資訊',
     },
     engines: {
@@ -254,7 +254,7 @@ export const landingContent = brandTranslations({
       text: '브러시 엔진이 정말 강력한 무료 페인팅 및 사진 편집 앱. 전문가용 기능을 갖췄고 100% 오픈 소스입니다.',
       download: '다운로드',
       browser: '브라우저에서 사용해 보기',
-      platforms: 'iPad, Android, Windows, Mac, Linux와 웹',
+      platforms: 'Linux, Android, iOS, Windows, Mac과 웹',
       more: '아래로 스크롤해 자세히 보기',
     },
     engines: {
@@ -313,7 +313,7 @@ export const landingContent = brandTranslations({
       text: 'Una app gratuita de pintura y edición de fotos con un motor de pinceles potentísimo. Funciones profesionales y código 100 % abierto.',
       download: 'Descargar',
       browser: 'Pruébala en el navegador',
-      platforms: 'iPad, Android, Windows, Mac, Linux y web',
+      platforms: 'Linux, Android, iOS, Windows, Mac y web',
       more: 'Desplázate para ver los detalles',
     },
     engines: {
@@ -372,7 +372,7 @@ export const landingContent = brandTranslations({
       text: 'Um app grátis para pintar e editar fotos com um motor de pincéis potente pra valer. Recursos profissionais e código 100% aberto.',
       download: 'Baixar',
       browser: 'Experimente no navegador',
-      platforms: 'iPad, Android, Windows, Mac, Linux e web',
+      platforms: 'Linux, Android, iOS, Windows, Mac e web',
       more: 'Role para ver os detalhes',
     },
     engines: {
@@ -431,7 +431,7 @@ export const landingContent = brandTranslations({
       text: 'Aplikasi gratis untuk melukis dan mengedit foto dengan mesin kuas yang luar biasa kuat. Fiturnya setara perangkat profesional dan 100% sumber terbuka.',
       download: 'Unduh',
       browser: 'Coba di browser',
-      platforms: 'iPad, Android, Windows, Mac, Linux, dan web',
+      platforms: 'Linux, Android, iOS, Windows, Mac, dan web',
       more: 'Gulir untuk melihat detailnya',
     },
     engines: {
@@ -490,7 +490,7 @@ export const landingContent = brandTranslations({
       text: 'Une appli gratuite de peinture et de retouche photo avec un moteur de pinceaux sacrément puissant. Des fonctions professionnelles et un code 100 % open source.',
       download: 'Télécharger',
       browser: 'Essayer dans le navigateur',
-      platforms: 'iPad, Android, Windows, Mac, Linux et le web',
+      platforms: 'Linux, Android, iOS, Windows, Mac et le web',
       more: 'Faites défiler pour voir les détails',
     },
     engines: {
@@ -549,7 +549,7 @@ export const landingContent = brandTranslations({
       text: 'Eine kostenlose Mal- und Foto-App mit einer richtig starken Pinsel-Engine. Mit Profi-Funktionen und zu 100 % Open Source.',
       download: 'Herunterladen',
       browser: 'Im Browser ausprobieren',
-      platforms: 'iPad, Android, Windows, Mac, Linux und Web',
+      platforms: 'Linux, Android, iOS, Windows, Mac und Web',
       more: 'Nach unten zu den Details scrollen',
     },
     engines: {
@@ -608,7 +608,7 @@ export const landingContent = brandTranslations({
       text: 'Бесплатное приложение для рисования и обработки фото с невероятно мощным движком кистей. Профессиональные возможности и на 100% открытый код.',
       download: 'Скачать',
       browser: 'Попробовать в браузере',
-      platforms: 'iPad, Android, Windows, Mac, Linux и веб',
+      platforms: 'Linux, Android, iOS, Windows, Mac и веб',
       more: 'Прокрутите вниз, чтобы узнать больше',
     },
     engines: {
@@ -667,7 +667,7 @@ export const landingContent = brandTranslations({
       text: 'แอปวาดภาพและแต่งภาพฟรีที่มีเอนจินพู่กันทรงพลังสุด ๆ พร้อมเครื่องมือระดับมืออาชีพและเป็นโอเพนซอร์ส 100%',
       download: 'ดาวน์โหลด',
       browser: 'ลองใช้ในเบราว์เซอร์',
-      platforms: 'iPad, Android, Windows, Mac, Linux และเว็บ',
+      platforms: 'Linux, Android, iOS, Windows, Mac และเว็บ',
       more: 'เลื่อนลงเพื่อดูรายละเอียด',
     },
     engines: {
@@ -726,7 +726,7 @@ export const landingContent = brandTranslations({
       text: 'Ứng dụng vẽ và chỉnh ảnh miễn phí với engine cọ cực mạnh. Tính năng chuyên nghiệp, mã nguồn mở 100%.',
       download: 'Tải xuống',
       browser: 'Thử ngay trên trình duyệt',
-      platforms: 'iPad, Android, Windows, Mac, Linux và web',
+      platforms: 'Linux, Android, iOS, Windows, Mac và web',
       more: 'Cuộn xuống để xem chi tiết',
     },
     engines: {
@@ -785,7 +785,7 @@ export const landingContent = brandTranslations({
       text: 'İnanılmaz güçlü bir fırça motoruna sahip ücretsiz bir boyama ve fotoğraf düzenleme uygulaması. Profesyonel özellikler ve %100 açık kaynak.',
       download: 'İndir',
       browser: 'Tarayıcıda dene',
-      platforms: 'iPad, Android, Windows, Mac, Linux ve web',
+      platforms: 'Linux, Android, iOS, Windows, Mac ve web',
       more: 'Ayrıntılar için aşağı kaydır',
     },
     engines: {
@@ -844,7 +844,7 @@ export const landingContent = brandTranslations({
       text: 'Un’app gratuita per dipingere e ritoccare foto con un motore di pennelli potentissimo. Funzioni professionali e codice 100% open source.',
       download: 'Scarica',
       browser: 'Provala nel browser',
-      platforms: 'iPad, Android, Windows, Mac, Linux e web',
+      platforms: 'Linux, Android, iOS, Windows, Mac e web',
       more: 'Scorri per vedere i dettagli',
     },
     engines: {

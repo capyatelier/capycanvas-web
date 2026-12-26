@@ -49,101 +49,101 @@
   "set": {}
  },
  "comic-alpha-lock": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "2d1b300ec9b4c994",
   "scene": "tools/tour-video/scenes/comic/5-alpha-lock.py",
-  "scene_sha256": "eada4bf5c1c014d9e25d93edcf3edebba4f3be013dac60dec02dcc37020463ed",
+  "scene_sha256": "5a0707c2a1f10431d1884682d9b388f66eb0d4adc3716d549205977ed5005d5e",
   "set": {}
  },
  "comic-auto-flatting": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "2d1b300ec9b4c994",
   "scene": "tools/tour-video/scenes/comic/1-auto-flatting.py",
-  "scene_sha256": "1a028505e731fcb34beb2a56d97afc56d5e54f91f2afa76c0da80ff34afe0607",
+  "scene_sha256": "fcb5dd8cc64508914e8c94d87a7525c3aea17ed7c937ec5f531a1aa7051133f2",
   "set": {}
  },
  "comic-clipping-mask": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "2d1b300ec9b4c994",
   "scene": "tools/tour-video/scenes/comic/2-clipping-mask.py",
-  "scene_sha256": "e79debbcb4c33c25d78a6b2ba0b511fbc4df410ff9e0bb53af5ef33983609c05",
+  "scene_sha256": "3987f652f07a91674bfbe0d4057f5a37340e6d18c847799a3b80b5a4809faccd",
   "set": {}
  },
  "comic-focus-lines": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "2d1b300ec9b4c994",
   "scene": "tools/tour-video/scenes/comic/7-focus-lines.py",
-  "scene_sha256": "a4747056ee46eaca900d795f70d5879ec28ca99805d9a4c0df891d709f6db1c0",
+  "scene_sha256": "b5bf02d24ab704e9d70ff8eafb4bd19ce5b7f34643d8d3d8bab13eb18a629ac9",
   "set": {}
  },
  "comic-lasso-fill": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "2d1b300ec9b4c994",
   "scene": "tools/tour-video/scenes/comic/4-lasso-fill.py",
-  "scene_sha256": "0b2545a2f9d9096a6307a0d38cb313fcf3d98878df22dfb58ee387b3e74e8694",
+  "scene_sha256": "a07d4c82ddd40be2a4795569b5ae141f8d607ceb75edb24d76d6a61b73b393e0",
   "set": {}
  },
  "comic-layer-mask": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "2d1b300ec9b4c994",
   "scene": "tools/tour-video/scenes/comic/3-layer-mask.py",
-  "scene_sha256": "64dbc4b3db927a23cc451307638ef2c39bb358cbece51fb083bad8a31e15a749",
+  "scene_sha256": "b654326d3ec058c0358590da440a53412bb5f64f42308a703c636a51df717bc2",
   "set": {}
  },
  "comic-symmetry-ruler": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "2d1b300ec9b4c994",
   "scene": "tools/tour-video/scenes/comic/6-symmetry-ruler.py",
-  "scene_sha256": "72d2d917b297b144d4f8a56d290c3f2a497cf59542a735f4ee928f2423f5e5e4",
+  "scene_sha256": "683d2767c964366b9d36255dfbd004281d30a3c1d16aa3d76f4f487a0799229f",
   "set": {}
  },
  "effects-kaleidoscope": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "2d1b300ec9b4c994",
   "scene": "tools/tour-video/scenes/effects/2-kaleidoscope.py",
-  "scene_sha256": "73936b5a78a22585734a6a6f4dbefd643f64495efd08039324b013501e5e3c0c",
+  "scene_sha256": "716387d143864961939cfa7d3ba0b64aa64f529806a31ad46f9e9b1ec2c5ba31",
   "set": {}
  },
  "effects-live-halftone": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "2d1b300ec9b4c994",
   "scene": "tools/tour-video/scenes/effects/1-live-halftone.py",
-  "scene_sha256": "c9ba76dec531b1f91b97760482469b4aabafa5c88184d538621b595090b116fd",
+  "scene_sha256": "8aa61abbe240d319bf268f545b6626d0e4357f60e5825c92c2481447d2e33bc2",
   "set": {}
  },
  "effects-moving-water": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "2d1b300ec9b4c994",
   "scene": "tools/tour-video/scenes/effects/7-moving-water.py",
-  "scene_sha256": "32e7cc2f67b7e6eb838d14c92abd7e4a741f3de1bab7753fe659fdd3e44ae082",
+  "scene_sha256": "5d2d8b5c2969e94158f9dfa17d51e3bebc8c1b58b10b9d8d428a8d47eb47c8ed",
   "set": {}
  },
  "effects-pencil": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "2d1b300ec9b4c994",
   "scene": "tools/tour-video/scenes/effects/3-pencil.py",
-  "scene_sha256": "70f8492bb0a49325d178e5a351ce98ece30235f9a378a9717e6247a42fafb677",
+  "scene_sha256": "f1a275e6e90eb8cf6143348671d9658f95715c17d0eb7417fb67184d374f2d7d",
   "set": {}
  },
  "effects-pixel-mosaic": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "2d1b300ec9b4c994",
   "scene": "tools/tour-video/scenes/effects/5-pixel-mosaic.py",
-  "scene_sha256": "cd1ec1fa8ceeeb45ccdc1297740a29260609c066c4e76f9a3e63f023a797c6a6",
+  "scene_sha256": "faec3d360c839f792c9c7cd62df000b11943d84f3d52eb5616e8284444e2834d",
   "set": {}
  },
  "effects-posterize": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "2d1b300ec9b4c994",
   "scene": "tools/tour-video/scenes/effects/4-posterize.py",
-  "scene_sha256": "91fa8f477d229d7af88d61c93092a4eabede9ce6bf5da4ffb4f7a1edfc1cc1ae",
+  "scene_sha256": "21e6d6d7e096eed908808e51d4dfbd503c6639861aba343b0d0a7700dd784807",
   "set": {}
  },
  "effects-vhs": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "2d1b300ec9b4c994",
   "scene": "tools/tour-video/scenes/effects/6-vhs.py",
-  "scene_sha256": "684b773cb15c10869dedf07da3711ed2a15ff0050711b94443e9a23f7b1db207",
+  "scene_sha256": "b1a5618434cdb797eded6dc020e1de8be7ea69a85a32ad2d08ff3d20be2e21d6",
   "set": {}
  },
  "graphite-chalk": {
@@ -196,17 +196,17 @@
   "set": {}
  },
  "hdr-32-bit-float": {
-  "app": "v1.1.0-2623-gb475f61982",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "2d1b300ec9b4c994",
   "scene": "tools/tour-video/scenes/hdr/4-32-bit-float.py",
-  "scene_sha256": "e122595f4e1c4163badd48803f1795aa9f5747d0a3b85d12fe8467a09a0e3ebf",
+  "scene_sha256": "ffaf2cdf636bfd171fb9f63eddedbca7e91e26ae73051ed53368e4d3dddcde61",
   "set": {}
  },
  "hdr-color-spaces": {
-  "app": "v1.1.0-2622-g39a3fc05e3-dirty",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "2d1b300ec9b4c994",
   "scene": "tools/tour-video/scenes/hdr/6-color-spaces.py",
-  "scene_sha256": "27081038bb0856366c64813fc50a81eb3ddb1a9b69a45f93120b145f2fd73671",
+  "scene_sha256": "46a297c1ce10ec6fdf20842ea39456fac9278af9f7e4224b111728c680be4b68",
   "set": {}
  },
  "hdr-color-wheel": {
@@ -273,10 +273,10 @@
   "set": {}
  },
  "ink-smoothing": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "2d1b300ec9b4c994",
   "scene": "tools/tour-video/scenes/ink/2-smoothing.py",
-  "scene_sha256": "421168210585e4a736ba9b38fa18e6490f421758b1cb3a2f2fbcbea27d2ddad3",
+  "scene_sha256": "ac891e086620e3c4419c568c51b64d2688e61883a10ed271b06c01f8b5393f2c",
   "set": {}
  },
  "ink-sumi-brush": {
@@ -350,10 +350,10 @@
   "set": {}
  },
  "paint-double-loading": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "ac470c52957af673",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "de9e4f564182f909",
   "scene": "tools/tour-video/scenes/paint/6-double-loading.py",
-  "scene_sha256": "296e4f1bb5e5563c12591cd188e7f8be18450e53dc4a5312531bef14570c98ff",
+  "scene_sha256": "21e2ce8ddc6ef52728a300f4a443a5ebb4dc5dac6faed356b639d6d81c9e4988",
   "set": {}
  },
  "paint-glazing": {
@@ -371,10 +371,10 @@
   "set": {}
  },
  "paint-impasto": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "ac470c52957af673",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "de9e4f564182f909",
   "scene": "tools/tour-video/scenes/paint/2-impasto.py",
-  "scene_sha256": "1384e7bfbc1c29185b3bab9c179f11b9ff4a6464742c1f1766156f8f5b4ae737",
+  "scene_sha256": "672cf30aeef32c57ea6546460b6fb39e7a5bfd50b0872476a83ea309b5df7e25",
   "set": {}
  },
  "paint-pigment-mixing": {
@@ -392,80 +392,80 @@
   "set": {}
  },
  "photo-dehaze": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "2d1b300ec9b4c994",
   "scene": "tools/tour-video/scenes/photo/5-dehaze.py",
-  "scene_sha256": "d58e44a6a056e9692770dee2113a5286c2aa9b12d86038adb9f22ffd860e8c0b",
+  "scene_sha256": "fffb5b8cd246c6e99bc236922774264ea79a80d9911443a484d405a9154d6b6c",
   "set": {}
  },
  "photo-dodge-and-burn": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "2d1b300ec9b4c994",
   "scene": "tools/tour-video/scenes/photo/3-dodge-and-burn.py",
-  "scene_sha256": "22840f58e5090627d429ba52f3383f41499da4af81d3b5d035558a256daafdf9",
+  "scene_sha256": "b05d0a292e67f098b4067715102f54e71f0759cbb108ddac27f191f3115d02a2",
   "set": {}
  },
  "photo-frequency-separation": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "2d1b300ec9b4c994",
   "scene": "tools/tour-video/scenes/photo/1-frequency-separation.py",
-  "scene_sha256": "6f291bc8894e8e17f7b7caf05940c6a73d21c02f3f7f7548b65b9624505ba265",
+  "scene_sha256": "4aad597c6e02c861c505640adba8a03ca09af9b9ff46537da690efc88962b65b",
   "set": {}
  },
  "photo-luminosity-masks": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "2d1b300ec9b4c994",
   "scene": "tools/tour-video/scenes/photo/2-luminosity-masks.py",
-  "scene_sha256": "2bd14645b2648113d22ff3d2e30f83cc604a70002220f3bf655d1e7f3bcc00bc",
+  "scene_sha256": "6c79de717956b6e5131349a2928e8fc0ec041d003f45cc34eb29086520bc16f6",
   "set": {}
  },
  "photo-on-image-curves": {
-  "app": "v1.1.0-2623-gb475f61982",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "2d1b300ec9b4c994",
   "scene": "tools/tour-video/scenes/photo/4-on-image-curves.py",
-  "scene_sha256": "05e1d17a0f8a66d9059b8e5b48b933df0c5a7942506f1c61321c205037bfe800",
+  "scene_sha256": "1dc969134691373fb22fd51cddc9f7b519a8f8c1bab48e3294f2faff873d90bc",
   "set": {}
  },
  "photo-selective-hue": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "2d1b300ec9b4c994",
   "scene": "tools/tour-video/scenes/photo/7-selective-hue.py",
-  "scene_sha256": "302aff192ebebd8f21f20b7568eb48a40b08a045602f076a766b6f4582ea2f37",
+  "scene_sha256": "62a4be78e5fe7e8a720d0f10a89211006a0755ad6f55f1277dbbb9062fb2dcfa",
   "set": {}
  },
  "photo-spot-healing": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "2d1b300ec9b4c994",
   "scene": "tools/tour-video/scenes/photo/6-spot-healing.py",
-  "scene_sha256": "68614fd4acf4c75d45fb274fe0d34a1079531c001a9930c06e176a1637d4cba1",
+  "scene_sha256": "b23493d28feb2994a8d9c19b11a49e213782fc3dac0f1805aa9615581cc8b82d",
   "set": {}
  },
  "vector-bezier-handles": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "2d1b300ec9b4c994",
   "scene": "tools/tour-video/scenes/vector/4-bezier-handles.py",
-  "scene_sha256": "1ccb9d58dbfc10255e25c6b36a25c4c6a6033db500ece63e692263255999142a",
+  "scene_sha256": "c905b63c0888f018099e31c8dc7eca79bad2f346e61aabb18a32f5142dfd0812",
   "set": {}
  },
  "vector-compound-path": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "2d1b300ec9b4c994",
   "scene": "tools/tour-video/scenes/vector/7-compound-path.py",
-  "scene_sha256": "67dbd8dbd6bbebadb66d0f40c2bfd14a791d45802aaf8859c1b52df868f483c1",
+  "scene_sha256": "9163698d01488ceaf3579a953bc3f444355f85fc9d3304140f709c689e7e22c3",
   "set": {}
  },
  "vector-erase-to-intersection": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "2d1b300ec9b4c994",
   "scene": "tools/tour-video/scenes/vector/1-erase-to-intersection.py",
-  "scene_sha256": "ec99e611b31dbd627554cdced2e5141953a85186bf1732b53df6f431f460f8d2",
+  "scene_sha256": "d31f8b516af7cd2693e6994ee736f834c20b701305b126d024275200e8cdac3e",
   "set": {}
  },
  "vector-flood-fill": {
-  "app": "v1.1.0-2622-g39a3fc05e3",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.1-1-g173884cc17",
+  "build": "2d1b300ec9b4c994",
   "scene": "tools/tour-video/scenes/vector/2-vector-flood-fill.py",
-  "scene_sha256": "3c55134cdb481ee5b37d24cb9b6800afd10f5c44ef20e01c3e889d967421863f",
+  "scene_sha256": "253560077720f851d73be2967774613518c122d144f13b90dca5b10828cbaa4f",
   "set": {}
  },
  "vector-line-weight": {

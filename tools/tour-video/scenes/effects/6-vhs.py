@@ -1,20 +1,20 @@
 from art import ASSETS
-from kits.effects import add_moving_filter, run_clock, turn
+from kits.bars import bars, dragged, trial
 
 TAB = 'effects'
 CLIP = 'effects-vhs'
 CHIP = 'VHS'
-SHOWS = 'A painting of a red tree wears out like an old tape: the edges tear into lines, the colors bleed and static crawls over it.'
-PLAN = {'tracking': [[0, 0], [0.5, 10], [1.4, 28], [2.1, 14], [3.0, 30], [3.9, 18], [5.0, 25], [6.2, 25]], 'noise': [[0, 0], [0.7, 45], [6.2, 45]], 'lines': [[0, 0], [0.6, 60], [6.2, 60]], 'seconds': 6.3}
+SHOWS = "A painting of a red tree wears out like an old tape. Tracking, Noise and Scanlines are dragged up on the filter's bar: the edges tear into lines, static crawls over the picture and dark bands cross it."
+WINDOW = {'scale': 2.1, 'side': 200}
+PLAN = {'tracking': [[0, 0], [0.15, 0], [1.0, 0.95], [1.35, 0.6], [1.6, 0.75]], 'noise': [[0, 0], [0.12, 0], [0.8, 0.5], [0.95, 0.45]], 'lines': [[0, 0], [0.12, 0], [0.85, 0.75], [1.0, 0.7]]}
 
 
 def film(app, plan):
+    bars(app)
     app.open(ASSETS / 'effects/scarlet-tree.jpg')
     app.show()
     app.fit()
-    layer = add_moving_filter(app, 'vhs', distance=0, noise=0, lines=0)
-    for key, name in (('distance', 'tracking'), ('noise', 'noise'), ('lines', 'lines')):
-        turn(app, layer, key, plan[name])
-    run_clock(app, layer, plan['seconds'])
-    app.wait(plan['seconds'])
-    app.film(hold=True)
+    trial(app, 'vhs', distance=0, noise=0, lines=0)
+    app.wait(0.2)
+    for label, stops in (('Tracking', plan['tracking']), ('Noise', plan['noise']), ('Scanlines', plan['lines'])):
+        dragged(app, label, [0, 1], stops, glide_s=0.28)

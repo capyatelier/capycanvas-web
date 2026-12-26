@@ -6,7 +6,6 @@ from kits.liquify import floated
 
 CREAM = '#f8f1e3'
 NAVY = '#14213d'
-PALM_REST_S = 1.5
 
 
 def vector_desk(app, paper=CREAM, grain=None, **frame):
@@ -22,10 +21,6 @@ def pen(app, size, code):
     app.act('select_brush', id=1)
     app.act('set_brush_size', value=size)
     app.color(srgb(code))
-
-
-def swap_color(app, code):
-    app.later('color', action={'op': 'set_slot', 'slot': 'foreground', 'color': {'space': 'Srgb', 'rgba': [*srgb(code), 1.0]}})
 
 
 def figure(app, shape, center, radius, seconds=0.3, rise=None):
@@ -49,7 +44,6 @@ def panel_scrolled(app, panel, at, size, by):
 
 def finger_edits(app):
     app.act('preferences', action={'type': 'edit', 'id': 'finger_drawing', 'value': 1})
-    app.wait(PALM_REST_S)
     app.run()
 
 

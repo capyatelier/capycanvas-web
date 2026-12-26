@@ -1,47 +1,30 @@
 from art import ASSETS
-from kits.photo import adjust, bar, eased, edit, flat, slide, still, take, tones
+from kits.bars import bars, chosen, dragged, tapped
 
 TAB = 'photo'
 CLIP = 'photo-luminosity-masks'
 CHIP = 'Luminosity masks'
-SHOWS = 'A hill at sunset turns into its own black and white mask, bright sky in and dark land out. Then the sky warms up and the land stays as it was.'
-PLAN = {'low': -1.95, 'high': 6.0, 'softness': 2.0, 'warmth': 70, 'mask_on': [0.15, 1.35], 'mask_off': [2.15, 1.35], 'warm': [3.3, 2.3]}
-
-WINDOW = {'side': 330}
+SHOWS = 'The highlights and the lighter midtones are tapped in the Tonal Range bar, and only the bright sky is selected. Then Temperature is dragged up: the sky warms and the dark land stays as it was.'
+WINDOW = {'scale': 2.1, 'side': 200, 'above': 7}
+PLAN = {'temperature': [(0, 0), (0.2, 0), (1.5, 62), (1.8, 58), (2.8, 85), (3.0, 85)]}
 
 
 def film(app, plan):
+    bars(app, tools=True)
     app.open(ASSETS / 'photo/ridge.jpg')
     app.show()
     app.fit()
-    photo = app.layers()[0]['id']
-    pick = lambda: (app.layer('select', id=photo, mask=False), tones(app, plan['low'], plan['high'], plan['softness']))
-    pick()
-    warmth = adjust(app, 'white_balance')
-    app.layer('select', id=photo, mask=False)
-    app.invoke('deselect')
-    black = flat(app, 0.0)
-    app.layer('visibility', id=black, value=False)
-    pick()
-    app.layer('select', id=black, mask=False)
-    white = flat(app, 1.0)
-    app.layer('visibility', id=black, value=True)
-    app.invoke('deselect')
-    app.fit()
-    mask = still(app, 'mask', settle_s=6)
-    for layer in (white, black):
-        app.layer('visibility', id=layer, value=False)
-    start, seconds = plan['warm']
-    slide(app, warmth, 'temperature', [(0, 0), (seconds, plan['warmth'])])
-    photo_take = take(app, 'photo', hold=True)
-
-    def picture(t, k):
-        on, off = eased(t, *plan['mask_on']) * 1920, eased(t, *plan['mask_off']) * 1920
-        image = photo_take.picture(max(0, k - round(start * 30))).copy()
-        if on > off:
-            image[:, round(off):round(on)] = mask.picture(0)[:, round(off):round(on)]
-        for x in (on, off):
-            bar(image, x)
-        return image
-
-    edit(app, start + seconds, picture)
+    app.invoke('tonal_select')
+    app.wait(0.4)
+    app.run()
+    app.wait(0.1)
+    swatch = lambda name: next(row['label'] for row in app.controls() if row['label'].startswith(f'{name} ·'))
+    tapped(app, swatch('Highlights'))
+    app.wait(0.35)
+    chosen(app, 'Add to selection', glide_s=0.3)
+    chosen(app, swatch('Mid-highlights'), glide_s=0.3)
+    app.wait(0.45)
+    app.later('effect', action={'op': 'try_filter', 'effect': 'white_balance'})
+    app.wait(0.35)
+    app.film()
+    dragged(app, 'Temperature', (-100, 100), plan['temperature'], glide_s=0.25)

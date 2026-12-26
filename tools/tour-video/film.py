@@ -14,7 +14,7 @@ EDGE, HEADER, CLOCK = 6, 48, 60
 PANELS = ['toolbar', 'commands', 'brushes', 'brush_sets', 'filter_types', 'sculpt_sets', 'tools', 'tool_settings', 'color', 'palettes',
           'sizes', 'layers', 'adjustments', 'properties', 'stats', 'navigator', 'proof', 'histogram', 'waveform']
 TITLES = {'tool_settings': 'Tool', 'color': 'Color', 'layers': 'Layers', 'properties': 'Properties', 'histogram': 'Histogram', 'proof': 'Proof',
-          'navigator': 'Navigator', 'adjustments': 'Filters', 'brushes': 'Tool Set', 'sizes': 'Brush size'}
+          'navigator': 'Navigator', 'adjustments': 'Filters', 'brushes': 'Tool Set', 'sizes': 'Brush size', 'palettes': 'Palettes', 'toolbar': 'Tools'}
 DOT_PX = 19 * 2.4
 
 

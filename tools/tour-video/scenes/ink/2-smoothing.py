@@ -10,8 +10,8 @@ from pens import arcs, paced, soften
 TAB = 'ink'
 CLIP = 'ink-smoothing'
 CHIP = 'Smoothing'
-SHOWS = 'A shaky spiral is inked over the same spiral in pink. Then it pulls itself round while Smoothing is dragged with Update last stroke ticked, and the pink one stays behind to compare.'
-PLAN = {'pen': 1, 'size': 68, 'ink': '#16203f', 'ghost': '#f0b3a3', 'paper': '#fbf7ee', 'at': [645, 480], 'reach': [[84, 392], [78, 372]], 'turns': 2.1, 'from': 2.5,
+SHOWS = 'A shaky black spiral is inked. Update last stroke is ticked, and the spiral pulls itself round while the Smoothing slider is dragged.'
+PLAN = {'pen': 1, 'size': 68, 'ink': '#16203f', 'paper': '#fbf7ee', 'at': [645, 480], 'reach': [[84, 392], [78, 372]], 'turns': 2.1, 'from': 2.5,
         'shake': 15, 'wavelength': 92, 'seed': 4, 'pace': [[0, 900], [0.2, 1450], [0.9, 2000], [1, 1500]], 'thin': 0.045, 'thick': 0.36, 'swells': 2.5,
         'panel': [1110, 96], 'panel_size': [560, 540], 'drag': [[0, 0.02], [0.55, 0.36], [0.7, 0.38], [1.6, 0.64], [2.1, 0.76]]}
 
@@ -43,9 +43,6 @@ def film(app, plan):
     app.press('set_tool_setting', id='smoothing_strength', value=0.0)
     swell = lambda u, x, y: plan['thin'] + (plan['thick'] - plan['thin']) * (0.5 + 0.5 * math.cos(2 * math.pi * plan['swells'] * u)) ** 1.3
     spiral = paced(shaky_spiral(plan), plan['pace'], swell, corner=0, depth=0.0, smooth=False, lift=0.02)
-    app.color(srgb(plan['ghost']))
-    app.pen(spiral)
-    app.run()
     app.color(srgb(plan['ink']))
     app.pen(spiral, gap=0.0, hover_s=0.05)
     x, y, w, h = app.find('Update last stroke', 'CheckBox')
