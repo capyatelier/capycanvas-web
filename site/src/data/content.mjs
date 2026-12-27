@@ -56,6 +56,7 @@ export const content = brandTranslations({
         mac: 'The beta replaces the regular app.',
         linux: '',
         windows: 'For PCs with Intel or AMD processors.',
+        windowsArm: 'For PCs with Snapdragon or other ARM processors.',
         other: ''
       },
       howToJoin: 'How to join',
@@ -108,6 +109,8 @@ export const content = brandTranslations({
       },
       windows: {
         arm: 'On a PC with a Snapdragon or other ARM processor, download the {arm64} instead.',
+        intel: 'On a PC with an Intel or AMD processor, download the {x64} instead.',
+        x64: 'x64 installer',
         arm64: 'ARM64 installer',
         update: 'To update the beta, download and run the installer again.',
         remove: 'To remove the beta, uninstall it in **Settings > Apps**.'
@@ -168,6 +171,7 @@ export const content = brandTranslations({
         mac: 'ベータ版は正式版と置き換わります。',
         linux: '',
         windows: 'Intel または AMD のプロセッサを搭載した PC 用です。',
+        windowsArm: 'Snapdragon などの ARM プロセッサを搭載した PC 用です。',
         other: ''
       },
       howToJoin: '参加方法',
@@ -220,6 +224,8 @@ export const content = brandTranslations({
       },
       windows: {
         arm: 'Snapdragon などの ARM プロセッサを搭載した PC では、代わりに{arm64}をダウンロードします。',
+        intel: 'Intel または AMD のプロセッサを搭載した PC では、代わりに{x64}をダウンロードします。',
+        x64: 'x64 版インストーラー',
         arm64: 'ARM64 版インストーラー',
         update: 'ベータ版をアップデートするには、インストーラーをもう一度ダウンロードして実行します。',
         remove: 'ベータ版を削除するには、**設定 > アプリ** でアンインストールします。'
@@ -280,6 +286,7 @@ export const content = brandTranslations({
         mac: '测试版会取代正式版。',
         linux: '',
         windows: '适用于搭载 Intel 或 AMD 处理器的电脑。',
+        windowsArm: '适用于搭载 Snapdragon 等 ARM 处理器的电脑。',
         other: ''
       },
       howToJoin: '如何加入',
@@ -332,6 +339,8 @@ export const content = brandTranslations({
       },
       windows: {
         arm: '如果电脑搭载 Snapdragon 等 ARM 处理器，请改为下载{arm64}。',
+        intel: '如果电脑搭载 Intel 或 AMD 处理器，请改为下载{x64}。',
+        x64: 'x64 安装程序',
         arm64: 'ARM64 安装程序',
         update: '要更新测试版，请重新下载并运行安装程序。',
         remove: '要移除测试版，请在**设置 > 应用**中卸载。'
@@ -392,6 +401,7 @@ export const content = brandTranslations({
         mac: '測試版會取代正式版。',
         linux: '',
         windows: '適用於搭載 Intel 或 AMD 處理器的電腦。',
+        windowsArm: '適用於搭載 Snapdragon 等 ARM 處理器的電腦。',
         other: ''
       },
       howToJoin: '如何加入',
@@ -444,6 +454,8 @@ export const content = brandTranslations({
       },
       windows: {
         arm: '如果電腦搭載 Snapdragon 等 ARM 處理器，請改為下載{arm64}。',
+        intel: '如果電腦搭載 Intel 或 AMD 處理器，請改為下載{x64}。',
+        x64: 'x64 安裝程式',
         arm64: 'ARM64 安裝程式',
         update: '若要更新測試版，請重新下載並執行安裝程式。',
         remove: '若要移除測試版，請在**設定 > 應用程式**中解除安裝。'
@@ -504,6 +516,7 @@ export const content = brandTranslations({
         mac: '베타가 정식 버전을 대신합니다.',
         linux: '',
         windows: 'Intel 또는 AMD 프로세서를 쓰는 PC용입니다.',
+        windowsArm: 'Snapdragon 같은 ARM 프로세서를 쓰는 PC용입니다.',
         other: ''
       },
       howToJoin: '참여 방법',
@@ -556,6 +569,8 @@ export const content = brandTranslations({
       },
       windows: {
         arm: 'Snapdragon 같은 ARM 프로세서를 쓰는 PC라면 대신 {arm64}을 내려받으세요.',
+        intel: 'Intel 또는 AMD 프로세서를 쓰는 PC라면 대신 {x64}을 내려받으세요.',
+        x64: 'x64 설치 프로그램',
         arm64: 'ARM64 설치 프로그램',
         update: '베타를 업데이트하려면 설치 프로그램을 다시 내려받아 실행하세요.',
         remove: '베타를 제거하려면 **설정 > 앱**에서 제거하세요.'

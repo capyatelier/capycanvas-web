@@ -92,6 +92,7 @@ export const additionalContent = {
         "mac": "La beta sustituye a la versión estable.",
         "linux": "",
         "windows": "Para PC con procesador Intel o AMD.",
+        "windowsArm": "Para PC con procesador Snapdragon u otro ARM.",
         "other": ""
       },
       "howToJoin": "Cómo unirse",
@@ -144,6 +145,8 @@ export const additionalContent = {
       },
       "windows": {
         "arm": "En un PC con procesador Snapdragon u otro ARM, descargue el {arm64}.",
+        "intel": "En un PC con procesador Intel o AMD, descargue el {x64}.",
+        "x64": "instalador x64",
         "arm64": "instalador ARM64",
         "update": "Para actualizar la beta, vuelva a descargar y ejecutar el instalador.",
         "remove": "Para quitar la beta, desinstálela en **Configuración > Aplicaciones**."
@@ -256,6 +259,7 @@ export const additionalContent = {
         "mac": "O beta substitui a versão estável.",
         "linux": "",
         "windows": "Para PCs com processador Intel ou AMD.",
+        "windowsArm": "Para PCs com processador Snapdragon ou outro ARM.",
         "other": ""
       },
       "howToJoin": "Como participar",
@@ -308,6 +312,8 @@ export const additionalContent = {
       },
       "windows": {
         "arm": "Em um PC com processador Snapdragon ou outro ARM, baixe o {arm64}.",
+        "intel": "Em um PC com processador Intel ou AMD, baixe o {x64}.",
+        "x64": "instalador x64",
         "arm64": "instalador ARM64",
         "update": "Para atualizar o beta, baixe e execute o instalador de novo.",
         "remove": "Para remover o beta, desinstale-o em **Configurações > Aplicativos**."
@@ -420,6 +426,7 @@ export const additionalContent = {
         "mac": "Beta menggantikan versi stabil.",
         "linux": "",
         "windows": "Untuk PC dengan prosesor Intel atau AMD.",
+        "windowsArm": "Untuk PC dengan prosesor Snapdragon atau ARM lainnya.",
         "other": ""
       },
       "howToJoin": "Cara bergabung",
@@ -472,6 +479,8 @@ export const additionalContent = {
       },
       "windows": {
         "arm": "Di PC dengan prosesor Snapdragon atau ARM lainnya, unduh {arm64}.",
+        "intel": "Di PC dengan prosesor Intel atau AMD, unduh {x64}.",
+        "x64": "penginstal x64",
         "arm64": "penginstal ARM64",
         "update": "Untuk memperbarui beta, unduh dan jalankan penginstal lagi.",
         "remove": "Untuk menghapus beta, copot pemasangannya di **Pengaturan > Aplikasi**."
@@ -584,6 +593,7 @@ export const additionalContent = {
         "mac": "La bêta remplace la version stable.",
         "linux": "",
         "windows": "Pour les PC avec un processeur Intel ou AMD.",
+        "windowsArm": "Pour les PC avec un processeur Snapdragon ou un autre processeur ARM.",
         "other": ""
       },
       "howToJoin": "Comment participer",
@@ -636,6 +646,8 @@ export const additionalContent = {
       },
       "windows": {
         "arm": "Sur un PC avec un processeur Snapdragon ou un autre processeur ARM, téléchargez plutôt l'{arm64}.",
+        "intel": "Sur un PC avec un processeur Intel ou AMD, téléchargez plutôt l'{x64}.",
+        "x64": "installateur x64",
         "arm64": "installateur ARM64",
         "update": "Pour mettre à jour la bêta, téléchargez et lancez de nouveau l'installateur.",
         "remove": "Pour supprimer la bêta, désinstallez-la dans **Paramètres > Applications**."
@@ -748,6 +760,7 @@ export const additionalContent = {
         "mac": "Die Beta ersetzt die stabile Version.",
         "linux": "",
         "windows": "Für PCs mit Intel- oder AMD-Prozessor.",
+        "windowsArm": "Für PCs mit Snapdragon- oder anderem ARM-Prozessor.",
         "other": ""
       },
       "howToJoin": "So nehmen Sie teil",
@@ -800,6 +813,8 @@ export const additionalContent = {
       },
       "windows": {
         "arm": "Auf einem PC mit Snapdragon- oder anderem ARM-Prozessor laden Sie stattdessen das {arm64} herunter.",
+        "intel": "Auf einem PC mit Intel- oder AMD-Prozessor laden Sie stattdessen das {x64} herunter.",
+        "x64": "x64-Installationsprogramm",
         "arm64": "ARM64-Installationsprogramm",
         "update": "Um die Beta zu aktualisieren, laden Sie das Installationsprogramm erneut herunter und führen es aus.",
         "remove": "Um die Beta zu entfernen, deinstallieren Sie sie unter **Einstellungen > Apps**."
@@ -912,6 +927,7 @@ export const additionalContent = {
         "mac": "Бета-версия заменяет обычную.",
         "linux": "",
         "windows": "Для ПК с процессором Intel или AMD.",
+        "windowsArm": "Для ПК с процессором Snapdragon или другим ARM.",
         "other": ""
       },
       "howToJoin": "Как присоединиться",
@@ -964,6 +980,8 @@ export const additionalContent = {
       },
       "windows": {
         "arm": "На ПК с процессором Snapdragon или другим ARM скачайте вместо этого {arm64}.",
+        "intel": "На ПК с процессором Intel или AMD скачайте вместо этого {x64}.",
+        "x64": "установщик x64",
         "arm64": "установщик ARM64",
         "update": "Чтобы обновить бета-версию, скачайте и запустите установщик ещё раз.",
         "remove": "Чтобы удалить бета-версию, откройте **Параметры > Приложения**."
@@ -1076,6 +1094,7 @@ export const additionalContent = {
         "mac": "เวอร์ชันเบต้าจะแทนที่เวอร์ชันเสถียร",
         "linux": "",
         "windows": "สำหรับพีซีที่ใช้โปรเซสเซอร์ Intel หรือ AMD",
+        "windowsArm": "สำหรับพีซีที่ใช้โปรเซสเซอร์ Snapdragon หรือ ARM อื่น",
         "other": ""
       },
       "howToJoin": "วิธีเข้าร่วม",
@@ -1128,6 +1147,8 @@ export const additionalContent = {
       },
       "windows": {
         "arm": "หากพีซีใช้โปรเซสเซอร์ Snapdragon หรือ ARM อื่น ให้ดาวน์โหลด{arm64}แทน",
+        "intel": "หากพีซีใช้โปรเซสเซอร์ Intel หรือ AMD ให้ดาวน์โหลด{x64}แทน",
+        "x64": "ตัวติดตั้ง x64",
         "arm64": "ตัวติดตั้ง ARM64",
         "update": "หากต้องการอัปเดตเวอร์ชันเบต้า ให้ดาวน์โหลดและเรียกใช้ตัวติดตั้งอีกครั้ง",
         "remove": "หากต้องการลบเวอร์ชันเบต้า ให้ถอนการติดตั้งใน **การตั้งค่า > แอป**"
@@ -1240,6 +1261,7 @@ export const additionalContent = {
         "mac": "Bản beta thay thế bản ổn định.",
         "linux": "",
         "windows": "Dành cho PC dùng bộ xử lý Intel hoặc AMD.",
+        "windowsArm": "Dành cho PC dùng bộ xử lý Snapdragon hoặc ARM khác.",
         "other": ""
       },
       "howToJoin": "Cách tham gia",
@@ -1292,6 +1314,8 @@ export const additionalContent = {
       },
       "windows": {
         "arm": "Trên PC dùng bộ xử lý Snapdragon hoặc ARM khác, hãy tải {arm64}.",
+        "intel": "Trên PC dùng bộ xử lý Intel hoặc AMD, hãy tải {x64}.",
+        "x64": "trình cài đặt x64",
         "arm64": "trình cài đặt ARM64",
         "update": "Để cập nhật bản beta, hãy tải và chạy lại trình cài đặt.",
         "remove": "Để gỡ bản beta, hãy gỡ cài đặt trong **Cài đặt > Ứng dụng**."
@@ -1404,6 +1428,7 @@ export const additionalContent = {
         "mac": "Beta, kararlı sürümün yerini alır.",
         "linux": "",
         "windows": "Intel veya AMD işlemcili bilgisayarlar içindir.",
+        "windowsArm": "Snapdragon veya başka bir ARM işlemcili bilgisayarlar içindir.",
         "other": ""
       },
       "howToJoin": "Nasıl katılınır",
@@ -1456,6 +1481,8 @@ export const additionalContent = {
       },
       "windows": {
         "arm": "Snapdragon veya başka bir ARM işlemcili bilgisayarda bunun yerine {arm64} indirin.",
+        "intel": "Intel veya AMD işlemcili bilgisayarda bunun yerine {x64} indirin.",
+        "x64": "x64 yükleyicisini",
         "arm64": "ARM64 yükleyicisini",
         "update": "Betayı güncellemek için yükleyiciyi yeniden indirip çalıştırın.",
         "remove": "Betayı kaldırmak için **Ayarlar > Uygulamalar** bölümünü açın."
@@ -1568,6 +1595,7 @@ export const additionalContent = {
         "mac": "La beta sostituisce la versione stabile.",
         "linux": "",
         "windows": "Per PC con processore Intel o AMD.",
+        "windowsArm": "Per PC con processore Snapdragon o un altro ARM.",
         "other": ""
       },
       "howToJoin": "Come partecipare",
@@ -1620,6 +1648,8 @@ export const additionalContent = {
       },
       "windows": {
         "arm": "Su un PC con processore Snapdragon o un altro ARM, scarica invece il {arm64}.",
+        "intel": "Su un PC con processore Intel o AMD, scarica invece il {x64}.",
+        "x64": "programma di installazione x64",
         "arm64": "programma di installazione ARM64",
         "update": "Per aggiornare la beta, scarica ed esegui di nuovo il programma di installazione.",
         "remove": "Per rimuovere la beta, disinstallala in **Impostazioni > App**."

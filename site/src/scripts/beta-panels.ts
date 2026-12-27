@@ -1,4 +1,4 @@
-import { showPlatformPick } from './docs-platform';
+import { armProcessor, currentPlatform, showPlatformPick } from './docs-platform';
 
 export function initBetaPanels() {
   const page = document.querySelector<HTMLElement>('[data-beta]');
@@ -14,10 +14,15 @@ export function initBetaPanels() {
     if (!still.matches) element.animate([{ opacity: 0, translate: from }, { opacity: 1, translate: '0 0' }], { duration: 200, easing: 'ease-out' });
   };
   const join = page.querySelector<HTMLAnchorElement>('[data-join]')!;
-  const choice = showPlatformPick()!;
-  join.href = `#${choice.dataset.panel}`;
-  join.textContent = choice.dataset.link!;
-  join.parentElement!.hidden = false;
+  const pickDevice = async () => {
+    const platform = currentPlatform();
+    const arm = platform === 'windows' && await armProcessor();
+    for (const variant of page.querySelectorAll<HTMLElement>('[data-architecture]')) variant.hidden = (variant.dataset.architecture === 'arm') !== arm;
+    const choice = showPlatformPick(arm ? 'windowsArm' : platform)!;
+    join.href = `#${choice.dataset.panel}`;
+    join.textContent = choice.dataset.link!;
+    join.parentElement!.hidden = false;
+  };
   let opener: HTMLElement | null = null;
   let leaving = false;
 
@@ -103,6 +108,7 @@ export function initBetaPanels() {
   narrow.addEventListener('change', () => render(false));
 
   render(false);
+  void pickDevice();
   const arrive = () => {
     if (find(location.hash)) render(true, false);
   };

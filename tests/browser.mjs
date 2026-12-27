@@ -97,18 +97,24 @@ try {
     }
   } finally { await releaseHost.close(); }
   await b.call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});
-  for (const [platform, userAgent, touchPoints, expected, steps] of [
+  for (const [platform, userAgent, touchPoints, expected, steps, architecture='x86'] of [
     ['Linux armv8l','Linux; Android 15',5,'android','android'],
     ['iPhone','iPhone; CPU iPhone OS 18_0 like Mac OS X',5,'ipad','ipad'],
     ['MacIntel','Macintosh',5,'ipad','ipad'],
     ['MacIntel','Macintosh',0,'mac','mac'],
     ['Linux x86_64','X11; Linux x86_64',0,'linux','linux'],
     ['Win32','Windows NT 10.0',0,'windows','windows'],
+    ['Win32','Windows NT 10.0',0,'windowsArm','windows','arm'],
     ['Linux x86_64','X11; CrOS x86_64 16002.0.0',0,'other','web'],
   ]) {
-    const {identifier}=await b.call('Page.addScriptToEvaluateOnNewDocument',{source:`for(const [key,value] of Object.entries(${JSON.stringify({platform,userAgent,maxTouchPoints:touchPoints})})) Object.defineProperty(navigator,key,{get:()=>value,configurable:true});`});
+    const {identifier}=await b.call('Page.addScriptToEvaluateOnNewDocument',{source:`for(const [key,value] of Object.entries(${JSON.stringify({platform,userAgent,maxTouchPoints:touchPoints})})) Object.defineProperty(navigator,key,{get:()=>value,configurable:true});Object.defineProperty(navigator,'userAgentData',{get:()=>({platform:'',getHighEntropyValues:async()=>({architecture:${JSON.stringify(architecture)}})}),configurable:true});`});
     await b.navigate(host.url+'/download/beta/?lang=en');
+    await b.until("!document.querySelector('[data-pick]').hidden");
     check(await b.evaluate(`(()=>{const shown=[...document.querySelectorAll('[data-pick] [data-platform]')].filter(e=>e.getClientRects().length);const button=shown[0]?.querySelector('a.primary');return shown.length===1&&shown[0].dataset.platform===${JSON.stringify(expected)}&&button.getBoundingClientRect().right<=innerWidth&&document.documentElement.scrollWidth<=innerWidth&&document.querySelector('[data-join]').getAttribute('href')===${JSON.stringify('#'+steps)}&&document.querySelector('[data-join]').textContent===${JSON.stringify(steps==='web'?'Where are my drawings?':['linux','windows'].includes(steps)?'More details':'How to join')}&&!document.querySelector('[data-join]').parentElement.hidden})()`),`The beta page gives ${userAgent} the ${expected} button and the ${steps} steps`);
+    if (steps==='windows') {
+      const installer=`https://downloads.capycanvas.art/beta-downloads/windows/capycanvas-beta-windows-${architecture==='arm'?'arm64':'x64'}-setup.exe`;
+      check(await b.evaluate(`(()=>{const shown=[...document.querySelectorAll('#windows [data-architecture]')].filter(e=>!e.hidden);return document.querySelector('[data-pick] [data-platform]:not([hidden]) a.primary').href===${JSON.stringify(installer)}&&shown.length===2&&shown.every(e=>e.dataset.architecture===${JSON.stringify(architecture==='arm'?'arm':'x64')})&&document.querySelector('#windows .pick:not([hidden]) a.primary').href===${JSON.stringify(installer)}})()`),`A Windows PC with an ${architecture} processor gets its own installer on the button and in the steps`);
+    }
     await b.call('Page.removeScriptToEvaluateOnNewDocument',{identifier});
   }
   check(await b.evaluate("(()=>{const field=document.querySelector('[data-platform=\"linux\"] .command code');return field?.textContent==='flatpak install --from https://flatpak-beta.capycanvas.art/capycanvas-beta.flatpakref'})()"),'The Linux beta button has its install command');

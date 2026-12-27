@@ -24,6 +24,12 @@ const joinPlay: Action = { label: t.joinPlay, href: betaLinks.android.test, exte
 const testFlight: Action = { label: t.joinTestFlight, href: betaLinks.ipad.invitation, external: true };
 const flatpak: Action = { label: t.getFlatpak, href: betaLinks.linux.flatpakref, icon: 'download' };
 const installer: Action = { label: t.getWindows, href: betaLinks.windows.x64, icon: 'download' };
+const armInstaller: Action = { ...installer, href: betaLinks.windows.arm64 };
+const windowsVariants = [
+  { architecture: 'x64', action: installer, note: t.notes.windows, other: s.windows.arm },
+  { architecture: 'arm', action: armInstaller, note: t.notes.windowsArm, other: s.windows.intel },
+];
+const windowsLinks = { arm64: link(betaLinks.windows.arm64, s.windows.arm64), x64: link(betaLinks.windows.x64, s.windows.x64) };
 type Row = 'web' | 'ipad' | 'android' | 'linux' | 'windows' | 'mac';
 const picks: { platform: keyof typeof t.notes; panel: Row; action: Action; link: string; command?: string }[] = [
   { platform: 'android', panel: 'android', action: joinPlay, link: t.howToJoin },
@@ -31,6 +37,7 @@ const picks: { platform: keyof typeof t.notes; panel: Row; action: Action; link:
   { platform: 'mac', panel: 'mac', action: testFlight, link: t.howToJoin },
   { platform: 'linux', panel: 'linux', action: flatpak, link: t.moreDetails, command: betaCommands.install },
   { platform: 'windows', panel: 'windows', action: installer, link: t.moreDetails },
+  { platform: 'windowsArm', panel: 'windows', action: armInstaller, link: t.moreDetails },
   { platform: 'other', panel: 'web', action: web, link: t.drawings },
 ];
 const rows: { id: Row; icon: keyof typeof paths; name: string; action: Action; note: string }[] = [
@@ -61,7 +68,7 @@ const panels = [{ id: 'backup' as const, name: s.backup.title }, ...rows];
       {panels.map(panel => <section class="beta-panel" id={panel.id} aria-labelledby={`${panel.id}-title`}>
         <a class="button panel-back" href="#" data-back><Icon name="arrow" class="back-arrow" />{t.back}</a>
         <h2 class="page-title" id={`${panel.id}-title`} tabindex="-1">{panel.name}</h2>
-        {(panel.id === 'web' || panel.id === 'linux' || panel.id === 'windows') && <div class="pick"><BetaButton action={panel.action} />{panel.note && <p class="pick-note">{panel.note}</p>}</div>}
+        {(panel.id === 'web' || panel.id === 'linux') && <div class="pick"><BetaButton action={panel.action} />{panel.note && <p class="pick-note">{panel.note}</p>}</div>}
         {(panel.id === 'ipad' || panel.id === 'mac') && <p>{panel.note}</p>}
         {panel.id === 'backup' && <>
           <ol>
@@ -105,7 +112,8 @@ const panels = [{ id: 'backup' as const, name: s.backup.title }, ...rows];
           <Command text={betaCommands.uninstall} describedBy="linux-remove" {...copy} />
         </>}
         {panel.id === 'windows' && <>
-          <p><Phrase text={s.windows.arm} links={{ arm64: link(betaLinks.windows.arm64, s.windows.arm64) }} /></p>
+          {windowsVariants.map(({ architecture, action, note }) => <div class="pick" data-architecture={architecture} hidden={architecture !== 'x64'}><BetaButton action={action} /><p class="pick-note">{note}</p></div>)}
+          {windowsVariants.map(({ architecture, other }) => <p data-architecture={architecture} hidden={architecture !== 'x64'}><Phrase text={other} links={windowsLinks} /></p>)}
           <p>{s.windows.update}</p>
           <p><Phrase text={s.windows.remove} /></p>
         </>}

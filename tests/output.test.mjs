@@ -202,6 +202,7 @@ for(const locale of Object.keys(languages)) {
         variant('mac','mac',testFlight,t.howToJoin,true),
         variant('linux','linux',flatpak,t.moreDetails,false,[box(true,`flatpak install --from ${flatpak}`)]),
         variant('windows','windows',installer('x64'),t.moreDetails,true),
+        variant('windowsArm','windows',installer('arm64'),t.moreDetails,true),
         variant('other','web',webBeta,t.drawings,false),
       ],'Each device gets one big button, at most one line and a link to its steps, all hidden until the page picks one');
       assert.ok(modules.some(code=>code.includes('[data-pick]')&&code.includes('[data-beta]')),'Platform detection and the panels are bundled with the beta page');
@@ -218,13 +219,15 @@ for(const locale of Object.keys(languages)) {
         ['ipad','ipad',name('ipad'),[]],
         ['android','android',name('android'),[]],
         ['linux','linux',name('linux'),[flatpak]],
-        ['windows','windows',name('windows'),[installer('x64')]],
+        ['windows','windows',name('windows'),[installer('x64'),installer('arm64')]],
         ['mac','mac',name('mac'),[]],
       ],'Every platform and the backup steps have a panel with its own address and a page-sized title');
       const panel=Object.fromEntries(panels.map(({id,chunk})=>[id,chunk]));
       for (const [id,line] of [['ipad',`<p>${escapeText(t.notes.ipad)}</p>`],['mac',`<p>${escapeText(t.notes.mac)}</p>`],['android',`<p>${escapeText(s.android.replaces)}</p>`]]) assert.ok(panel[id].includes(line),`The ${id} panel says what the beta replaces`);
       assert.doesNotMatch(panel.web,/pick-note/,'The web panel has no line under its button');
-      assert.ok(panel.windows.includes(`<p class="pick-note">${escapeText(t.notes.windows)}</p>`)&&panel.windows.includes(`<a href="${installer('arm64')}">${escapeText(s.windows.arm64)}</a>`),'The Windows panel names the processors its button is for and links the ARM64 installer');
+      assert.deepEqual([...panel.windows.matchAll(/<(div class="pick"|p) data-architecture="(\w+)"( hidden)?>([\s\S]*?)<\/(?:div|p)>/g)].map(([,tag,architecture,hidden,body])=>[tag==='p'?'line':'button',architecture,!!hidden,body.includes(tag==='p'?`<a href="${installer(architecture==='arm'?'x64':'arm64')}">`:`<p class="pick-note">${escapeText(architecture==='arm'?t.notes.windowsArm:t.notes.windows)}`)]),[
+        ['button','x64',false,true],['button','arm',true,true],['line','x64',false,true],['line','arm',true,true],
+      ],'The Windows steps show the x64 installer until the page finds an ARM processor, and each links the other installer');
       for (const id of ['ipad','mac']) assert.ok(panel[id].includes(`href="https://apps.apple.com/app/testflight/id899247664"`),`The ${id} steps link TestFlight in the App Store`);
       assert.deepEqual([...panel.android.matchAll(/<h3(?: id="(\w+)" tabindex="-1")?>([^<]+)<\/h3>/g)].map(([,id,label])=>[id??null,label]),[[null,'Google Play'],['apk',escapeText(d.variants.apk)],['obtainium','Obtainium']],'Android has Google Play, APK and Obtainium subheadings, the last two with their own addresses');
       assert.ok(panel.android.includes(`<a class="button panel-action" href="${apk}">`),'The Android panel has an APK button');
