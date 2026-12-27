@@ -114,6 +114,7 @@ for(const locale of Object.keys(languages)) {
       });
       assert.ok(html.includes('<div class="compat-body" data-tabs data-seconds="12">'), 'Each compatibility slide stays as long as the Files video');
       assert.ok(html.includes('<figure data-frame class="on"><img src="/assets/landing/files.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async"><video muted playsinline preload="none" data-src="/assets/landing/files.webm" data-poster="/assets/landing/files.webp"></video></figure>'), 'The Files slide plays its video over its first frame');
+      assert.ok(html.includes('<div class="proof" data-loop><img src="/assets/landing/speed-paris.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-over data-src="/assets/landing/speed-paris.webm" data-fade="0.35"></video></div>'), 'The speed section loops the map video over its still');
       for(const clip of [...stage.flatMap(({clips})=>clips),'files']) for(const type of ['webm','webp']) assert.ok(existsSync(new URL(`../site/public/assets/landing/${clip}.${type}`,import.meta.url)),`${clip}.${type} is published`);
       for(const [,path,hdr,fade] of html.matchAll(/<video [^>]*data-src="\/assets\/([\w/-]+)\.webm"(?: data-hdr="\/assets\/([\w/-]+)-hdr\.webm")?(?: data-fade="([\d.]+)")?/g)) {
         assert.equal(Number(fade??0),footage[path].fade,`${path} hands over before its closing fade`);
