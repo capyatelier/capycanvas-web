@@ -157,9 +157,12 @@ try {
   await beforeScript('/download/beta/?lang=en&view=first-link#android','wide, Android address',false);
   await beforeScript('/download/beta/?lang=en&view=first-apk#apk','wide, APK address',true);
   await b.navigate(host.url+'/download/beta/?lang=en&view=wide');
+  const listTop=()=>b.evaluate("document.querySelector('.other-platforms').getBoundingClientRect().top+scrollY");
+  const rest=await listTop();
   await tap(`document.querySelector('.platform-row[href="#android"]')`);
   let now=await stage();
   check(now.panel==='android'&&!now.home&&now.hash==='#android'&&now.focus==='android-title'&&now.current==='#android'&&!now.sheet&&now.moving&&!now.heading&&now.fits,`Selecting a row slides its steps over the whole left side: ${JSON.stringify(now)}`);
+  check(await listTop()===rest,'The list of platforms stays where it is when steps open');
   check(await b.evaluate("(()=>{const rows=[...document.querySelectorAll('.platform')],line=row=>getComputedStyle(row,'::before'),radius=parseFloat(getComputedStyle(document.querySelector('.platform-row')).borderTopLeftRadius),open=rows.findIndex(row=>row.querySelector('[aria-current]'));return open>0&&rows.slice(1).every((row,i)=>parseFloat(line(row).left)>=radius&&parseFloat(line(row).right)>=radius&&(line(row).opacity==='0')===(i+1===open||i+1===open+1))})()"),'The dividers stop short of the rounded rows and hide next to the open row');
   await still();
   check((await stage()).offset==='0,0','The steps start where the heading was');

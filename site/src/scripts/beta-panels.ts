@@ -6,6 +6,7 @@ export function initBetaPanels() {
   if (!page) return;
   const home = page.querySelector<HTMLElement>('.beta-home')!;
   const panels = page.querySelector<HTMLElement>('.beta-panels')!;
+  const list = page.querySelector<HTMLElement>('.other-platforms')!;
   const sheet = page.querySelector<HTMLDialogElement>('.beta-sheet')!;
   const sheetBody = sheet.querySelector<HTMLElement>('.sheet-body')!;
   const rows = [...page.querySelectorAll<HTMLAnchorElement>('.platform-row')];
@@ -30,10 +31,13 @@ export function initBetaPanels() {
     const modal = panel !== null && narrow.matches;
     const before = [...page.querySelectorAll<HTMLElement>('.beta-panel')].find(each => !each.hidden) ?? null;
     const wasOpen = sheet.open;
+    const listTop = list.getBoundingClientRect().top - page.getBoundingClientRect().top;
     const docked = sheetBody.firstElementChild;
     if (docked && (docked !== panel || !modal)) panels.append(docked);
     for (const each of page.querySelectorAll<HTMLElement>('.beta-panel')) each.hidden = each !== panel;
     home.hidden = panel !== null && !modal;
+    page.style.alignContent = home.hidden ? 'start' : '';
+    page.style.paddingTop = home.hidden ? `${listTop}px` : '';
     for (const row of rows) {
       if (panel && row.hash === `#${panel.id}`) row.setAttribute('aria-current', 'true');
       else row.removeAttribute('aria-current');

@@ -159,7 +159,7 @@ const panels = [{ id: 'backup' as const, name: s.backup.title }, ...rows];
 </script>
 
 <style>
-  .beta-page > .download-main:has(> .beta-home[hidden]) { align-self: start; }
+  .beta-page:has(.beta-home[hidden], .beta-panels :target) { align-items: start; }
   .beta-page [id] { scroll-margin-top: 24px; }
   .lead { text-wrap: pretty; }
   .platform-list .platform { position: relative; padding: 1px 0; }
