@@ -50,10 +50,11 @@ export const content = brandTranslations({
       joinTestFlight: 'Join the beta in TestFlight',
       getFlatpak: 'Download the beta Flatpak',
       getWindows: 'Download the beta for Windows',
+      getMac: 'Download the beta for Mac',
       notes: {
         android: 'After you join, install or update {appName} in Google Play. The beta replaces the regular app.',
         ipad: 'The beta replaces the regular app.',
-        mac: 'The beta replaces the regular app.',
+        mac: '',
         linux: '',
         windows: 'For PCs with Intel or AMD processors.',
         windowsArm: 'For PCs with Snapdragon or other ARM processors.',
@@ -114,6 +115,11 @@ export const content = brandTranslations({
         arm64: 'ARM64 installer',
         update: 'To update the beta, download and run the installer again.',
         remove: 'To remove the beta, uninstall it in **Settings > Apps**.'
+      },
+      mac: {
+        install: 'Open the downloaded file and drag the app to **Applications**.',
+        update: 'To update the beta, download it again and drag it to **Applications** to replace the old one.',
+        remove: 'To remove the beta, drag it from **Applications** to the **Trash**.'
       }
     },
     documentation: {
@@ -165,10 +171,11 @@ export const content = brandTranslations({
       joinTestFlight: 'TestFlight でベータ版に参加',
       getFlatpak: 'ベータ版の Flatpak をダウンロード',
       getWindows: 'Windows 用ベータ版をダウンロード',
+      getMac: 'Mac 用ベータ版をダウンロード',
       notes: {
         android: '参加したら、Google Play で{appName}をインストールまたはアップデートします。ベータ版は正式版と置き換わります。',
         ipad: 'ベータ版は正式版と置き換わります。',
-        mac: 'ベータ版は正式版と置き換わります。',
+        mac: '',
         linux: '',
         windows: 'Intel または AMD のプロセッサを搭載した PC 用です。',
         windowsArm: 'Snapdragon などの ARM プロセッサを搭載した PC 用です。',
@@ -229,6 +236,11 @@ export const content = brandTranslations({
         arm64: 'ARM64 版インストーラー',
         update: 'ベータ版をアップデートするには、インストーラーをもう一度ダウンロードして実行します。',
         remove: 'ベータ版を削除するには、**設定 > アプリ** でアンインストールします。'
+      },
+      mac: {
+        install: 'ダウンロードしたファイルを開き、アプリを **アプリケーション** にドラッグします。',
+        update: 'ベータ版をアップデートするには、もう一度ダウンロードして **アプリケーション** にドラッグし、古いものと置き換えます。',
+        remove: 'ベータ版を削除するには、**アプリケーション** から **ゴミ箱** にドラッグします。'
       }
     },
     documentation: {
@@ -280,10 +292,11 @@ export const content = brandTranslations({
       joinTestFlight: '在 TestFlight 中加入测试版',
       getFlatpak: '下载测试版 Flatpak',
       getWindows: '下载 Windows 测试版',
+      getMac: '下载 Mac 测试版',
       notes: {
         android: '加入后，在 Google Play 中安装或更新{appName}。测试版会取代正式版。',
         ipad: '测试版会取代正式版。',
-        mac: '测试版会取代正式版。',
+        mac: '',
         linux: '',
         windows: '适用于搭载 Intel 或 AMD 处理器的电脑。',
         windowsArm: '适用于搭载 Snapdragon 等 ARM 处理器的电脑。',
@@ -344,6 +357,11 @@ export const content = brandTranslations({
         arm64: 'ARM64 安装程序',
         update: '要更新测试版，请重新下载并运行安装程序。',
         remove: '要移除测试版，请在**设置 > 应用**中卸载。'
+      },
+      mac: {
+        install: '打开下载的文件，然后将应用拖到**应用程序**。',
+        update: '要更新测试版，请重新下载，然后拖到**应用程序**以替换旧版本。',
+        remove: '要移除测试版，请将它从**应用程序**拖到**废纸篓**。'
       }
     },
     documentation: {
@@ -395,10 +413,11 @@ export const content = brandTranslations({
       joinTestFlight: '在 TestFlight 加入測試版',
       getFlatpak: '下載測試版 Flatpak',
       getWindows: '下載 Windows 測試版',
+      getMac: '下載 Mac 測試版',
       notes: {
         android: '加入後，在 Google Play 安裝或更新{appName}。測試版會取代正式版。',
         ipad: '測試版會取代正式版。',
-        mac: '測試版會取代正式版。',
+        mac: '',
         linux: '',
         windows: '適用於搭載 Intel 或 AMD 處理器的電腦。',
         windowsArm: '適用於搭載 Snapdragon 等 ARM 處理器的電腦。',
@@ -459,6 +478,11 @@ export const content = brandTranslations({
         arm64: 'ARM64 安裝程式',
         update: '若要更新測試版，請重新下載並執行安裝程式。',
         remove: '若要移除測試版，請在**設定 > 應用程式**中解除安裝。'
+      },
+      mac: {
+        install: '打開下載的檔案，然後將 App 拖到**應用程式**。',
+        update: '若要更新測試版，請重新下載，然後拖到**應用程式**以取代舊版本。',
+        remove: '若要移除測試版，請將它從**應用程式**拖到**垃圾桶**。'
       }
     },
     documentation: {
@@ -510,10 +534,11 @@ export const content = brandTranslations({
       joinTestFlight: 'TestFlight에서 베타 참여하기',
       getFlatpak: '베타 Flatpak 다운로드',
       getWindows: 'Windows용 베타 다운로드',
+      getMac: 'Mac용 베타 다운로드',
       notes: {
         android: '참여한 다음 Google Play에서 {appName}를 설치하거나 업데이트하세요. 베타가 정식 버전을 대신합니다.',
         ipad: '베타가 정식 버전을 대신합니다.',
-        mac: '베타가 정식 버전을 대신합니다.',
+        mac: '',
         linux: '',
         windows: 'Intel 또는 AMD 프로세서를 쓰는 PC용입니다.',
         windowsArm: 'Snapdragon 같은 ARM 프로세서를 쓰는 PC용입니다.',
@@ -574,6 +599,11 @@ export const content = brandTranslations({
         arm64: 'ARM64 설치 프로그램',
         update: '베타를 업데이트하려면 설치 프로그램을 다시 내려받아 실행하세요.',
         remove: '베타를 제거하려면 **설정 > 앱**에서 제거하세요.'
+      },
+      mac: {
+        install: '내려받은 파일을 열고 앱을 **응용 프로그램**으로 드래그하세요.',
+        update: '베타를 업데이트하려면 다시 내려받아 **응용 프로그램**으로 드래그해 이전 버전을 바꾸세요.',
+        remove: '베타를 제거하려면 **응용 프로그램**에서 **휴지통**으로 드래그하세요.'
       }
     },
     documentation: {

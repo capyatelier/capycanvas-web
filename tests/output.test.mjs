@@ -187,7 +187,7 @@ for(const locale of Object.keys(languages)) {
       const box=(prompt,command)=>({prompt,command,labels:[escape(content[locale].download.copy),escape(content[locale].download.copied)]});
       const t=content[locale].beta,d=content[locale].download,s=content[locale].betaSteps;
       const name=platform=>escapeText(d.platforms[['ipad','android','linux','windows','mac'].indexOf(platform)]);
-      const play='https://play.google.com/apps/testing/art.capycanvas.editor',testFlight='https://testflight.apple.com/join/VBcE4Z8r',flatpak='https://flatpak-beta.capycanvas.art/capycanvas-beta.flatpakref',webBeta='https://beta.capycanvas.art/',apk='https://downloads.capycanvas.art/beta-downloads/android/index.html',installer=architecture=>`https://downloads.capycanvas.art/beta-downloads/windows/capycanvas-beta-windows-${architecture}-setup.exe`;
+      const play='https://play.google.com/apps/testing/art.capycanvas.editor',testFlight='https://testflight.apple.com/join/VBcE4Z8r',flatpak='https://flatpak-beta.capycanvas.art/capycanvas-beta.flatpakref',webBeta='https://beta.capycanvas.art/',apk='https://downloads.capycanvas.art/beta-downloads/android/index.html',installer=architecture=>`https://downloads.capycanvas.art/beta-downloads/windows/capycanvas-beta-windows-${architecture}-setup.exe`,diskImage='https://downloads.capycanvas.art/beta-downloads/mac/capycanvas-beta-macos-arm64.dmg';
       assert.ok(html.includes(`<meta name="description" content="${escape(t.meta)}">`));
       assert.doesNotMatch(main,/\*\*|\{\w+\}/,'Bold marks and placeholders resolve');
       assert.ok(main.includes(`<div class="beta-home"><h1>${escapeText(t.heading)}</h1><p class="lead">${escapeText(t.intro).replace('{backup}',`<a href="#backup">${escapeText(t.backup)}</a>`).replace('{report}',`<a href="https://github.com/capyatelier/capycanvas/issues">${escapeText(t.report)}</a>`)}</p><div class="pick" data-pick hidden>`),'The lead opens the backup steps and links GitHub issues');
@@ -199,7 +199,7 @@ for(const locale of Object.keys(languages)) {
       assert.deepEqual(variants,[
         variant('android','android',play,t.howToJoin,true),
         variant('ipad','ipad',testFlight,t.howToJoin,true),
-        variant('mac','mac',testFlight,t.howToJoin,true),
+        variant('mac','mac',diskImage,t.moreDetails,false),
         variant('linux','linux',flatpak,t.moreDetails,false,[box(true,`flatpak install --from ${flatpak}`)]),
         variant('windows','windows',installer('x64'),t.moreDetails,true),
         variant('windowsArm','windows',installer('arm64'),t.moreDetails,true),
@@ -220,19 +220,21 @@ for(const locale of Object.keys(languages)) {
         ['android','android',name('android'),[]],
         ['linux','linux',name('linux'),[flatpak]],
         ['windows','windows',name('windows'),[installer('x64'),installer('arm64')]],
-        ['mac','mac',name('mac'),[]],
+        ['mac','mac',name('mac'),[diskImage]],
       ],'Every platform and the backup steps have a panel with its own address and a page-sized title');
       const panel=Object.fromEntries(panels.map(({id,chunk})=>[id,chunk]));
-      for (const [id,line] of [['ipad',`<p>${escapeText(t.notes.ipad)}</p>`],['mac',`<p>${escapeText(t.notes.mac)}</p>`],['android',`<p>${escapeText(s.android.replaces)}</p>`]]) assert.ok(panel[id].includes(line),`The ${id} panel says what the beta replaces`);
-      assert.doesNotMatch(panel.web,/pick-note/,'The web panel has no line under its button');
+      for (const [id,line] of [['ipad',`<p>${escapeText(t.notes.ipad)}</p>`],['android',`<p>${escapeText(s.android.replaces)}</p>`]]) assert.ok(panel[id].includes(line),`The ${id} panel says what the beta replaces`);
+      for (const id of ['web','mac']) assert.doesNotMatch(panel[id],/pick-note/,`The ${id} panel has no line under its button`);
+      assert.deepEqual([...panel.mac.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(([,line])=>line),[s.mac.install,s.mac.update,s.mac.remove].map(line=>escapeText(line).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')),'The Mac steps say how to install, update and remove the beta');
+      assert.doesNotMatch(panel.mac,/testflight|#backup/i,'The Mac beta is a download that leaves the regular app alone');
       assert.deepEqual([...panel.windows.matchAll(/<(div class="pick"|p) data-architecture="(\w+)"( hidden)?>([\s\S]*?)<\/(?:div|p)>/g)].map(([,tag,architecture,hidden,body])=>[tag==='p'?'line':'button',architecture,!!hidden,body.includes(tag==='p'?`<a href="${installer(architecture==='arm'?'x64':'arm64')}">`:`<p class="pick-note">${escapeText(architecture==='arm'?t.notes.windowsArm:t.notes.windows)}`)]),[
         ['button','x64',false,true],['button','arm',true,true],['line','x64',false,true],['line','arm',true,true],
       ],'The Windows steps show the x64 installer until the page finds an ARM processor, and each links the other installer');
-      for (const id of ['ipad','mac']) assert.ok(panel[id].includes(`href="https://apps.apple.com/app/testflight/id899247664"`),`The ${id} steps link TestFlight in the App Store`);
+      assert.ok(panel.ipad.includes(`href="https://apps.apple.com/app/testflight/id899247664"`),'The iPad steps link TestFlight in the App Store');
       assert.deepEqual([...panel.android.matchAll(/<h3(?: id="(\w+)" tabindex="-1")?>([^<]+)<\/h3>/g)].map(([,id,label])=>[id??null,label]),[[null,'Google Play'],['apk',escapeText(d.variants.apk)],['obtainium','Obtainium']],'Android has Google Play, APK and Obtainium subheadings, the last two with their own addresses');
       assert.ok(panel.android.includes(`<a class="button panel-action" href="${apk}">`),'The Android panel has an APK button');
       assert.ok(panel.android.includes(`href="obtainium://add/${apk}"`),'The Android panel adds the APK page to Obtainium');
-      for (const id of ['ipad','mac','android']) assert.ok(panel[id].includes(`<li><a href="#backup">${escapeText(s.backupLink)}</a></li>`),`The ${id} steps start with the backup`);
+      for (const id of ['ipad','android']) assert.ok(panel[id].includes(`<li><a href="#backup">${escapeText(s.backupLink)}</a></li>`),`The ${id} steps start with the backup`);
       for (const label of [s.saveCopy,s.mainMenu]) assert.ok(panel.backup.includes(`<strong>${escapeText(label)}</strong>`),`The backup steps name ${label} in bold`);
       assert.ok(!/…<\/strong>\./.test(main),'No menu path ending in an ellipsis is followed by a period');
       assert.deepEqual(commands(steps),[

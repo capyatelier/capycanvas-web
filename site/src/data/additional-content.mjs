@@ -86,10 +86,11 @@ export const additionalContent = {
       "joinTestFlight": "Unirse a la beta en TestFlight",
       "getFlatpak": "Descargar el Flatpak beta",
       "getWindows": "Descargar la beta para Windows",
+      "getMac": "Descargar la beta para Mac",
       "notes": {
         "android": "Cuando se una, instale o actualice {appName} en Google Play. La beta sustituye a la versión estable.",
         "ipad": "La beta sustituye a la versión estable.",
-        "mac": "La beta sustituye a la versión estable.",
+        "mac": "",
         "linux": "",
         "windows": "Para PC con procesador Intel o AMD.",
         "windowsArm": "Para PC con procesador Snapdragon u otro ARM.",
@@ -150,6 +151,11 @@ export const additionalContent = {
         "arm64": "instalador ARM64",
         "update": "Para actualizar la beta, vuelva a descargar y ejecutar el instalador.",
         "remove": "Para quitar la beta, desinstálela en **Configuración > Aplicaciones**."
+      },
+      "mac": {
+        "install": "Abra el archivo descargado y arrastre la app a **Aplicaciones**.",
+        "update": "Para actualizar la beta, vuelva a descargarla y arrástrela a **Aplicaciones** para reemplazar la anterior.",
+        "remove": "Para quitar la beta, arrástrela de **Aplicaciones** a la **Papelera**."
       }
     },
     "documentation": {
@@ -253,10 +259,11 @@ export const additionalContent = {
       "joinTestFlight": "Entrar no beta pelo TestFlight",
       "getFlatpak": "Baixar o Flatpak beta",
       "getWindows": "Baixar o beta para Windows",
+      "getMac": "Baixar o beta para Mac",
       "notes": {
         "android": "Depois de entrar, instale ou atualize o {appName} no Google Play. O beta substitui a versão estável.",
         "ipad": "O beta substitui a versão estável.",
-        "mac": "O beta substitui a versão estável.",
+        "mac": "",
         "linux": "",
         "windows": "Para PCs com processador Intel ou AMD.",
         "windowsArm": "Para PCs com processador Snapdragon ou outro ARM.",
@@ -317,6 +324,11 @@ export const additionalContent = {
         "arm64": "instalador ARM64",
         "update": "Para atualizar o beta, baixe e execute o instalador de novo.",
         "remove": "Para remover o beta, desinstale-o em **Configurações > Aplicativos**."
+      },
+      "mac": {
+        "install": "Abra o arquivo baixado e arraste o app para **Aplicativos**.",
+        "update": "Para atualizar o beta, baixe-o de novo e arraste-o para **Aplicativos** para substituir o anterior.",
+        "remove": "Para remover o beta, arraste-o de **Aplicativos** para o **Lixo**."
       }
     },
     "documentation": {
@@ -420,10 +432,11 @@ export const additionalContent = {
       "joinTestFlight": "Ikuti beta di TestFlight",
       "getFlatpak": "Unduh Flatpak beta",
       "getWindows": "Unduh beta untuk Windows",
+      "getMac": "Unduh beta untuk Mac",
       "notes": {
         "android": "Setelah bergabung, instal atau perbarui {appName} di Google Play. Beta menggantikan versi stabil.",
         "ipad": "Beta menggantikan versi stabil.",
-        "mac": "Beta menggantikan versi stabil.",
+        "mac": "",
         "linux": "",
         "windows": "Untuk PC dengan prosesor Intel atau AMD.",
         "windowsArm": "Untuk PC dengan prosesor Snapdragon atau ARM lainnya.",
@@ -484,6 +497,11 @@ export const additionalContent = {
         "arm64": "penginstal ARM64",
         "update": "Untuk memperbarui beta, unduh dan jalankan penginstal lagi.",
         "remove": "Untuk menghapus beta, copot pemasangannya di **Pengaturan > Aplikasi**."
+      },
+      "mac": {
+        "install": "Buka file yang diunduh, lalu seret app ke **Aplikasi**.",
+        "update": "Untuk memperbarui beta, unduh lagi, lalu seret ke **Aplikasi** untuk mengganti yang lama.",
+        "remove": "Untuk menghapus beta, seret dari **Aplikasi** ke **Tong Sampah**."
       }
     },
     "documentation": {
@@ -587,10 +605,11 @@ export const additionalContent = {
       "joinTestFlight": "Rejoindre la bêta dans TestFlight",
       "getFlatpak": "Télécharger le Flatpak bêta",
       "getWindows": "Télécharger la bêta pour Windows",
+      "getMac": "Télécharger la bêta pour Mac",
       "notes": {
         "android": "Une fois inscrit, installez ou mettez à jour {appName} dans Google Play. La bêta remplace la version stable.",
         "ipad": "La bêta remplace la version stable.",
-        "mac": "La bêta remplace la version stable.",
+        "mac": "",
         "linux": "",
         "windows": "Pour les PC avec un processeur Intel ou AMD.",
         "windowsArm": "Pour les PC avec un processeur Snapdragon ou un autre processeur ARM.",
@@ -651,6 +670,11 @@ export const additionalContent = {
         "arm64": "installateur ARM64",
         "update": "Pour mettre à jour la bêta, téléchargez et lancez de nouveau l'installateur.",
         "remove": "Pour supprimer la bêta, désinstallez-la dans **Paramètres > Applications**."
+      },
+      "mac": {
+        "install": "Ouvrez le fichier téléchargé, puis faites glisser l'app dans **Applications**.",
+        "update": "Pour mettre à jour la bêta, téléchargez-la de nouveau et faites-la glisser dans **Applications** pour remplacer l'ancienne.",
+        "remove": "Pour supprimer la bêta, faites-la glisser du dossier **Applications** vers la **Corbeille**."
       }
     },
     "documentation": {
@@ -754,10 +778,11 @@ export const additionalContent = {
       "joinTestFlight": "In TestFlight an der Beta teilnehmen",
       "getFlatpak": "Beta-Flatpak herunterladen",
       "getWindows": "Beta für Windows herunterladen",
+      "getMac": "Beta für Mac herunterladen",
       "notes": {
         "android": "Installieren oder aktualisieren Sie {appName} nach der Teilnahme in Google Play. Die Beta ersetzt die stabile Version.",
         "ipad": "Die Beta ersetzt die stabile Version.",
-        "mac": "Die Beta ersetzt die stabile Version.",
+        "mac": "",
         "linux": "",
         "windows": "Für PCs mit Intel- oder AMD-Prozessor.",
         "windowsArm": "Für PCs mit Snapdragon- oder anderem ARM-Prozessor.",
@@ -818,6 +843,11 @@ export const additionalContent = {
         "arm64": "ARM64-Installationsprogramm",
         "update": "Um die Beta zu aktualisieren, laden Sie das Installationsprogramm erneut herunter und führen es aus.",
         "remove": "Um die Beta zu entfernen, deinstallieren Sie sie unter **Einstellungen > Apps**."
+      },
+      "mac": {
+        "install": "Öffnen Sie die heruntergeladene Datei und ziehen Sie die App in **Programme**.",
+        "update": "Um die Beta zu aktualisieren, laden Sie sie erneut herunter und ziehen Sie sie in **Programme**, um die alte zu ersetzen.",
+        "remove": "Um die Beta zu entfernen, ziehen Sie sie aus **Programme** in den **Papierkorb**."
       }
     },
     "documentation": {
@@ -921,10 +951,11 @@ export const additionalContent = {
       "joinTestFlight": "Присоединиться к бете в TestFlight",
       "getFlatpak": "Скачать бета-версию Flatpak",
       "getWindows": "Скачать бета-версию для Windows",
+      "getMac": "Скачать бета-версию для Mac",
       "notes": {
         "android": "После этого установите или обновите {appName} в Google Play. Бета-версия заменит обычную.",
         "ipad": "Бета-версия заменяет обычную.",
-        "mac": "Бета-версия заменяет обычную.",
+        "mac": "",
         "linux": "",
         "windows": "Для ПК с процессором Intel или AMD.",
         "windowsArm": "Для ПК с процессором Snapdragon или другим ARM.",
@@ -985,6 +1016,11 @@ export const additionalContent = {
         "arm64": "установщик ARM64",
         "update": "Чтобы обновить бета-версию, скачайте и запустите установщик ещё раз.",
         "remove": "Чтобы удалить бета-версию, откройте **Параметры > Приложения**."
+      },
+      "mac": {
+        "install": "Откройте скачанный файл и перетащите приложение в папку **Программы**.",
+        "update": "Чтобы обновить бета-версию, скачайте её ещё раз и перетащите в папку **Программы**, заменив старую.",
+        "remove": "Чтобы удалить бета-версию, перетащите её из папки **Программы** в **Корзину**."
       }
     },
     "documentation": {
@@ -1088,10 +1124,11 @@ export const additionalContent = {
       "joinTestFlight": "เข้าร่วมเบต้าใน TestFlight",
       "getFlatpak": "ดาวน์โหลด Flatpak เวอร์ชันเบต้า",
       "getWindows": "ดาวน์โหลดเวอร์ชันเบต้าสำหรับ Windows",
+      "getMac": "ดาวน์โหลดเวอร์ชันเบต้าสำหรับ Mac",
       "notes": {
         "android": "หลังเข้าร่วมแล้ว ให้ติดตั้งหรืออัปเดต {appName} ใน Google Play เวอร์ชันเบต้าจะแทนที่เวอร์ชันเสถียร",
         "ipad": "เวอร์ชันเบต้าจะแทนที่เวอร์ชันเสถียร",
-        "mac": "เวอร์ชันเบต้าจะแทนที่เวอร์ชันเสถียร",
+        "mac": "",
         "linux": "",
         "windows": "สำหรับพีซีที่ใช้โปรเซสเซอร์ Intel หรือ AMD",
         "windowsArm": "สำหรับพีซีที่ใช้โปรเซสเซอร์ Snapdragon หรือ ARM อื่น",
@@ -1152,6 +1189,11 @@ export const additionalContent = {
         "arm64": "ตัวติดตั้ง ARM64",
         "update": "หากต้องการอัปเดตเวอร์ชันเบต้า ให้ดาวน์โหลดและเรียกใช้ตัวติดตั้งอีกครั้ง",
         "remove": "หากต้องการลบเวอร์ชันเบต้า ให้ถอนการติดตั้งใน **การตั้งค่า > แอป**"
+      },
+      "mac": {
+        "install": "เปิดไฟล์ที่ดาวน์โหลดมา แล้วลากแอปไปที่ **แอปพลิเคชัน**",
+        "update": "หากต้องการอัปเดตเวอร์ชันเบต้า ให้ดาวน์โหลดอีกครั้งแล้วลากไปที่ **แอปพลิเคชัน** เพื่อแทนที่เวอร์ชันเดิม",
+        "remove": "หากต้องการลบเวอร์ชันเบต้า ให้ลากจาก **แอปพลิเคชัน** ไปที่ **ถังขยะ**"
       }
     },
     "documentation": {
@@ -1255,10 +1297,11 @@ export const additionalContent = {
       "joinTestFlight": "Tham gia bản beta trong TestFlight",
       "getFlatpak": "Tải xuống Flatpak bản beta",
       "getWindows": "Tải xuống bản beta cho Windows",
+      "getMac": "Tải xuống bản beta cho Mac",
       "notes": {
         "android": "Sau khi tham gia, hãy cài đặt hoặc cập nhật {appName} trong Google Play. Bản beta sẽ thay thế bản ổn định.",
         "ipad": "Bản beta thay thế bản ổn định.",
-        "mac": "Bản beta thay thế bản ổn định.",
+        "mac": "",
         "linux": "",
         "windows": "Dành cho PC dùng bộ xử lý Intel hoặc AMD.",
         "windowsArm": "Dành cho PC dùng bộ xử lý Snapdragon hoặc ARM khác.",
@@ -1319,6 +1362,11 @@ export const additionalContent = {
         "arm64": "trình cài đặt ARM64",
         "update": "Để cập nhật bản beta, hãy tải và chạy lại trình cài đặt.",
         "remove": "Để gỡ bản beta, hãy gỡ cài đặt trong **Cài đặt > Ứng dụng**."
+      },
+      "mac": {
+        "install": "Mở tệp đã tải xuống, rồi kéo ứng dụng vào thư mục **Ứng dụng**.",
+        "update": "Để cập nhật bản beta, hãy tải lại rồi kéo vào thư mục **Ứng dụng** để thay thế bản cũ.",
+        "remove": "Để gỡ bản beta, hãy kéo nó từ thư mục **Ứng dụng** vào **Thùng rác**."
       }
     },
     "documentation": {
@@ -1422,10 +1470,11 @@ export const additionalContent = {
       "joinTestFlight": "TestFlight'ta betaya katıl",
       "getFlatpak": "Beta Flatpak dosyasını indir",
       "getWindows": "Windows betasını indir",
+      "getMac": "Mac betasını indir",
       "notes": {
         "android": "Katıldıktan sonra {appName} uygulamasını Google Play'de yükleyin veya güncelleyin. Beta, kararlı sürümün yerini alır.",
         "ipad": "Beta, kararlı sürümün yerini alır.",
-        "mac": "Beta, kararlı sürümün yerini alır.",
+        "mac": "",
         "linux": "",
         "windows": "Intel veya AMD işlemcili bilgisayarlar içindir.",
         "windowsArm": "Snapdragon veya başka bir ARM işlemcili bilgisayarlar içindir.",
@@ -1486,6 +1535,11 @@ export const additionalContent = {
         "arm64": "ARM64 yükleyicisini",
         "update": "Betayı güncellemek için yükleyiciyi yeniden indirip çalıştırın.",
         "remove": "Betayı kaldırmak için **Ayarlar > Uygulamalar** bölümünü açın."
+      },
+      "mac": {
+        "install": "İndirilen dosyayı açın ve uygulamayı **Uygulamalar** klasörüne sürükleyin.",
+        "update": "Betayı güncellemek için yeniden indirin ve eskisinin yerine geçmesi için **Uygulamalar** klasörüne sürükleyin.",
+        "remove": "Betayı kaldırmak için **Uygulamalar** klasöründen **Çöp Sepeti**'ne sürükleyin."
       }
     },
     "documentation": {
@@ -1589,10 +1643,11 @@ export const additionalContent = {
       "joinTestFlight": "Partecipa alla beta in TestFlight",
       "getFlatpak": "Scarica il Flatpak beta",
       "getWindows": "Scarica la beta per Windows",
+      "getMac": "Scarica la beta per Mac",
       "notes": {
         "android": "Dopo l'iscrizione, installa o aggiorna {appName} su Google Play. La beta sostituisce la versione stabile.",
         "ipad": "La beta sostituisce la versione stabile.",
-        "mac": "La beta sostituisce la versione stabile.",
+        "mac": "",
         "linux": "",
         "windows": "Per PC con processore Intel o AMD.",
         "windowsArm": "Per PC con processore Snapdragon o un altro ARM.",
@@ -1653,6 +1708,11 @@ export const additionalContent = {
         "arm64": "programma di installazione ARM64",
         "update": "Per aggiornare la beta, scarica ed esegui di nuovo il programma di installazione.",
         "remove": "Per rimuovere la beta, disinstallala in **Impostazioni > App**."
+      },
+      "mac": {
+        "install": "Apri il file scaricato e trascina l'app in **Applicazioni**.",
+        "update": "Per aggiornare la beta, scaricala di nuovo e trascinala in **Applicazioni** per sostituire quella vecchia.",
+        "remove": "Per rimuovere la beta, trascinala da **Applicazioni** al **Cestino**."
       }
     },
     "documentation": {

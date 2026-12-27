@@ -19,6 +19,7 @@ export const betaLinks = {
     x64: 'https://downloads.capycanvas.art/beta-downloads/windows/capycanvas-beta-windows-x64-setup.exe',
     arm64: 'https://downloads.capycanvas.art/beta-downloads/windows/capycanvas-beta-windows-arm64-setup.exe',
   },
+  mac: { dmg: 'https://downloads.capycanvas.art/beta-downloads/mac/capycanvas-beta-macos-arm64.dmg' },
 };
 export const betaCommands = {
   address: betaLinks.apk.page,
