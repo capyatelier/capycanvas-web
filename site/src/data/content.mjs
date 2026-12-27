@@ -41,7 +41,7 @@ export const content = brandTranslations({
     beta: {
       title: 'Beta program',
       heading: 'Try the beta',
-      meta: 'Try the {appName} beta on the web, Android, iPhone, iPad, Mac, or Linux.',
+      meta: 'Try the {appName} beta on the web, Android, iPhone, iPad, Mac, Windows, or Linux.',
       intro: 'Betas can break, so {backup} first. {report}.',
       report: 'Report problems on GitHub',
       backup: 'back up your drawings',
@@ -49,12 +49,13 @@ export const content = brandTranslations({
       joinPlay: 'Join the beta on Google Play',
       joinTestFlight: 'Join the beta in TestFlight',
       getFlatpak: 'Download the beta Flatpak',
+      getWindows: 'Download the beta for Windows',
       notes: {
         android: 'After you join, install or update {appName} in Google Play. The beta replaces the regular app.',
         ipad: 'The beta replaces the regular app.',
         mac: 'For Macs with Apple silicon. The beta replaces the regular app.',
         linux: '',
-        windows: "There's no Windows beta yet.",
+        windows: 'For PCs with Intel or AMD processors.',
         other: ''
       },
       howToJoin: 'How to join',
@@ -104,6 +105,12 @@ export const content = brandTranslations({
         flatpak: 'beta Flatpak',
         back: 'To make the app menu open the regular version again:',
         remove: 'To remove the beta:'
+      },
+      windows: {
+        arm: 'On a PC with a Snapdragon or other ARM processor, download the {arm64} instead.',
+        arm64: 'ARM64 installer',
+        update: 'To update the beta, download and run the installer again.',
+        remove: 'To remove the beta, uninstall it in **Settings > Apps**.'
       }
     },
     documentation: {
@@ -146,7 +153,7 @@ export const content = brandTranslations({
     beta: {
       title: 'ベータプログラム',
       heading: 'ベータ版を試す',
-      meta: 'ウェブ、Android、iPhone、iPad、Mac、Linux で{appName}のベータ版を試せます。',
+      meta: 'ウェブ、Android、iPhone、iPad、Mac、Windows、Linux で{appName}のベータ版を試せます。',
       intro: 'ベータ版は不具合が起きることがあるため、先に{backup}。{report}。',
       report: 'GitHub で問題を報告してください',
       backup: '絵をバックアップしてください',
@@ -154,12 +161,13 @@ export const content = brandTranslations({
       joinPlay: 'Google Play でベータ版に参加',
       joinTestFlight: 'TestFlight でベータ版に参加',
       getFlatpak: 'ベータ版の Flatpak をダウンロード',
+      getWindows: 'Windows 用ベータ版をダウンロード',
       notes: {
         android: '参加したら、Google Play で{appName}をインストールまたはアップデートします。ベータ版は正式版と置き換わります。',
         ipad: 'ベータ版は正式版と置き換わります。',
         mac: 'Appleシリコン搭載の Mac 用です。ベータ版は正式版と置き換わります。',
         linux: '',
-        windows: 'Windows 版のベータはまだありません。',
+        windows: 'Intel または AMD のプロセッサを搭載した PC 用です。',
         other: ''
       },
       howToJoin: '参加方法',
@@ -209,6 +217,12 @@ export const content = brandTranslations({
         flatpak: 'ベータ版の Flatpak',
         back: 'アプリメニューから再び正式版が開くようにするには、次のコマンドを実行します。',
         remove: 'ベータ版を削除するには、次のコマンドを実行します。'
+      },
+      windows: {
+        arm: 'Snapdragon などの ARM プロセッサを搭載した PC では、代わりに{arm64}をダウンロードします。',
+        arm64: 'ARM64 版インストーラー',
+        update: 'ベータ版をアップデートするには、インストーラーをもう一度ダウンロードして実行します。',
+        remove: 'ベータ版を削除するには、**設定 > アプリ** でアンインストールします。'
       }
     },
     documentation: {
@@ -251,7 +265,7 @@ export const content = brandTranslations({
     beta: {
       title: '测试计划',
       heading: '试用测试版',
-      meta: '在网页、Android、iPhone、iPad、Mac 或 Linux 上试用{appName}测试版。',
+      meta: '在网页、Android、iPhone、iPad、Mac、Windows 或 Linux 上试用{appName}测试版。',
       intro: '测试版可能会出问题，所以请先{backup}。{report}。',
       report: '请在 GitHub 上报告问题',
       backup: '备份你的作品',
@@ -259,12 +273,13 @@ export const content = brandTranslations({
       joinPlay: '在 Google Play 上加入测试版',
       joinTestFlight: '在 TestFlight 中加入测试版',
       getFlatpak: '下载测试版 Flatpak',
+      getWindows: '下载 Windows 测试版',
       notes: {
         android: '加入后，在 Google Play 中安装或更新{appName}。测试版会取代正式版。',
         ipad: '测试版会取代正式版。',
         mac: '适用于搭载 Apple 芯片的 Mac。测试版会取代正式版。',
         linux: '',
-        windows: '目前还没有 Windows 测试版。',
+        windows: '适用于搭载 Intel 或 AMD 处理器的电脑。',
         other: ''
       },
       howToJoin: '如何加入',
@@ -314,6 +329,12 @@ export const content = brandTranslations({
         flatpak: '测试版 Flatpak',
         back: '要让应用菜单重新打开正式版：',
         remove: '要移除测试版：'
+      },
+      windows: {
+        arm: '如果电脑搭载 Snapdragon 等 ARM 处理器，请改为下载{arm64}。',
+        arm64: 'ARM64 安装程序',
+        update: '要更新测试版，请重新下载并运行安装程序。',
+        remove: '要移除测试版，请在**设置 > 应用**中卸载。'
       }
     },
     documentation: {
@@ -356,7 +377,7 @@ export const content = brandTranslations({
     beta: {
       title: '測試計畫',
       heading: '試用測試版',
-      meta: '在網頁、Android、iPhone、iPad、Mac 或 Linux 上試用{appName}測試版。',
+      meta: '在網頁、Android、iPhone、iPad、Mac、Windows 或 Linux 上試用{appName}測試版。',
       intro: '測試版可能會出問題，所以請先{backup}。{report}。',
       report: '請在 GitHub 上回報問題',
       backup: '備份你的作品',
@@ -364,12 +385,13 @@ export const content = brandTranslations({
       joinPlay: '在 Google Play 加入測試版',
       joinTestFlight: '在 TestFlight 加入測試版',
       getFlatpak: '下載測試版 Flatpak',
+      getWindows: '下載 Windows 測試版',
       notes: {
         android: '加入後，在 Google Play 安裝或更新{appName}。測試版會取代正式版。',
         ipad: '測試版會取代正式版。',
         mac: '適用於搭載 Apple 晶片的 Mac。測試版會取代正式版。',
         linux: '',
-        windows: '目前還沒有 Windows 測試版。',
+        windows: '適用於搭載 Intel 或 AMD 處理器的電腦。',
         other: ''
       },
       howToJoin: '如何加入',
@@ -419,6 +441,12 @@ export const content = brandTranslations({
         flatpak: '測試版 Flatpak',
         back: '若要讓應用程式選單再次開啟正式版：',
         remove: '若要移除測試版：'
+      },
+      windows: {
+        arm: '如果電腦搭載 Snapdragon 等 ARM 處理器，請改為下載{arm64}。',
+        arm64: 'ARM64 安裝程式',
+        update: '若要更新測試版，請重新下載並執行安裝程式。',
+        remove: '若要移除測試版，請在**設定 > 應用程式**中解除安裝。'
       }
     },
     documentation: {
@@ -461,7 +489,7 @@ export const content = brandTranslations({
     beta: {
       title: '베타 프로그램',
       heading: '베타 사용해 보기',
-      meta: '웹, Android, iPhone, iPad, Mac, Linux에서 {appName} 베타를 사용해 보세요.',
+      meta: '웹, Android, iPhone, iPad, Mac, Windows, Linux에서 {appName} 베타를 사용해 보세요.',
       intro: '베타는 불안정할 수 있으니 먼저 {backup}. {report}.',
       report: 'GitHub에 문제를 알려 주세요',
       backup: '그림을 백업하세요',
@@ -469,12 +497,13 @@ export const content = brandTranslations({
       joinPlay: 'Google Play에서 베타 참여하기',
       joinTestFlight: 'TestFlight에서 베타 참여하기',
       getFlatpak: '베타 Flatpak 다운로드',
+      getWindows: 'Windows용 베타 다운로드',
       notes: {
         android: '참여한 다음 Google Play에서 {appName}를 설치하거나 업데이트하세요. 베타가 정식 버전을 대신합니다.',
         ipad: '베타가 정식 버전을 대신합니다.',
         mac: 'Apple 실리콘 Mac용입니다. 베타가 정식 버전을 대신합니다.',
         linux: '',
-        windows: '아직 Windows 베타는 없습니다.',
+        windows: 'Intel 또는 AMD 프로세서를 쓰는 PC용입니다.',
         other: ''
       },
       howToJoin: '참여 방법',
@@ -524,6 +553,12 @@ export const content = brandTranslations({
         flatpak: '베타 Flatpak',
         back: '앱 메뉴에서 다시 정식 버전이 열리게 하려면 다음 명령을 실행하세요.',
         remove: '베타를 제거하려면 다음 명령을 실행하세요.'
+      },
+      windows: {
+        arm: 'Snapdragon 같은 ARM 프로세서를 쓰는 PC라면 대신 {arm64}을 내려받으세요.',
+        arm64: 'ARM64 설치 프로그램',
+        update: '베타를 업데이트하려면 설치 프로그램을 다시 내려받아 실행하세요.',
+        remove: '베타를 제거하려면 **설정 > 앱**에서 제거하세요.'
       }
     },
     documentation: {

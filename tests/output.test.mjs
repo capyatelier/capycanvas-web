@@ -187,7 +187,7 @@ for(const locale of Object.keys(languages)) {
       const box=(prompt,command)=>({prompt,command,labels:[escape(content[locale].download.copy),escape(content[locale].download.copied)]});
       const t=content[locale].beta,d=content[locale].download,s=content[locale].betaSteps;
       const name=platform=>escapeText(d.platforms[['ipad','android','linux','windows','mac'].indexOf(platform)]);
-      const play='https://play.google.com/apps/testing/art.capycanvas.editor',testFlight='https://testflight.apple.com/join/VBcE4Z8r',flatpak='https://flatpak-beta.capycanvas.art/capycanvas-beta.flatpakref',webBeta='https://beta.capycanvas.art/',apk='https://downloads.capycanvas.art/beta-downloads/android/index.html';
+      const play='https://play.google.com/apps/testing/art.capycanvas.editor',testFlight='https://testflight.apple.com/join/VBcE4Z8r',flatpak='https://flatpak-beta.capycanvas.art/capycanvas-beta.flatpakref',webBeta='https://beta.capycanvas.art/',apk='https://downloads.capycanvas.art/beta-downloads/android/index.html',installer=architecture=>`https://downloads.capycanvas.art/beta-downloads/windows/capycanvas-beta-windows-${architecture}-setup.exe`;
       assert.ok(html.includes(`<meta name="description" content="${escape(t.meta)}">`));
       assert.doesNotMatch(main,/\*\*|\{\w+\}/,'Bold marks and placeholders resolve');
       assert.ok(main.includes(`<div class="beta-home"><h1>${escapeText(t.heading)}</h1><p class="lead">${escapeText(t.intro).replace('{backup}',`<a href="#backup">${escapeText(t.backup)}</a>`).replace('{report}',`<a href="https://github.com/capyatelier/capycanvas/issues">${escapeText(t.report)}</a>`)}</p><div class="pick" data-pick hidden>`),'The lead opens the backup steps and links GitHub issues');
@@ -201,14 +201,14 @@ for(const locale of Object.keys(languages)) {
         variant('ipad','ipad',testFlight,t.howToJoin,true),
         variant('mac','mac',testFlight,t.howToJoin,true),
         variant('linux','linux',flatpak,t.moreDetails,false,[box(true,`flatpak install --from ${flatpak}`)]),
-        variant('windows','web',webBeta,t.drawings,true),
+        variant('windows','windows',installer('x64'),t.moreDetails,true),
         variant('other','web',webBeta,t.drawings,false),
       ],'Each device gets one big button, at most one line and a link to its steps, all hidden until the page picks one');
       assert.ok(modules.some(code=>code.includes('[data-pick]')&&code.includes('[data-beta]')),'Platform detection and the panels are bundled with the beta page');
       assert.ok(view.includes(`<p class="page-links" hidden><a class="button" href="#web" data-join>${escapeText(t.drawings)}</a></p>`),'One link under the button opens the steps once the page picks a device');
       const card=view.slice(view.indexOf('<section class="other-platforms"'));
       assert.ok(card.includes(`<h2 id="other-platforms">${escapeText(d.otherPlatforms)}</h2>`));
-      assert.deepEqual([...card.matchAll(/<li class="platform"><a class="platform-row" href="#(\w+)"><svg[\s\S]*?<\/svg><span>([^<]+)<\/span><svg[^>]*class="chevron"[\s\S]*?<\/svg><\/a><\/li>/g)].map(([,id,label])=>[id,label]),[['web',escapeText(d.web)],['ipad',name('ipad')],['android',name('android')],['linux',name('linux')],['mac',name('mac')]],'Each platform row is one link to its steps, web first');
+      assert.deepEqual([...card.matchAll(/<li class="platform"><a class="platform-row" href="#(\w+)"><svg[\s\S]*?<\/svg><span>([^<]+)<\/span><svg[^>]*class="chevron"[\s\S]*?<\/svg><\/a><\/li>/g)].map(([,id,label])=>[id,label]),[['web',escapeText(d.web)],['ipad',name('ipad')],['android',name('android')],['linux',name('linux')],['windows',name('windows')],['mac',name('mac')]],'Each platform row is one link to its steps, web first');
       assert.doesNotMatch(card,/class="button/,'The rows carry no store or download buttons');
       assert.doesNotMatch(view,/obtainium/i,'Obtainium stays out of the default view');
       const panels=steps.split('<section class="beta-panel" id="').slice(1).map(chunk=>({id:chunk.match(/^\w+/)[0],chunk}));
@@ -218,11 +218,13 @@ for(const locale of Object.keys(languages)) {
         ['ipad','ipad',name('ipad'),[]],
         ['android','android',name('android'),[]],
         ['linux','linux',name('linux'),[flatpak]],
+        ['windows','windows',name('windows'),[installer('x64')]],
         ['mac','mac',name('mac'),[]],
       ],'Every platform and the backup steps have a panel with its own address and a page-sized title');
       const panel=Object.fromEntries(panels.map(({id,chunk})=>[id,chunk]));
       for (const [id,line] of [['ipad',`<p>${escapeText(t.notes.ipad)}</p>`],['mac',`<p>${escapeText(t.notes.mac)}</p>`],['android',`<p>${escapeText(s.android.replaces)}</p>`]]) assert.ok(panel[id].includes(line),`The ${id} panel says what the beta replaces`);
       assert.doesNotMatch(panel.web,/pick-note/,'The web panel has no line under its button');
+      assert.ok(panel.windows.includes(`<p class="pick-note">${escapeText(t.notes.windows)}</p>`)&&panel.windows.includes(`<a href="${installer('arm64')}">${escapeText(s.windows.arm64)}</a>`),'The Windows panel names the processors its button is for and links the ARM64 installer');
       for (const id of ['ipad','mac']) assert.ok(panel[id].includes(`href="https://apps.apple.com/app/testflight/id899247664"`),`The ${id} steps link TestFlight in the App Store`);
       assert.deepEqual([...panel.android.matchAll(/<h3(?: id="(\w+)" tabindex="-1")?>([^<]+)<\/h3>/g)].map(([,id,label])=>[id??null,label]),[[null,'Google Play'],['apk',escapeText(d.variants.apk)],['obtainium','Obtainium']],'Android has Google Play, APK and Obtainium subheadings, the last two with their own addresses');
       assert.ok(panel.android.includes(`<a class="button panel-action" href="${apk}">`),'The Android panel has an APK button');
@@ -237,7 +239,7 @@ for(const locale of Object.keys(languages)) {
         box(true,'flatpak uninstall art.capycanvas.CapyCanvas//beta'),
       ],'Each command in the steps has a copy button');
       assert.ok(main.includes(`<dialog class="beta-sheet"><div class="sheet-bar"><button type="button" class="sheet-back" data-back aria-label="${escape(t.back)}"><svg`),'The phone view is a dialog with a labelled back button');
-      assert.equal((main.match(/<a class="button panel-back" href="#" data-back>/g)||[]).length,6,'Every panel has a Back link that works without JavaScript');
+      assert.equal((main.match(/<a class="button panel-back" href="#" data-back>/g)||[]).length,7,'Every panel has a Back link that works without JavaScript');
       for (const platform of ['ipad','android']) {
         const redirect=await read(`${locale==='en'?'':locale+'/'}download/${platform}-beta/index.html`);
         assert.ok(redirect.includes(`http-equiv="refresh" content="0;url=/${route(locale,'beta')}#${platform}"`));

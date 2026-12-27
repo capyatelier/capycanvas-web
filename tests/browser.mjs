@@ -103,12 +103,12 @@ try {
     ['MacIntel','Macintosh',5,'ipad','ipad'],
     ['MacIntel','Macintosh',0,'mac','mac'],
     ['Linux x86_64','X11; Linux x86_64',0,'linux','linux'],
-    ['Win32','Windows NT 10.0',0,'windows','web'],
+    ['Win32','Windows NT 10.0',0,'windows','windows'],
     ['Linux x86_64','X11; CrOS x86_64 16002.0.0',0,'other','web'],
   ]) {
     const {identifier}=await b.call('Page.addScriptToEvaluateOnNewDocument',{source:`for(const [key,value] of Object.entries(${JSON.stringify({platform,userAgent,maxTouchPoints:touchPoints})})) Object.defineProperty(navigator,key,{get:()=>value,configurable:true});`});
     await b.navigate(host.url+'/download/beta/?lang=en');
-    check(await b.evaluate(`(()=>{const shown=[...document.querySelectorAll('[data-pick] [data-platform]')].filter(e=>e.getClientRects().length);const button=shown[0]?.querySelector('a.primary');return shown.length===1&&shown[0].dataset.platform===${JSON.stringify(expected)}&&button.getBoundingClientRect().right<=innerWidth&&document.documentElement.scrollWidth<=innerWidth&&document.querySelector('[data-join]').getAttribute('href')===${JSON.stringify('#'+steps)}&&document.querySelector('[data-join]').textContent===${JSON.stringify(steps==='web'?'Where are my drawings?':steps==='linux'?'More details':'How to join')}&&!document.querySelector('[data-join]').parentElement.hidden})()`),`The beta page gives ${userAgent} the ${expected} button and the ${steps} steps`);
+    check(await b.evaluate(`(()=>{const shown=[...document.querySelectorAll('[data-pick] [data-platform]')].filter(e=>e.getClientRects().length);const button=shown[0]?.querySelector('a.primary');return shown.length===1&&shown[0].dataset.platform===${JSON.stringify(expected)}&&button.getBoundingClientRect().right<=innerWidth&&document.documentElement.scrollWidth<=innerWidth&&document.querySelector('[data-join]').getAttribute('href')===${JSON.stringify('#'+steps)}&&document.querySelector('[data-join]').textContent===${JSON.stringify(steps==='web'?'Where are my drawings?':['linux','windows'].includes(steps)?'More details':'How to join')}&&!document.querySelector('[data-join]').parentElement.hidden})()`),`The beta page gives ${userAgent} the ${expected} button and the ${steps} steps`);
     await b.call('Page.removeScriptToEvaluateOnNewDocument',{identifier});
   }
   check(await b.evaluate("(()=>{const field=document.querySelector('[data-platform=\"linux\"] .command code');return field?.textContent==='flatpak install --from https://flatpak-beta.capycanvas.art/capycanvas-beta.flatpakref'})()"),'The Linux beta button has its install command');
@@ -537,7 +537,7 @@ try {
   check(await b.evaluate("document.querySelectorAll('.platform .store-badge').length===3&&document.querySelector('[data-pick]').hidden&&!document.querySelector('.pwa')"),'No-JS store and direct download list remains available');
   await b.screenshot('artifacts/review/no-js-japanese.png',true);
   await b.navigate(host.url+'/fr/download/beta/');
-  check(await b.evaluate("document.querySelector('[data-pick]').hidden&&document.querySelectorAll('.platform').length===5&&document.querySelector('.beta-home').checkVisibility()&&![...document.querySelectorAll('.beta-panel')].some(panel=>panel.checkVisibility())"),'Without JavaScript the beta page lists every platform and keeps the steps closed');
+  check(await b.evaluate("document.querySelector('[data-pick]').hidden&&document.querySelectorAll('.platform').length===6&&document.querySelector('.beta-home').checkVisibility()&&![...document.querySelectorAll('.beta-panel')].some(panel=>panel.checkVisibility())"),'Without JavaScript the beta page lists every platform and keeps the steps closed');
   await b.evaluate("document.querySelector('.platform-row[href=\"#ipad\"]').click()");
   await b.until("location.hash==='#ipad'");
   check(await b.evaluate("[...document.querySelectorAll('.beta-panel')].filter(panel=>panel.checkVisibility()).map(panel=>panel.id).join()==='ipad'&&!document.querySelector('.beta-home').checkVisibility()"),'Without JavaScript a platform row opens its steps in place of the pick');

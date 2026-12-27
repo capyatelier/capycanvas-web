@@ -23,13 +23,14 @@ const web: Action = { label: t.openWeb, href: betaLinks.web.beta, icon: 'globe' 
 const joinPlay: Action = { label: t.joinPlay, href: betaLinks.android.test, external: true };
 const testFlight: Action = { label: t.joinTestFlight, href: betaLinks.ipad.invitation, external: true };
 const flatpak: Action = { label: t.getFlatpak, href: betaLinks.linux.flatpakref, icon: 'download' };
-type Row = 'web' | 'ipad' | 'android' | 'linux' | 'mac';
+const installer: Action = { label: t.getWindows, href: betaLinks.windows.x64, icon: 'download' };
+type Row = 'web' | 'ipad' | 'android' | 'linux' | 'windows' | 'mac';
 const picks: { platform: keyof typeof t.notes; panel: Row; action: Action; link: string; command?: string }[] = [
   { platform: 'android', panel: 'android', action: joinPlay, link: t.howToJoin },
   { platform: 'ipad', panel: 'ipad', action: testFlight, link: t.howToJoin },
   { platform: 'mac', panel: 'mac', action: testFlight, link: t.howToJoin },
   { platform: 'linux', panel: 'linux', action: flatpak, link: t.moreDetails, command: betaCommands.install },
-  { platform: 'windows', panel: 'web', action: web, link: t.drawings },
+  { platform: 'windows', panel: 'windows', action: installer, link: t.moreDetails },
   { platform: 'other', panel: 'web', action: web, link: t.drawings },
 ];
 const rows: { id: Row; icon: keyof typeof paths; name: string; action: Action; note: string }[] = [
@@ -37,6 +38,7 @@ const rows: { id: Row; icon: keyof typeof paths; name: string; action: Action; n
   { id: 'ipad', icon: 'ipad', name: name('ipad'), action: testFlight, note: t.notes.ipad },
   { id: 'android', icon: 'android', name: name('android'), action: joinPlay, note: t.notes.android },
   { id: 'linux', icon: 'linux', name: name('linux'), action: flatpak, note: t.notes.linux },
+  { id: 'windows', icon: 'windows', name: name('windows'), action: installer, note: t.notes.windows },
   { id: 'mac', icon: 'mac', name: name('mac'), action: testFlight, note: t.notes.mac },
 ];
 const panels = [{ id: 'backup' as const, name: s.backup.title }, ...rows];
@@ -59,7 +61,7 @@ const panels = [{ id: 'backup' as const, name: s.backup.title }, ...rows];
       {panels.map(panel => <section class="beta-panel" id={panel.id} aria-labelledby={`${panel.id}-title`}>
         <a class="button panel-back" href="#" data-back><Icon name="arrow" class="back-arrow" />{t.back}</a>
         <h2 class="page-title" id={`${panel.id}-title`} tabindex="-1">{panel.name}</h2>
-        {(panel.id === 'web' || panel.id === 'linux') && <div class="pick"><BetaButton action={panel.action} />{panel.note && <p class="pick-note">{panel.note}</p>}</div>}
+        {(panel.id === 'web' || panel.id === 'linux' || panel.id === 'windows') && <div class="pick"><BetaButton action={panel.action} />{panel.note && <p class="pick-note">{panel.note}</p>}</div>}
         {(panel.id === 'ipad' || panel.id === 'mac') && <p>{panel.note}</p>}
         {panel.id === 'backup' && <>
           <ol>
@@ -101,6 +103,11 @@ const panels = [{ id: 'backup' as const, name: s.backup.title }, ...rows];
           <Command text={betaCommands.stable} describedBy="linux-stable" {...copy} />
           <p id="linux-remove">{s.linux.remove}</p>
           <Command text={betaCommands.uninstall} describedBy="linux-remove" {...copy} />
+        </>}
+        {panel.id === 'windows' && <>
+          <p><Phrase text={s.windows.arm} links={{ arm64: link(betaLinks.windows.arm64, s.windows.arm64) }} /></p>
+          <p>{s.windows.update}</p>
+          <p><Phrase text={s.windows.remove} /></p>
         </>}
       </section>)}
     </div>

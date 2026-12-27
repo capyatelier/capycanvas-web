@@ -15,6 +15,10 @@ export const betaLinks = {
   apk: { page: 'https://downloads.capycanvas.art/beta-downloads/android/index.html' },
   ipad: { invitation: 'https://testflight.apple.com/join/VBcE4Z8r', testFlight: 'https://apps.apple.com/app/testflight/id899247664' },
   linux: { flatpakref: 'https://flatpak-beta.capycanvas.art/capycanvas-beta.flatpakref' },
+  windows: {
+    x64: 'https://downloads.capycanvas.art/beta-downloads/windows/capycanvas-beta-windows-x64-setup.exe',
+    arm64: 'https://downloads.capycanvas.art/beta-downloads/windows/capycanvas-beta-windows-arm64-setup.exe',
+  },
 };
 export const betaCommands = {
   address: betaLinks.apk.page,
