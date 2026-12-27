@@ -641,6 +641,24 @@ All the brush tabs, December 2026:
 - The section first shows one clip from each tab. When it comes around again, it plays
   every clip of every tab in turn.
 
+Speed section, December 2026 (one loop beside "Accelerated for desktop and mobile
+GPUs", not a tab):
+
+- Picked from the ideas: "move around the image showing incredible detail", then paint
+  with a giant brush. "Explore, then paint" was approved over two scripts that painted
+  first or painted at every stop.
+- Show the controls that prove it: "the ui where we actually input the brush size as well
+  as the navigator as we zoom around". Move with "the two finger pinch and zoom and pan".
+- "It should start and end on the Notre-Dame so that the crossfade loop is seamless." A
+  long loop closes best on the same view, changed by what was painted in between.
+- "Don't zoom into the same place twice in a loop." Each stop is a new landmark, and the
+  loop may run longer to fit one more. It is 23 seconds.
+- "We will want to draw in realtime." A clip about speed is filmed live, never frame by
+  frame. If the app is too slow for the shot, the app gets faster first.
+- "Approved, do it and publish", and later "we will publish as soon as the image is done".
+  The scene and the page are ready and wait only for a live take that passes. "Speed
+  video: what is left" in README.md has the steps.
+
 Files video, December 2026 (a recording of the app, not an engine clip; see
 [the capture guide](../../site/scripts/capture/README.md#files-demonstration)):
 

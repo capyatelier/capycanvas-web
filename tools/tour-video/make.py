@@ -19,7 +19,6 @@ from PIL import Image, ImageDraw
 KIT = Path(__file__).resolve().parent
 SITE = KIT.parent.parent
 APP = Path(os.environ.get('CAPY_APP', Path.home() / 'code/capycanvas'))
-WORK = Path(os.environ.get('TOUR_VIDEO_WORK', '/mnt/localssd/tour-video'))
 APPROVED = KIT / 'approved.json'
 FOOTAGE = SITE / 'site/src/data/clips.json'
 QUICK_BUILD = {'CARGO_PROFILE_RELEASE_LTO': 'off', 'CARGO_PROFILE_RELEASE_CODEGEN_UNITS': '64', 'CARGO_PROFILE_RELEASE_INCREMENTAL': 'true', 'CARGO_PROFILE_RELEASE_DEBUG': '0'}
@@ -28,7 +27,7 @@ HOLD_S = 0.15
 PHONE_X = (240, 1680)
 CAPTION_Y = 648
 sys.path.insert(0, str(KIT))
-from film import Film, Refused, pixels, shots, stamp_dots  # noqa: E402
+from film import WORK, Film, Refused, pixels, shots, stamp_dots  # noqa: E402
 from motion import LEAD_S, Recording, check, late  # noqa: E402
 FADE_S = LEAD_S - HOLD_S
 WHITE_NITS, SCREEN_NITS, PEAK_NITS = 203, 1000, 10000
@@ -151,9 +150,10 @@ def bright(image):
     return (np.clip((0.8359375 + 18.8515625 * power) / (1 + 18.6875 * power), 0, 1) ** 78.84375 * 65535).round().astype('<u2')
 
 
-def cut(files, loop_s, webm):
+def cut(files, loop_s, webm, shown=None):
     painting = files[:round((loop_s - LEAD_S) * FPS)]
-    finished, blank = pixels(files[len(painting)]), pixels(files[0])
+    read = lambda file: pixels(file, shown)
+    finished, blank = read(files[len(painting)]), read(files[0])
     reading = ThreadPoolExecutor(8)
     height, width = finished.shape[:2]
     source, coding, encoded = (HDR_SOURCE, HDR_CODING, bright) if files[0].endswith('.npy') else (SDR_SOURCE, SDR_CODING, plain)
@@ -162,7 +162,7 @@ def cut(files, loop_s, webm):
                            *coding, '-an', webm], stdin=subprocess.PIPE)
     put = lambda image: ff.stdin.write(encoded(image))
     fade = round(FADE_S * FPS)
-    for image in reading.map(lambda file: encoded(pixels(file)), painting, buffersize=24):
+    for image in reading.map(lambda file: encoded(read(file)), painting, buffersize=24):
         ff.stdin.write(image)
     for _ in range(round(loop_s * FPS) - fade - len(painting)):
         put(finished)
@@ -239,8 +239,8 @@ def render_one(path, args, tool):
             'set': dict(item.split('=', 1) for item in args.set), 'note': args.note, 'app': tool.revision, 'build': clip.build,
             'scene_sha256': clip.sha256, 'painting_ends_s': round(clip.ends_s, 2), 'seconds': clip.loop_s}
     (dest / 'meta.json').write_text(json.dumps(meta, indent=1))
-    cut(clip.files, clip.loop_s, str(dest / f'{name}.webm'))
-    still(clip.files[-1], dest / 'poster.webp')
+    cut(clip.files, clip.loop_s, str(dest / f'{name}.webm'), getattr(module, 'SHOWN', None))
+    still(clip.files[clip.still], dest / 'poster.webp')
     if getattr(module, 'HDR', False):
         cut(filmed(module, plan, tool, dest, hdr=True).files, clip.loop_s, str(dest / f'{name}-hdr.webm'))
     sheet(clip.files, dest / 'sheet.png')
@@ -270,14 +270,14 @@ def painted_by_engine(module, plan, tool, dest):
     (dest / 'scene.json').write_text(json.dumps(data, sort_keys=True))
     summary, framed = framing(laid(files[-1], shot[0]))
     report = table(rows) + f'\n\n{summary}\n' + ''.join(f'\nCHECK: {p}' for p in problems + framed)
-    return SimpleNamespace(problem=None, files=files, loop_s=scene.loop_s, report=report, ends_s=scene.painting_ends() - scene.rolls_s,
+    return SimpleNamespace(problem=None, files=files, still=-1, loop_s=scene.loop_s, report=report, ends_s=scene.painting_ends() - scene.rolls_s,
                            sha256=hashlib.sha256(text.encode()).hexdigest(), build=tool.engine_build)
 
 
 def filmed(module, plan, tool, dest, hdr=False):
     folder = dest / ('frames-hdr' if hdr else 'frames')
     shutil.rmtree(folder, ignore_errors=True)
-    film = Film(tool.app, tool.picker, hdr=hdr, **getattr(module, 'WINDOW', {}))
+    film = Film(tool.app, tool.picker, hdr=hdr, live=getattr(module, 'LIVE', False), **getattr(module, 'WINDOW', {}))
     film.frames = folder
     try:
         module.film(film, plan)
@@ -292,7 +292,7 @@ def filmed(module, plan, tool, dest, hdr=False):
     text = json.dumps(film.log, sort_keys=True)
     for file, digest in used.items():
         text = text.replace(json.dumps(file), json.dumps(digest))
-    return SimpleNamespace(problem=None, files=files, loop_s=film.loop_s, report=f'{film.shown} frames of the app', ends_s=ends_s,
+    return SimpleNamespace(problem=None, files=files, still=film.still, loop_s=film.loop_s, report=f'{film.shown} frames of the app' + ''.join(f'\nCHECK: {check}' for check in film.checks), ends_s=ends_s,
                            sha256=hashlib.sha256(text.encode()).hexdigest(), build=tool.app_build)
 
 

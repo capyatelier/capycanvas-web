@@ -7,6 +7,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+from film import WORK
+
 ASSETS = Path(__file__).resolve().parent / 'assets'
 WIDTH, HEIGHT = 1920, 1080
 
@@ -55,7 +57,7 @@ def plaid(step=48, middle='#ffd166', edge='#ef476f', paper='#1b1035', bleed=0):
 
 def picture(make, **settings):
     recipe = f'{inspect.getsource(sys.modules[make.__module__])}{make.__name__}{sorted(settings.items())}'
-    folder = Path(os.environ.get('TOUR_VIDEO_WORK', '/mnt/localssd/tour-video')) / 'art'
+    folder = WORK / 'art'
     file = folder / f'{make.__name__}-{hashlib.sha256(recipe.encode()).hexdigest()[:12]}.png'
     if not file.exists():
         folder.mkdir(parents=True, exist_ok=True)

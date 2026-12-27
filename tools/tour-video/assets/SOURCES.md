@@ -12,6 +12,7 @@ Every photo and artwork here is also on the site's credits page,
 | `effects/misty-island.jpg` | [Misty Island, Fedora 26 wallpaper](https://fedoraproject.org/wiki/Wallpapers) | Kyle R. Conway, Máirín Duffy, Fedora Design Team, 2017 | CC BY-SA 4.0 | Cropped |
 | `effects/scarlet-tree.jpg` | [Scarlet Tree, KDE Plasma wallpaper](https://invent.kde.org/plasma/plasma-workspace-wallpapers/-/tree/master/ScarletTree) | axo1otl | CC BY-SA 4.0 | Cropped |
 | `hdr/jellyfish.jpg` | [Discomedusae, from Kunstformen der Natur](https://commons.wikimedia.org/wiki/File:Haeckel_Discomedusae_8.jpg) | Ernst Haeckel, 1904 | Public domain | One jellyfish cut out and turned, set on dark blue |
+| made by `speed/paris.py` | [Turgot map of Paris](https://commons.wikimedia.org/wiki/File:Turgot_map_of_Paris_-_Norman_B._Leventhal_Map_Center.jpg) | Louis Bretez, Claude Lucas, 1739, scanned by the Norman B. Leventhal Map Center | Public domain | Paper brightened. The scan is 895 MB, so the recipe downloads it instead of keeping it here |
 | `effects/lemons-oranges-rose.jpg` | [Still Life with Lemons, Oranges and a Rose](https://commons.wikimedia.org/wiki/File:Francisco_de_Zurbar%C3%A1n_-_Still_Life_with_Lemons,_Oranges_and_a_Rose.jpg) | Francisco de Zurbarán, 1633 | Public domain | Cropped |
 
 Clips made from the CC BY-SA 4.0 artwork are CC BY-SA 4.0 too.

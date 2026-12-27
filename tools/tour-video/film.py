@@ -2,6 +2,7 @@ import json
 import math
 import os
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -10,6 +11,7 @@ from PIL import Image
 from motion import HZ, LEAD_S
 
 WIDTH, HEIGHT, FPS = 1920, 1080, 30
+WORK = Path(os.environ.get('TOUR_VIDEO_WORK', '/mnt/localssd/tour-video'))
 EDGE, HEADER, CLOCK = 6, 48, 60
 PANELS = ['toolbar', 'commands', 'brushes', 'brush_sets', 'filter_types', 'sculpt_sets', 'tools', 'tool_settings', 'color', 'palettes',
           'sizes', 'layers', 'adjustments', 'properties', 'stats', 'navigator', 'proof', 'histogram', 'waveform']
@@ -39,10 +41,11 @@ def shots(folder):
     return sorted(str(file) for file in Path(folder).iterdir())
 
 
-def pixels(file):
+def pixels(file, size=None):
     if str(file).endswith('.npy'):
         return np.load(file).astype(np.float32) * 255
-    return np.asarray(Image.open(file).convert('RGB'), dtype=np.float32)
+    image = Image.open(file).convert('RGB')
+    return np.asarray(image.resize(size, Image.Resampling.LANCZOS) if size else image, dtype=np.float32)
 
 
 def keep(file, image):
@@ -53,13 +56,13 @@ def keep(file, image):
 
 
 class Film:
-    def __init__(self, binary, picker, scale=2, theme='light', loop_s=7.0, side=0, above=0, below=0, hdr=False):
-        self.scale, self.loop_s, self.hdr = scale, loop_s, hdr
+    def __init__(self, binary, picker, scale=2, theme='light', loop_s=7.0, side=0, above=0, below=0, hdr=False, live=False):
+        self.scale, self.loop_s, self.hdr, self.live = scale, loop_s, hdr, live
         self.window = [round(WIDTH / scale) + 2 * (EDGE + side), round(HEIGHT / scale) + 2 * (HEADER + above) + below]
         self.crop = [round((EDGE + side) * scale), round((HEADER + above) * scale), WIDTH, HEIGHT]
         self.log, self.cues, self.t, self.frames, self.dots, self.camera = [], [], 0.0, None, [], None
-        self.shown, self.start_s = 0, 0.0
-        self.app = subprocess.Popen([picker, 'run', 'test', '--', binary, *map(str, self.window), str(scale), str(CLOCK), *['--hdr'] * hdr], stdin=subprocess.PIPE,
+        self.shown, self.start_s, self.still, self.checks = 0, 0.0, -1, []
+        self.app = subprocess.Popen([picker, 'run', 'test', '--', binary, *map(str, self.window), str(scale), str(CLOCK), *['--hdr'] * hdr, *['--live'] * live], stdin=subprocess.PIPE,
                                     stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         self.answer()
         self.act('set_theme', theme=theme)
@@ -220,18 +223,48 @@ class Film:
         approach = start or [first[0] + 60, first[1] + 90]
         for k in range(int(glide_s * CLOCK)):
             u = smooth(k / (glide_s * CLOCK))
-            self.dots.append((self.start_s + self.t + k / CLOCK, [a + (b - a) * u for a, b in zip(approach, first)], False))
+            self.dot(k, [a + (b - a) * u for a, b in zip(approach, first)], False)
         self.t += glide_s
         last = stops[-1][0]
         steps = round(last * CLOCK)
         for k in range(steps + 1):
             at = [round(axis(k / CLOCK), 2) for axis in path]
-            self.dots.append((self.start_s + self.t + k / CLOCK, at, True))
+            self.dot(k, at, True)
             self.cue(self.t + k / CLOCK, touch={'phase': 'down' if k == 0 else 'move', 'at': at, 'slot': 0})
         self.t += last
         self.cue(self.t + 0.02, touch={'phase': 'up', 'at': [axis(last) for axis in path], 'slot': 0})
         for k in range(1, round(lift_s * CLOCK)):
-            self.dots.append((self.start_s + self.t + k / CLOCK, [axis(last) for axis in path], False))
+            self.dot(k, [axis(last) for axis in path], False)
+        self.t += lift_s
+
+    def dot(self, tick, at, pressed, finger=0):
+        self.dots.append((self.start_s + self.t + tick / CLOCK, at, pressed, finger))
+
+    def fingers(self, stops, turn, glide_s=0.17, lift_s=0.1):
+        times, *rows = map(np.array, zip(*stops))
+        across, down = math.cos(math.radians(turn)) / 2, math.sin(math.radians(turn)) / 2
+
+        def ends(t):
+            x, y, apart = (float(np.interp(t, times, row)) for row in rows)
+            return [self.on(x + side * apart * across, y + side * apart * down) for side in (-1, 1)]
+
+        last = float(times[-1])
+        first, final = ends(0), ends(last)
+        for k in range(int(glide_s * CLOCK)):
+            away = 1 - smooth(k / (glide_s * CLOCK))
+            for finger, (x, y) in enumerate(first):
+                self.dot(k, [x + away * (20 if finger else -20), y + away * 46], False, finger)
+        self.t += glide_s
+        for k in range(round(last * CLOCK) + 1):
+            for finger, at in enumerate(ends(k / CLOCK)):
+                at = [round(v, 2) for v in at]
+                self.dot(k, at, True, finger)
+                self.cue(self.t + k / CLOCK, touch={'phase': 'move' if k else 'down', 'at': at, 'slot': finger})
+        self.t += last
+        for finger, at in enumerate(final):
+            self.cue(self.t + 0.017 + finger * 0.002, touch={'phase': 'up', 'at': at, 'slot': finger})
+            for k in range(1, round(lift_s * CLOCK)):
+                self.dot(k, at, False, finger)
         self.t += lift_s
 
     def tap(self, at, **fields):
@@ -257,6 +290,10 @@ class Film:
         crop = {'crop': self.crop} if frames else {}
         reply = self.ask('play', cues=cues, until_s=until, fps=FPS, hold=hold, first=self.shown, **crop, **({'frames': str(frames)} if frames else {}))
         if frames:
+            if self.live:
+                self.checks += held(cues, reply, self.start_s)
+                with open(Path(frames).parent / 'pace.jsonl', 'a' if self.shown else 'w') as pace:
+                    print(json.dumps({'start_s': round(self.start_s, 3), 'late_s': reply['late_s'], 'presents': reply['presents']}), file=pace)
             self.shown += reply['frames']
             self.start_s = self.shown / FPS
         self.cues, self.t = [], 0.0
@@ -298,14 +335,45 @@ def dotted(image, at, pressed, size=DOT_PX):
     return image
 
 
-def stamp_dots(frames, dots, seen):
-    if not dots:
-        return
-    times = np.array([t for t, _, _ in dots])
-    for k, file in enumerate(frames):
-        i = int(np.searchsorted(times, k / FPS))
-        near = min((j for j in (i - 1, i) if 0 <= j < len(times)), key=lambda j: abs(times[j] - k / FPS))
-        if abs(times[near] - k / FPS) > 0.6 / CLOCK:
+def held(cues, reply, start_s):
+    presents, busy, last = reply['presents'], set(), {}
+    for cue in cues:
+        move = cue.get('touch') or cue.get('pen') or {}
+        finger = move.get('slot', 'pen')
+        if move.get('phase') == 'move' and math.dist(move['at'], last[finger]) > 0.2:
+            busy.add(int(cue['at'] * FPS) + 2)
+        if move:
+            last[finger] = move['at']
+    found, since = [], 0
+    for k in range(1, len(presents) + 1):
+        if k < len(presents) and presents[k] == presents[k - 1] and k in busy:
             continue
-        _, at, pressed = dots[near]
-        keep(file, dotted(pixels(file).copy(), seen(*at), pressed))
+        if k - since > 1:
+            found.append(f'the picture held still for {k - since} frames at {start_s + since / FPS:.2f} s')
+        since = k
+    if reply['late_s'] > 0.5 / FPS:
+        found.append(f"a frame was saved {reply['late_s'] * 1000:.0f} ms late")
+    return found
+
+
+def stamp_dots(frames, dots, seen):
+    fingers = {}
+    for t, at, pressed, finger in dots:
+        fingers.setdefault(finger, []).append((t, at, pressed))
+    tracks = [(np.array([t for t, _, _ in track]), track) for track in fingers.values()]
+
+    def stamped(k, file):
+        marks = []
+        for times, track in tracks:
+            i = int(np.searchsorted(times, k / FPS))
+            near = min((j for j in (i - 1, i) if 0 <= j < len(times)), key=lambda j: abs(times[j] - k / FPS))
+            if abs(times[near] - k / FPS) <= 0.6 / CLOCK:
+                marks.append(track[near][1:])
+        if marks:
+            image = pixels(file).copy()
+            for at, pressed in marks:
+                dotted(image, seen(*at), pressed)
+            keep(file, image)
+
+    with ThreadPoolExecutor(8) as pool:
+        list(pool.map(stamped, range(len(frames)), frames))

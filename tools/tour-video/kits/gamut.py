@@ -1,11 +1,9 @@
-import os
 import struct
 import zlib
-from pathlib import Path
 
 import numpy as np
 
-from film import HEIGHT, WIDTH
+from film import HEIGHT, WIDTH, WORK
 
 PRIMARIES = {'srgb': [(0.64, 0.33), (0.30, 0.60), (0.15, 0.06)], 'adobe': [(0.64, 0.33), (0.21, 0.71), (0.15, 0.06)],
              'p3': [(0.68, 0.32), (0.265, 0.69), (0.15, 0.06)], 'prophoto': [(0.7347, 0.2653), (0.1596, 0.8404), (0.0366, 0.0001)]}
@@ -83,7 +81,7 @@ def chart():
     colours = xyz @ adapt(D65, D50).T @ np.linalg.inv(to_xyz('prophoto', D50)).T
     colours[~inside(xyz, 'prophoto')] = BACKDROP
     small = colours.reshape(HEIGHT, 2, WIDTH, 2, 3).mean((1, 3))
-    folder = Path(os.environ.get('TOUR_VIDEO_WORK', '/mnt/localssd/tour-video')) / 'art'
+    folder = WORK / 'art'
     folder.mkdir(parents=True, exist_ok=True)
     file = folder / 'gamut.png'
     write_deep_png(file, small, profile('prophoto', 'ProPhoto RGB'))

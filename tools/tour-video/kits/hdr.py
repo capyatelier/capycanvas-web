@@ -9,6 +9,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from art import ASSETS
+from film import WORK
 from kits.photo import middle, panels, press
 
 LIST_EDGE = 7
@@ -53,7 +54,7 @@ WRITERS = {'exr': write_exr, 'png': write_png}
 
 
 def stored(name, make, kind='exr'):
-    folder = Path(os.environ.get('TOUR_VIDEO_WORK', '/mnt/localssd/tour-video')) / 'art'
+    folder = WORK / 'art'
     file = folder / f'{name}.{kind}'
     if not file.exists():
         folder.mkdir(parents=True, exist_ok=True)
@@ -118,7 +119,7 @@ def settled(app, ready, tries=150):
 
 
 def export(app, output, name):
-    file = Path(os.environ.get('TOUR_VIDEO_WORK', '/mnt/localssd/tour-video')) / 'art' / f'{os.getpid()}-{name}'
+    file = WORK / 'art' / f'{os.getpid()}-{name}'
     file.unlink(missing_ok=True)
     export_list(app)
     press(app, output, 'MenuItemRadio')
