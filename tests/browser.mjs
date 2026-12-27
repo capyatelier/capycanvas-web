@@ -435,7 +435,7 @@ try {
   await b.until(`${slides}[1].querySelector('img').getAttribute('src').endsWith('?slow')`, 5000); checks++;
   await b.evaluate(`${rows}[0].click();${rows}[1].click()`);
   check(await b.evaluate(`(()=>{const z=${slides}.map(frame=>getComputedStyle(frame).zIndex);return ${slides}[2].classList.contains('back')&&${slides}[1].classList.contains('on')&&z[2]==='1'&&z[1]==='2'&&z.every((value,n)=>n===1||n===2||value==='auto');})()`),'A third quick tab change keeps the settled picture as the backdrop, above the tab fading out');
-  await b.evaluate('new Promise(done=>setTimeout(done,1200))');
+  await b.evaluate(`Promise.allSettled(${slides}[1].getAnimations().map(animation=>animation.finished)).then(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))))`);
   check(held.length > 0 && await b.evaluate(`!${slides}[1].querySelector('img').complete&&${slides}[2].classList.contains('back')&&getComputedStyle(${slides}[2]).opacity==='1'&&getComputedStyle(${slides}[1]).opacity==='1'`),'A still tab whose picture has not loaded keeps the backdrop');
   for (const requestId of held) await b.call('Fetch.continueRequest', { requestId });
   await b.until(`${slides}[1].querySelector('img').complete&&!${slides}.some(frame=>frame.classList.contains('back'))&&getComputedStyle(${slides}[2]).opacity==='0'`, 10000); checks++;
