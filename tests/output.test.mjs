@@ -257,7 +257,7 @@ for(const locale of Object.keys(languages)) {
     if(page==='download') {
       const t=content[locale].download;
       for (const platform of t.platforms) assert.ok(html.includes(`>${escapeText(platform)}</h3>`));
-      for (const [platform, url] of [['ipad','https://apps.apple.com/app/id6819141246'],['android','https://play.google.com/store/apps/details?id=art.capycanvas.editor'],['windows','https://apps.microsoft.com/detail/9N1DDPKRFXHK']]) {
+      for (const [platform, url] of [['ipad','https://apps.apple.com/app/id6819141246'],['android','https://play.google.com/store/apps/details?id=art.capycanvas.editor'],['windows','https://apps.microsoft.com/detail/9N1DDPKRFXHK'],['mac','https://apps.apple.com/app/id6819141246?platform=mac']]) {
         assert.ok(html.includes(`data-store="${platform}" href="${url}"`));
         assert.ok(html.includes(`href="${url}" aria-describedby="platform-${platform}"`));
       }

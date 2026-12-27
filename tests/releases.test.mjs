@@ -119,15 +119,13 @@ for (const locale of Object.keys(languages)) {
       ['android', 'https://play.google.com/store/apps/details?id=art.capycanvas.editor'],
       ['linux', flatpakRef],
       ['windows', 'https://apps.microsoft.com/detail/9N1DDPKRFXHK'],
-      ['mac', `${download}/v1.0.2/capycanvas-1.0.2-macos-arm64.dmg`],
+      ['mac', 'https://apps.apple.com/app/id6819141246?platform=mac'],
       ['other', 'https://editor.capycanvas.art/'],
     ]);
     assert.match(page, /<div data-platform="linux" hidden[^>]*><a [^>]+>[\s\S]*?<\/a><div class="command"/);
     assert.deepEqual([...page.matchAll(/<code[^>]*>([\s\S]*?)<\/code>/g)].map(([, command]) => command.replace(/<[^>]+>/g, '')), [`flatpak install --from ${flatpakRef}`]);
     assert.ok(page.includes(`data-copy="${escape(t.download.copy)}" data-copied="${escape(t.download.copied)}" title="${escape(t.download.copy)}" aria-label="${escape(t.download.copy)}"`));
-    for (const name of ['Linux Flatpak', `macOS ${variants.appleSilicon}`]) {
-      assert.ok(page.includes(`>${escapeText(t.download.downloadFor.replace('{version}', '1.0.2').replace('{platform}', name))}</a>`), name);
-    }
+    assert.ok(page.includes(`>${escapeText(t.download.downloadFor.replace('{version}', '1.0.2').replace('{platform}', 'Linux Flatpak'))}</a>`));
     assert.ok(!page.includes(escapeText(t.versions.released.replace('{date}', new Intl.DateTimeFormat(t.lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date('2026-10-02T12:00:00Z'))))), 'The release date is left to Past versions');
     assert.ok(!page.includes('SHA256SUMS'));
     assert.ok(page.includes(`href="/${prefix(locale)}download/past-versions/"`));
@@ -201,7 +199,7 @@ for (const locale of Object.keys(languages)) {
     const page = main(downloadHtml);
     assert.ok(downloadHtml.includes(`<meta name="description" content="${escape(t.download.meta)}">`));
     assert.match(page, new RegExp(`<p class="lead"[^>]*>${lead(t.download)}</p>`));
-    for (const url of ['https://apps.apple.com/app/id6819141246','https://play.google.com/store/apps/details?id=art.capycanvas.editor','https://apps.microsoft.com/detail/9N1DDPKRFXHK']) assert.ok(page.includes(`href="${url}"`));
+    for (const url of ['https://apps.apple.com/app/id6819141246','https://play.google.com/store/apps/details?id=art.capycanvas.editor','https://apps.microsoft.com/detail/9N1DDPKRFXHK','https://apps.apple.com/app/id6819141246?platform=mac']) assert.ok(page.includes(`href="${url}"`));
     assert.ok(page.includes(`href="${releasesUrl}"`));
     assert.ok(page.includes(`href="/${prefix(locale)}download/past-versions/"`));
     assert.doesNotMatch(page, /releases\/download\/|class="whats-new"|class="pwa"/);
@@ -209,6 +207,7 @@ for (const locale of Object.keys(languages)) {
       ['ipad', 'https://apps.apple.com/app/id6819141246'],
       ['android', 'https://play.google.com/store/apps/details?id=art.capycanvas.editor'],
       ['windows', 'https://apps.microsoft.com/detail/9N1DDPKRFXHK'],
+      ['mac', 'https://apps.apple.com/app/id6819141246?platform=mac'],
       ['other', 'https://editor.capycanvas.art/'],
     ]);
     const versions = main(await read(empty, `${prefix(locale)}download/past-versions`));

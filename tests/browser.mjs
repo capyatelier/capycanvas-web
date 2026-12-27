@@ -86,6 +86,7 @@ try {
       ['MacIntel','Macintosh',5,'https://apps.apple.com/app/id6819141246'],
       ['Linux armv8l','Linux; Android 15',5,'https://play.google.com/store/apps/details?id=art.capycanvas.editor'],
       ['Win32','Windows NT 10.0',0,'https://apps.microsoft.com/detail/9N1DDPKRFXHK'],
+      ['MacIntel','Macintosh',0,'https://apps.apple.com/app/id6819141246?platform=mac'],
     ]) {
       const {identifier}=await b.call('Page.addScriptToEvaluateOnNewDocument',{source:`for(const [key,value] of Object.entries(${JSON.stringify({platform,userAgent,maxTouchPoints:touchPoints})})) Object.defineProperty(navigator,key,{get:()=>value,configurable:true});`});
       await b.navigate(releaseHost.url+'/download/?lang=en');
@@ -541,7 +542,7 @@ try {
   await b.call('Emulation.setScriptExecutionDisabled',{value:true});
   await b.navigate(host.url+'/ja/download/');
   check(await b.evaluate("document.documentElement.lang==='ja'&&document.querySelectorAll('.platform').length===6"),'No-JS page content');
-  check(await b.evaluate("document.querySelectorAll('.platform .store-badge').length===3&&document.querySelector('[data-pick]').hidden&&!document.querySelector('.pwa')"),'No-JS store and direct download list remains available');
+  check(await b.evaluate("document.querySelectorAll('.platform .store-badge').length===4&&document.querySelector('[data-pick]').hidden&&!document.querySelector('.pwa')"),'No-JS store and direct download list remains available');
   await b.screenshot('artifacts/review/no-js-japanese.png',true);
   await b.navigate(host.url+'/fr/download/beta/');
   check(await b.evaluate("document.querySelector('[data-pick]').hidden&&document.querySelectorAll('.platform').length===6&&document.querySelector('.beta-home').checkVisibility()&&![...document.querySelectorAll('.beta-panel')].some(panel=>panel.checkVisibility())"),'Without JavaScript the beta page lists every platform and keeps the steps closed');
