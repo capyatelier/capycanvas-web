@@ -89,7 +89,7 @@ export const additionalContent = {
       "notes": {
         "android": "Cuando se una, instale o actualice {appName} en Google Play. La beta sustituye a la versión estable.",
         "ipad": "La beta sustituye a la versión estable.",
-        "mac": "Para Mac con Apple silicon. La beta sustituye a la versión estable.",
+        "mac": "La beta sustituye a la versión estable.",
         "linux": "",
         "windows": "Para PC con procesador Intel o AMD.",
         "other": ""
@@ -253,7 +253,7 @@ export const additionalContent = {
       "notes": {
         "android": "Depois de entrar, instale ou atualize o {appName} no Google Play. O beta substitui a versão estável.",
         "ipad": "O beta substitui a versão estável.",
-        "mac": "Para Macs com Apple silicon. O beta substitui a versão estável.",
+        "mac": "O beta substitui a versão estável.",
         "linux": "",
         "windows": "Para PCs com processador Intel ou AMD.",
         "other": ""
@@ -417,7 +417,7 @@ export const additionalContent = {
       "notes": {
         "android": "Setelah bergabung, instal atau perbarui {appName} di Google Play. Beta menggantikan versi stabil.",
         "ipad": "Beta menggantikan versi stabil.",
-        "mac": "Untuk Mac dengan Apple silicon. Beta menggantikan versi stabil.",
+        "mac": "Beta menggantikan versi stabil.",
         "linux": "",
         "windows": "Untuk PC dengan prosesor Intel atau AMD.",
         "other": ""
@@ -581,7 +581,7 @@ export const additionalContent = {
       "notes": {
         "android": "Une fois inscrit, installez ou mettez à jour {appName} dans Google Play. La bêta remplace la version stable.",
         "ipad": "La bêta remplace la version stable.",
-        "mac": "Pour les Mac avec Apple silicon. La bêta remplace la version stable.",
+        "mac": "La bêta remplace la version stable.",
         "linux": "",
         "windows": "Pour les PC avec un processeur Intel ou AMD.",
         "other": ""
@@ -745,7 +745,7 @@ export const additionalContent = {
       "notes": {
         "android": "Installieren oder aktualisieren Sie {appName} nach der Teilnahme in Google Play. Die Beta ersetzt die stabile Version.",
         "ipad": "Die Beta ersetzt die stabile Version.",
-        "mac": "Für Macs mit Apple silicon. Die Beta ersetzt die stabile Version.",
+        "mac": "Die Beta ersetzt die stabile Version.",
         "linux": "",
         "windows": "Für PCs mit Intel- oder AMD-Prozessor.",
         "other": ""
@@ -909,7 +909,7 @@ export const additionalContent = {
       "notes": {
         "android": "После этого установите или обновите {appName} в Google Play. Бета-версия заменит обычную.",
         "ipad": "Бета-версия заменяет обычную.",
-        "mac": "Для Mac с Apple silicon. Бета-версия заменяет обычную.",
+        "mac": "Бета-версия заменяет обычную.",
         "linux": "",
         "windows": "Для ПК с процессором Intel или AMD.",
         "other": ""
@@ -1073,7 +1073,7 @@ export const additionalContent = {
       "notes": {
         "android": "หลังเข้าร่วมแล้ว ให้ติดตั้งหรืออัปเดต {appName} ใน Google Play เวอร์ชันเบต้าจะแทนที่เวอร์ชันเสถียร",
         "ipad": "เวอร์ชันเบต้าจะแทนที่เวอร์ชันเสถียร",
-        "mac": "สำหรับ Mac ที่ใช้ Apple silicon เวอร์ชันเบต้าจะแทนที่เวอร์ชันเสถียร",
+        "mac": "เวอร์ชันเบต้าจะแทนที่เวอร์ชันเสถียร",
         "linux": "",
         "windows": "สำหรับพีซีที่ใช้โปรเซสเซอร์ Intel หรือ AMD",
         "other": ""
@@ -1237,7 +1237,7 @@ export const additionalContent = {
       "notes": {
         "android": "Sau khi tham gia, hãy cài đặt hoặc cập nhật {appName} trong Google Play. Bản beta sẽ thay thế bản ổn định.",
         "ipad": "Bản beta thay thế bản ổn định.",
-        "mac": "Dành cho máy Mac dùng Apple silicon. Bản beta thay thế bản ổn định.",
+        "mac": "Bản beta thay thế bản ổn định.",
         "linux": "",
         "windows": "Dành cho PC dùng bộ xử lý Intel hoặc AMD.",
         "other": ""
@@ -1401,7 +1401,7 @@ export const additionalContent = {
       "notes": {
         "android": "Katıldıktan sonra {appName} uygulamasını Google Play'de yükleyin veya güncelleyin. Beta, kararlı sürümün yerini alır.",
         "ipad": "Beta, kararlı sürümün yerini alır.",
-        "mac": "Apple silicon işlemcili Mac'ler içindir. Beta, kararlı sürümün yerini alır.",
+        "mac": "Beta, kararlı sürümün yerini alır.",
         "linux": "",
         "windows": "Intel veya AMD işlemcili bilgisayarlar içindir.",
         "other": ""
@@ -1565,7 +1565,7 @@ export const additionalContent = {
       "notes": {
         "android": "Dopo l'iscrizione, installa o aggiorna {appName} su Google Play. La beta sostituisce la versione stabile.",
         "ipad": "La beta sostituisce la versione stabile.",
-        "mac": "Per Mac con Apple silicon. La beta sostituisce la versione stabile.",
+        "mac": "La beta sostituisce la versione stabile.",
         "linux": "",
         "windows": "Per PC con processore Intel o AMD.",
         "other": ""

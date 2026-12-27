@@ -53,7 +53,7 @@ export const content = brandTranslations({
       notes: {
         android: 'After you join, install or update {appName} in Google Play. The beta replaces the regular app.',
         ipad: 'The beta replaces the regular app.',
-        mac: 'For Macs with Apple silicon. The beta replaces the regular app.',
+        mac: 'The beta replaces the regular app.',
         linux: '',
         windows: 'For PCs with Intel or AMD processors.',
         other: ''
@@ -165,7 +165,7 @@ export const content = brandTranslations({
       notes: {
         android: '参加したら、Google Play で{appName}をインストールまたはアップデートします。ベータ版は正式版と置き換わります。',
         ipad: 'ベータ版は正式版と置き換わります。',
-        mac: 'Appleシリコン搭載の Mac 用です。ベータ版は正式版と置き換わります。',
+        mac: 'ベータ版は正式版と置き換わります。',
         linux: '',
         windows: 'Intel または AMD のプロセッサを搭載した PC 用です。',
         other: ''
@@ -277,7 +277,7 @@ export const content = brandTranslations({
       notes: {
         android: '加入后，在 Google Play 中安装或更新{appName}。测试版会取代正式版。',
         ipad: '测试版会取代正式版。',
-        mac: '适用于搭载 Apple 芯片的 Mac。测试版会取代正式版。',
+        mac: '测试版会取代正式版。',
         linux: '',
         windows: '适用于搭载 Intel 或 AMD 处理器的电脑。',
         other: ''
@@ -389,7 +389,7 @@ export const content = brandTranslations({
       notes: {
         android: '加入後，在 Google Play 安裝或更新{appName}。測試版會取代正式版。',
         ipad: '測試版會取代正式版。',
-        mac: '適用於搭載 Apple 晶片的 Mac。測試版會取代正式版。',
+        mac: '測試版會取代正式版。',
         linux: '',
         windows: '適用於搭載 Intel 或 AMD 處理器的電腦。',
         other: ''
@@ -501,7 +501,7 @@ export const content = brandTranslations({
       notes: {
         android: '참여한 다음 Google Play에서 {appName}를 설치하거나 업데이트하세요. 베타가 정식 버전을 대신합니다.',
         ipad: '베타가 정식 버전을 대신합니다.',
-        mac: 'Apple 실리콘 Mac용입니다. 베타가 정식 버전을 대신합니다.',
+        mac: '베타가 정식 버전을 대신합니다.',
         linux: '',
         windows: 'Intel 또는 AMD 프로세서를 쓰는 PC용입니다.',
         other: ''
