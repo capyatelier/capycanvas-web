@@ -87,19 +87,19 @@ export const additionalContent = {
       "getFlatpak": "Descargar el Flatpak beta",
       "notes": {
         "android": "Cuando se una, instale o actualice {appName} en Google Play. La beta sustituye a la versión estable.",
-        "ipad": "La beta sustituye a la versión de la App Store.",
-        "mac": "Para Mac con Apple silicon. La beta sustituye a la versión de la App Store.",
-        "linux": "Se instala junto a la versión estable y usa los mismos dibujos.",
+        "ipad": "La beta sustituye a la versión estable.",
+        "mac": "Para Mac con Apple silicon. La beta sustituye a la versión estable.",
+        "linux": "",
         "windows": "Aún no hay beta para Windows.",
         "other": ""
       },
       "howToJoin": "Cómo unirse",
+      "moreDetails": "Más detalles",
       "drawings": "¿Dónde están mis dibujos?",
       "back": "Volver"
     },
     "betaSteps": {
       "saveCopy": "Archivo > Guardar una copia…",
-      "openFile": "Archivo > Abrir…",
       "mainMenu": "Menú principal",
       "webApp": "aplicación web",
       "backupLink": "Haga una copia de seguridad de sus dibujos.",
@@ -111,7 +111,7 @@ export const additionalContent = {
         ]
       },
       "web": {
-        "drawings": "La beta web tiene su propia galería. Para pasar un dibujo entre ella y la {webApp}, elija {saveCopy} en una y luego {openFile} en la otra."
+        "drawings": "La beta web tiene su propia galería, independiente de la {webApp}."
       },
       "android": {
         "steps": [
@@ -121,7 +121,6 @@ export const additionalContent = {
         "replaces": "La beta sustituye a la versión estable.",
         "join": "Únase a la beta en Google Play",
         "listing": "{appName} en Google Play",
-        "noUpdate": "**¿No hay actualización?** Una beta nueva puede tardar unas horas en aparecer.",
         "apk": "Descargue el archivo .apk desde la página del APK y ábralo. Si Android lo pide, permita que su navegador instale aplicaciones. El APK no se actualiza solo.",
         "apkPage": "página del APK",
         "obtainium": "Para recibir actualizaciones, {add} o añada esta dirección en Obtainium:",
@@ -139,7 +138,7 @@ export const additionalContent = {
       "linux": {
         "install": "Abra el {flatpak} en su centro de software, o instálelo desde el terminal:",
         "flatpak": "Flatpak beta",
-        "back": "Si también tiene la versión estable, con esto el menú de aplicaciones vuelve a abrirla:",
+        "back": "Para que el menú de aplicaciones vuelva a abrir la versión estable:",
         "remove": "Para quitar la beta:"
       }
     },
@@ -245,19 +244,19 @@ export const additionalContent = {
       "getFlatpak": "Baixar o Flatpak beta",
       "notes": {
         "android": "Depois de entrar, instale ou atualize o {appName} no Google Play. O beta substitui a versão estável.",
-        "ipad": "O beta substitui a versão da App Store.",
-        "mac": "Para Macs com Apple silicon. O beta substitui a versão da App Store.",
-        "linux": "É instalado ao lado da versão estável e usa os mesmos desenhos.",
+        "ipad": "O beta substitui a versão estável.",
+        "mac": "Para Macs com Apple silicon. O beta substitui a versão estável.",
+        "linux": "",
         "windows": "Ainda não há beta para Windows.",
         "other": ""
       },
       "howToJoin": "Como participar",
+      "moreDetails": "Mais detalhes",
       "drawings": "Onde estão meus desenhos?",
       "back": "Voltar"
     },
     "betaSteps": {
       "saveCopy": "Arquivo > Salvar uma cópia…",
-      "openFile": "Arquivo > Abrir…",
       "mainMenu": "Menu principal",
       "webApp": "aplicativo da web",
       "backupLink": "Faça backup dos seus desenhos.",
@@ -269,7 +268,7 @@ export const additionalContent = {
         ]
       },
       "web": {
-        "drawings": "O beta da web tem uma galeria própria. Para passar um desenho entre ele e o {webApp}, escolha {saveCopy} em um e depois {openFile} no outro."
+        "drawings": "O beta da web tem uma galeria própria, independente do {webApp}."
       },
       "android": {
         "steps": [
@@ -279,7 +278,6 @@ export const additionalContent = {
         "replaces": "O beta substitui a versão estável.",
         "join": "Participe do beta no Google Play",
         "listing": "{appName} no Google Play",
-        "noUpdate": "**Nenhuma atualização?** Um beta novo pode levar algumas horas para aparecer.",
         "apk": "Baixe o arquivo .apk na página do APK e abra-o. Se o Android pedir, permita que o navegador instale apps. O APK não se atualiza sozinho.",
         "apkPage": "página do APK",
         "obtainium": "Para receber atualizações, {add} ou adicione este endereço no Obtainium:",
@@ -297,7 +295,7 @@ export const additionalContent = {
       "linux": {
         "install": "Abra o {flatpak} na sua central de programas, ou instale pelo terminal:",
         "flatpak": "Flatpak beta",
-        "back": "Se você também tem a versão estável, isto faz o menu de aplicativos abri-la de novo:",
+        "back": "Para o menu de aplicativos abrir a versão estável de novo:",
         "remove": "Para remover o beta:"
       }
     },
@@ -403,19 +401,19 @@ export const additionalContent = {
       "getFlatpak": "Unduh Flatpak beta",
       "notes": {
         "android": "Setelah bergabung, instal atau perbarui {appName} di Google Play. Beta menggantikan versi stabil.",
-        "ipad": "Beta menggantikan versi App Store.",
-        "mac": "Untuk Mac dengan Apple silicon. Beta menggantikan versi App Store.",
-        "linux": "Terpasang di samping versi stabil dan memakai gambar yang sama.",
+        "ipad": "Beta menggantikan versi stabil.",
+        "mac": "Untuk Mac dengan Apple silicon. Beta menggantikan versi stabil.",
+        "linux": "",
         "windows": "Belum ada beta untuk Windows.",
         "other": ""
       },
       "howToJoin": "Cara bergabung",
+      "moreDetails": "Detail lainnya",
       "drawings": "Di mana gambar saya?",
       "back": "Kembali"
     },
     "betaSteps": {
       "saveCopy": "Berkas > Simpan Salinan…",
-      "openFile": "Berkas > Buka…",
       "mainMenu": "Menu Utama",
       "webApp": "aplikasi web",
       "backupLink": "Cadangkan gambar Anda.",
@@ -427,7 +425,7 @@ export const additionalContent = {
         ]
       },
       "web": {
-        "drawings": "Beta web memiliki galerinya sendiri. Untuk memindahkan gambar antara beta web dan {webApp}, pilih {saveCopy} di salah satunya, lalu {openFile} di yang lain."
+        "drawings": "Beta web memiliki galerinya sendiri, terpisah dari {webApp}."
       },
       "android": {
         "steps": [
@@ -437,7 +435,6 @@ export const additionalContent = {
         "replaces": "Beta menggantikan versi stabil.",
         "join": "Ikuti beta di Google Play",
         "listing": "{appName} di Google Play",
-        "noUpdate": "**Tidak ada pembaruan?** Beta baru bisa butuh beberapa jam untuk muncul.",
         "apk": "Unduh file .apk dari halaman APK, lalu buka. Jika Android meminta, izinkan browser Anda menginstal aplikasi. APK tidak memperbarui dirinya sendiri.",
         "apkPage": "halaman APK",
         "obtainium": "Untuk mendapatkan pembaruan, {add}, atau tambahkan alamat ini di Obtainium:",
@@ -455,7 +452,7 @@ export const additionalContent = {
       "linux": {
         "install": "Buka {flatpak} di pusat perangkat lunak Anda, atau instal dari terminal:",
         "flatpak": "Flatpak beta",
-        "back": "Jika Anda juga punya versi stabil, perintah ini membuat menu aplikasi membukanya lagi:",
+        "back": "Agar menu aplikasi membuka versi stabil lagi:",
         "remove": "Untuk menghapus beta:"
       }
     },
@@ -561,19 +558,19 @@ export const additionalContent = {
       "getFlatpak": "Télécharger le Flatpak bêta",
       "notes": {
         "android": "Une fois inscrit, installez ou mettez à jour {appName} dans Google Play. La bêta remplace la version stable.",
-        "ipad": "La bêta remplace la version de l'App Store.",
-        "mac": "Pour les Mac avec Apple silicon. La bêta remplace la version de l'App Store.",
-        "linux": "S'installe à côté de la version stable et utilise les mêmes dessins.",
+        "ipad": "La bêta remplace la version stable.",
+        "mac": "Pour les Mac avec Apple silicon. La bêta remplace la version stable.",
+        "linux": "",
         "windows": "Il n'y a pas encore de bêta pour Windows.",
         "other": ""
       },
       "howToJoin": "Comment participer",
+      "moreDetails": "Plus de détails",
       "drawings": "Où sont mes dessins ?",
       "back": "Retour"
     },
     "betaSteps": {
       "saveCopy": "Fichier > Enregistrer une copie…",
-      "openFile": "Fichier > Ouvrir…",
       "mainMenu": "Menu principal",
       "webApp": "application Web",
       "backupLink": "Sauvegardez vos dessins.",
@@ -585,7 +582,7 @@ export const additionalContent = {
         ]
       },
       "web": {
-        "drawings": "La bêta Web a sa propre galerie. Pour passer un dessin entre elle et l'{webApp}, choisissez {saveCopy} dans l'une, puis {openFile} dans l'autre."
+        "drawings": "La bêta Web a sa propre galerie, distincte de celle de l'{webApp}."
       },
       "android": {
         "steps": [
@@ -595,7 +592,6 @@ export const additionalContent = {
         "replaces": "La bêta remplace la version stable.",
         "join": "Rejoignez la bêta sur Google Play",
         "listing": "{appName} dans Google Play",
-        "noUpdate": "**Pas de mise à jour ?** Une nouvelle bêta peut mettre quelques heures à apparaître.",
         "apk": "Téléchargez le fichier .apk depuis la page de l'APK, puis ouvrez-le. Si Android le demande, autorisez votre navigateur à installer des applications. L'APK ne se met pas à jour tout seul.",
         "apkPage": "page de l'APK",
         "obtainium": "Pour recevoir les mises à jour, {add}, ou ajoutez cette adresse dans Obtainium :",
@@ -613,7 +609,7 @@ export const additionalContent = {
       "linux": {
         "install": "Ouvrez le {flatpak} dans votre logithèque, ou installez-le depuis le terminal :",
         "flatpak": "Flatpak bêta",
-        "back": "Si vous avez aussi la version stable, ceci permet au menu des applications de l'ouvrir de nouveau :",
+        "back": "Pour que le menu des applications ouvre de nouveau la version stable :",
         "remove": "Pour supprimer la bêta :"
       }
     },
@@ -719,19 +715,19 @@ export const additionalContent = {
       "getFlatpak": "Beta-Flatpak herunterladen",
       "notes": {
         "android": "Installieren oder aktualisieren Sie {appName} nach der Teilnahme in Google Play. Die Beta ersetzt die stabile Version.",
-        "ipad": "Die Beta ersetzt die Version aus dem App Store.",
-        "mac": "Für Macs mit Apple silicon. Die Beta ersetzt die Version aus dem App Store.",
-        "linux": "Wird neben der stabilen Version installiert und verwendet dieselben Zeichnungen.",
+        "ipad": "Die Beta ersetzt die stabile Version.",
+        "mac": "Für Macs mit Apple silicon. Die Beta ersetzt die stabile Version.",
+        "linux": "",
         "windows": "Für Windows gibt es noch keine Beta.",
         "other": ""
       },
       "howToJoin": "So nehmen Sie teil",
+      "moreDetails": "Weitere Details",
       "drawings": "Wo sind meine Zeichnungen?",
       "back": "Zurück"
     },
     "betaSteps": {
       "saveCopy": "Datei > Kopie speichern…",
-      "openFile": "Datei > Öffnen…",
       "mainMenu": "Hauptmenü",
       "webApp": "Web-App",
       "backupLink": "Sichern Sie Ihre Zeichnungen.",
@@ -743,7 +739,7 @@ export const additionalContent = {
         ]
       },
       "web": {
-        "drawings": "Die Web-Beta hat eine eigene Galerie. Um eine Zeichnung zwischen ihr und der {webApp} zu übertragen, wählen Sie {saveCopy} in der einen und dann {openFile} in der anderen."
+        "drawings": "Die Web-Beta hat eine eigene Galerie, getrennt von der {webApp}."
       },
       "android": {
         "steps": [
@@ -753,7 +749,6 @@ export const additionalContent = {
         "replaces": "Die Beta ersetzt die stabile Version.",
         "join": "Nehmen Sie bei Google Play an der Beta teil",
         "listing": "{appName} in Google Play",
-        "noUpdate": "**Kein Update?** Es kann einige Stunden dauern, bis eine neue Beta erscheint.",
         "apk": "Laden Sie die .apk-Datei von der APK-Seite herunter und öffnen Sie sie. Wenn Android fragt, erlauben Sie Ihrem Browser, Apps zu installieren. Die APK aktualisiert sich nicht selbst.",
         "apkPage": "APK-Seite",
         "obtainium": "Für Updates können Sie {add} oder diese Adresse in Obtainium eintragen:",
@@ -771,7 +766,7 @@ export const additionalContent = {
       "linux": {
         "install": "Öffnen Sie das {flatpak} in Ihrer Softwareverwaltung, oder installieren Sie es im Terminal:",
         "flatpak": "Beta-Flatpak",
-        "back": "Wenn Sie auch die stabile Version haben, öffnet das App-Menü damit wieder diese:",
+        "back": "Damit das App-Menü wieder die stabile Version öffnet:",
         "remove": "So entfernen Sie die Beta:"
       }
     },
@@ -877,19 +872,19 @@ export const additionalContent = {
       "getFlatpak": "Скачать бета-версию Flatpak",
       "notes": {
         "android": "После этого установите или обновите {appName} в Google Play. Бета-версия заменит обычную.",
-        "ipad": "Бета-версия заменит версию из App Store.",
-        "mac": "Для Mac с Apple silicon. Бета-версия заменит версию из App Store.",
-        "linux": "Устанавливается рядом с обычной версией и использует те же рисунки.",
+        "ipad": "Бета-версия заменяет обычную.",
+        "mac": "Для Mac с Apple silicon. Бета-версия заменяет обычную.",
+        "linux": "",
         "windows": "Бета-версии для Windows пока нет.",
         "other": ""
       },
       "howToJoin": "Как присоединиться",
+      "moreDetails": "Подробнее",
       "drawings": "Где мои рисунки?",
       "back": "Назад"
     },
     "betaSteps": {
       "saveCopy": "Файл > Сохранить копию…",
-      "openFile": "Файл > Открыть…",
       "mainMenu": "Главное меню",
       "webApp": "веб-приложении",
       "backupLink": "Сделайте резервную копию рисунков.",
@@ -901,7 +896,7 @@ export const additionalContent = {
         ]
       },
       "web": {
-        "drawings": "У веб-беты своя галерея. Чтобы перенести рисунок между ней и галереей в {webApp}, выберите {saveCopy} в одной версии, а затем {openFile} в другой."
+        "drawings": "У веб-беты своя галерея, отдельная от галереи в {webApp}."
       },
       "android": {
         "steps": [
@@ -911,7 +906,6 @@ export const additionalContent = {
         "replaces": "Бета-версия заменяет обычную.",
         "join": "Присоединитесь к бете в Google Play",
         "listing": "{appName} в Google Play",
-        "noUpdate": "**Нет обновления?** Новая бета-версия может появиться только через несколько часов.",
         "apk": "Скачайте файл .apk со страницы APK и откройте его. Если Android спросит, разрешите браузеру устанавливать приложения. APK не обновляется сам.",
         "apkPage": "страница APK",
         "obtainium": "Чтобы получать обновления, {add} или добавьте в Obtainium этот адрес:",
@@ -929,7 +923,7 @@ export const additionalContent = {
       "linux": {
         "install": "Откройте {flatpak} в центре приложений или установите её из терминала:",
         "flatpak": "бета-версию Flatpak",
-        "back": "Если у вас есть и обычная версия, так меню приложений снова будет открывать её:",
+        "back": "Чтобы меню приложений снова открывало обычную версию:",
         "remove": "Чтобы удалить бета-версию:"
       }
     },
@@ -1035,19 +1029,19 @@ export const additionalContent = {
       "getFlatpak": "ดาวน์โหลด Flatpak เวอร์ชันเบต้า",
       "notes": {
         "android": "หลังเข้าร่วมแล้ว ให้ติดตั้งหรืออัปเดต {appName} ใน Google Play เวอร์ชันเบต้าจะแทนที่เวอร์ชันเสถียร",
-        "ipad": "เวอร์ชันเบต้าจะแทนที่เวอร์ชันจาก App Store",
-        "mac": "สำหรับ Mac ที่ใช้ Apple silicon เวอร์ชันเบต้าจะแทนที่เวอร์ชันจาก App Store",
-        "linux": "ติดตั้งคู่กับเวอร์ชันเสถียรและใช้ภาพชุดเดียวกัน",
+        "ipad": "เวอร์ชันเบต้าจะแทนที่เวอร์ชันเสถียร",
+        "mac": "สำหรับ Mac ที่ใช้ Apple silicon เวอร์ชันเบต้าจะแทนที่เวอร์ชันเสถียร",
+        "linux": "",
         "windows": "ยังไม่มีเวอร์ชันเบต้าสำหรับ Windows",
         "other": ""
       },
       "howToJoin": "วิธีเข้าร่วม",
+      "moreDetails": "รายละเอียดเพิ่มเติม",
       "drawings": "ภาพของฉันอยู่ที่ไหน",
       "back": "ย้อนกลับ"
     },
     "betaSteps": {
       "saveCopy": "ไฟล์ > บันทึกสำเนา…",
-      "openFile": "ไฟล์ > เปิด…",
       "mainMenu": "เมนูหลัก",
       "webApp": "เว็บแอป",
       "backupLink": "สำรองภาพของคุณ",
@@ -1059,7 +1053,7 @@ export const additionalContent = {
         ]
       },
       "web": {
-        "drawings": "เบต้าบนเว็บมีแกลเลอรีของตัวเอง หากต้องการย้ายภาพระหว่างเบต้าบนเว็บกับ{webApp} ให้เลือก {saveCopy} ในที่หนึ่ง แล้วเลือก {openFile} ในอีกที่หนึ่ง"
+        "drawings": "เบต้าบนเว็บมีแกลเลอรีของตัวเอง แยกจาก{webApp}"
       },
       "android": {
         "steps": [
@@ -1069,7 +1063,6 @@ export const additionalContent = {
         "replaces": "เวอร์ชันเบต้าจะแทนที่เวอร์ชันเสถียร",
         "join": "เข้าร่วมเบต้าบน Google Play",
         "listing": "{appName} ใน Google Play",
-        "noUpdate": "**ไม่มีอัปเดตใช่ไหม** เวอร์ชันเบต้าใหม่อาจใช้เวลาสองสามชั่วโมงกว่าจะปรากฏ",
         "apk": "ดาวน์โหลดไฟล์ .apk จากหน้า APK แล้วเปิดไฟล์ หาก Android ถาม ให้อนุญาตให้เบราว์เซอร์ติดตั้งแอป APK ไม่อัปเดตเอง",
         "apkPage": "หน้า APK",
         "obtainium": "หากต้องการรับอัปเดต ให้{add} หรือเพิ่มที่อยู่นี้ใน Obtainium",
@@ -1087,7 +1080,7 @@ export const additionalContent = {
       "linux": {
         "install": "เปิด {flatpak} ในศูนย์ซอฟต์แวร์ของคุณ หรือติดตั้งจากเทอร์มินัล",
         "flatpak": "Flatpak เวอร์ชันเบต้า",
-        "back": "หากคุณมีเวอร์ชันเสถียรด้วย คำสั่งนี้จะทำให้เมนูแอปเปิดเวอร์ชันนั้นอีกครั้ง",
+        "back": "หากต้องการให้เมนูแอปเปิดเวอร์ชันเสถียรอีกครั้ง ให้รันคำสั่งนี้",
         "remove": "หากต้องการลบเวอร์ชันเบต้า ให้รันคำสั่งนี้"
       }
     },
@@ -1193,19 +1186,19 @@ export const additionalContent = {
       "getFlatpak": "Tải xuống Flatpak bản beta",
       "notes": {
         "android": "Sau khi tham gia, hãy cài đặt hoặc cập nhật {appName} trong Google Play. Bản beta sẽ thay thế bản ổn định.",
-        "ipad": "Bản beta sẽ thay thế bản trên App Store.",
-        "mac": "Dành cho máy Mac dùng Apple silicon. Bản beta sẽ thay thế bản trên App Store.",
-        "linux": "Được cài cạnh bản ổn định và dùng chung các bản vẽ.",
+        "ipad": "Bản beta thay thế bản ổn định.",
+        "mac": "Dành cho máy Mac dùng Apple silicon. Bản beta thay thế bản ổn định.",
+        "linux": "",
         "windows": "Chưa có bản beta cho Windows.",
         "other": ""
       },
       "howToJoin": "Cách tham gia",
+      "moreDetails": "Xem thêm chi tiết",
       "drawings": "Bản vẽ của tôi đâu?",
       "back": "Quay lại"
     },
     "betaSteps": {
       "saveCopy": "Tệp > Lưu bản sao…",
-      "openFile": "Tệp > Mở…",
       "mainMenu": "Trình đơn chính",
       "webApp": "ứng dụng web",
       "backupLink": "Sao lưu các bản vẽ của bạn.",
@@ -1217,7 +1210,7 @@ export const additionalContent = {
         ]
       },
       "web": {
-        "drawings": "Bản beta web có thư viện riêng. Để chuyển bản vẽ giữa bản beta web và {webApp}, hãy chọn {saveCopy} ở bên này, rồi chọn {openFile} ở bên kia."
+        "drawings": "Bản beta web có thư viện riêng, tách biệt với {webApp}."
       },
       "android": {
         "steps": [
@@ -1227,7 +1220,6 @@ export const additionalContent = {
         "replaces": "Bản beta thay thế bản ổn định.",
         "join": "Tham gia bản beta trên Google Play",
         "listing": "{appName} trên Google Play",
-        "noUpdate": "**Không thấy bản cập nhật?** Bản beta mới có thể mất vài giờ mới xuất hiện.",
         "apk": "Tải tệp .apk từ trang APK rồi mở tệp. Nếu Android hỏi, hãy cho phép trình duyệt cài đặt ứng dụng. APK không tự cập nhật.",
         "apkPage": "trang APK",
         "obtainium": "Để nhận bản cập nhật, hãy {add}, hoặc thêm địa chỉ này trong Obtainium:",
@@ -1245,7 +1237,7 @@ export const additionalContent = {
       "linux": {
         "install": "Mở {flatpak} trong trung tâm phần mềm, hoặc cài đặt từ terminal:",
         "flatpak": "Flatpak bản beta",
-        "back": "Nếu bạn cũng có bản ổn định, lệnh này giúp menu ứng dụng mở lại bản đó:",
+        "back": "Để menu ứng dụng mở lại bản ổn định:",
         "remove": "Để gỡ bản beta:"
       }
     },
@@ -1351,19 +1343,19 @@ export const additionalContent = {
       "getFlatpak": "Beta Flatpak dosyasını indir",
       "notes": {
         "android": "Katıldıktan sonra {appName} uygulamasını Google Play'de yükleyin veya güncelleyin. Beta, kararlı sürümün yerini alır.",
-        "ipad": "Beta, App Store sürümünün yerini alır.",
-        "mac": "Apple silicon işlemcili Mac'ler içindir. Beta, App Store sürümünün yerini alır.",
-        "linux": "Kararlı sürümün yanına kurulur ve aynı çizimleri kullanır.",
+        "ipad": "Beta, kararlı sürümün yerini alır.",
+        "mac": "Apple silicon işlemcili Mac'ler içindir. Beta, kararlı sürümün yerini alır.",
+        "linux": "",
         "windows": "Henüz Windows betası yok.",
         "other": ""
       },
       "howToJoin": "Nasıl katılınır",
+      "moreDetails": "Daha fazla bilgi",
       "drawings": "Çizimlerim nerede?",
       "back": "Geri"
     },
     "betaSteps": {
       "saveCopy": "Dosya > Kopyasını Kaydet…",
-      "openFile": "Dosya > Aç…",
       "mainMenu": "Ana menü",
       "webApp": "web uygulamasında",
       "backupLink": "Çizimlerinizi yedekleyin.",
@@ -1375,7 +1367,7 @@ export const additionalContent = {
         ]
       },
       "web": {
-        "drawings": "Web betasının kendi galerisi vardır. Bir çizimi beta ile {webApp}ki sürüm arasında taşımak için birinde {saveCopy}, ardından diğerinde {openFile} seçeneğini seçin."
+        "drawings": "Web betasının {webApp}ki galeriden ayrı, kendi galerisi vardır."
       },
       "android": {
         "steps": [
@@ -1385,7 +1377,6 @@ export const additionalContent = {
         "replaces": "Beta, kararlı sürümün yerini alır.",
         "join": "Google Play'de betaya katılın",
         "listing": "Google Play'de {appName} sayfasını",
-        "noUpdate": "**Güncelleme yok mu?** Yeni betaların görünmesi birkaç saat sürebilir.",
         "apk": ".apk dosyasını APK sayfasından indirip açın. Android sorarsa tarayıcınızın uygulama yüklemesine izin verin. APK kendini güncellemez.",
         "apkPage": "APK sayfası",
         "obtainium": "Güncellemeleri almak için {add} veya bu adresi Obtainium'a ekleyin:",
@@ -1403,7 +1394,7 @@ export const additionalContent = {
       "linux": {
         "install": "{flatpak} yazılım merkezinizde açın ya da terminalden kurun:",
         "flatpak": "Beta Flatpak dosyasını",
-        "back": "Kararlı sürüm de sizde varsa, bu komut uygulama menüsünün yeniden onu açmasını sağlar:",
+        "back": "Uygulama menüsünün yeniden kararlı sürümü açması için:",
         "remove": "Betayı kaldırmak için:"
       }
     },
@@ -1509,19 +1500,19 @@ export const additionalContent = {
       "getFlatpak": "Scarica il Flatpak beta",
       "notes": {
         "android": "Dopo l'iscrizione, installa o aggiorna {appName} su Google Play. La beta sostituisce la versione stabile.",
-        "ipad": "La beta sostituisce la versione dell'App Store.",
-        "mac": "Per Mac con Apple silicon. La beta sostituisce la versione dell'App Store.",
-        "linux": "Si installa accanto alla versione stabile e usa gli stessi disegni.",
+        "ipad": "La beta sostituisce la versione stabile.",
+        "mac": "Per Mac con Apple silicon. La beta sostituisce la versione stabile.",
+        "linux": "",
         "windows": "Non c'è ancora una beta per Windows.",
         "other": ""
       },
       "howToJoin": "Come partecipare",
+      "moreDetails": "Altri dettagli",
       "drawings": "Dove sono i miei disegni?",
       "back": "Indietro"
     },
     "betaSteps": {
       "saveCopy": "File > Salva una copia…",
-      "openFile": "File > Apri…",
       "mainMenu": "Menu principale",
       "webApp": "app Web",
       "backupLink": "Fai un backup dei tuoi disegni.",
@@ -1533,7 +1524,7 @@ export const additionalContent = {
         ]
       },
       "web": {
-        "drawings": "La beta Web ha una galleria tutta sua. Per spostare un disegno tra la beta e l'{webApp}, scegli {saveCopy} in una, poi {openFile} nell'altra."
+        "drawings": "La beta Web ha una galleria tutta sua, separata da quella dell'{webApp}."
       },
       "android": {
         "steps": [
@@ -1543,7 +1534,6 @@ export const additionalContent = {
         "replaces": "La beta sostituisce la versione stabile.",
         "join": "Partecipa alla beta su Google Play",
         "listing": "{appName} su Google Play",
-        "noUpdate": "**Nessun aggiornamento?** Una nuova beta può impiegare qualche ora a comparire.",
         "apk": "Scarica il file .apk dalla pagina dell'APK e aprilo. Se Android lo chiede, consenti al browser di installare app. L'APK non si aggiorna da solo.",
         "apkPage": "pagina dell'APK",
         "obtainium": "Per ricevere gli aggiornamenti, {add}, oppure aggiungi questo indirizzo in Obtainium:",
@@ -1561,7 +1551,7 @@ export const additionalContent = {
       "linux": {
         "install": "Apri il {flatpak} nel tuo centro software, oppure installalo dal terminale:",
         "flatpak": "Flatpak beta",
-        "back": "Se hai anche la versione stabile, così il menu delle app torna ad aprirla:",
+        "back": "Per far sì che il menu delle app apra di nuovo la versione stabile:",
         "remove": "Per rimuovere la beta:"
       }
     },

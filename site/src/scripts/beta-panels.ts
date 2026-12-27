@@ -6,7 +6,6 @@ export function initBetaPanels() {
   const home = page.querySelector<HTMLElement>('.beta-home')!;
   const panels = page.querySelector<HTMLElement>('.beta-panels')!;
   const sheet = page.querySelector<HTMLDialogElement>('.beta-sheet')!;
-  const sheetTitle = sheet.querySelector<HTMLElement>('h2')!;
   const sheetBody = sheet.querySelector<HTMLElement>('.sheet-body')!;
   const rows = [...page.querySelectorAll<HTMLAnchorElement>('.platform-row')];
   const narrow = matchMedia('(max-width: 1100px)');
@@ -15,9 +14,10 @@ export function initBetaPanels() {
     if (!still.matches) element.animate([{ opacity: 0, translate: from }, { opacity: 1, translate: '0 0' }], { duration: 200, easing: 'ease-out' });
   };
   const join = page.querySelector<HTMLAnchorElement>('[data-join]')!;
-  const choice = showPlatformPick()?.dataset.panel ?? 'web';
-  join.href = `#${choice}`;
-  if (choice !== 'web') join.textContent = join.dataset.steps!;
+  const choice = showPlatformPick()!;
+  join.href = `#${choice.dataset.panel}`;
+  join.textContent = choice.dataset.link!;
+  join.parentElement!.hidden = false;
   let opener: HTMLElement | null = null;
   let leaving = false;
 
@@ -43,7 +43,7 @@ export function initBetaPanels() {
       else row.removeAttribute('aria-current');
     }
     if (modal) {
-      sheetTitle.textContent = panel.querySelector('h2')!.textContent;
+      sheet.setAttribute('aria-labelledby', `${panel.id}-title`);
       if (panel.parentElement !== sheetBody) sheetBody.append(panel);
       if (!sheet.open) sheet.showModal();
       sheetBody.scrollTop = 0;
@@ -59,7 +59,7 @@ export function initBetaPanels() {
       opener = null;
       return;
     }
-    const target = found!.target ?? (modal ? sheetTitle : panel.querySelector<HTMLElement>('h2')!);
+    const target = found!.target ?? panel.querySelector<HTMLElement>('h2')!;
     if (found!.target) target.scrollIntoView({ block: 'start' });
     else if (!modal) scrollTo({ top: 0 });
     target.focus({ preventScroll: true });
@@ -85,7 +85,10 @@ export function initBetaPanels() {
     if (anchor.hash !== location.hash) history.pushState({ betaDepth: depth() + 1 }, '', anchor.hash);
     render(true);
   });
-  for (const button of page.querySelectorAll('[data-back]')) button.addEventListener('click', close);
+  for (const back of page.querySelectorAll('[data-back]')) back.addEventListener('click', event => {
+    event.preventDefault();
+    close();
+  });
   sheet.addEventListener('cancel', event => {
     event.preventDefault();
     close();
@@ -99,8 +102,6 @@ export function initBetaPanels() {
   });
   narrow.addEventListener('change', () => render(false));
 
-  page.querySelector('.download-main')!.append(panels);
-  page.dataset.ready = '';
   render(false);
   const arrive = () => {
     if (find(location.hash)) render(true, false);

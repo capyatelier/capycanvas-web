@@ -51,19 +51,19 @@ export const content = brandTranslations({
       getFlatpak: 'Download the beta Flatpak',
       notes: {
         android: 'After you join, install or update {appName} in Google Play. The beta replaces the regular app.',
-        ipad: 'The beta replaces the App Store version.',
-        mac: 'For Macs with Apple silicon. The beta replaces the App Store version.',
-        linux: 'Installs next to the regular version and uses the same drawings.',
+        ipad: 'The beta replaces the regular app.',
+        mac: 'For Macs with Apple silicon. The beta replaces the regular app.',
+        linux: '',
         windows: "There's no Windows beta yet.",
         other: ''
       },
       howToJoin: 'How to join',
+      moreDetails: 'More details',
       drawings: 'Where are my drawings?',
       back: 'Back'
     },
     betaSteps: {
       saveCopy: 'File > Save a Copy…',
-      openFile: 'File > Open…',
       mainMenu: 'Main Menu',
       webApp: 'web app',
       backupLink: 'Back up your drawings.',
@@ -75,7 +75,7 @@ export const content = brandTranslations({
         ]
       },
       web: {
-        drawings: 'The web beta has its own gallery. To move a drawing between it and the {webApp}, choose {saveCopy} in one, then {openFile} in the other.'
+        drawings: 'The web beta has its own gallery, separate from the {webApp}.'
       },
       android: {
         steps: [
@@ -85,7 +85,6 @@ export const content = brandTranslations({
         replaces: 'The beta replaces the regular app.',
         join: 'Join the beta on Google Play',
         listing: '{appName} in Google Play',
-        noUpdate: '**No update?** New betas can take a few hours to appear.',
         apk: "Download the .apk file from the APK page and open it. If Android asks, let your browser install apps. The APK doesn't update itself.",
         apkPage: 'APK page',
         obtainium: 'To get updates, {add}, or add this address in Obtainium:',
@@ -103,7 +102,7 @@ export const content = brandTranslations({
       linux: {
         install: 'Open the {flatpak} in your software center, or install it from the terminal:',
         flatpak: 'beta Flatpak',
-        back: 'If you also have the regular version, this makes the app menu open it again:',
+        back: 'To make the app menu open the regular version again:',
         remove: 'To remove the beta:'
       }
     },
@@ -157,19 +156,19 @@ export const content = brandTranslations({
       getFlatpak: 'ベータ版の Flatpak をダウンロード',
       notes: {
         android: '参加したら、Google Play で{appName}をインストールまたはアップデートします。ベータ版は正式版と置き換わります。',
-        ipad: 'ベータ版は App Store 版と置き換わります。',
-        mac: 'Appleシリコン搭載の Mac 用です。ベータ版は App Store 版と置き換わります。',
-        linux: '正式版と並べてインストールされ、同じ絵を使います。',
+        ipad: 'ベータ版は正式版と置き換わります。',
+        mac: 'Appleシリコン搭載の Mac 用です。ベータ版は正式版と置き換わります。',
+        linux: '',
         windows: 'Windows 版のベータはまだありません。',
         other: ''
       },
       howToJoin: '参加方法',
+      moreDetails: '詳細',
       drawings: '今までの絵はどこ？',
       back: '戻る'
     },
     betaSteps: {
       saveCopy: 'ファイル > コピーを保存…',
-      openFile: 'ファイル > 開く…',
       mainMenu: 'メインメニュー',
       webApp: 'ウェブアプリ',
       backupLink: '絵をバックアップします。',
@@ -181,7 +180,7 @@ export const content = brandTranslations({
         ]
       },
       web: {
-        drawings: 'ウェブのベータ版には専用のギャラリーがあります。ベータ版と{webApp}の間で絵を移すには、片方で{saveCopy}を選び、もう片方で{openFile}を選びます。'
+        drawings: 'ウェブのベータ版には、{webApp}とは別の専用ギャラリーがあります。'
       },
       android: {
         steps: [
@@ -191,7 +190,6 @@ export const content = brandTranslations({
         replaces: 'ベータ版は正式版と置き換わります。',
         join: 'Google Play でベータ版に参加',
         listing: 'Google Play の{appName}',
-        noUpdate: '**アップデートが来ない？** 新しいベータ版は、表示されるまで数時間かかることがあります。',
         apk: 'APK のページから .apk ファイルをダウンロードして開きます。Android に確認されたら、ブラウザにアプリのインストールを許可します。APK は自動ではアップデートされません。',
         apkPage: 'APK のページ',
         obtainium: 'アップデートを受け取るには、{add}するか、このアドレスを Obtainium に追加します。',
@@ -209,7 +207,7 @@ export const content = brandTranslations({
       linux: {
         install: '{flatpak}をソフトウェアセンターで開くか、ターミナルからインストールします。',
         flatpak: 'ベータ版の Flatpak',
-        back: '正式版もインストールしている場合、次のコマンドでアプリメニューから再び正式版が開くようになります。',
+        back: 'アプリメニューから再び正式版が開くようにするには、次のコマンドを実行します。',
         remove: 'ベータ版を削除するには、次のコマンドを実行します。'
       }
     },
@@ -263,19 +261,19 @@ export const content = brandTranslations({
       getFlatpak: '下载测试版 Flatpak',
       notes: {
         android: '加入后，在 Google Play 中安装或更新{appName}。测试版会取代正式版。',
-        ipad: '测试版会取代 App Store 版本。',
-        mac: '适用于搭载 Apple 芯片的 Mac。测试版会取代 App Store 版本。',
-        linux: '与正式版并存安装，使用相同的作品。',
+        ipad: '测试版会取代正式版。',
+        mac: '适用于搭载 Apple 芯片的 Mac。测试版会取代正式版。',
+        linux: '',
         windows: '目前还没有 Windows 测试版。',
         other: ''
       },
       howToJoin: '如何加入',
+      moreDetails: '更多详情',
       drawings: '我的作品在哪里？',
       back: '返回'
     },
     betaSteps: {
       saveCopy: '文件 > 另存副本…',
-      openFile: '文件 > 打开…',
       mainMenu: '主菜单',
       webApp: '网页应用',
       backupLink: '备份你的作品。',
@@ -287,7 +285,7 @@ export const content = brandTranslations({
         ]
       },
       web: {
-        drawings: '网页测试版有自己的图库。要在它和{webApp}之间移动作品，请在一边选择{saveCopy}，然后在另一边选择{openFile}。'
+        drawings: '网页测试版有自己的图库，与{webApp}的图库分开。'
       },
       android: {
         steps: [
@@ -297,7 +295,6 @@ export const content = brandTranslations({
         replaces: '测试版会取代正式版。',
         join: '在 Google Play 上加入测试版',
         listing: 'Google Play 中的{appName}',
-        noUpdate: '**没有更新？** 新的测试版可能要过几个小时才会出现。',
         apk: '从 APK 页面下载 .apk 文件并打开。如果 Android 询问，请允许浏览器安装应用。APK 不会自动更新。',
         apkPage: 'APK 页面',
         obtainium: '要获取更新，请{add}，或在 Obtainium 中添加这个网址：',
@@ -315,7 +312,7 @@ export const content = brandTranslations({
       linux: {
         install: '在软件中心打开{flatpak}，或从终端安装：',
         flatpak: '测试版 Flatpak',
-        back: '如果你也安装了正式版，下面的命令可让应用菜单重新打开正式版：',
+        back: '要让应用菜单重新打开正式版：',
         remove: '要移除测试版：'
       }
     },
@@ -369,19 +366,19 @@ export const content = brandTranslations({
       getFlatpak: '下載測試版 Flatpak',
       notes: {
         android: '加入後，在 Google Play 安裝或更新{appName}。測試版會取代正式版。',
-        ipad: '測試版會取代 App Store 版本。',
-        mac: '適用於搭載 Apple 晶片的 Mac。測試版會取代 App Store 版本。',
-        linux: '與正式版並存安裝，使用相同的作品。',
+        ipad: '測試版會取代正式版。',
+        mac: '適用於搭載 Apple 晶片的 Mac。測試版會取代正式版。',
+        linux: '',
         windows: '目前還沒有 Windows 測試版。',
         other: ''
       },
       howToJoin: '如何加入',
+      moreDetails: '更多詳情',
       drawings: '我的作品在哪裡？',
       back: '返回'
     },
     betaSteps: {
       saveCopy: '檔案 > 另存複本…',
-      openFile: '檔案 > 開啟…',
       mainMenu: '主選單',
       webApp: '網頁應用程式',
       backupLink: '備份你的作品。',
@@ -393,7 +390,7 @@ export const content = brandTranslations({
         ]
       },
       web: {
-        drawings: '網頁測試版有自己的圖庫。若要在它和{webApp}之間移動作品，請在一邊選擇{saveCopy}，再到另一邊選擇{openFile}。'
+        drawings: '網頁測試版有自己的圖庫，與{webApp}的圖庫分開。'
       },
       android: {
         steps: [
@@ -403,7 +400,6 @@ export const content = brandTranslations({
         replaces: '測試版會取代正式版。',
         join: '在 Google Play 加入測試版',
         listing: 'Google Play 上的{appName}',
-        noUpdate: '**沒有更新？** 新的測試版可能要幾個小時才會出現。',
         apk: '從 APK 頁面下載 .apk 檔案並開啟。如果 Android 詢問，請允許瀏覽器安裝應用程式。APK 不會自動更新。',
         apkPage: 'APK 頁面',
         obtainium: '若要取得更新，請{add}，或在 Obtainium 中新增這個網址：',
@@ -421,7 +417,7 @@ export const content = brandTranslations({
       linux: {
         install: '在軟體中心開啟{flatpak}，或從終端機安裝：',
         flatpak: '測試版 Flatpak',
-        back: '如果你也安裝了正式版，下列指令可讓應用程式選單再次開啟正式版：',
+        back: '若要讓應用程式選單再次開啟正式版：',
         remove: '若要移除測試版：'
       }
     },
@@ -475,19 +471,19 @@ export const content = brandTranslations({
       getFlatpak: '베타 Flatpak 다운로드',
       notes: {
         android: '참여한 다음 Google Play에서 {appName}를 설치하거나 업데이트하세요. 베타가 정식 버전을 대신합니다.',
-        ipad: '베타가 App Store 버전을 대신합니다.',
-        mac: 'Apple 실리콘 Mac용입니다. 베타가 App Store 버전을 대신합니다.',
-        linux: '정식 버전과 나란히 설치되며 같은 그림을 사용합니다.',
+        ipad: '베타가 정식 버전을 대신합니다.',
+        mac: 'Apple 실리콘 Mac용입니다. 베타가 정식 버전을 대신합니다.',
+        linux: '',
         windows: '아직 Windows 베타는 없습니다.',
         other: ''
       },
       howToJoin: '참여 방법',
+      moreDetails: '자세히 보기',
       drawings: '그림은 어디에 있나요?',
       back: '뒤로'
     },
     betaSteps: {
       saveCopy: '파일 > 사본 저장…',
-      openFile: '파일 > 열기…',
       mainMenu: '주 메뉴',
       webApp: '웹 앱',
       backupLink: '그림을 백업하세요.',
@@ -499,7 +495,7 @@ export const content = brandTranslations({
         ]
       },
       web: {
-        drawings: '웹 베타에는 별도의 갤러리가 있습니다. 웹 베타와 {webApp} 사이에서 그림을 옮기려면 한쪽에서 {saveCopy} 메뉴를 선택한 다음, 다른 쪽에서 {openFile} 메뉴를 선택하세요.'
+        drawings: '웹 베타에는 {webApp}과 별도의 갤러리가 있습니다.'
       },
       android: {
         steps: [
@@ -509,7 +505,6 @@ export const content = brandTranslations({
         replaces: '베타가 정식 버전을 대신합니다.',
         join: 'Google Play에서 베타에 참여',
         listing: 'Google Play의 {appName}',
-        noUpdate: '**업데이트가 없나요?** 새 베타는 나타나기까지 몇 시간이 걸릴 수 있습니다.',
         apk: 'APK 페이지에서 .apk 파일을 내려받아 여세요. Android에서 묻는다면 브라우저가 앱을 설치하도록 허용하세요. APK는 자동으로 업데이트되지 않습니다.',
         apkPage: 'APK 페이지',
         obtainium: '업데이트를 받으려면 {add}하거나, Obtainium에 이 주소를 추가하세요.',
@@ -527,7 +522,7 @@ export const content = brandTranslations({
       linux: {
         install: '소프트웨어 센터에서 {flatpak}을 열거나, 터미널에서 설치하세요.',
         flatpak: '베타 Flatpak',
-        back: '정식 버전도 설치되어 있다면, 다음 명령으로 앱 메뉴에서 다시 정식 버전이 열리게 할 수 있습니다.',
+        back: '앱 메뉴에서 다시 정식 버전이 열리게 하려면 다음 명령을 실행하세요.',
         remove: '베타를 제거하려면 다음 명령을 실행하세요.'
       }
     },
