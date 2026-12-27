@@ -10,10 +10,10 @@ from pens import trace
 TAB = 'speed'
 CLIP = 'speed-paris'
 CHIP = 'A gigapixel map'
-LIVE = True
+LIVE = False
 SHOWS = 'Two fingers fly around a map of Paris with a billion pixels, from Notre-Dame to the Bastille, the Louvre and the Invalides. Zoomed out, the brush size goes to 10,000 pixels and three strokes color the whole city.'
-SHOWN = (1440, 810)
-WINDOW = {'scale': 2.5, 'side': 106, 'above': 20, 'loop_s': 23.0}
+SHOWN, RATE = (1440, 810), '3000k'
+WINDOW = {'scale': 2.5, 'side': 106, 'above': 20, 'loop_s': 23.0, 'refresh': 240}
 MAP = WORK / 'art' / 'paris-1739.jpg'
 RECIPE = Path(__file__).resolve().parents[2] / 'assets/speed/paris.py'
 WIDE = 35690
@@ -24,7 +24,7 @@ STROKES = [(CORAL, [(-270, 60), (30, 330), (320, 560), (550, 830), (700, 1130), 
            (GREEN, [(1410, -120), (1420, 190), (1530, 480), (1710, 730), (1970, 930), (2290, 1040)]),
            (GOLD, [(764, 46), (800, 180), (930, 480), (1090, 760), (1300, 1010), (1500, 1300)])]
 PANELS = {'tool_settings': (28, (625, 232)), 'navigator': (1392, (500, 465))}
-PLAN = {'size': 10000, 'stroke_s': 1.7, 'gap_s': 0.16, 'look_s': 0.35, 'open_s': 0.5, 'dive_s': 0.1, 'rehearsals': 2}
+PLAN = {'size': 10000, 'stroke_s': 1.7, 'gap_s': 0.16, 'look_s': 0.35, 'open_s': 0.5, 'dive_s': 0.1, 'settle_s': 2.0, 'rehearsals': 2}
 
 
 def at(x, y, zoom):
@@ -95,6 +95,9 @@ def film(app, plan):
         app.later('color', action={'op': 'set_slot', 'slot': 'foreground', 'color': {'space': 'Srgb', 'rgba': [*color, 1.0]}})
         app.wait(1 / FPS)
         app.pen(trace(hand.on_stage([(x * UNIT, y * UNIT) for x, y in path]), seconds=plan['stroke_s'], pressure=lambda *_: 1.0), gap=plan['gap_s'], hover_s=0.16)
+        app.film()
+        app.wait(plan['settle_s'])
+        app.run()
     app.still = int((app.start_s + app.t) * FPS)
     app.wait(plan['dive_s'])
     dive(hand, opened)

@@ -62,42 +62,34 @@ with numpy and Pillow, and ffmpeg with libvpx-vp9. Work files go to
 A stepped clock can't show how fast the app is, because it waits for every frame. Set
 `LIVE = True` in an app scene to film the app in real time instead: it runs on its own
 threads, the input arrives at its time, and each frame records what the screen shows at
-that moment. Use it for any clip that says something about speed, and never publish a
-stepped take as one.
+that moment. A stepped take shows strokes faster than the app may paint them.
 
 - Queue the whole clip before `app.film()`, because reading the app's state between two
   filmed parts leaves a gap. `app.run()` takes setup steps in real time too.
 - `render` adds a `CHECK` line wherever the picture held still while a finger or pen was
   moving. Two held frames at the start of a slow move are harmless; look at the rest.
   `pace.jsonl` beside the frames has the app's picture count at every frame.
-- Film with nothing else running on the card. Go over the route once first
-  (`rehearsals` in the Paris scene), as a painter who has the drawing open would have.
-- `SHOWN = (1440, 810)` cuts the clip to that size, for a place on the page smaller than
-  the stage. `app.still` picks the frame used as the still picture.
+- Film with nothing else running on the card. Go over the route once first, as a painter
+  who has the drawing open would have.
+
+### The Paris map
 
 `speed/1-paris.py` is the video beside "Accelerated for desktop and mobile GPUs". It
 paints on a map with a billion pixels, which `assets/speed/paris.py` downloads
-and brightens the first time you render it.
+and brightens the first time you render it. It is a stepped take, so its strokes are sped
+up. The owner chose that in December 2026 and kept the text beside it.
 
-### Speed video: what is left
+- `rehearsals` flies the whole route off camera first, so the map's tiles are loaded.
+- `'refresh': 240` in `WINDOW` runs the app at 240 steps a second and films at 30. At 120
+  the fastest zooms showed blurry patches.
+- `settle_s` lets the app finish each stroke off camera before the next one starts.
+- `SHOWN = (1440, 810)` cuts the clip to that size, for a place on the page smaller than
+  the stage. `app.still` picks the frame used as the still picture.
+- `RATE = '3000k'` encodes in two passes at that rate. Fine lines that move all over the
+  frame smear and change color at the usual 1400k in one pass.
 
-The page change is on the branch `speed-video`: the looping player, the map's credit and
-a test. It builds only after a take is installed, so nothing half finished can go live.
-
-1. Update the `CAPY_APP` checkout to the app's main branch once the work on giant strokes
-   is in it. `render` builds the programs from there.
-2. `python3 tools/tour-video/make.py render speed-paris`. The take is about two minutes, and
-   the first one also downloads and brightens the map.
-3. Read `check.txt` and watch the clip. A take passes when no `CHECK` line reports 4 or
-   more held frames while a stroke or the fingers are moving, all three strokes reach the
-   ends of their paths, the gold one is still there after the zoom, no blurry patches show
-   at the edges, and the loop closes on Notre-Dame. `--set stroke_s=2.3` gives slower
-   strokes; raise `loop_s` in `WINDOW` by the time that adds.
-4. Get Astra's look at it, as for every clip.
-5. On `speed-video`, rebased on main: `python3 tools/tour-video/make.py install speed-paris`,
-   then `npm run build`, `npm test` and `npm run test:browser`. Look at the section in the
-   light and dark themes, on a phone, and with reduced motion, which shows the still.
-6. Push to main and watch the deploy.
+A take passes when `check.txt` has no `CHECK` line, all three strokes reach the ends of
+their paths, no blurry patches show at the edges and the loop closes on Notre-Dame.
 
 ## HDR takes
 

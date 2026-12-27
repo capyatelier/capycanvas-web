@@ -72,6 +72,7 @@
  "landing/photo-on-image-curves": {"seconds": 7, "fade": 0.35},
  "landing/photo-selective-hue": {"seconds": 7, "fade": 0.35},
  "landing/photo-spot-healing": {"seconds": 7, "fade": 0.35},
+ "landing/speed-paris": {"seconds": 23, "fade": 0.35},
  "landing/vector-bezier-handles": {"seconds": 7, "fade": 0.35},
  "landing/vector-compound-path": {"seconds": 7, "fade": 0.35},
  "landing/vector-erase-to-intersection": {"seconds": 7, "fade": 0.35},

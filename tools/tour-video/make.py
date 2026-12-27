@@ -150,20 +150,29 @@ def bright(image):
     return (np.clip((0.8359375 + 18.8515625 * power) / (1 + 18.6875 * power), 0, 1) ** 78.84375 * 65535).round().astype('<u2')
 
 
-def cut(files, loop_s, webm, shown=None):
+def cut(files, loop_s, webm, shown=None, rate=None):
+    if rate is None:
+        return encode(files, loop_s, webm, shown, '1400k', [])
+    stats = ['-auto-alt-ref', '1', '-lag-in-frames', '25', '-passlogfile', f'{webm}.stats']
+    for number in ('1', '2'):
+        encode(files, loop_s, webm, shown, rate, [*stats, '-pass', number])
+    Path(f'{webm}.stats-0.log').unlink()
+
+
+def encode(files, loop_s, webm, shown, rate, options):
     painting = files[:round((loop_s - LEAD_S) * FPS)]
     read = lambda file: pixels(file, shown)
     finished, blank = read(files[len(painting)]), read(files[0])
-    reading = ThreadPoolExecutor(8)
     height, width = finished.shape[:2]
     source, coding, encoded = (HDR_SOURCE, HDR_CODING, bright) if files[0].endswith('.npy') else (SDR_SOURCE, SDR_CODING, plain)
     ff = subprocess.Popen(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', source, '-s', f'{width}x{height}', '-r', str(FPS), '-i', '-',
-                           '-c:v', 'libvpx-vp9', '-b:v', '1400k', '-deadline', 'good', '-cpu-used', '2', '-row-mt', '1', '-tile-columns', '2', '-threads', '16', '-g', '9999',
-                           *coding, '-an', webm], stdin=subprocess.PIPE)
+                           '-c:v', 'libvpx-vp9', '-b:v', rate, '-deadline', 'good', '-cpu-used', '2', '-row-mt', '1', '-tile-columns', '2', '-threads', '16', '-g', '9999',
+                           *coding, *options, '-an', webm], stdin=subprocess.PIPE)
     put = lambda image: ff.stdin.write(encoded(image))
     fade = round(FADE_S * FPS)
-    for image in reading.map(lambda file: encoded(read(file)), painting, buffersize=24):
-        ff.stdin.write(image)
+    with ThreadPoolExecutor(8) as reading:
+        for image in reading.map(lambda file: encoded(read(file)), painting, buffersize=24):
+            ff.stdin.write(image)
     for _ in range(round(loop_s * FPS) - fade - len(painting)):
         put(finished)
     for k in range(1, fade + 1):
@@ -239,7 +248,7 @@ def render_one(path, args, tool):
             'set': dict(item.split('=', 1) for item in args.set), 'note': args.note, 'app': tool.revision, 'build': clip.build,
             'scene_sha256': clip.sha256, 'painting_ends_s': round(clip.ends_s, 2), 'seconds': clip.loop_s}
     (dest / 'meta.json').write_text(json.dumps(meta, indent=1))
-    cut(clip.files, clip.loop_s, str(dest / f'{name}.webm'), getattr(module, 'SHOWN', None))
+    cut(clip.files, clip.loop_s, str(dest / f'{name}.webm'), getattr(module, 'SHOWN', None), getattr(module, 'RATE', None))
     still(clip.files[clip.still], dest / 'poster.webp')
     if getattr(module, 'HDR', False):
         cut(filmed(module, plan, tool, dest, hdr=True).files, clip.loop_s, str(dest / f'{name}-hdr.webm'))

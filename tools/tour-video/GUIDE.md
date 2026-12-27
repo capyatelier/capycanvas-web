@@ -653,11 +653,11 @@ GPUs", not a tab):
   long loop closes best on the same view, changed by what was painted in between.
 - "Don't zoom into the same place twice in a loop." Each stop is a new landmark, and the
   loop may run longer to fit one more. It is 23 seconds.
-- "We will want to draw in realtime." A clip about speed is filmed live, never frame by
-  frame. If the app is too slow for the shot, the app gets faster first.
-- "Approved, do it and publish", and later "we will publish as soon as the image is done".
-  The scene and the page are ready and wait only for a live take that passes. "Speed
-  video: what is left" in README.md has the steps.
+- "We will want to draw in realtime" came first. Then: "you can do the Paris video with the
+  sped up strokes". The app keeps getting faster before the release, and the website
+  doesn't wait for it. The strokes are filmed frame by frame, so they don't show the app's
+  real speed.
+- "The approved text is already on the website." Leave it as it is.
 
 Files video, December 2026 (a recording of the app, not an engine clip; see
 [the capture guide](../../site/scripts/capture/README.md#files-demonstration)):

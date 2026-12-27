@@ -56,13 +56,13 @@ def keep(file, image):
 
 
 class Film:
-    def __init__(self, binary, picker, scale=2, theme='light', loop_s=7.0, side=0, above=0, below=0, hdr=False, live=False):
+    def __init__(self, binary, picker, scale=2, theme='light', loop_s=7.0, side=0, above=0, below=0, hdr=False, live=False, refresh=CLOCK):
         self.scale, self.loop_s, self.hdr, self.live = scale, loop_s, hdr, live
         self.window = [round(WIDTH / scale) + 2 * (EDGE + side), round(HEIGHT / scale) + 2 * (HEADER + above) + below]
         self.crop = [round((EDGE + side) * scale), round((HEADER + above) * scale), WIDTH, HEIGHT]
         self.log, self.cues, self.t, self.frames, self.dots, self.camera = [], [], 0.0, None, [], None
         self.shown, self.start_s, self.still, self.checks = 0, 0.0, -1, []
-        self.app = subprocess.Popen([picker, 'run', 'test', '--', binary, *map(str, self.window), str(scale), str(CLOCK), *['--hdr'] * hdr, *['--live'] * live], stdin=subprocess.PIPE,
+        self.app = subprocess.Popen([picker, 'run', 'test', '--', binary, *map(str, self.window), str(scale), str(refresh), *['--hdr'] * hdr, *['--live'] * live], stdin=subprocess.PIPE,
                                     stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         self.answer()
         self.act('set_theme', theme=theme)
