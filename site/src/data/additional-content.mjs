@@ -53,8 +53,19 @@ export const additionalContent = {
         "flatpak": "Flatpak",
         "x64": "x64",
         "arm64": "ARM64",
+        "x64Zip": "ZIP x64",
+        "arm64Zip": "ZIP ARM64",
         "appleSilicon": "Apple silicon"
       },
+      "installer": "Instalador",
+      "zip": "ZIP",
+      "dmg": "DMG",
+      "installers": {
+        "x64": "instalador x64",
+        "arm64": "instalador ARM64"
+      },
+      "otherArm": "En un PC con procesador Snapdragon u otro ARM, descargue el {installer} o el {zip}.",
+      "otherIntel": "En un PC con procesador Intel o AMD, descargue el {installer} o el {zip}.",
       "copy": "Copiar",
       "copied": "Copiado",
       "pastVersions": "Versiones anteriores",
@@ -145,10 +156,6 @@ export const additionalContent = {
         "remove": "Para quitar la beta:"
       },
       "windows": {
-        "arm": "En un PC con procesador Snapdragon u otro ARM, descargue el {arm64}.",
-        "intel": "En un PC con procesador Intel o AMD, descargue el {x64}.",
-        "x64": "instalador x64",
-        "arm64": "instalador ARM64",
         "update": "Para actualizar la beta, vuelva a descargar y ejecutar el instalador.",
         "remove": "Para quitar la beta, desinstálela en **Configuración > Aplicaciones**."
       },
@@ -226,8 +233,19 @@ export const additionalContent = {
         "flatpak": "Flatpak",
         "x64": "x64",
         "arm64": "ARM64",
+        "x64Zip": "ZIP x64",
+        "arm64Zip": "ZIP ARM64",
         "appleSilicon": "Apple silicon"
       },
+      "installer": "Instalador",
+      "zip": "ZIP",
+      "dmg": "DMG",
+      "installers": {
+        "x64": "instalador x64",
+        "arm64": "instalador ARM64"
+      },
+      "otherArm": "Em um PC com processador Snapdragon ou outro ARM, baixe o {installer} ou o {zip}.",
+      "otherIntel": "Em um PC com processador Intel ou AMD, baixe o {installer} ou o {zip}.",
       "copy": "Copiar",
       "copied": "Copiado",
       "pastVersions": "Versões anteriores",
@@ -318,10 +336,6 @@ export const additionalContent = {
         "remove": "Para remover o beta:"
       },
       "windows": {
-        "arm": "Em um PC com processador Snapdragon ou outro ARM, baixe o {arm64}.",
-        "intel": "Em um PC com processador Intel ou AMD, baixe o {x64}.",
-        "x64": "instalador x64",
-        "arm64": "instalador ARM64",
         "update": "Para atualizar o beta, baixe e execute o instalador de novo.",
         "remove": "Para remover o beta, desinstale-o em **Configurações > Aplicativos**."
       },
@@ -399,8 +413,19 @@ export const additionalContent = {
         "flatpak": "Flatpak",
         "x64": "x64",
         "arm64": "ARM64",
+        "x64Zip": "ZIP x64",
+        "arm64Zip": "ZIP ARM64",
         "appleSilicon": "Apple silicon"
       },
+      "installer": "Penginstal",
+      "zip": "ZIP",
+      "dmg": "DMG",
+      "installers": {
+        "x64": "penginstal x64",
+        "arm64": "penginstal ARM64"
+      },
+      "otherArm": "Di PC dengan prosesor Snapdragon atau ARM lainnya, unduh {installer} atau {zip}.",
+      "otherIntel": "Di PC dengan prosesor Intel atau AMD, unduh {installer} atau {zip}.",
       "copy": "Salin",
       "copied": "Disalin",
       "pastVersions": "Versi sebelumnya",
@@ -491,10 +516,6 @@ export const additionalContent = {
         "remove": "Untuk menghapus beta:"
       },
       "windows": {
-        "arm": "Di PC dengan prosesor Snapdragon atau ARM lainnya, unduh {arm64}.",
-        "intel": "Di PC dengan prosesor Intel atau AMD, unduh {x64}.",
-        "x64": "penginstal x64",
-        "arm64": "penginstal ARM64",
         "update": "Untuk memperbarui beta, unduh dan jalankan penginstal lagi.",
         "remove": "Untuk menghapus beta, copot pemasangannya di **Pengaturan > Aplikasi**."
       },
@@ -572,8 +593,19 @@ export const additionalContent = {
         "flatpak": "Flatpak",
         "x64": "x64",
         "arm64": "ARM64",
+        "x64Zip": "ZIP x64",
+        "arm64Zip": "ZIP ARM64",
         "appleSilicon": "Apple silicon"
       },
+      "installer": "Installateur",
+      "zip": "ZIP",
+      "dmg": "DMG",
+      "installers": {
+        "x64": "installateur x64",
+        "arm64": "installateur ARM64"
+      },
+      "otherArm": "Sur un PC avec un processeur Snapdragon ou un autre processeur ARM, téléchargez plutôt l'{installer} ou le {zip}.",
+      "otherIntel": "Sur un PC avec un processeur Intel ou AMD, téléchargez plutôt l'{installer} ou le {zip}.",
       "copy": "Copier",
       "copied": "Copié",
       "pastVersions": "Versions précédentes",
@@ -664,10 +696,6 @@ export const additionalContent = {
         "remove": "Pour supprimer la bêta :"
       },
       "windows": {
-        "arm": "Sur un PC avec un processeur Snapdragon ou un autre processeur ARM, téléchargez plutôt l'{arm64}.",
-        "intel": "Sur un PC avec un processeur Intel ou AMD, téléchargez plutôt l'{x64}.",
-        "x64": "installateur x64",
-        "arm64": "installateur ARM64",
         "update": "Pour mettre à jour la bêta, téléchargez et lancez de nouveau l'installateur.",
         "remove": "Pour supprimer la bêta, désinstallez-la dans **Paramètres > Applications**."
       },
@@ -745,8 +773,19 @@ export const additionalContent = {
         "flatpak": "Flatpak",
         "x64": "x64",
         "arm64": "ARM64",
+        "x64Zip": "x64-ZIP",
+        "arm64Zip": "ARM64-ZIP",
         "appleSilicon": "Apple silicon"
       },
+      "installer": "Installationsprogramm",
+      "zip": "ZIP",
+      "dmg": "DMG",
+      "installers": {
+        "x64": "x64-Installationsprogramm",
+        "arm64": "ARM64-Installationsprogramm"
+      },
+      "otherArm": "Auf einem PC mit Snapdragon- oder anderem ARM-Prozessor laden Sie stattdessen das {installer} oder das {zip} herunter.",
+      "otherIntel": "Auf einem PC mit Intel- oder AMD-Prozessor laden Sie stattdessen das {installer} oder das {zip} herunter.",
       "copy": "Kopieren",
       "copied": "Kopiert",
       "pastVersions": "Frühere Versionen",
@@ -837,10 +876,6 @@ export const additionalContent = {
         "remove": "So entfernen Sie die Beta:"
       },
       "windows": {
-        "arm": "Auf einem PC mit Snapdragon- oder anderem ARM-Prozessor laden Sie stattdessen das {arm64} herunter.",
-        "intel": "Auf einem PC mit Intel- oder AMD-Prozessor laden Sie stattdessen das {x64} herunter.",
-        "x64": "x64-Installationsprogramm",
-        "arm64": "ARM64-Installationsprogramm",
         "update": "Um die Beta zu aktualisieren, laden Sie das Installationsprogramm erneut herunter und führen es aus.",
         "remove": "Um die Beta zu entfernen, deinstallieren Sie sie unter **Einstellungen > Apps**."
       },
@@ -918,8 +953,19 @@ export const additionalContent = {
         "flatpak": "Flatpak",
         "x64": "x64",
         "arm64": "ARM64",
+        "x64Zip": "ZIP x64",
+        "arm64Zip": "ZIP ARM64",
         "appleSilicon": "Apple silicon"
       },
+      "installer": "Установщик",
+      "zip": "ZIP",
+      "dmg": "DMG",
+      "installers": {
+        "x64": "установщик x64",
+        "arm64": "установщик ARM64"
+      },
+      "otherArm": "На ПК с процессором Snapdragon или другим ARM скачайте вместо этого {installer} или {zip}.",
+      "otherIntel": "На ПК с процессором Intel или AMD скачайте вместо этого {installer} или {zip}.",
       "copy": "Копировать",
       "copied": "Скопировано",
       "pastVersions": "Предыдущие версии",
@@ -1010,10 +1056,6 @@ export const additionalContent = {
         "remove": "Чтобы удалить бета-версию:"
       },
       "windows": {
-        "arm": "На ПК с процессором Snapdragon или другим ARM скачайте вместо этого {arm64}.",
-        "intel": "На ПК с процессором Intel или AMD скачайте вместо этого {x64}.",
-        "x64": "установщик x64",
-        "arm64": "установщик ARM64",
         "update": "Чтобы обновить бета-версию, скачайте и запустите установщик ещё раз.",
         "remove": "Чтобы удалить бета-версию, откройте **Параметры > Приложения**."
       },
@@ -1091,8 +1133,19 @@ export const additionalContent = {
         "flatpak": "Flatpak",
         "x64": "x64",
         "arm64": "ARM64",
+        "x64Zip": "ZIP x64",
+        "arm64Zip": "ZIP ARM64",
         "appleSilicon": "Apple silicon"
       },
+      "installer": "ตัวติดตั้ง",
+      "zip": "ZIP",
+      "dmg": "DMG",
+      "installers": {
+        "x64": "ตัวติดตั้ง x64",
+        "arm64": "ตัวติดตั้ง ARM64"
+      },
+      "otherArm": "หากพีซีใช้โปรเซสเซอร์ Snapdragon หรือ ARM อื่น ให้ดาวน์โหลด{installer}หรือ{zip}แทน",
+      "otherIntel": "หากพีซีใช้โปรเซสเซอร์ Intel หรือ AMD ให้ดาวน์โหลด{installer}หรือ{zip}แทน",
       "copy": "คัดลอก",
       "copied": "คัดลอกแล้ว",
       "pastVersions": "เวอร์ชันก่อนหน้า",
@@ -1183,10 +1236,6 @@ export const additionalContent = {
         "remove": "หากต้องการลบเวอร์ชันเบต้า ให้รันคำสั่งนี้"
       },
       "windows": {
-        "arm": "หากพีซีใช้โปรเซสเซอร์ Snapdragon หรือ ARM อื่น ให้ดาวน์โหลด{arm64}แทน",
-        "intel": "หากพีซีใช้โปรเซสเซอร์ Intel หรือ AMD ให้ดาวน์โหลด{x64}แทน",
-        "x64": "ตัวติดตั้ง x64",
-        "arm64": "ตัวติดตั้ง ARM64",
         "update": "หากต้องการอัปเดตเวอร์ชันเบต้า ให้ดาวน์โหลดและเรียกใช้ตัวติดตั้งอีกครั้ง",
         "remove": "หากต้องการลบเวอร์ชันเบต้า ให้ถอนการติดตั้งใน **การตั้งค่า > แอป**"
       },
@@ -1264,8 +1313,19 @@ export const additionalContent = {
         "flatpak": "Flatpak",
         "x64": "x64",
         "arm64": "ARM64",
+        "x64Zip": "ZIP x64",
+        "arm64Zip": "ZIP ARM64",
         "appleSilicon": "Apple silicon"
       },
+      "installer": "Trình cài đặt",
+      "zip": "ZIP",
+      "dmg": "DMG",
+      "installers": {
+        "x64": "trình cài đặt x64",
+        "arm64": "trình cài đặt ARM64"
+      },
+      "otherArm": "Trên PC dùng bộ xử lý Snapdragon hoặc ARM khác, hãy tải {installer} hoặc {zip}.",
+      "otherIntel": "Trên PC dùng bộ xử lý Intel hoặc AMD, hãy tải {installer} hoặc {zip}.",
       "copy": "Sao chép",
       "copied": "Đã sao chép",
       "pastVersions": "Các phiên bản trước",
@@ -1356,10 +1416,6 @@ export const additionalContent = {
         "remove": "Để gỡ bản beta:"
       },
       "windows": {
-        "arm": "Trên PC dùng bộ xử lý Snapdragon hoặc ARM khác, hãy tải {arm64}.",
-        "intel": "Trên PC dùng bộ xử lý Intel hoặc AMD, hãy tải {x64}.",
-        "x64": "trình cài đặt x64",
-        "arm64": "trình cài đặt ARM64",
         "update": "Để cập nhật bản beta, hãy tải và chạy lại trình cài đặt.",
         "remove": "Để gỡ bản beta, hãy gỡ cài đặt trong **Cài đặt > Ứng dụng**."
       },
@@ -1437,8 +1493,19 @@ export const additionalContent = {
         "flatpak": "Flatpak",
         "x64": "x64",
         "arm64": "ARM64",
+        "x64Zip": "x64 ZIP",
+        "arm64Zip": "ARM64 ZIP",
         "appleSilicon": "Apple silicon"
       },
+      "installer": "Yükleyici",
+      "zip": "ZIP",
+      "dmg": "DMG",
+      "installers": {
+        "x64": "x64 yükleyicisini",
+        "arm64": "ARM64 yükleyicisini"
+      },
+      "otherArm": "Snapdragon veya başka bir ARM işlemcili bilgisayarda bunun yerine {installer} ya da {zip} dosyasını indirin.",
+      "otherIntel": "Intel veya AMD işlemcili bilgisayarda bunun yerine {installer} ya da {zip} dosyasını indirin.",
       "copy": "Kopyala",
       "copied": "Kopyalandı",
       "pastVersions": "Önceki sürümler",
@@ -1529,10 +1596,6 @@ export const additionalContent = {
         "remove": "Betayı kaldırmak için:"
       },
       "windows": {
-        "arm": "Snapdragon veya başka bir ARM işlemcili bilgisayarda bunun yerine {arm64} indirin.",
-        "intel": "Intel veya AMD işlemcili bilgisayarda bunun yerine {x64} indirin.",
-        "x64": "x64 yükleyicisini",
-        "arm64": "ARM64 yükleyicisini",
         "update": "Betayı güncellemek için yükleyiciyi yeniden indirip çalıştırın.",
         "remove": "Betayı kaldırmak için **Ayarlar > Uygulamalar** bölümünü açın."
       },
@@ -1610,8 +1673,19 @@ export const additionalContent = {
         "flatpak": "Flatpak",
         "x64": "x64",
         "arm64": "ARM64",
+        "x64Zip": "ZIP x64",
+        "arm64Zip": "ZIP ARM64",
         "appleSilicon": "Apple silicon"
       },
+      "installer": "Programma di installazione",
+      "zip": "ZIP",
+      "dmg": "DMG",
+      "installers": {
+        "x64": "programma di installazione x64",
+        "arm64": "programma di installazione ARM64"
+      },
+      "otherArm": "Su un PC con processore Snapdragon o un altro ARM, scarica invece il {installer} o lo {zip}.",
+      "otherIntel": "Su un PC con processore Intel o AMD, scarica invece il {installer} o lo {zip}.",
       "copy": "Copia",
       "copied": "Copiato",
       "pastVersions": "Versioni precedenti",
@@ -1702,10 +1776,6 @@ export const additionalContent = {
         "remove": "Per rimuovere la beta:"
       },
       "windows": {
-        "arm": "Su un PC con processore Snapdragon o un altro ARM, scarica invece il {arm64}.",
-        "intel": "Su un PC con processore Intel o AMD, scarica invece il {x64}.",
-        "x64": "programma di installazione x64",
-        "arm64": "programma di installazione ARM64",
         "update": "Per aggiornare la beta, scarica ed esegui di nuovo il programma di installazione.",
         "remove": "Per rimuovere la beta, disinstallala in **Impostazioni > App**."
       },

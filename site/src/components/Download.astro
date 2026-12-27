@@ -5,6 +5,7 @@ import { releases, type PlatformFile } from '../lib/release-data';
 import { appUrl, feedbackUrl, platforms, route, type Locale, type Platform } from '../lib/site';
 import { stores } from '../lib/stores';
 import Command from './Command.astro';
+import FileButtons from './FileButtons.astro';
 import Icon from './Icon.astro';
 import Phrase from './Phrase.astro';
 import StoreBadge from './StoreBadge.astro';
@@ -16,6 +17,15 @@ const files = newestPlatformFiles(releases) as Partial<Record<Platform, (Platfor
 const name = (platform: Platform) => t.platforms[platforms.indexOf(platform)];
 const href = (file: PlatformFile) => file.install?.url ?? file.url;
 const pickLabel = (platform: Platform, file: PlatformFile & { version: string }) => t.downloadFor.replace('{version}', displayVersion(file.version)).replace('{platform}', `${name(platform)} ${t.variants[file.variant]}`);
+const fileLabels: Record<string, string> = { apk: t.variants.apk, appleSilicon: t.dmg, x64: t.installer, arm64: t.installer, x64Zip: t.zip, arm64Zip: t.zip };
+const variant = (platform: Platform, id: string) => files[platform]?.find(file => file.variant === id);
+const pickFiles = (platform: Platform, ids?: string[]) => (files[platform] ?? []).filter(file => !ids || ids.includes(file.variant)).map(file => ({ href: href(file), label: fileLabels[file.variant] }));
+const windowsLink = (id: string, text: string) => { const file = variant('windows', id); return file && { href: href(file), text }; };
+const architectures = [
+  { architecture: 'x64', ids: ['x64', 'x64Zip'], line: t.otherArm, installer: windowsLink('arm64', t.installers.arm64), zip: windowsLink('arm64Zip', t.variants.arm64Zip) },
+  { architecture: 'arm', ids: ['arm64', 'arm64Zip'], line: t.otherIntel, installer: windowsLink('x64', t.installers.x64), zip: windowsLink('x64Zip', t.variants.x64Zip) },
+];
+const listed = (platform: Platform) => (files[platform] ?? []).filter(file => !file.name.endsWith('.zip'));
 ---
 <main id="main" class="page download-page">
   <div class="download-main">
@@ -25,7 +35,13 @@ const pickLabel = (platform: Platform, file: PlatformFile & { version: string })
     {platforms.map(platform => {
       const file = files[platform]?.[0];
       return (stores[platform] || file) && <div data-platform={platform} hidden>
-        {stores[platform] ? <StoreBadge locale={locale} platform={platform} /> : file && <>
+        {stores[platform] ? <>
+          <StoreBadge locale={locale} platform={platform} />
+          {platform === 'windows' ? architectures.map(({ architecture, ids, line, installer, zip }) => <>
+            <FileButtons files={pickFiles(platform, ids)} architecture={architecture} />
+            {installer && zip && <p class="pick-note" data-architecture={architecture} hidden={architecture !== 'x64'}><Phrase text={line} links={{ installer, zip }} /></p>}
+          </>) : <FileButtons files={pickFiles(platform)} />}
+        </> : file && <>
           <a class="button primary" href={href(file)}><Icon name="download" />{pickLabel(platform, file)}</a>
           {file.variant === 'flatpak' && <Command text={`flatpak install --from ${href(file)}`} copy={t.copy} copied={t.copied} />}
         </>}
@@ -46,7 +62,7 @@ const pickLabel = (platform: Platform, file: PlatformFile & { version: string })
         <div class="platform-name"><Icon name={platform} /><h3 id={`platform-${platform}`}>{t.platforms[i]}</h3></div>
         <div class="platform-actions">
           {stores[platform] && <StoreBadge locale={locale} platform={platform} describedBy={`platform-${platform}`} />}
-          {(files[platform] ?? []).map(file => <a class="button" href={href(file)} aria-describedby={`platform-${platform}`}><Icon name="download" />{t.variants[file.variant]}</a>)}
+          {listed(platform).map(file => <a class="button" href={href(file)} aria-describedby={`platform-${platform}`}><Icon name="download" />{t.variants[file.variant]}</a>)}
         </div>
       </li>)}
       <li class="platform">
@@ -58,6 +74,8 @@ const pickLabel = (platform: Platform, file: PlatformFile & { version: string })
 </main>
 
 <script>
-  import { showPlatformPick } from '../scripts/docs-platform';
-  showPlatformPick();
+  import { currentPlatform, showArchitecture, showPlatformPick } from '../scripts/docs-platform';
+  const platform = currentPlatform();
+  showPlatformPick(platform);
+  showArchitecture(platform);
 </script>

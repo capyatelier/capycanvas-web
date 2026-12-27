@@ -1,0 +1,8 @@
+---
+import Icon from './Icon.astro';
+interface Props { files: { href: string; label: string }[]; architecture?: string }
+const { files, architecture } = Astro.props;
+---
+{files.length > 0 && <div class="pick-files" data-architecture={architecture} hidden={architecture !== undefined && architecture !== 'x64'}>
+  {files.map(file => <a class="button" href={file.href}><Icon name="download" />{file.label}</a>)}
+</div>}

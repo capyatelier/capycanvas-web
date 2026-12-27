@@ -5,6 +5,7 @@ import { stores } from '../lib/stores';
 import type { paths } from '../lib/icons';
 import BetaButton, { type Action } from './BetaButton.astro';
 import Command from './Command.astro';
+import FileButtons from './FileButtons.astro';
 import Icon from './Icon.astro';
 import Phrase from './Phrase.astro';
 import '../styles/download.css';
@@ -26,19 +27,19 @@ const flatpak: Action = { label: t.getFlatpak, href: betaLinks.linux.flatpakref,
 const installer: Action = { label: t.getWindows, href: betaLinks.windows.x64, icon: 'download' };
 const armInstaller: Action = { ...installer, href: betaLinks.windows.arm64 };
 const diskImage: Action = { label: t.getMac, href: betaLinks.mac.dmg, icon: 'download' };
+const zips = { x64: [{ href: betaLinks.windows.x64Zip, label: download.zip }], arm: [{ href: betaLinks.windows.arm64Zip, label: download.zip }] };
 const windowsVariants = [
-  { architecture: 'x64', action: installer, note: t.notes.windows, other: s.windows.arm },
-  { architecture: 'arm', action: armInstaller, note: t.notes.windowsArm, other: s.windows.intel },
+  { architecture: 'x64', action: installer, files: zips.x64, note: t.notes.windows, other: download.otherArm, links: { installer: link(betaLinks.windows.arm64, download.installers.arm64), zip: link(betaLinks.windows.arm64Zip, download.variants.arm64Zip) } },
+  { architecture: 'arm', action: armInstaller, files: zips.arm, note: t.notes.windowsArm, other: download.otherIntel, links: { installer: link(betaLinks.windows.x64, download.installers.x64), zip: link(betaLinks.windows.x64Zip, download.variants.x64Zip) } },
 ];
-const windowsLinks = { arm64: link(betaLinks.windows.arm64, s.windows.arm64), x64: link(betaLinks.windows.x64, s.windows.x64) };
 type Row = 'web' | 'ipad' | 'android' | 'linux' | 'windows' | 'mac';
-const picks: { platform: keyof typeof t.notes; panel: Row; action: Action; link: string; command?: string }[] = [
+const picks: { platform: keyof typeof t.notes; panel: Row; action: Action; link: string; command?: string; files?: { href: string; label: string }[] }[] = [
   { platform: 'android', panel: 'android', action: joinPlay, link: t.howToJoin },
   { platform: 'ipad', panel: 'ipad', action: testFlight, link: t.howToJoin },
   { platform: 'mac', panel: 'mac', action: diskImage, link: t.moreDetails },
   { platform: 'linux', panel: 'linux', action: flatpak, link: t.moreDetails, command: betaCommands.install },
-  { platform: 'windows', panel: 'windows', action: installer, link: t.moreDetails },
-  { platform: 'windowsArm', panel: 'windows', action: armInstaller, link: t.moreDetails },
+  { platform: 'windows', panel: 'windows', action: installer, link: t.moreDetails, files: zips.x64 },
+  { platform: 'windowsArm', panel: 'windows', action: armInstaller, link: t.moreDetails, files: zips.arm },
   { platform: 'other', panel: 'web', action: web, link: t.drawings },
 ];
 const rows: { id: Row; icon: keyof typeof paths; name: string; action: Action; note: string }[] = [
@@ -57,8 +58,9 @@ const panels = [{ id: 'backup' as const, name: s.backup.title }, ...rows];
       <h1>{t.heading}</h1>
       <p class="lead"><Phrase text={t.intro} links={{ backup: link('#backup', t.backup), report: link(feedbackUrl, t.report) }} /></p>
       <div class="pick" data-pick hidden>
-        {picks.map(({ platform, panel, action, link, command }) => <div data-platform={platform} data-panel={panel} data-link={link} hidden>
+        {picks.map(({ platform, panel, action, link, command, files }) => <div data-platform={platform} data-panel={panel} data-link={link} hidden>
           <BetaButton action={action} />
+          {files && <FileButtons files={files} />}
           {command && <Command text={command} {...copy} />}
           {t.notes[platform] && <p class="pick-note">{t.notes[platform]}</p>}
         </div>)}
@@ -113,8 +115,8 @@ const panels = [{ id: 'backup' as const, name: s.backup.title }, ...rows];
           <Command text={betaCommands.uninstall} describedBy="linux-remove" {...copy} />
         </>}
         {panel.id === 'windows' && <>
-          {windowsVariants.map(({ architecture, action, note }) => <div class="pick" data-architecture={architecture} hidden={architecture !== 'x64'}><BetaButton action={action} /><p class="pick-note">{note}</p></div>)}
-          {windowsVariants.map(({ architecture, other }) => <p data-architecture={architecture} hidden={architecture !== 'x64'}><Phrase text={other} links={windowsLinks} /></p>)}
+          {windowsVariants.map(({ architecture, action, files, note }) => <div class="pick" data-architecture={architecture} hidden={architecture !== 'x64'}><BetaButton action={action} /><FileButtons files={files} /><p class="pick-note">{note}</p></div>)}
+          {windowsVariants.map(({ architecture, other, links }) => <p data-architecture={architecture} hidden={architecture !== 'x64'}><Phrase text={other} links={links} /></p>)}
           <p>{s.windows.update}</p>
           <p><Phrase text={s.windows.remove} /></p>
         </>}
@@ -159,8 +161,6 @@ const panels = [{ id: 'backup' as const, name: s.backup.title }, ...rows];
   .beta-page { align-content: start; align-items: start; }
   .beta-page [id] { scroll-margin-top: 24px; }
   .lead { text-wrap: pretty; }
-  .pick-note { max-width: 34em; margin: 12px 0 0; color: var(--muted); font-size: 15px; line-height: 22px; text-wrap: pretty; }
-  .pick-note:lang(ja) { word-break: auto-phrase; }
   .platform-list .platform { position: relative; padding: 1px 0; }
   .platform-list .platform + .platform { box-shadow: none; }
   .platform-list .platform + .platform::before { content: ''; position: absolute; inset: 0 var(--row-radius) auto; height: 1px; background: color-mix(in srgb, var(--ink) 9%, transparent); }
@@ -206,7 +206,6 @@ const panels = [{ id: 'backup' as const, name: s.backup.title }, ...rows];
   .sheet-body .panel-back { display: none; }
   :global(html:has(.beta-sheet[open])) { overflow: hidden; }
   @media (max-width: 540px) {
-    .pick-note { font-size: 14px; line-height: 20px; }
     .platform-row { gap: 12px; min-height: 56px; padding: 6px 12px; font-size: 15px; }
     .platform-row > :global(svg) { width: 22px; height: 22px; }
     .sheet-body { padding-inline: 16px; }

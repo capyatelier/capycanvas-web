@@ -12,12 +12,18 @@ export function currentPlatform() {
   });
 }
 
-export async function armProcessor() {
+async function armProcessor() {
   try {
     return (await agentData()?.getHighEntropyValues?.(['architecture']))?.architecture === 'arm';
   } catch {
     return false;
   }
+}
+
+export async function showArchitecture(platform: string) {
+  const arm = platform === 'windows' && await armProcessor();
+  for (const variant of document.querySelectorAll<HTMLElement>('[data-architecture]')) variant.hidden = (variant.dataset.architecture === 'arm') !== arm;
+  return arm;
 }
 
 export function showPlatformPick(platform: string = currentPlatform()) {

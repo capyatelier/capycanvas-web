@@ -1,4 +1,4 @@
-import { armProcessor, currentPlatform, showPlatformPick } from './docs-platform';
+import { currentPlatform, showArchitecture, showPlatformPick } from './docs-platform';
 
 export function initBetaPanels() {
   const page = document.querySelector<HTMLElement>('[data-beta]');
@@ -16,8 +16,7 @@ export function initBetaPanels() {
   const join = page.querySelector<HTMLAnchorElement>('[data-join]')!;
   const pickDevice = async () => {
     const platform = currentPlatform();
-    const arm = platform === 'windows' && await armProcessor();
-    for (const variant of page.querySelectorAll<HTMLElement>('[data-architecture]')) variant.hidden = (variant.dataset.architecture === 'arm') !== arm;
+    const arm = await showArchitecture(platform);
     const choice = showPlatformPick(arm ? 'windowsArm' : platform)!;
     join.href = `#${choice.dataset.panel}`;
     join.textContent = choice.dataset.link!;

@@ -28,7 +28,7 @@ const escapeText=text=>escape(text).replaceAll("'",'&#39;');
 const lead=t=>escapeText(t.intro).replace('{feedback}',`<a href="https://github.com/capyatelier/capycanvas/issues">${escapeText(t.feedback)}</a>`);
 const segments={documentation:'docs',versions:'download/past-versions',beta:'download/beta',gaps:'known-gaps'};
 const route=(l,p)=>`${l==='en'?'':l+'/'}${p==='home'?'':(segments[p]??p)+'/'}`;
-const releaseFile=/^https:\/\/downloads\.capycanvas\.art\/v([^/]+)\/capycanvas-\1-(?:android\.apk|linux-x86_64\.flatpak|windows-(?:x64|arm64)-setup\.exe|macos-arm64\.dmg)$/;
+const releaseFile=/^https:\/\/downloads\.capycanvas\.art\/v([^/]+)\/capycanvas-\1-(?:android\.apk|linux-x86_64\.flatpak|windows-(?:x64|arm64)(?:-setup\.exe|\.zip)|macos-arm64\.dmg)$/;
 function shape(value) { return Array.isArray(value)?value.map(shape):value && typeof value==='object'?Object.fromEntries(Object.entries(value).map(([k,v])=>[k,shape(v)])):typeof value; }
 for(const locale of Object.keys(languages)) {
   test(`${locale}: translation coverage matches English`,()=>assert.deepEqual(shape(content[locale]),shape(content.en)));
@@ -186,25 +186,26 @@ for(const locale of Object.keys(languages)) {
       const main=html.slice(html.indexOf('<main '),html.indexOf('</main>')).replace(/ data-astro-cid-\w+/g,'');
       const text=markup=>markup.replace(/<[^>]+>/g,'').trim();
       const commands=markup=>[...markup.matchAll(/<div class="command( no-prompt)?"><code>([\s\S]*?)<\/code><button type="button" data-copy="([^"]*)" data-copied="([^"]*)"/g)].map(([,bare,code,copy,copied])=>({prompt:!bare,command:text(code),labels:[copy,copied]}));
+      const files=markup=>[...(markup.match(/<div class="pick-files">([\s\S]*?)<\/div>/)?.[1]??'').matchAll(/<a class="button" href="([^"]+)"><svg[\s\S]*?<\/svg>([^<]+)<\/a>/g)].map(([,href,label])=>label===escapeText(content[locale].download.zip)&&href);
       const box=(prompt,command)=>({prompt,command,labels:[escape(content[locale].download.copy),escape(content[locale].download.copied)]});
       const t=content[locale].beta,d=content[locale].download,s=content[locale].betaSteps;
       const name=platform=>escapeText(d.platforms[['ipad','android','linux','windows','mac'].indexOf(platform)]);
-      const play='https://play.google.com/apps/testing/art.capycanvas.editor',testFlight='https://testflight.apple.com/join/VBcE4Z8r',flatpak='https://flatpak-beta.capycanvas.art/capycanvas-beta.flatpakref',webBeta='https://beta.capycanvas.art/',apk='https://downloads.capycanvas.art/beta-downloads/android/index.html',installer=architecture=>`https://downloads.capycanvas.art/beta-downloads/windows/capycanvas-beta-windows-${architecture}-setup.exe`,diskImage='https://downloads.capycanvas.art/beta-downloads/mac/capycanvas-beta-macos-arm64.dmg';
+      const play='https://play.google.com/apps/testing/art.capycanvas.editor',testFlight='https://testflight.apple.com/join/VBcE4Z8r',flatpak='https://flatpak-beta.capycanvas.art/capycanvas-beta.flatpakref',webBeta='https://beta.capycanvas.art/',apk='https://downloads.capycanvas.art/beta-downloads/android/index.html',installer=architecture=>`https://downloads.capycanvas.art/beta-downloads/windows/capycanvas-beta-windows-${architecture}-setup.exe`,zip=architecture=>`https://downloads.capycanvas.art/beta-downloads/windows/capycanvas-beta-windows-${architecture}.zip`,diskImage='https://downloads.capycanvas.art/beta-downloads/mac/capycanvas-beta-macos-arm64.dmg';
       assert.ok(html.includes(`<meta name="description" content="${escape(t.meta)}">`));
       assert.doesNotMatch(main,/\*\*|\{\w+\}/,'Bold marks and placeholders resolve');
       assert.ok(main.includes(`<div class="beta-home"><h1>${escapeText(t.heading)}</h1><p class="lead">${escapeText(t.intro).replace('{backup}',`<a href="#backup">${escapeText(t.backup)}</a>`).replace('{report}',`<a href="https://github.com/capyatelier/capycanvas/issues">${escapeText(t.report)}</a>`)}</p><div class="pick" data-pick hidden>`),'The lead opens the backup steps and links GitHub issues');
       const steps=main.slice(main.indexOf('<div class="beta-panels">'),main.indexOf('<section class="other-platforms"'));
       const view=main.replace(steps,'');
       const pick=view.slice(view.indexOf('<div class="pick" data-pick hidden>'),view.indexOf('<p class="page-links" hidden>'));
-      const variants=pick.split('<div data-platform="').slice(1).map(chunk=>({platform:chunk.match(/^\w+/)[0],panel:chunk.match(/data-panel="(\w+)"/)[1],link:chunk.match(/data-link="([^"]*)"/)[1],hidden:/^\w+" data-panel="\w+" data-link="[^"]*" hidden>/.test(chunk),primary:[...chunk.matchAll(/<a class="button primary[^"]*" href="([^"]+)">/g)].map(([,href])=>href),note:chunk.includes(`<p class="pick-note">${escapeText(t.notes[chunk.match(/^\w+/)[0]])}</p>`),commands:commands(chunk)}));
-      const variant=(platform,panel,href,link,note,commands=[])=>({platform,panel,link:escape(link),hidden:true,primary:[href],note,commands});
+      const variants=pick.split('<div data-platform="').slice(1).map(chunk=>({platform:chunk.match(/^\w+/)[0],panel:chunk.match(/data-panel="(\w+)"/)[1],link:chunk.match(/data-link="([^"]*)"/)[1],hidden:/^\w+" data-panel="\w+" data-link="[^"]*" hidden>/.test(chunk),primary:[...chunk.matchAll(/<a class="button primary[^"]*" href="([^"]+)">/g)].map(([,href])=>href),files:files(chunk),note:chunk.includes(`<p class="pick-note">${escapeText(t.notes[chunk.match(/^\w+/)[0]])}</p>`),commands:commands(chunk)}));
+      const variant=(platform,panel,href,link,note,commands=[],files=[])=>({platform,panel,link:escape(link),hidden:true,primary:[href],files,note,commands});
       assert.deepEqual(variants,[
         variant('android','android',play,t.howToJoin,true),
         variant('ipad','ipad',testFlight,t.howToJoin,true),
         variant('mac','mac',diskImage,t.moreDetails,false),
         variant('linux','linux',flatpak,t.moreDetails,false,[box(true,`flatpak install --from ${flatpak}`)]),
-        variant('windows','windows',installer('x64'),t.moreDetails,true),
-        variant('windowsArm','windows',installer('arm64'),t.moreDetails,true),
+        variant('windows','windows',installer('x64'),t.moreDetails,true,[],[zip('x64')]),
+        variant('windowsArm','windows',installer('arm64'),t.moreDetails,true,[],[zip('arm64')]),
         variant('other','web',webBeta,t.drawings,false),
       ],'Each device gets one big button, at most one line and a link to its steps, all hidden until the page picks one');
       assert.ok(modules.some(code=>code.includes('[data-pick]')&&code.includes('[data-beta]')),'Platform detection and the panels are bundled with the beta page');
@@ -229,9 +230,14 @@ for(const locale of Object.keys(languages)) {
       for (const id of ['web','mac']) assert.doesNotMatch(panel[id],/pick-note/,`The ${id} panel has no line under its button`);
       assert.deepEqual([...panel.mac.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(([,line])=>line),[s.mac.install,s.mac.update,s.mac.remove].map(line=>escapeText(line).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')),'The Mac steps say how to install, update and remove the beta');
       assert.doesNotMatch(panel.mac,/testflight|#backup/i,'The Mac beta is a download that leaves the regular app alone');
-      assert.deepEqual([...panel.windows.matchAll(/<(div class="pick"|p) data-architecture="(\w+)"( hidden)?>([\s\S]*?)<\/(?:div|p)>/g)].map(([,tag,architecture,hidden,body])=>[tag==='p'?'line':'button',architecture,!!hidden,body.includes(tag==='p'?`<a href="${installer(architecture==='arm'?'x64':'arm64')}">`:`<p class="pick-note">${escapeText(architecture==='arm'?t.notes.windowsArm:t.notes.windows)}`)]),[
-        ['button','x64',false,true],['button','arm',true,true],['line','x64',false,true],['line','arm',true,true],
-      ],'The Windows steps show the x64 installer until the page finds an ARM processor, and each links the other installer');
+      const own=architecture=>architecture==='arm'?'arm64':'x64',other=architecture=>architecture==='arm'?'x64':'arm64';
+      assert.deepEqual([...panel.windows.matchAll(/<div class="pick" data-architecture="(\w+)"( hidden)?>([\s\S]*?)<p class="pick-note">([^<]*)<\/p><\/div>/g)].map(([,architecture,hidden,body,note])=>[architecture,!!hidden,body.includes(`<a class="button primary" href="${installer(own(architecture))}">`),files(body).join(),note===escapeText(architecture==='arm'?t.notes.windowsArm:t.notes.windows)]),[
+        ['x64',false,true,zip('x64'),true],['arm',true,true,zip('arm64'),true],
+      ],'The Windows steps show the x64 installer and ZIP until the page finds an ARM processor');
+      assert.deepEqual([...panel.windows.matchAll(/<p data-architecture="(\w+)"( hidden)?>([\s\S]*?)<\/p>/g)].map(([,architecture,hidden,body])=>[architecture,!!hidden,[...body.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(([,href,label])=>[href,label])]),[
+        ['x64',false,[[installer('arm64'),escapeText(d.installers.arm64)],[zip('arm64'),escapeText(d.variants.arm64Zip)]]],
+        ['arm',true,[[installer('x64'),escapeText(d.installers.x64)],[zip('x64'),escapeText(d.variants.x64Zip)]]],
+      ],'Each Windows line links the other processor\'s installer and ZIP');
       assert.ok(panel.ipad.includes(`href="https://apps.apple.com/app/testflight/id899247664"`),'The iPad steps link TestFlight in the App Store');
       assert.deepEqual([...panel.android.matchAll(/<h3(?: id="(\w+)" tabindex="-1")?>([^<]+)<\/h3>/g)].map(([,id,label])=>[id??null,label]),[[null,'Google Play'],['apk',escapeText(d.variants.apk)],['obtainium','Obtainium']],'Android has Google Play, APK and Obtainium subheadings, the last two with their own addresses');
       assert.ok(panel.android.includes(`<a class="button panel-action" href="${apk}">`),'The Android panel has an APK button');

@@ -82,16 +82,18 @@ try {
     await b.navigate(releaseHost.url+'/download/?lang=en');
     check(await b.evaluate("(()=>{const shown=[...document.querySelectorAll('[data-pick], [data-pick] [data-platform]')].filter(e=>!e.hidden);return shown.length===2&&shown[1].dataset.platform==='linux'&&shown[1].querySelector('a').href==='https://flatpak.capycanvas.art/capycanvas.flatpakref'&&document.querySelectorAll('.platform').length===6&&[...document.querySelectorAll('.platform')].every(e=>e.getClientRects().length)})()"),'The detected platform gets the big download button and every platform stays listed');
     check(await b.evaluate("(()=>{const field=document.querySelector('[data-platform=\"linux\"] .command code');return field?.textContent==='flatpak install --from https://flatpak.capycanvas.art/capycanvas.flatpakref'&&field.tabIndex<0&&field.scrollWidth<=field.clientWidth&&getComputedStyle(field.parentElement,'::before').content.startsWith('\"$\"')&&field.closest('[data-platform]').querySelector('a').nextElementSibling===field.parentElement})()"),'Linux shows the whole install command below the big button');
-    for (const [platform, userAgent, touchPoints, expected] of [
-      ['MacIntel','Macintosh',5,'https://apps.apple.com/app/id6819141246'],
-      ['Linux armv8l','Linux; Android 15',5,'https://play.google.com/store/apps/details?id=art.capycanvas.editor'],
-      ['Win32','Windows NT 10.0',0,'https://apps.microsoft.com/detail/9N1DDPKRFXHK'],
-      ['MacIntel','Macintosh',0,'https://apps.apple.com/app/id6819141246?platform=mac'],
+    const release=name=>`https://downloads.capycanvas.art/v1.0.2/capycanvas-1.0.2-${name}`;
+    for (const [platform, userAgent, touchPoints, expected, architecture='x86'] of [
+      ['MacIntel','Macintosh',5,['https://apps.apple.com/app/id6819141246']],
+      ['Linux armv8l','Linux; Android 15',5,['https://play.google.com/store/apps/details?id=art.capycanvas.editor',release('android.apk')]],
+      ['Win32','Windows NT 10.0',0,['https://apps.microsoft.com/detail/9N1DDPKRFXHK',release('windows-x64-setup.exe'),release('windows-x64.zip'),release('windows-arm64-setup.exe'),release('windows-arm64.zip')]],
+      ['Win32','Windows NT 10.0',0,['https://apps.microsoft.com/detail/9N1DDPKRFXHK',release('windows-arm64-setup.exe'),release('windows-arm64.zip'),release('windows-x64-setup.exe'),release('windows-x64.zip')],'arm'],
+      ['MacIntel','Macintosh',0,['https://apps.apple.com/app/id6819141246?platform=mac',release('macos-arm64.dmg')]],
     ]) {
-      const {identifier}=await b.call('Page.addScriptToEvaluateOnNewDocument',{source:`for(const [key,value] of Object.entries(${JSON.stringify({platform,userAgent,maxTouchPoints:touchPoints})})) Object.defineProperty(navigator,key,{get:()=>value,configurable:true});`});
+      const {identifier}=await b.call('Page.addScriptToEvaluateOnNewDocument',{source:`for(const [key,value] of Object.entries(${JSON.stringify({platform,userAgent,maxTouchPoints:touchPoints})})) Object.defineProperty(navigator,key,{get:()=>value,configurable:true});Object.defineProperty(navigator,'userAgentData',{get:()=>({platform:'',getHighEntropyValues:async()=>({architecture:${JSON.stringify(architecture)}})}),configurable:true});`});
       await b.navigate(releaseHost.url+'/download/?lang=en');
-      await b.until("!document.querySelector('[data-pick]').hidden");
-      check(await b.evaluate(`[...document.querySelectorAll('[data-pick] [data-platform]:not([hidden]) a')].map(a=>a.href).join()===${JSON.stringify(expected)}`),'Preferred installation method is the store');
+      await b.until(`!document.querySelector('[data-pick]').hidden&&!document.querySelector('[data-pick] [data-architecture="${architecture==='arm'?'arm':'x64'}"]')?.hidden`);
+      check(await b.evaluate(`[...document.querySelectorAll('[data-pick] [data-platform]:not([hidden]) a')].filter(a=>a.getClientRects().length).map(a=>a.href).join()===${JSON.stringify(expected.join())}`),`The store comes first, with this ${platform} ${architecture} device's own files below it`);
       await b.navigate(releaseHost.url+'/?lang=en');
       check(await b.evaluate(`(()=>{const buttons=[...document.querySelectorAll('.reel-actions a')];return buttons.length===2&&buttons.every(a=>a.getClientRects().length)&&buttons[0].classList.contains('primary')&&new URL(buttons[0].href).pathname==='/download/'&&!document.querySelector('main .store-badge')})()`),'Home always sends Download to the download page');
       await b.call('Page.removeScriptToEvaluateOnNewDocument',{identifier});

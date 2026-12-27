@@ -16,6 +16,8 @@ export const platformFiles = {
   windows: {
     x64: version => `capycanvas-${version}-windows-x64-setup.exe`,
     arm64: version => `capycanvas-${version}-windows-arm64-setup.exe`,
+    x64Zip: version => `capycanvas-${version}-windows-x64.zip`,
+    arm64Zip: version => `capycanvas-${version}-windows-arm64.zip`,
   },
   mac: { appleSilicon: version => `capycanvas-${version}-macos-arm64.dmg` },
 };

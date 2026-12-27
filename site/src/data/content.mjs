@@ -26,7 +26,10 @@ export const content = brandTranslations({
     download: {
       title: 'Download', heading: 'Free on every platform', intro: 'If something could be better, {feedback}.', feedback: "let us know on GitHub",
       platforms: ["iPhone and iPad", 'Android', 'Linux', 'Windows', 'macOS'], otherPlatforms: 'Other platforms', web: 'Web', downloadFor: 'Download {version} · {platform}', openWebApp: 'Open the web app',
-      variants: { apk: 'APK', flatpak: 'Flatpak', x64: 'x64', arm64: 'ARM64', appleSilicon: 'Apple silicon' },
+      variants: { apk: 'APK', flatpak: 'Flatpak', x64: 'x64', arm64: 'ARM64', x64Zip: 'x64 ZIP', arm64Zip: 'ARM64 ZIP', appleSilicon: 'Apple silicon' },
+      installer: 'Installer', zip: 'ZIP', dmg: 'DMG', installers: { x64: 'x64 installer', arm64: 'ARM64 installer' },
+      otherArm: 'On a PC with a Snapdragon or other ARM processor, download the {installer} or {zip} instead.',
+      otherIntel: 'On a PC with an Intel or AMD processor, download the {installer} or {zip} instead.',
       copy: 'Copy', copied: 'Copied',
       pastVersions: 'Past versions', allReleases: 'Releases on GitHub',
       notesLanguage: 'Release notes are in English.',
@@ -109,10 +112,6 @@ export const content = brandTranslations({
         remove: 'To remove the beta:'
       },
       windows: {
-        arm: 'On a PC with a Snapdragon or other ARM processor, download the {arm64} instead.',
-        intel: 'On a PC with an Intel or AMD processor, download the {x64} instead.',
-        x64: 'x64 installer',
-        arm64: 'ARM64 installer',
         update: 'To update the beta, download and run the installer again.',
         remove: 'To remove the beta, uninstall it in **Settings > Apps**.'
       },
@@ -147,7 +146,10 @@ export const content = brandTranslations({
     download: {
       title: 'ダウンロード', heading: 'どのプラットフォームでも無料', intro: "改善してほしいところがあれば、{feedback}。", feedback: "GitHub でお知らせください",
       platforms: ["iPhone と iPad", 'Android', 'Linux', 'Windows', 'macOS'], otherPlatforms: 'その他のプラットフォーム', web: 'ウェブ', downloadFor: '{version} をダウンロード · {platform}', openWebApp: 'ウェブアプリを開く',
-      variants: { apk: 'APK', flatpak: 'Flatpak', x64: 'x64', arm64: 'ARM64', appleSilicon: 'Appleシリコン' },
+      variants: { apk: 'APK', flatpak: 'Flatpak', x64: 'x64', arm64: 'ARM64', x64Zip: 'x64 ZIP', arm64Zip: 'ARM64 ZIP', appleSilicon: 'Appleシリコン' },
+      installer: 'インストーラー', zip: 'ZIP', dmg: 'DMG', installers: { x64: 'x64 版インストーラー', arm64: 'ARM64 版インストーラー' },
+      otherArm: 'Snapdragon などの ARM プロセッサを搭載した PC では、代わりに{installer}または{zip}をダウンロードします。',
+      otherIntel: 'Intel または AMD のプロセッサを搭載した PC では、代わりに{installer}または{zip}をダウンロードします。',
       copy: 'コピー', copied: 'コピーしました',
       pastVersions: '過去のバージョン', allReleases: 'GitHub のリリース',
       notesLanguage: 'リリースノートは英語です。',
@@ -230,10 +232,6 @@ export const content = brandTranslations({
         remove: 'ベータ版を削除するには、次のコマンドを実行します。'
       },
       windows: {
-        arm: 'Snapdragon などの ARM プロセッサを搭載した PC では、代わりに{arm64}をダウンロードします。',
-        intel: 'Intel または AMD のプロセッサを搭載した PC では、代わりに{x64}をダウンロードします。',
-        x64: 'x64 版インストーラー',
-        arm64: 'ARM64 版インストーラー',
         update: 'ベータ版をアップデートするには、インストーラーをもう一度ダウンロードして実行します。',
         remove: 'ベータ版を削除するには、**設定 > アプリ** でアンインストールします。'
       },
@@ -268,7 +266,10 @@ export const content = brandTranslations({
     download: {
       title: '下载', heading: '所有平台都免费', intro: "如果有改进建议，欢迎{feedback}。", feedback: "在 GitHub 上告诉我们",
       platforms: ["iPhone 和 iPad", 'Android', 'Linux', 'Windows', 'macOS'], otherPlatforms: '其他平台', web: '网页', downloadFor: '下载 {version} · {platform}', openWebApp: '打开网页应用',
-      variants: { apk: 'APK', flatpak: 'Flatpak', x64: 'x64', arm64: 'ARM64', appleSilicon: 'Apple 芯片' },
+      variants: { apk: 'APK', flatpak: 'Flatpak', x64: 'x64', arm64: 'ARM64', x64Zip: 'x64 ZIP', arm64Zip: 'ARM64 ZIP', appleSilicon: 'Apple 芯片' },
+      installer: '安装程序', zip: 'ZIP', dmg: 'DMG', installers: { x64: 'x64 安装程序', arm64: 'ARM64 安装程序' },
+      otherArm: '如果电脑搭载 Snapdragon 等 ARM 处理器，请改为下载{installer}或{zip}。',
+      otherIntel: '如果电脑搭载 Intel 或 AMD 处理器，请改为下载{installer}或{zip}。',
       copy: '复制', copied: '已复制',
       pastVersions: '历史版本', allReleases: 'GitHub 上的发布页面',
       notesLanguage: '发布说明为英文。',
@@ -351,10 +352,6 @@ export const content = brandTranslations({
         remove: '要移除测试版：'
       },
       windows: {
-        arm: '如果电脑搭载 Snapdragon 等 ARM 处理器，请改为下载{arm64}。',
-        intel: '如果电脑搭载 Intel 或 AMD 处理器，请改为下载{x64}。',
-        x64: 'x64 安装程序',
-        arm64: 'ARM64 安装程序',
         update: '要更新测试版，请重新下载并运行安装程序。',
         remove: '要移除测试版，请在**设置 > 应用**中卸载。'
       },
@@ -389,7 +386,10 @@ export const content = brandTranslations({
     download: {
       title: '下載', heading: '所有平台都免費', intro: "如果有改進建議，歡迎{feedback}。", feedback: "在 GitHub 上告訴我們",
       platforms: ["iPhone 和 iPad", 'Android', 'Linux', 'Windows', 'macOS'], otherPlatforms: '其他平台', web: '網頁', downloadFor: '下載 {version} · {platform}', openWebApp: '開啟網頁應用程式',
-      variants: { apk: 'APK', flatpak: 'Flatpak', x64: 'x64', arm64: 'ARM64', appleSilicon: 'Apple 晶片' },
+      variants: { apk: 'APK', flatpak: 'Flatpak', x64: 'x64', arm64: 'ARM64', x64Zip: 'x64 ZIP', arm64Zip: 'ARM64 ZIP', appleSilicon: 'Apple 晶片' },
+      installer: '安裝程式', zip: 'ZIP', dmg: 'DMG', installers: { x64: 'x64 安裝程式', arm64: 'ARM64 安裝程式' },
+      otherArm: '如果電腦搭載 Snapdragon 等 ARM 處理器，請改為下載{installer}或{zip}。',
+      otherIntel: '如果電腦搭載 Intel 或 AMD 處理器，請改為下載{installer}或{zip}。',
       copy: '複製', copied: '已複製',
       pastVersions: '歷史版本', allReleases: 'GitHub 上的釋出頁面',
       notesLanguage: '釋出說明為英文。',
@@ -472,10 +472,6 @@ export const content = brandTranslations({
         remove: '若要移除測試版：'
       },
       windows: {
-        arm: '如果電腦搭載 Snapdragon 等 ARM 處理器，請改為下載{arm64}。',
-        intel: '如果電腦搭載 Intel 或 AMD 處理器，請改為下載{x64}。',
-        x64: 'x64 安裝程式',
-        arm64: 'ARM64 安裝程式',
         update: '若要更新測試版，請重新下載並執行安裝程式。',
         remove: '若要移除測試版，請在**設定 > 應用程式**中解除安裝。'
       },
@@ -510,7 +506,10 @@ export const content = brandTranslations({
     download: {
       title: '다운로드', heading: '모든 플랫폼에서 무료', intro: "개선할 점이 있으면 {feedback}.", feedback: "GitHub에서 알려 주세요",
       platforms: ["iPhone 및 iPad", 'Android', 'Linux', 'Windows', 'macOS'], otherPlatforms: '다른 플랫폼', web: '웹', downloadFor: '{version} 다운로드 · {platform}', openWebApp: '웹 앱 열기',
-      variants: { apk: 'APK', flatpak: 'Flatpak', x64: 'x64', arm64: 'ARM64', appleSilicon: 'Apple 실리콘' },
+      variants: { apk: 'APK', flatpak: 'Flatpak', x64: 'x64', arm64: 'ARM64', x64Zip: 'x64 ZIP', arm64Zip: 'ARM64 ZIP', appleSilicon: 'Apple 실리콘' },
+      installer: '설치 프로그램', zip: 'ZIP', dmg: 'DMG', installers: { x64: 'x64 설치 프로그램', arm64: 'ARM64 설치 프로그램' },
+      otherArm: 'Snapdragon 같은 ARM 프로세서를 쓰는 PC라면 대신 {installer}이나 {zip}을 내려받으세요.',
+      otherIntel: 'Intel 또는 AMD 프로세서를 쓰는 PC라면 대신 {installer}이나 {zip}을 내려받으세요.',
       copy: '복사', copied: '복사됨',
       pastVersions: '이전 버전', allReleases: 'GitHub 릴리스',
       notesLanguage: '릴리스 노트는 영어로 제공됩니다.',
@@ -593,10 +592,6 @@ export const content = brandTranslations({
         remove: '베타를 제거하려면 다음 명령을 실행하세요.'
       },
       windows: {
-        arm: 'Snapdragon 같은 ARM 프로세서를 쓰는 PC라면 대신 {arm64}을 내려받으세요.',
-        intel: 'Intel 또는 AMD 프로세서를 쓰는 PC라면 대신 {x64}을 내려받으세요.',
-        x64: 'x64 설치 프로그램',
-        arm64: 'ARM64 설치 프로그램',
         update: '베타를 업데이트하려면 설치 프로그램을 다시 내려받아 실행하세요.',
         remove: '베타를 제거하려면 **설정 > 앱**에서 제거하세요.'
       },

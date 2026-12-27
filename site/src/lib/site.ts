@@ -18,6 +18,8 @@ export const betaLinks = {
   windows: {
     x64: 'https://downloads.capycanvas.art/beta-downloads/windows/capycanvas-beta-windows-x64-setup.exe',
     arm64: 'https://downloads.capycanvas.art/beta-downloads/windows/capycanvas-beta-windows-arm64-setup.exe',
+    x64Zip: 'https://downloads.capycanvas.art/beta-downloads/windows/capycanvas-beta-windows-x64.zip',
+    arm64Zip: 'https://downloads.capycanvas.art/beta-downloads/windows/capycanvas-beta-windows-arm64.zip',
   },
   mac: { dmg: 'https://downloads.capycanvas.art/beta-downloads/mac/capycanvas-beta-macos-arm64.dmg' },
 };

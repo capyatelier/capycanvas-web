@@ -14,7 +14,7 @@ test('release headings and download buttons drop a zero patch part', () => {
 const fixture = JSON.parse(await readFile('tests/fixtures/releases.json', 'utf8'));
 const download = 'https://downloads.capycanvas.art';
 const flatpakRef = 'https://flatpak.capycanvas.art/capycanvas.flatpakref';
-const neverOffered = /(?:\.msix|\.aab|\.zsync|\.zip|\.AppImage|\.tar\.zst|SHA256SUMS)"/;
+const neverOffered = /(?:\.msix|\.aab|\.zsync|\.AppImage|\.tar\.zst|SHA256SUMS)"/;
 const prefix = locale => locale === 'en' ? '' : `${locale}/`;
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const escapeText = text => escape(text).replaceAll("'", '&#39;');
@@ -49,7 +49,7 @@ test('each platform offers its variants, and the Flatpak installs through its re
   assert.deepEqual(latest.files, {
     android: [{ variant: 'apk', ...asset('capycanvas-1.0.2-android.apk') }],
     linux: [{ variant: 'flatpak', ...asset('capycanvas-1.0.2-linux-x86_64.flatpak'), install: { name: 'capycanvas.flatpakref', url: flatpakRef } }],
-    windows: [{ variant: 'x64', ...asset('capycanvas-1.0.2-windows-x64-setup.exe') }, { variant: 'arm64', ...asset('capycanvas-1.0.2-windows-arm64-setup.exe') }],
+    windows: [{ variant: 'x64', ...asset('capycanvas-1.0.2-windows-x64-setup.exe') }, { variant: 'arm64', ...asset('capycanvas-1.0.2-windows-arm64-setup.exe') }, { variant: 'x64Zip', ...asset('capycanvas-1.0.2-windows-x64.zip') }, { variant: 'arm64Zip', ...asset('capycanvas-1.0.2-windows-arm64.zip') }],
     mac: [{ variant: 'appleSilicon', ...asset('capycanvas-1.0.2-macos-arm64.dmg') }],
   });
   assert.equal(latest.url, 'https://github.com/capyatelier/capycanvas/releases/tag/v1.0.2');
@@ -113,6 +113,19 @@ for (const locale of Object.keys(languages)) {
       ['web', 'https://editor.capycanvas.art/', escapeText(t.download.openWebApp)],
     ]);
     assert.ok(!page.slice(page.indexOf('<ul class="platform-list"')).replace(/<[^>]*>/g, '').includes('1.0.2'));
+    const windowsFile = name => `${download}/v1.0.2/capycanvas-1.0.2-windows-${name}`;
+    const pickFiles = [...page.matchAll(/<div class="pick-files"(?: data-architecture="(\w+)")?( hidden)?[^>]*>([\s\S]*?)<\/div>/g)].map(([, architecture = '', hidden, body]) => [architecture, !!hidden, [...body.matchAll(/<a class="button" href="([^"]+)"[^>]*>(?:<svg[\s\S]*?<\/svg>)?([^<]+)<\/a>/g)].map(([, url, label]) => [url, label])]);
+    assert.deepEqual(pickFiles, [
+      ['', false, [[`${download}/v1.0.2/capycanvas-1.0.2-android.apk`, variants.apk]]],
+      ['x64', false, [[windowsFile('x64-setup.exe'), escapeText(t.download.installer)], [windowsFile('x64.zip'), t.download.zip]]],
+      ['arm', true, [[windowsFile('arm64-setup.exe'), escapeText(t.download.installer)], [windowsFile('arm64.zip'), t.download.zip]]],
+      ['', false, [[`${download}/v1.0.2/capycanvas-1.0.2-macos-arm64.dmg`, t.download.dmg]]],
+    ], 'Under each store badge, the platform\'s own files; Windows shows those for an Intel or AMD PC until the page finds an ARM processor');
+    const lines = [...page.matchAll(/<p class="pick-note" data-architecture="(\w+)"( hidden)?[^>]*>([\s\S]*?)<\/p>/g)].map(([, architecture, hidden, body]) => [architecture, !!hidden, [...body.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(([, url, label]) => [url, label])]);
+    assert.deepEqual(lines, [
+      ['x64', false, [[windowsFile('arm64-setup.exe'), escapeText(t.download.installers.arm64)], [windowsFile('arm64.zip'), escapeText(t.download.variants.arm64Zip)]]],
+      ['arm', true, [[windowsFile('x64-setup.exe'), escapeText(t.download.installers.x64)], [windowsFile('x64.zip'), escapeText(t.download.variants.x64Zip)]]],
+    ], 'A line under the Windows files links the other processor\'s installer and ZIP');
     const picks = [...page.matchAll(/<div data-platform="(\w+)" hidden[^>]*><a [^>]*href="([^"]+)"/g)].map(([, platform, url]) => [platform, url]);
     assert.deepEqual(picks, [
       ['ipad', 'https://apps.apple.com/app/id6819141246'],
@@ -145,8 +158,8 @@ for (const locale of Object.keys(languages)) {
     assert.equal(page.split(`>${escapeText(t.versions.latest)}</span>`).length, 2);
     const variants = t.download.variants;
     for (const [version, date, files] of [
-      ['1.0.2', '2026-10-02', [['android.apk', 'Android APK'], ['linux-x86_64.flatpak', 'Linux Flatpak'], ['windows-x64-setup.exe', 'Windows x64'], ['windows-arm64-setup.exe', 'Windows ARM64'], ['macos-arm64.dmg', `macOS ${variants.appleSilicon}`]]],
-      ['1.0.1', '2026-09-12', [['android.apk', 'Android APK'], ['windows-x64-setup.exe', 'Windows x64']]],
+      ['1.0.2', '2026-10-02', [['android.apk', 'Android APK'], ['linux-x86_64.flatpak', 'Linux Flatpak'], ['windows-x64-setup.exe', 'Windows x64'], ['windows-arm64-setup.exe', 'Windows ARM64'], ['windows-x64.zip', `Windows ${variants.x64Zip}`], ['windows-arm64.zip', `Windows ${variants.arm64Zip}`], ['macos-arm64.dmg', `macOS ${variants.appleSilicon}`]]],
+      ['1.0.1', '2026-09-12', [['android.apk', 'Android APK'], ['windows-x64-setup.exe', 'Windows x64'], ['windows-x64.zip', `Windows ${variants.x64Zip}`]]],
       ['1.0.0', '2026-08-30', [['windows-x64-setup.exe', 'Windows x64']]],
     ]) {
       const article = page.match(new RegExp(`<article class="release" id="v${version.replaceAll('.', '\\.')}"[\\s\\S]*?</article>`))[0];
@@ -232,7 +245,7 @@ test('each direct file comes from its newest available release, not necessarily 
   const [latest, previous] = publishedReleases(fixture);
   const windows = latest.files.windows;
   const files = newestPlatformFiles([{ version: '1.1.3', date: latest.date, files: { windows } }, { ...previous, version: '1.1.2' }]);
-  assert.deepEqual(files.windows.map(file => file.version), ['1.1.3', '1.1.3']);
+  assert.deepEqual(files.windows.map(file => file.version), ['1.1.3', '1.1.3', '1.1.3', '1.1.3']);
   assert.equal(files.android[0].version, '1.1.2');
   assert.equal(files.android[0].url, previous.files.android[0].url);
 });
