@@ -2,18 +2,23 @@
 set -euo pipefail
 here=$(dirname "$(realpath "${BASH_SOURCE[0]}")")
 if [[ ${1:-} != --session ]]; then
-    exec bwrap --die-with-parent --unshare-pid --unshare-net --dev-bind / / --proc /proc -- dbus-run-session -- bash "$here/session.sh" --session "$@"
+    places=()
+    for place in /* /run/*; do
+        if [[ -L $place ]]; then places+=(--symlink "$(readlink "$place")" "$place")
+        elif [[ ! $place =~ ^/(proc|run|run/media)$ ]]; then places+=(--dev-bind "$place" "$place"); fi
+    done
+    exec bwrap --die-with-parent --unshare-pid --unshare-net "${places[@]}" --proc /proc -- dbus-run-session -- bash "$here/session.sh" --session "$@"
 fi
 shift
 run=$(mktemp -d "$1/session.XXXXXX")
 export TAKE_RUN=$run HOME=$run/home XDG_RUNTIME_DIR=$run/runtime
 mkdir -m 700 "$XDG_RUNTIME_DIR"
-mkdir -p "$HOME" "$run/schemas" "$run/input"
+mkdir -p "$HOME" "$run/schemas" "$run/input" "$run/no-drives"
 export XDG_CONFIG_HOME=$HOME/.config XDG_CACHE_HOME=$HOME/.cache XDG_DATA_HOME=$HOME/.local/share XDG_STATE_HOME=$HOME/.local/state
 cp /usr/share/glib-2.0/schemas/*.xml "$run/schemas/"
 cp "$here/files.gschema.override" "$run/schemas/zz-files.gschema.override"
 glib-compile-schemas "$run/schemas" 2>/dev/null
-export GSETTINGS_SCHEMA_DIR=$run/schemas GSETTINGS_BACKEND=memory GDK_BACKEND=wayland ADW_DISABLE_PORTAL=1 GTK_USE_PORTAL=0
+export GVFS_MONITOR_DIR=$run/no-drives GSETTINGS_SCHEMA_DIR=$run/schemas GSETTINGS_BACKEND=memory GDK_BACKEND=wayland ADW_DISABLE_PORTAL=1 GTK_USE_PORTAL=0
 export WAYLAND_DISPLAY=layer-bench-take LAYER_MOTION_SCALE=1.5 LAYER_NATIVE_INPUT_DIR=$run/input
 unset DISPLAY XAUTHORITY WAYLAND_SOCKET
 dbus-update-activation-environment --all >/dev/null

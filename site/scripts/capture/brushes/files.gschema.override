@@ -1,24 +1,8 @@
-[org.gnome.mutter]
-auto-maximize=false
-center-new-windows=true
-experimental-features=['scale-monitor-framebuffer']
-
-[org.gnome.desktop.wm.keybindings]
-activate-window-menu=[]
-maximize=['<Super>Up']
-
 [org.gnome.desktop.interface]
 color-scheme='prefer-dark'
 cursor-blink=false
-text-scaling-factor=1.6
-font-name='Adwaita Sans 11'
 
-[org.gnome.nautilus.window-state]
-initial-size=(760, 400)
-
-[org.gnome.nautilus.icon-view]
-default-zoom-level='large'
-
-[org.gnome.nautilus.preferences]
-default-folder-viewer='icon-view'
-show-directory-item-counts='never'
+[org.gnome.mutter]
+center-new-windows=true
+auto-maximize=false
+experimental-features=['scale-monitor-framebuffer']

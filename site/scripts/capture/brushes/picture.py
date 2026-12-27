@@ -8,9 +8,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[4] / 'tools/tour-video')
 from pens import trace  # noqa: E402
 
 DABS, SPONGE, FIREFLY, HALFTONE, WOODCUT, SPECKLE, FLYING, REED, RAIN = range(9)
-BANDS = [(FIREFLY, 'Honey', -470, 640, .58), (DABS, 'Rose', 425, 620, .62), (HALFTONE, 'Brick', -88, 440, .72),
-         (WOODCUT, 'Sea foam', -292, 490, .66), (SPECKLE, 'Honey', 272, 455, .66), (FLYING, 'Cream', 92, 560, .72)]
-FLICK = [(1390, 1030), (1580, 972), (1800, 985)]
+BANDS = [(FIREFLY, 'Honey', -325, 440, .62), (DABS, 'Rose', 490, 640, .60), (HALFTONE, 'Brick', -100, 430, .72),
+         (WOODCUT, 'Sea foam', -540, 440, .66), (SPECKLE, 'Honey', 300, 440, .60), (FLYING, 'Cream', 105, 450, .72)]
+FLICK = [(500, 262), (640, 192), (830, 160)]
 HAND = np.random.default_rng(21)
 
 

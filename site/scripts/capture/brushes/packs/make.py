@@ -102,11 +102,11 @@ def broken_color():
     grain = np.clip(tooth(GRAIN, 5, 71, .8, .8) * .8 + .1 + .10 * noise(GRAIN, 1.2, 80), 0, 1)
     shared = {'textureApplication': 1, 'grainBlendMode': 27, 'dynamicsPressureSize': 1., 'minSize': 0., 'maxSize': .4, 'textureScale': .5, 'grainDepth': .3}
     brushset('Broken Color', [
-        ('Loaded Dabs', tip('gouache-r3-unequal-tuft-1-01'), grain, {**shared, 'paintSize': .693, 'plotSpacing': .27, 'shapeScatter': .05, 'plotJitter': .24,
+        ('Loaded Dabs', tip('gouache-r3-unequal-tuft-1-01'), grain, {**shared, 'maxSize': 1.2, 'paintSize': .815, 'plotSpacing': .27, 'shapeScatter': .05, 'plotJitter': .24,
          'dynamicsJitterHue': .055, 'dynamicsJitterSaturation': .10, 'dynamicsJitterLightness': .24, 'dynamicsJitterSize': .2}),
         ('Sea Sponge', tip('sea-sponge-natural-04'), grain, {**shared, 'paintSize': .9, 'plotSpacing': .20, 'shapeScatter': 1., 'plotJitter': .12,
          'dynamicsJitterHue': .06, 'dynamicsJitterLightness': .14, 'dynamicsJitterSize': .3}),
-        ('Firefly', tip('pastel-crumbs'), grain, {**shared, 'paintSize': .737, 'plotSpacing': .05, 'shapeScatter': 1., 'plotJitter': .2,
+        ('Firefly', tip('pastel-crumbs'), grain, {**shared, 'maxSize': 1.2, 'paintSize': .735, 'plotSpacing': .05, 'shapeScatter': 1., 'plotJitter': .2,
          'dynamicsJitterHue': .09, 'dynamicsJitterLightness': .12})])
 
 
@@ -168,9 +168,9 @@ def timber():
 
 
 def print_shop():
-    sutg('Print Shop', [('Halftone', swept(dots(), 401, 1.08, .14, .50, .52), 215.),
-                        ('Woodcut', swept(timber(), 421, .92, .20, .50), 215.),
-                        ('Speckle', swept(rank(band(2.2, 1) + .5 * band(5, 2)), 441, .86, .24, .50), 200.)])
+    sutg('Print Shop', [('Halftone', swept(dots(), 401, 1.08, .14, .50, .52), 260.),
+                        ('Woodcut', swept(timber(), 421, .92, .20, .50), 265.),
+                        ('Speckle', swept(rank(band(2.2, 1) + .5 * band(5, 2)), 441, .86, .24, .50), 260.)])
 
 
 def tuft(value, seed, reach=.085, thick=.07, soft=.16):
@@ -196,7 +196,7 @@ def torn_sumi():
         folder = Path(folder)
         for key, field in tips.items():
             (folder / f'{key}.gray').write_bytes((np.clip(field, 0, 1) * 255).astype(np.uint8).tobytes())
-        rows = [('Flying Dry', 32., 'dry', 15, 1, 0, 25, 185), ('Broken Reed', 58., 'reed', 15, 1, 0, 25, 185), ('Ink Rain', 0., 'rain', 0, 55, 1, 100, 120)]
+        rows = [('Flying Dry', 32., 'dry', 15, 1, 0, 25, 230), ('Broken Reed', 58., 'reed', 15, 1, 0, 25, 230), ('Ink Rain', 0., 'rain', 0, 55, 1, 100, 200)]
         (folder / 'brushes.tsv').write_text('\n'.join('\t'.join(map(str, row)) for row in rows))
         (folder / 'Cargo.toml').write_text(f'[package]\nname = "abr"\nedition = "2024"\n[[bin]]\nname = "abr"\npath = "{HERE / "abr.rs"}"\n[workspace]\n[dependencies]\npsd-format = {{ path = "{APP / "crates/psd-format"}" }}\n')
         subprocess.run(['cargo', 'run', '--release', '--quiet', '--', folder, HERE / 'Torn Sumi.abr'], cwd=folder, check=True)

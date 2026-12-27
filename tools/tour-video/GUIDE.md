@@ -691,5 +691,10 @@ Brushes video, December 2026 (a recording of the app and the desktop's file mana
   the import process is the highlight".
 - "Make sure the file manager path doesn't contain any personal info." The sidebar counts
   too: it lists real drives and phones.
-- On a phone, 11-point file names are too small to read. Files runs with its text at 1.6
-  times the size, and closes right after the drop so that it never covers the result.
+- The first version ran Files with large text, no sidebar and a picture on each file, to
+  be readable on a phone. "The file browser seems a bit unnatural": "make it look natural
+  and default". Another program appears exactly as it does on a fresh computer.
+- "The initial lines are too thin, and we should better fill the space with the strokes."
+  The first two brushes now paint about twice as wide, and the bands reach the top left
+  and bottom right corners.
+- Files closes right after the drop so that it never covers the result.

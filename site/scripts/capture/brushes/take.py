@@ -13,8 +13,9 @@ APP, RUN = Path(os.environ['CAPY_APP']), Path(os.environ['TAKE_RUN'])
 PACKS = 'Broken Color.brushset', 'Print Shop.sutg', 'Torn Sumi.abr'
 SETS, BRUSHES = [(60, 189), (60, 217), (60, 245)], [(120, 328), (120, 385), (120, 441)]
 SWATCHES = {'Honey': (31, 589), 'Rose': (69, 589), 'Sea foam': (108, 589), 'Brick': (146, 589), 'Cream': (184, 589)}
-CORNER, FAR, CARD, DROP, SHUT = (985, 498), (284, 220), (640, 322), (1150, 470), (997, 184)
-FILES_RIGHT, ASIDE, EMPTY_HEADER = 1015, (900, 560), (900, 24)
+HANDLE, HELD = (225, 108), (55, 108)
+CORNER, FAR, CARD, DROP, SHUT = (742, 322), (222, 152), (475, 204), (1096, 410), (892, 108)
+FILES_RIGHT, ASIDE, EMPTY_HEADER = 915, (900, 560), (900, 24)
 LIST_LOW, LIST_HIGH, FIREFLY, CLOSE = (566, 590), (566, 372), (860, 360), (1028, 90)
 
 
@@ -24,14 +25,10 @@ def start(words, **more):
 
 
 def folder():
-    home = Path(os.environ['HOME'])
-    brushes, icons = home / 'My favorite brushes', home / '.icons'
+    brushes = Path(os.environ['HOME']) / 'My favorite brushes'
     brushes.mkdir()
-    shutil.copytree(HERE / 'swatches', icons)
     for pack in PACKS:
         shutil.copy(HERE / 'packs' / pack, brushes)
-        icon = (icons / pack).with_suffix('.png').as_uri()
-        subprocess.run(['gio', 'set', brushes / pack, 'metadata::custom-icon', icon], check=True)
     return brushes
 
 
@@ -114,7 +111,15 @@ def main():
     stage.wait(4)
     stage.tap(EMPTY_HEADER)
     start(['nautilus', '--new-window', brushes])
-    stage.wait(2.5)
+    stage.wait(4)
+    for x in HANDLE[0] - 3, HANDLE[0]:
+        stage.move(x, HANDLE[1])
+        stage.wait(.2)
+    stage.button(True)
+    stage.wait(.3)
+    stage.along(curve(HANDLE, HELD), 1, stage.move, True)
+    stage.wait(.3)
+    stage.button(False)
     stage.move(CORNER[0], CORNER[1] - 12)
     stage.wait(1.2)
     stage.film, stage.frames, stage.dots, stage.marks = open(OUT / 'frames.rgb' if FILMING else os.devnull, 'wb', buffering=0), [], [], []

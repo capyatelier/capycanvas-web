@@ -267,21 +267,23 @@ Then put the length it prints into `site/src/data/clips.json`.
 
 - The desktop is a sealed session of its own: a throwaway home folder, no network, no
   access to your screen, pointer or settings. The folder path in the video reads
-  "Home / My favorite brushes". Keep the Files window narrow enough to hide its sidebar,
-  which lists the computer's real drives and phones.
+  "Home / My favorite brushes". `session.sh` hides the computer's drives and phones,
+  which Files would list in its sidebar: look for any before you publish a take.
+- Files keeps its default size, text and icons. `files.gschema.override` only asks for the
+  dark style. Before filming, `take.py` moves the window left by its header so that the
+  drop lands on the open canvas.
 - It runs twice. The first run fills the app's cache for these brushes, so the filmed one
   never waits for a brush to load. A run takes about 35 seconds.
 - `take.py` has the steps in order, with positions in window units (1280 × 720).
-  `picture.py` has the seven strokes. `files.gschema.override` sets the size of the Files
-  window, its icons and its text. `workspace/` is the app's storage as the video opens it:
-  the dark drawing, the two panels and the palette.
+  `picture.py` has the seven strokes. Each brush paints at the size saved in its pack, so
+  change a stroke's width in `packs/make.py`. `workspace/` is the app's storage as the
+  video opens it: the dark drawing, the two panels and the palette.
 - `packs/` holds the three brush files. They are our own: `packs/make.py` builds them from
-  generated textures and the app's brush tips. `swatches/` holds the pictures on the
-  files, one stroke of each pack, set as custom icons in Files.
+  generated textures and the app's brush tips.
 - `CAPTURE_LOCK` names a lock file to share the graphics card with other jobs.
 
-The published video shows the app at commit 51b97c2683. Record with 31a3d6efb7 or later:
-versions between the two open an "Importing" window for a moment after the drop, which
+The published video shows the app at commit 31a3d6efb7. Record with that commit or a later
+one: some earlier versions open an "Importing" window for a moment after the drop, which
 darkens the picture.
 
 ## Workspace demonstrations
