@@ -244,8 +244,44 @@ To change the video, edit the steps between `stage('gallery')` and `finished`. E
 time. `load` waits for a folder's thumbnails and cuts that wait out of the video.
 The script also cuts the wait between the opened picture landing and growing to its
 full size. `length` is the video's length in seconds, and the recording must last at
-least that long. Keep it equal to `data-seconds` on the compatibility tabs in
-`Home.astro`, which times the slides beside it.
+least that long. `data-seconds` on the compatibility tabs in `Home.astro` follows it
+and times the slides without a video.
+
+## Brushes demonstration
+
+`brushes/record.sh` records the home page's Brushes video on Linux: three brush files
+dragged from the real file manager into the app, then one stroke with seven of the nine
+brushes they hold. Everything on screen is the real app and the real GNOME Files. The
+only thing added afterwards is the round touch dot, drawn where the pointer was.
+
+It needs GNOME Files, Mutter, PipeWire, WirePlumber, GStreamer, `bwrap` and `gjs`, and a
+graphics card without a display on it. Build the Linux app, then record:
+
+```sh
+(cd ../capycanvas && cargo build --locked --release -p layer-linux-gpu)
+CAPY_APP=$PWD/../capycanvas CAPY_BENCH_GPU=21:00.0 site/scripts/capture/brushes/record.sh artifacts/brushes-demo
+cp artifacts/brushes-demo/brushes.webm artifacts/brushes-demo/brushes.webp site/public/assets/landing/
+```
+
+Then put the length it prints into `site/src/data/clips.json`.
+
+- The desktop is a sealed session of its own: a throwaway home folder, no network, no
+  access to your screen, pointer or settings. The folder path in the video reads
+  "Home / My favorite brushes". Keep the Files window narrow enough to hide its sidebar,
+  which lists the computer's real drives and phones.
+- It runs twice. The first run fills the app's cache for these brushes, so the filmed one
+  never waits for a brush to load. A run takes about 35 seconds.
+- `take.py` has the steps in order, with positions in window units (1280 × 720).
+  `picture.py` has the seven strokes. `files.gschema.override` sets the size of the Files
+  window, its icons and its text. `workspace/` is the app's storage as the video opens it:
+  the dark drawing, the two panels and the palette.
+- `packs/` holds the three brush files. They are our own: `packs/make.py` builds them from
+  generated textures and the app's brush tips. `swatches/` holds the pictures on the
+  files, one stroke of each pack, set as custom icons in Files.
+- `CAPTURE_LOCK` names a lock file to share the graphics card with other jobs.
+
+The published video shows the app at commit 51b97c2683. The next version opens an
+"Importing" window for a moment after the drop, which darkens the picture.
 
 ## Workspace demonstrations
 

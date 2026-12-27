@@ -11,7 +11,7 @@ const scenes = [
   ['flower', '50%'], ['hare', '62%'], ['jellyfish', '67%'], ['paint', '57%'], ['watercolor', '62%'], ['capybara', '66%'], ['riparium', '43%'], ['rocket', '71%'],
 ] as const;
 const sizes: Record<string, [number, number]> = {
-  devices: [1800, 600], files: [1920, 1080], 'dry-media': [1600, 1112],
+  devices: [1800, 600], files: [1920, 1080], brushes: [1920, 1080],
   'workspace-zen': [1920, 1200], 'workspace-devices': [1920, 1200], 'workspace-toolbars': [1920, 1200], 'workspace-workspaces': [1920, 1200], 'workspace-hotkeys': [1920, 1200], 'workspace-gallery': [1920, 1200],
 };
 const footage: Record<string, { seconds: number; fade: number; hdr?: boolean }> = recorded;
@@ -33,7 +33,7 @@ const brushes = {
 };
 const engines = Object.entries(brushes) as [keyof typeof brushes, string[]][];
 const clips: Partial<Record<string, string[]>> = {
-  files: ['files'],
+  files: ['files'], brushes: ['brushes'],
   zen: ['workspace-zen'], devices: ['workspace-devices'], toolbars: ['workspace-toolbars'], workspaces: ['workspace-workspaces'], hotkeys: ['workspace-hotkeys'], gallery: ['workspace-gallery'],
 };
 const devices = {
@@ -42,7 +42,7 @@ const devices = {
 };
 const compat = [
   { id: 'files', image: 'files', chips: ['.psd', '.psb', '.clip', '.procreate'], code: true, soon: [] },
-  { id: 'brushes', image: 'dry-media', chips: ['.abr', '.sut', '.sutg', '.brush', '.brushset'], code: true, soon: [] },
+  { id: 'brushes', image: 'brushes', chips: ['.abr', '.sut', '.sutg', '.brush', '.brushset'], code: true, soon: [] },
   { id: 'controllers', image: 'devices', chips: t.compat.controllerChips, code: false, soon: ['Clip Studio TABMATE', 'TourBox Elite'] },
 ] as const;
 const workspace = ['zen', 'devices', 'toolbars', 'workspaces', 'hotkeys', 'gallery'] as const;

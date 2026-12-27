@@ -672,3 +672,24 @@ Files video, December 2026 (a recording of the app, not an engine clip; see
 - A seamless loop back to the gallery was approved, then dropped: the carousel moves
   on when a video ends, so end on the open picture. The time went to the first two
   folders, about two seconds each.
+
+Brushes video, December 2026 (a recording of the app and the desktop's file manager; see
+[the capture guide](../../site/scripts/capture/README.md#brushes-demonstration)):
+
+- The story is "how we can import brushes from other programs": "bringing your favorite
+  brushes from other platforms and creators". Packs by other people were ruled out. We
+  made our own three.
+- "My favorite brushes should be unique and special." Charcoal, gouache and pastel sets
+  were "ugly and uninspiring". Three sumi sets were better but not "diverse". Broken
+  color, print textures and torn ink were approved.
+- Strokes that end in straight cuts look like "all rectangles". Each brush needs a ragged
+  start and end of its own.
+- "Don't start with a white background", and make a picture that is "not totally random but
+  also not perfectly robotic, some pattern but with human like imperfections". "Flowing
+  bands with 7 strokes is approved": one stroke for each of seven brushes.
+- "Ideally use a recording with a real file manager", and "take your time on these steps as
+  the import process is the highlight".
+- "Make sure the file manager path doesn't contain any personal info." The sidebar counts
+  too: it lists real drives and phones.
+- On a phone, 11-point file names are too small to read. Files runs with its text at 1.6
+  times the size, and closes right after the drop so that it never covers the result.
