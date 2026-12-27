@@ -280,8 +280,9 @@ Then put the length it prints into `site/src/data/clips.json`.
   files, one stroke of each pack, set as custom icons in Files.
 - `CAPTURE_LOCK` names a lock file to share the graphics card with other jobs.
 
-The published video shows the app at commit 51b97c2683. The next version opens an
-"Importing" window for a moment after the drop, which darkens the picture.
+The published video shows the app at commit 51b97c2683. Record with 31a3d6efb7 or later:
+versions between the two open an "Importing" window for a moment after the drop, which
+darkens the picture.
 
 ## Workspace demonstrations
 
