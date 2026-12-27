@@ -81,7 +81,7 @@ try {
     await b.call('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
     await b.navigate(releaseHost.url+'/download/?lang=en');
     check(await b.evaluate("(()=>{const shown=[...document.querySelectorAll('[data-pick], [data-pick] [data-platform]')].filter(e=>!e.hidden);return shown.length===2&&shown[1].dataset.platform==='linux'&&shown[1].querySelector('a').href==='https://flatpak.capycanvas.art/capycanvas.flatpakref'&&document.querySelectorAll('.platform').length===6&&[...document.querySelectorAll('.platform')].every(e=>e.getClientRects().length)})()"),'The detected platform gets the big download button and every platform stays listed');
-    check(await b.evaluate("(()=>{const field=document.querySelector('[data-platform=\"linux\"] .command code');return field?.textContent==='flatpak install --from https://flatpak.capycanvas.art/capycanvas.flatpakref'&&field.tabIndex<0&&field.scrollWidth<=field.clientWidth&&getComputedStyle(field.parentElement,'::before').content.startsWith('\"$\"')&&field.closest('[data-platform]').querySelector('a').nextElementSibling===field.parentElement})()"),'Linux shows the whole install command below the big button');
+    check(await b.evaluate("(()=>{const field=document.querySelector('[data-platform=\"linux\"] .command code');return field?.textContent==='flatpak install https://flatpak.capycanvas.art/capycanvas.flatpakref'&&field.tabIndex<0&&field.scrollWidth<=field.clientWidth&&getComputedStyle(field.parentElement,'::before').content.startsWith('\"$\"')&&field.closest('[data-platform]').querySelector('a').nextElementSibling===field.parentElement})()"),'Linux shows the whole install command below the big button');
     const release=name=>`https://downloads.capycanvas.art/v1.0.2/capycanvas-1.0.2-${name}`;
     for (const [platform, userAgent, touchPoints, expected, architecture='x86'] of [
       ['MacIntel','Macintosh',5,['https://apps.apple.com/app/id6819141246']],
@@ -117,11 +117,11 @@ try {
     if (steps==='mac') check(await b.evaluate("document.querySelector('[data-pick] [data-platform]:not([hidden]) a.primary').href==='https://downloads.capycanvas.art/beta-downloads/mac/capycanvas-beta-macos-arm64.dmg'"),'A Mac gets the beta disk image on the button');
     if (steps==='windows') {
       const installer=`https://downloads.capycanvas.art/beta-downloads/windows/capycanvas-beta-windows-${architecture==='arm'?'arm64':'x64'}-setup.exe`;
-      check(await b.evaluate(`(()=>{const shown=[...document.querySelectorAll('#windows [data-architecture]')].filter(e=>!e.hidden);return document.querySelector('[data-pick] [data-platform]:not([hidden]) a.primary').href===${JSON.stringify(installer)}&&shown.length===2&&shown.every(e=>e.dataset.architecture===${JSON.stringify(architecture==='arm'?'arm':'x64')})&&document.querySelector('#windows .pick:not([hidden]) a.primary').href===${JSON.stringify(installer)}})()`),`A Windows PC with an ${architecture} processor gets its own installer on the button and in the steps`);
+      check(await b.evaluate(`(()=>{const shown=[...document.querySelectorAll('#windows [data-architecture]')].filter(e=>!e.hidden);return document.querySelector('[data-pick] [data-platform]:not([hidden]) a.primary').href===${JSON.stringify(installer)}&&shown.length===1&&shown[0].dataset.architecture===${JSON.stringify(architecture==='arm'?'arm':'x64')}&&document.querySelector('#windows .pick:not([hidden]) a.primary').href===${JSON.stringify(installer)}})()`),`A Windows PC with an ${architecture} processor gets its own installer on the button and in the steps`);
     }
     await b.call('Page.removeScriptToEvaluateOnNewDocument',{identifier});
   }
-  check(await b.evaluate("(()=>{const field=document.querySelector('[data-platform=\"linux\"] .command code');return field?.textContent==='flatpak install --from https://flatpak-beta.capycanvas.art/capycanvas-beta.flatpakref'})()"),'The Linux beta button has its install command');
+  check(await b.evaluate("(()=>{const field=document.querySelector('[data-platform=\"linux\"] .command code');return field?.textContent==='flatpak install https://flatpak-beta.capycanvas.art/capycanvas-beta.flatpakref'})()"),'The Linux beta button has its install command');
   check(await b.evaluate("['android','ipad'].every(id=>!document.querySelector(`#${id} .button.primary`)&&document.querySelector(`#${id} ol li a`).getAttribute('href')==='#backup')"),'The Android and iPad steps start with the backup, not a join button');
   const tap = async element => {
     const [x, y] = JSON.parse(await b.evaluate(`JSON.stringify((r=>[r.x+r.width/2,r.y+r.height/2])(${element}.getBoundingClientRect()))`));
@@ -142,16 +142,17 @@ try {
     await b.settle();
     const place="(e=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.width].map(Math.round).join()})";
     await b.evaluate(`window.firstPaint=[...document.querySelectorAll('main *')].filter(e=>e.checkVisibility()&&e.getBoundingClientRect().height>0).map(e=>[e,${place}(e)])`);
-    const waiting=held.length>0&&await b.evaluate("document.querySelector('[data-pick]').hidden");
+    const early=held.length>0&&await b.evaluate("!document.querySelector('[data-pick]').hidden");
     release=true;
     for (const requestId of held) await b.call('Fetch.continueRequest',{requestId});
     await b.until("!document.querySelector('[data-pick]').hidden&&document.readyState==='complete'");
     await still();await b.settle();
     await b.call('Fetch.disable');stop();
     const changed=JSON.parse(await b.evaluate(`JSON.stringify(window.firstPaint.filter(([e,box])=>!e.checkVisibility()||(${!moves}&&${place}(e)!==box)).map(([e])=>e.outerHTML.slice(0,90)))`));
-    check(waiting&&changed.length===0,`Nothing shown before the beta script runs disappears${moves?'':' or moves'} once it runs (${label}): ${JSON.stringify(changed)}`);
+    check(early&&changed.length===0,`The button is there before the page script runs and nothing shown disappears${moves?'':' or moves'} once it runs (${label}): ${JSON.stringify(changed)}`);
   };
   await b.call('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
+  await beforeScript('/download/?lang=en&view=first','download page',false);
   await beforeScript('/download/beta/?lang=en&view=first','wide',false);
   await beforeScript('/download/beta/?lang=en&view=first-link#android','wide, Android address',false);
   await beforeScript('/download/beta/?lang=en&view=first-apk#apk','wide, APK address',true);

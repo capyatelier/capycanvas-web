@@ -57,8 +57,7 @@ export const additionalContent = {
         "arm64Zip": "ZIP ARM64",
         "appleSilicon": "Apple silicon"
       },
-      "installer": "Instalador",
-      "zip": "ZIP",
+      "installer": "Instalador {architecture}",
       "dmg": "DMG",
       "installers": {
         "x64": "instalador x64",
@@ -86,7 +85,7 @@ export const additionalContent = {
       "meta": "Todas las versiones publicadas de {appName}, con notas de la versión y enlaces de descarga."
     },
     "beta": {
-      "title": "Programa beta",
+      "title": "Versiones beta",
       "heading": "Pruebe la beta",
       "meta": "Pruebe la beta de {appName} en la web, Android, iPhone, iPad, Mac, Windows o Linux.",
       "intro": "Las betas pueden fallar, así que {backup} antes. {report}.",
@@ -96,7 +95,7 @@ export const additionalContent = {
       "joinPlay": "Unirse a la beta en Google Play",
       "joinTestFlight": "Unirse a la beta en TestFlight",
       "getFlatpak": "Descargar el Flatpak beta",
-      "getWindows": "Descargar la beta para Windows",
+      "getWindows": "Descargar la beta para Windows {architecture}",
       "getMac": "Descargar la beta para Mac",
       "notes": {
         "android": "Cuando se una, instale o actualice {appName} en Google Play. La beta sustituye a la versión estable.",
@@ -237,8 +236,7 @@ export const additionalContent = {
         "arm64Zip": "ZIP ARM64",
         "appleSilicon": "Apple silicon"
       },
-      "installer": "Instalador",
-      "zip": "ZIP",
+      "installer": "Instalador {architecture}",
       "dmg": "DMG",
       "installers": {
         "x64": "instalador x64",
@@ -266,7 +264,7 @@ export const additionalContent = {
       "meta": "Todas as versões lançadas do {appName}, com notas da versão e links para download."
     },
     "beta": {
-      "title": "Programa beta",
+      "title": "Versões beta",
       "heading": "Experimente o beta",
       "meta": "Experimente o beta do {appName} na web, no Android, iPhone, iPad, Mac, Windows ou Linux.",
       "intro": "Betas podem dar problema, então {backup} antes. {report}.",
@@ -276,7 +274,7 @@ export const additionalContent = {
       "joinPlay": "Entrar no beta pelo Google Play",
       "joinTestFlight": "Entrar no beta pelo TestFlight",
       "getFlatpak": "Baixar o Flatpak beta",
-      "getWindows": "Baixar o beta para Windows",
+      "getWindows": "Baixar o beta para Windows {architecture}",
       "getMac": "Baixar o beta para Mac",
       "notes": {
         "android": "Depois de entrar, instale ou atualize o {appName} no Google Play. O beta substitui a versão estável.",
@@ -417,8 +415,7 @@ export const additionalContent = {
         "arm64Zip": "ZIP ARM64",
         "appleSilicon": "Apple silicon"
       },
-      "installer": "Penginstal",
-      "zip": "ZIP",
+      "installer": "Penginstal {architecture}",
       "dmg": "DMG",
       "installers": {
         "x64": "penginstal x64",
@@ -446,7 +443,7 @@ export const additionalContent = {
       "meta": "Semua versi {appName} yang telah dirilis, beserta catatan rilis dan tautan unduhan."
     },
     "beta": {
-      "title": "Program beta",
+      "title": "Versi beta",
       "heading": "Coba beta",
       "meta": "Coba beta {appName} di web, Android, iPhone, iPad, Mac, Windows, atau Linux.",
       "intro": "Beta bisa bermasalah, jadi {backup} lebih dulu. {report}.",
@@ -456,7 +453,7 @@ export const additionalContent = {
       "joinPlay": "Ikuti beta di Google Play",
       "joinTestFlight": "Ikuti beta di TestFlight",
       "getFlatpak": "Unduh Flatpak beta",
-      "getWindows": "Unduh beta untuk Windows",
+      "getWindows": "Unduh beta untuk Windows {architecture}",
       "getMac": "Unduh beta untuk Mac",
       "notes": {
         "android": "Setelah bergabung, instal atau perbarui {appName} di Google Play. Beta menggantikan versi stabil.",
@@ -597,8 +594,7 @@ export const additionalContent = {
         "arm64Zip": "ZIP ARM64",
         "appleSilicon": "Apple silicon"
       },
-      "installer": "Installateur",
-      "zip": "ZIP",
+      "installer": "Installateur {architecture}",
       "dmg": "DMG",
       "installers": {
         "x64": "installateur x64",
@@ -626,7 +622,7 @@ export const additionalContent = {
       "meta": "Toutes les versions publiées de {appName}, avec leurs notes de version et leurs liens de téléchargement."
     },
     "beta": {
-      "title": "Programme bêta",
+      "title": "Versions bêta",
       "heading": "Essayez la bêta",
       "meta": "Essayez la bêta de {appName} sur le Web, Android, iPhone, iPad, Mac, Windows ou Linux.",
       "intro": "Les bêtas peuvent avoir des bugs, alors {backup} d'abord. {report}.",
@@ -636,7 +632,7 @@ export const additionalContent = {
       "joinPlay": "Rejoindre la bêta sur Google Play",
       "joinTestFlight": "Rejoindre la bêta dans TestFlight",
       "getFlatpak": "Télécharger le Flatpak bêta",
-      "getWindows": "Télécharger la bêta pour Windows",
+      "getWindows": "Télécharger la bêta pour Windows {architecture}",
       "getMac": "Télécharger la bêta pour Mac",
       "notes": {
         "android": "Une fois inscrit, installez ou mettez à jour {appName} dans Google Play. La bêta remplace la version stable.",
@@ -777,8 +773,7 @@ export const additionalContent = {
         "arm64Zip": "ARM64-ZIP",
         "appleSilicon": "Apple silicon"
       },
-      "installer": "Installationsprogramm",
-      "zip": "ZIP",
+      "installer": "{architecture}-Installationsprogramm",
       "dmg": "DMG",
       "installers": {
         "x64": "x64-Installationsprogramm",
@@ -806,7 +801,7 @@ export const additionalContent = {
       "meta": "Alle veröffentlichten Versionen von {appName} mit Versionshinweisen und Download-Links."
     },
     "beta": {
-      "title": "Betaprogramm",
+      "title": "Betaversionen",
       "heading": "Testen Sie die Beta",
       "meta": "Testen Sie die Beta von {appName} im Web, auf Android, iPhone, iPad, Mac, Windows oder Linux.",
       "intro": "Betas können Fehler haben, also {backup}. {report}.",
@@ -816,7 +811,7 @@ export const additionalContent = {
       "joinPlay": "Bei Google Play an der Beta teilnehmen",
       "joinTestFlight": "In TestFlight an der Beta teilnehmen",
       "getFlatpak": "Beta-Flatpak herunterladen",
-      "getWindows": "Beta für Windows herunterladen",
+      "getWindows": "Beta für Windows {architecture} herunterladen",
       "getMac": "Beta für Mac herunterladen",
       "notes": {
         "android": "Installieren oder aktualisieren Sie {appName} nach der Teilnahme in Google Play. Die Beta ersetzt die stabile Version.",
@@ -957,8 +952,7 @@ export const additionalContent = {
         "arm64Zip": "ZIP ARM64",
         "appleSilicon": "Apple silicon"
       },
-      "installer": "Установщик",
-      "zip": "ZIP",
+      "installer": "Установщик {architecture}",
       "dmg": "DMG",
       "installers": {
         "x64": "установщик x64",
@@ -986,7 +980,7 @@ export const additionalContent = {
       "meta": "Все выпущенные версии {appName} с примечаниями к выпуску и ссылками для скачивания."
     },
     "beta": {
-      "title": "Бета-программа",
+      "title": "Бета-версии",
       "heading": "Попробуйте бету",
       "meta": "Попробуйте бета-версию {appName} в браузере, на Android, iPhone, iPad, Mac, Windows или Linux.",
       "intro": "Бета-версии бывают нестабильными, поэтому сначала {backup}. {report}.",
@@ -996,7 +990,7 @@ export const additionalContent = {
       "joinPlay": "Присоединиться к бете в Google Play",
       "joinTestFlight": "Присоединиться к бете в TestFlight",
       "getFlatpak": "Скачать бета-версию Flatpak",
-      "getWindows": "Скачать бета-версию для Windows",
+      "getWindows": "Скачать бета-версию для Windows {architecture}",
       "getMac": "Скачать бета-версию для Mac",
       "notes": {
         "android": "После этого установите или обновите {appName} в Google Play. Бета-версия заменит обычную.",
@@ -1137,8 +1131,7 @@ export const additionalContent = {
         "arm64Zip": "ZIP ARM64",
         "appleSilicon": "Apple silicon"
       },
-      "installer": "ตัวติดตั้ง",
-      "zip": "ZIP",
+      "installer": "ตัวติดตั้ง {architecture}",
       "dmg": "DMG",
       "installers": {
         "x64": "ตัวติดตั้ง x64",
@@ -1166,7 +1159,7 @@ export const additionalContent = {
       "meta": "{appName} ทุกเวอร์ชันที่เผยแพร่แล้ว พร้อมบันทึกประจำรุ่นและลิงก์ดาวน์โหลด"
     },
     "beta": {
-      "title": "โปรแกรมเบต้า",
+      "title": "เวอร์ชันเบต้า",
       "heading": "ลองใช้เบต้า",
       "meta": "ลองใช้ {appName} เวอร์ชันเบต้าบนเว็บ, Android, iPhone, iPad, Mac, Windows หรือ Linux",
       "intro": "เวอร์ชันเบต้าอาจมีปัญหาได้ จึงควร{backup}ก่อน {report}",
@@ -1176,7 +1169,7 @@ export const additionalContent = {
       "joinPlay": "เข้าร่วมเบต้าบน Google Play",
       "joinTestFlight": "เข้าร่วมเบต้าใน TestFlight",
       "getFlatpak": "ดาวน์โหลด Flatpak เวอร์ชันเบต้า",
-      "getWindows": "ดาวน์โหลดเวอร์ชันเบต้าสำหรับ Windows",
+      "getWindows": "ดาวน์โหลดเวอร์ชันเบต้าสำหรับ Windows {architecture}",
       "getMac": "ดาวน์โหลดเวอร์ชันเบต้าสำหรับ Mac",
       "notes": {
         "android": "หลังเข้าร่วมแล้ว ให้ติดตั้งหรืออัปเดต {appName} ใน Google Play เวอร์ชันเบต้าจะแทนที่เวอร์ชันเสถียร",
@@ -1317,8 +1310,7 @@ export const additionalContent = {
         "arm64Zip": "ZIP ARM64",
         "appleSilicon": "Apple silicon"
       },
-      "installer": "Trình cài đặt",
-      "zip": "ZIP",
+      "installer": "Trình cài đặt {architecture}",
       "dmg": "DMG",
       "installers": {
         "x64": "trình cài đặt x64",
@@ -1346,7 +1338,7 @@ export const additionalContent = {
       "meta": "Mọi phiên bản {appName} đã phát hành, kèm ghi chú phát hành và liên kết tải xuống."
     },
     "beta": {
-      "title": "Chương trình beta",
+      "title": "Các phiên bản beta",
       "heading": "Dùng thử bản beta",
       "meta": "Dùng thử bản beta của {appName} trên web, Android, iPhone, iPad, Mac, Windows hoặc Linux.",
       "intro": "Bản beta có thể gặp lỗi, nên hãy {backup} trước. {report}.",
@@ -1356,7 +1348,7 @@ export const additionalContent = {
       "joinPlay": "Tham gia bản beta trên Google Play",
       "joinTestFlight": "Tham gia bản beta trong TestFlight",
       "getFlatpak": "Tải xuống Flatpak bản beta",
-      "getWindows": "Tải xuống bản beta cho Windows",
+      "getWindows": "Tải xuống bản beta cho Windows {architecture}",
       "getMac": "Tải xuống bản beta cho Mac",
       "notes": {
         "android": "Sau khi tham gia, hãy cài đặt hoặc cập nhật {appName} trong Google Play. Bản beta sẽ thay thế bản ổn định.",
@@ -1497,8 +1489,7 @@ export const additionalContent = {
         "arm64Zip": "ARM64 ZIP",
         "appleSilicon": "Apple silicon"
       },
-      "installer": "Yükleyici",
-      "zip": "ZIP",
+      "installer": "{architecture} yükleyicisi",
       "dmg": "DMG",
       "installers": {
         "x64": "x64 yükleyicisini",
@@ -1526,7 +1517,7 @@ export const additionalContent = {
       "meta": "{appName} uygulamasının yayımlanan tüm sürümleri, sürüm notları ve indirme bağlantılarıyla."
     },
     "beta": {
-      "title": "Beta programı",
+      "title": "Beta sürümleri",
       "heading": "Betayı deneyin",
       "meta": "{appName} betasını web'de, Android, iPhone, iPad, Mac, Windows veya Linux'ta deneyin.",
       "intro": "Betalarda sorun çıkabilir, bu yüzden önce {backup}. {report}.",
@@ -1536,7 +1527,7 @@ export const additionalContent = {
       "joinPlay": "Google Play'de betaya katıl",
       "joinTestFlight": "TestFlight'ta betaya katıl",
       "getFlatpak": "Beta Flatpak dosyasını indir",
-      "getWindows": "Windows betasını indir",
+      "getWindows": "Windows {architecture} betasını indir",
       "getMac": "Mac betasını indir",
       "notes": {
         "android": "Katıldıktan sonra {appName} uygulamasını Google Play'de yükleyin veya güncelleyin. Beta, kararlı sürümün yerini alır.",
@@ -1677,8 +1668,7 @@ export const additionalContent = {
         "arm64Zip": "ZIP ARM64",
         "appleSilicon": "Apple silicon"
       },
-      "installer": "Programma di installazione",
-      "zip": "ZIP",
+      "installer": "Programma di installazione {architecture}",
       "dmg": "DMG",
       "installers": {
         "x64": "programma di installazione x64",
@@ -1706,7 +1696,7 @@ export const additionalContent = {
       "meta": "Tutte le versioni pubblicate di {appName}, con note di rilascio e link per il download."
     },
     "beta": {
-      "title": "Programma beta",
+      "title": "Versioni beta",
       "heading": "Prova la beta",
       "meta": "Prova la beta di {appName} sul Web, su Android, iPhone, iPad, Mac, Windows o Linux.",
       "intro": "Le beta possono avere problemi, quindi {backup} prima. {report}.",
@@ -1716,7 +1706,7 @@ export const additionalContent = {
       "joinPlay": "Partecipa alla beta su Google Play",
       "joinTestFlight": "Partecipa alla beta in TestFlight",
       "getFlatpak": "Scarica il Flatpak beta",
-      "getWindows": "Scarica la beta per Windows",
+      "getWindows": "Scarica la beta per Windows {architecture}",
       "getMac": "Scarica la beta per Mac",
       "notes": {
         "android": "Dopo l'iscrizione, installa o aggiorna {appName} su Google Play. La beta sostituisce la versione stabile.",

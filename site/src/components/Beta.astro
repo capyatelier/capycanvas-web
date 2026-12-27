@@ -1,6 +1,6 @@
 ---
 import { content } from '../data/content.mjs';
-import { appUrl, betaCommands, betaLinks, feedbackUrl, platforms, type Locale, type Platform } from '../lib/site';
+import { appUrl, architectureLabel, betaCommands, betaLinks, feedbackUrl, platforms, type Locale, type Platform } from '../lib/site';
 import { stores } from '../lib/stores';
 import type { paths } from '../lib/icons';
 import BetaButton, { type Action } from './BetaButton.astro';
@@ -8,6 +8,7 @@ import Command from './Command.astro';
 import FileButtons from './FileButtons.astro';
 import Icon from './Icon.astro';
 import Phrase from './Phrase.astro';
+import PlatformPick from './PlatformPick.astro';
 import '../styles/download.css';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -24,13 +25,13 @@ const web: Action = { label: t.openWeb, href: betaLinks.web.beta, icon: 'globe' 
 const joinPlay: Action = { label: t.joinPlay, href: betaLinks.android.test, external: true };
 const testFlight: Action = { label: t.joinTestFlight, href: betaLinks.ipad.invitation, external: true };
 const flatpak: Action = { label: t.getFlatpak, href: betaLinks.linux.flatpakref, icon: 'download' };
-const installer: Action = { label: t.getWindows, href: betaLinks.windows.x64, icon: 'download' };
-const armInstaller: Action = { ...installer, href: betaLinks.windows.arm64 };
+const installer: Action = { label: architectureLabel(t.getWindows, download.variants.x64), href: betaLinks.windows.x64, icon: 'download' };
+const armInstaller: Action = { ...installer, label: architectureLabel(t.getWindows, download.variants.arm64), href: betaLinks.windows.arm64 };
 const diskImage: Action = { label: t.getMac, href: betaLinks.mac.dmg, icon: 'download' };
-const zips = { x64: [{ href: betaLinks.windows.x64Zip, label: download.zip }], arm: [{ href: betaLinks.windows.arm64Zip, label: download.zip }] };
+const zips = { x64: [{ href: betaLinks.windows.x64Zip, label: download.variants.x64Zip }], arm: [{ href: betaLinks.windows.arm64Zip, label: download.variants.arm64Zip }] };
 const windowsVariants = [
-  { architecture: 'x64', action: installer, files: zips.x64, note: t.notes.windows, other: download.otherArm, links: { installer: link(betaLinks.windows.arm64, download.installers.arm64), zip: link(betaLinks.windows.arm64Zip, download.variants.arm64Zip) } },
-  { architecture: 'arm', action: armInstaller, files: zips.arm, note: t.notes.windowsArm, other: download.otherIntel, links: { installer: link(betaLinks.windows.x64, download.installers.x64), zip: link(betaLinks.windows.x64Zip, download.variants.x64Zip) } },
+  { architecture: 'x64', action: installer, files: zips.x64, other: download.otherArm, links: { installer: link(betaLinks.windows.arm64, download.installers.arm64), zip: link(betaLinks.windows.arm64Zip, download.variants.arm64Zip) } },
+  { architecture: 'arm', action: armInstaller, files: zips.arm, other: download.otherIntel, links: { installer: link(betaLinks.windows.x64, download.installers.x64), zip: link(betaLinks.windows.x64Zip, download.variants.x64Zip) } },
 ];
 type Row = 'web' | 'ipad' | 'android' | 'linux' | 'windows' | 'mac';
 const picks: { platform: keyof typeof t.notes; panel: Row; action: Action; link: string; command?: string; files?: { href: string; label: string }[] }[] = [
@@ -66,6 +67,7 @@ const panels = [{ id: 'backup' as const, name: s.backup.title }, ...rows];
         </div>)}
       </div>
       <p class="page-links" hidden><a class="button" href="#web" data-join>{t.drawings}</a></p>
+      <PlatformPick />
     </div>
     <div class="beta-panels">
       {panels.map(panel => <section class="beta-panel" id={panel.id} aria-labelledby={`${panel.id}-title`}>
@@ -115,8 +117,7 @@ const panels = [{ id: 'backup' as const, name: s.backup.title }, ...rows];
           <Command text={betaCommands.uninstall} describedBy="linux-remove" {...copy} />
         </>}
         {panel.id === 'windows' && <>
-          {windowsVariants.map(({ architecture, action, files, note }) => <div class="pick" data-architecture={architecture} hidden={architecture !== 'x64'}><BetaButton action={action} /><FileButtons files={files} /><p class="pick-note">{note}</p></div>)}
-          {windowsVariants.map(({ architecture, other, links }) => <p data-architecture={architecture} hidden={architecture !== 'x64'}><Phrase text={other} links={links} /></p>)}
+          {windowsVariants.map(({ architecture, action, files, other, links }) => <div class="pick" data-architecture={architecture} hidden={architecture !== 'x64'}><BetaButton action={action} /><FileButtons files={files} /><p class="pick-note"><Phrase text={other} links={links} /></p></div>)}
           <p>{s.windows.update}</p>
           <p><Phrase text={s.windows.remove} /></p>
         </>}
@@ -158,7 +159,7 @@ const panels = [{ id: 'backup' as const, name: s.backup.title }, ...rows];
 </script>
 
 <style>
-  .beta-page { align-content: start; align-items: start; }
+  .beta-page > .download-main:has(> .beta-home[hidden]) { align-self: start; }
   .beta-page [id] { scroll-margin-top: 24px; }
   .lead { text-wrap: pretty; }
   .platform-list .platform { position: relative; padding: 1px 0; }
@@ -187,7 +188,7 @@ const panels = [{ id: 'backup' as const, name: s.backup.title }, ...rows];
   .beta-panel li + li { margin-top: 6px; }
   .beta-panel :is(p, li) :global(a:not(.button)) { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
   .beta-panel :global(strong) { font-weight: 600; }
-  .beta-panel :global(.command) { max-width: 70ch; margin: -4px 0 18px; }
+  .beta-panel :global(.command) { margin: -4px 0 18px; }
   .panel-back { gap: 6px; margin: 0 0 16px; padding-inline-start: 11px; border: 0; color: var(--ink); font-weight: 600; cursor: pointer; }
   .panel-back :global(.back-arrow) { rotate: 180deg; }
   .panel-action { gap: 4px; min-height: 40px; font-weight: 600; background: color-mix(in srgb, var(--ink) 14%, transparent); }

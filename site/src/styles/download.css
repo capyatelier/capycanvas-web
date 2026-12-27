@@ -1,4 +1,4 @@
-:root:is([data-page="download"], [data-page="beta"]) .nav-inner, .download-page { max-width: 1248px; }
+:root:is([data-page="download"], [data-page="beta"]) .nav-inner, .download-page { max-width: 1280px; }
 .download-page { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px); align-content: center; align-items: center; gap: 48px; }
 .download-page :is(h1, .page-title) { margin-bottom: 14px; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
 .download-page .lead { max-width: 34em; margin-bottom: 32px; font-size: 17px; }

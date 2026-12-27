@@ -1,13 +1,14 @@
 ---
 import { content } from '../data/content.mjs';
-import { displayVersion, newestPlatformFiles, releasesUrl } from '../lib/releases.mjs';
+import { displayVersion, newestPlatformFiles } from '../lib/releases.mjs';
 import { releases, type PlatformFile } from '../lib/release-data';
-import { appUrl, feedbackUrl, platforms, route, type Locale, type Platform } from '../lib/site';
+import { appUrl, architectureLabel, feedbackUrl, platforms, route, type Locale, type Platform } from '../lib/site';
 import { stores } from '../lib/stores';
 import Command from './Command.astro';
 import FileButtons from './FileButtons.astro';
 import Icon from './Icon.astro';
 import Phrase from './Phrase.astro';
+import PlatformPick from './PlatformPick.astro';
 import StoreBadge from './StoreBadge.astro';
 import '../styles/download.css';
 interface Props { locale: Locale }
@@ -17,7 +18,7 @@ const files = newestPlatformFiles(releases) as Partial<Record<Platform, (Platfor
 const name = (platform: Platform) => t.platforms[platforms.indexOf(platform)];
 const href = (file: PlatformFile) => file.install?.url ?? file.url;
 const pickLabel = (platform: Platform, file: PlatformFile & { version: string }) => t.downloadFor.replace('{version}', displayVersion(file.version)).replace('{platform}', `${name(platform)} ${t.variants[file.variant]}`);
-const fileLabels: Record<string, string> = { apk: t.variants.apk, appleSilicon: t.dmg, x64: t.installer, arm64: t.installer, x64Zip: t.zip, arm64Zip: t.zip };
+const fileLabels: Record<string, string> = { apk: t.variants.apk, appleSilicon: t.dmg, x64: architectureLabel(t.installer, t.variants.x64), arm64: architectureLabel(t.installer, t.variants.arm64), x64Zip: t.variants.x64Zip, arm64Zip: t.variants.arm64Zip };
 const variant = (platform: Platform, id: string) => files[platform]?.find(file => file.variant === id);
 const pickFiles = (platform: Platform, ids?: string[]) => (files[platform] ?? []).filter(file => !ids || ids.includes(file.variant)).map(file => ({ href: href(file), label: fileLabels[file.variant] }));
 const windowsLink = (id: string, text: string) => { const file = variant('windows', id); return file && { href: href(file), text }; };
@@ -43,7 +44,7 @@ const listed = (platform: Platform) => (files[platform] ?? []).filter(file => !f
           </>) : <FileButtons files={pickFiles(platform)} />}
         </> : file && <>
           <a class="button primary" href={href(file)}><Icon name="download" />{pickLabel(platform, file)}</a>
-          {file.variant === 'flatpak' && <Command text={`flatpak install --from ${href(file)}`} copy={t.copy} copied={t.copied} />}
+          {file.variant === 'flatpak' && <Command text={`flatpak install ${href(file)}`} copy={t.copy} copied={t.copied} />}
         </>}
       </div>;
     })}
@@ -52,8 +53,8 @@ const listed = (platform: Platform) => (files[platform] ?? []).filter(file => !f
   <p class="page-links">
     <a class="button" href={route(locale, 'versions')}>{t.pastVersions}</a>
     <a class="button" href={route(locale, 'beta')}>{content[locale].beta.title}</a>
-    <a class="button" href={releasesUrl}>{t.allReleases}<Icon name="external" /></a>
   </p>
+  <PlatformPick />
   </div>
   <section class="other-platforms" aria-labelledby="other-platforms">
     <h2 id="other-platforms">{t.otherPlatforms}</h2>
@@ -74,8 +75,6 @@ const listed = (platform: Platform) => (files[platform] ?? []).filter(file => !f
 </main>
 
 <script>
-  import { currentPlatform, showArchitecture, showPlatformPick } from '../scripts/docs-platform';
-  const platform = currentPlatform();
-  showPlatformPick(platform);
-  showArchitecture(platform);
+  import { showArchitecture } from '../scripts/docs-platform';
+  showArchitecture();
 </script>

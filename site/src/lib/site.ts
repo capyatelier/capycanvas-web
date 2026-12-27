@@ -25,7 +25,7 @@ export const betaLinks = {
 };
 export const betaCommands = {
   address: betaLinks.apk.page,
-  install: `flatpak install --from ${betaLinks.linux.flatpakref}`,
+  install: `flatpak install ${betaLinks.linux.flatpakref}`,
   stable: 'flatpak make-current art.capycanvas.CapyCanvas stable',
   uninstall: 'flatpak uninstall art.capycanvas.CapyCanvas//beta',
 };
@@ -34,6 +34,8 @@ export const appUrl = 'https://editor.capycanvas.art/';
 export const repositoryUrl = 'https://github.com/capyatelier/capycanvas';
 export const feedbackUrl = `${repositoryUrl}/issues`;
 const segments: Partial<Record<SitePage, string>> = { versions: 'download/past-versions', beta: 'download/beta', documentation: 'docs', gaps: 'known-gaps' };
+
+export const architectureLabel = (text: string, architecture: string) => text.replace('{architecture}', architecture);
 
 export function route(locale: Locale, page: SitePage = 'home', slug = '') {
   const segment = segments[page] ?? page;

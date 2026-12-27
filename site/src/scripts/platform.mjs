@@ -11,3 +11,23 @@ export function detectPlatform(platform, userAgent, touchPoints, hints = {}) {
   }
   return 'all';
 }
+
+export function currentPlatform() {
+  return detectPlatform(navigator.platform, navigator.userAgent, navigator.maxTouchPoints, {
+    clientPlatform: navigator.userAgentData?.platform, coarse: matchMedia('(pointer: coarse)').matches, noHover: matchMedia('(hover: none)').matches,
+  });
+}
+
+/** @param {string} platform */
+export function showPlatformPick(platform) {
+  const pick = document.querySelector('[data-pick]');
+  const options = [...pick.querySelectorAll('[data-platform]')];
+  const choice = options.find(option => option.dataset.platform === platform) ?? options.find(option => option.dataset.platform === 'other');
+  for (const option of options) option.hidden = option !== choice;
+  pick.hidden = false;
+  const join = document.querySelector('[data-join]');
+  if (!join) return;
+  join.href = `#${choice.dataset.panel}`;
+  join.textContent = choice.dataset.link;
+  join.parentElement.hidden = false;
+}

@@ -1,0 +1,5 @@
+---
+import { currentPlatform, detectPlatform, showPlatformPick } from '../scripts/platform.mjs';
+const script = `(() => {${detectPlatform}\n${currentPlatform}\n${showPlatformPick}\n${showPlatformPick.name}(${currentPlatform.name}());})();`;
+---
+<script is:inline set:html={script}></script>

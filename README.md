@@ -82,7 +82,7 @@ English-first editing, screenshots, and custom interactive components.
 | Türkçe | `tr` | `/tr/` |
 | Italiano | `it` | `/it/` |
 
-Download, past versions, the Beta program, documentation, and privacy append
+Download, past versions, beta releases, documentation, and privacy append
 `download/`, `download/past-versions/`, `download/beta/`, `docs/`, and `privacy/` to the
 language's home URL.
 The Brazilian Portuguese path preserves `pt-BR` casing.
@@ -204,7 +204,7 @@ platforms. Other platforms lists the newest published file for each direct-downl
 variant, even when the latest release lacks that file. The store badges are static,
 localized assets.
 
-The Beta program at `/download/beta/` gives the detected system one large button, as
+The Beta releases page at `/download/beta/` gives the detected system one large button, as
 Download does: the Google Play test, the TestFlight invitation, or the beta Flatpak with its
 install command. Windows, ChromeOS, unknown systems and pages without JavaScript get the web
 beta. **Other platforms** lists every beta; a row opens that platform's install, update and

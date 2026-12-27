@@ -1,40 +1,21 @@
 import { initMenuField, setMenuValue } from './menu-field.js';
 
-import { detectPlatform } from './platform.mjs';
+import { currentPlatform } from './platform.mjs';
 
-interface AgentData { platform?: string; getHighEntropyValues?: (hints: string[]) => Promise<{ architecture?: string }> }
-const agentData = () => (navigator as Navigator & { userAgentData?: AgentData }).userAgentData;
-
-export function currentPlatform() {
-  const agent = agentData();
-  return detectPlatform(navigator.platform, navigator.userAgent, navigator.maxTouchPoints, {
-    clientPlatform: agent?.platform, coarse: matchMedia('(pointer: coarse)').matches, noHover: matchMedia('(hover: none)').matches,
-  });
-}
+interface AgentData { getHighEntropyValues?: (hints: string[]) => Promise<{ architecture?: string }> }
 
 async function armProcessor() {
   try {
-    return (await agentData()?.getHighEntropyValues?.(['architecture']))?.architecture === 'arm';
+    return (await (navigator as Navigator & { userAgentData?: AgentData }).userAgentData?.getHighEntropyValues?.(['architecture']))?.architecture === 'arm';
   } catch {
     return false;
   }
 }
 
-export async function showArchitecture(platform: string) {
-  const arm = platform === 'windows' && await armProcessor();
+export async function showArchitecture() {
+  const arm = currentPlatform() === 'windows' && await armProcessor();
   for (const variant of document.querySelectorAll<HTMLElement>('[data-architecture]')) variant.hidden = (variant.dataset.architecture === 'arm') !== arm;
   return arm;
-}
-
-export function showPlatformPick(platform: string = currentPlatform()) {
-  const pick = document.querySelector<HTMLElement>('[data-pick]');
-  if (!pick) return;
-  const options = [...pick.querySelectorAll<HTMLElement>('[data-platform]')];
-  const choice = options.find(option => option.dataset.platform === platform) ?? options.find(option => option.dataset.platform === 'other');
-  if (!choice) return;
-  for (const option of options) option.hidden = option !== choice;
-  pick.hidden = false;
-  return choice;
 }
 
 export function initPlatformNotes() {

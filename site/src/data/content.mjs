@@ -27,7 +27,7 @@ export const content = brandTranslations({
       title: 'Download', heading: 'Free on every platform', intro: 'If something could be better, {feedback}.', feedback: "let us know on GitHub",
       platforms: ["iPhone and iPad", 'Android', 'Linux', 'Windows', 'macOS'], otherPlatforms: 'Other platforms', web: 'Web', downloadFor: 'Download {version} · {platform}', openWebApp: 'Open the web app',
       variants: { apk: 'APK', flatpak: 'Flatpak', x64: 'x64', arm64: 'ARM64', x64Zip: 'x64 ZIP', arm64Zip: 'ARM64 ZIP', appleSilicon: 'Apple silicon' },
-      installer: 'Installer', zip: 'ZIP', dmg: 'DMG', installers: { x64: 'x64 installer', arm64: 'ARM64 installer' },
+      installer: '{architecture} installer', dmg: 'DMG', installers: { x64: 'x64 installer', arm64: 'ARM64 installer' },
       otherArm: 'On a PC with a Snapdragon or other ARM processor, download the {installer} or {zip} instead.',
       otherIntel: 'On a PC with an Intel or AMD processor, download the {installer} or {zip} instead.',
       copy: 'Copy', copied: 'Copied',
@@ -42,7 +42,7 @@ export const content = brandTranslations({
       meta: 'Every released version of {appName}, with release notes and download links.'
     },
     beta: {
-      title: 'Beta program',
+      title: 'Beta releases',
       heading: 'Try the beta',
       meta: 'Try the {appName} beta on the web, Android, iPhone, iPad, Mac, Windows, or Linux.',
       intro: 'Betas can break, so {backup} first. {report}.',
@@ -52,7 +52,7 @@ export const content = brandTranslations({
       joinPlay: 'Join the beta on Google Play',
       joinTestFlight: 'Join the beta in TestFlight',
       getFlatpak: 'Download the beta Flatpak',
-      getWindows: 'Download the beta for Windows',
+      getWindows: 'Download the beta for Windows {architecture}',
       getMac: 'Download the beta for Mac',
       notes: {
         android: 'After you join, install or update {appName} in Google Play. The beta replaces the regular app.',
@@ -147,7 +147,7 @@ export const content = brandTranslations({
       title: 'ダウンロード', heading: 'どのプラットフォームでも無料', intro: "改善してほしいところがあれば、{feedback}。", feedback: "GitHub でお知らせください",
       platforms: ["iPhone と iPad", 'Android', 'Linux', 'Windows', 'macOS'], otherPlatforms: 'その他のプラットフォーム', web: 'ウェブ', downloadFor: '{version} をダウンロード · {platform}', openWebApp: 'ウェブアプリを開く',
       variants: { apk: 'APK', flatpak: 'Flatpak', x64: 'x64', arm64: 'ARM64', x64Zip: 'x64 ZIP', arm64Zip: 'ARM64 ZIP', appleSilicon: 'Appleシリコン' },
-      installer: 'インストーラー', zip: 'ZIP', dmg: 'DMG', installers: { x64: 'x64 版インストーラー', arm64: 'ARM64 版インストーラー' },
+      installer: '{architecture} 版インストーラー', dmg: 'DMG', installers: { x64: 'x64 版インストーラー', arm64: 'ARM64 版インストーラー' },
       otherArm: 'Snapdragon などの ARM プロセッサを搭載した PC では、代わりに{installer}または{zip}をダウンロードします。',
       otherIntel: 'Intel または AMD のプロセッサを搭載した PC では、代わりに{installer}または{zip}をダウンロードします。',
       copy: 'コピー', copied: 'コピーしました',
@@ -162,7 +162,7 @@ export const content = brandTranslations({
       meta: 'これまでに公開した{appName}のすべてのバージョンと、リリースノート、ダウンロードリンク。'
     },
     beta: {
-      title: 'ベータプログラム',
+      title: 'ベータ版リリース',
       heading: 'ベータ版を試す',
       meta: 'ウェブ、Android、iPhone、iPad、Mac、Windows、Linux で{appName}のベータ版を試せます。',
       intro: 'ベータ版は不具合が起きることがあるため、先に{backup}。{report}。',
@@ -172,7 +172,7 @@ export const content = brandTranslations({
       joinPlay: 'Google Play でベータ版に参加',
       joinTestFlight: 'TestFlight でベータ版に参加',
       getFlatpak: 'ベータ版の Flatpak をダウンロード',
-      getWindows: 'Windows 用ベータ版をダウンロード',
+      getWindows: 'Windows {architecture} 用ベータ版をダウンロード',
       getMac: 'Mac 用ベータ版をダウンロード',
       notes: {
         android: '参加したら、Google Play で{appName}をインストールまたはアップデートします。ベータ版は正式版と置き換わります。',
@@ -267,7 +267,7 @@ export const content = brandTranslations({
       title: '下载', heading: '所有平台都免费', intro: "如果有改进建议，欢迎{feedback}。", feedback: "在 GitHub 上告诉我们",
       platforms: ["iPhone 和 iPad", 'Android', 'Linux', 'Windows', 'macOS'], otherPlatforms: '其他平台', web: '网页', downloadFor: '下载 {version} · {platform}', openWebApp: '打开网页应用',
       variants: { apk: 'APK', flatpak: 'Flatpak', x64: 'x64', arm64: 'ARM64', x64Zip: 'x64 ZIP', arm64Zip: 'ARM64 ZIP', appleSilicon: 'Apple 芯片' },
-      installer: '安装程序', zip: 'ZIP', dmg: 'DMG', installers: { x64: 'x64 安装程序', arm64: 'ARM64 安装程序' },
+      installer: '{architecture} 安装程序', dmg: 'DMG', installers: { x64: 'x64 安装程序', arm64: 'ARM64 安装程序' },
       otherArm: '如果电脑搭载 Snapdragon 等 ARM 处理器，请改为下载{installer}或{zip}。',
       otherIntel: '如果电脑搭载 Intel 或 AMD 处理器，请改为下载{installer}或{zip}。',
       copy: '复制', copied: '已复制',
@@ -282,7 +282,7 @@ export const content = brandTranslations({
       meta: '{appName}已发布的所有版本，附发布说明和下载链接。'
     },
     beta: {
-      title: '测试计划',
+      title: '测试版本',
       heading: '试用测试版',
       meta: '在网页、Android、iPhone、iPad、Mac、Windows 或 Linux 上试用{appName}测试版。',
       intro: '测试版可能会出问题，所以请先{backup}。{report}。',
@@ -292,7 +292,7 @@ export const content = brandTranslations({
       joinPlay: '在 Google Play 上加入测试版',
       joinTestFlight: '在 TestFlight 中加入测试版',
       getFlatpak: '下载测试版 Flatpak',
-      getWindows: '下载 Windows 测试版',
+      getWindows: '下载 Windows {architecture} 测试版',
       getMac: '下载 Mac 测试版',
       notes: {
         android: '加入后，在 Google Play 中安装或更新{appName}。测试版会取代正式版。',
@@ -387,7 +387,7 @@ export const content = brandTranslations({
       title: '下載', heading: '所有平台都免費', intro: "如果有改進建議，歡迎{feedback}。", feedback: "在 GitHub 上告訴我們",
       platforms: ["iPhone 和 iPad", 'Android', 'Linux', 'Windows', 'macOS'], otherPlatforms: '其他平台', web: '網頁', downloadFor: '下載 {version} · {platform}', openWebApp: '開啟網頁應用程式',
       variants: { apk: 'APK', flatpak: 'Flatpak', x64: 'x64', arm64: 'ARM64', x64Zip: 'x64 ZIP', arm64Zip: 'ARM64 ZIP', appleSilicon: 'Apple 晶片' },
-      installer: '安裝程式', zip: 'ZIP', dmg: 'DMG', installers: { x64: 'x64 安裝程式', arm64: 'ARM64 安裝程式' },
+      installer: '{architecture} 安裝程式', dmg: 'DMG', installers: { x64: 'x64 安裝程式', arm64: 'ARM64 安裝程式' },
       otherArm: '如果電腦搭載 Snapdragon 等 ARM 處理器，請改為下載{installer}或{zip}。',
       otherIntel: '如果電腦搭載 Intel 或 AMD 處理器，請改為下載{installer}或{zip}。',
       copy: '複製', copied: '已複製',
@@ -402,7 +402,7 @@ export const content = brandTranslations({
       meta: '{appName}已釋出的所有版本，附釋出說明和下載連結。'
     },
     beta: {
-      title: '測試計畫',
+      title: '測試版本',
       heading: '試用測試版',
       meta: '在網頁、Android、iPhone、iPad、Mac、Windows 或 Linux 上試用{appName}測試版。',
       intro: '測試版可能會出問題，所以請先{backup}。{report}。',
@@ -412,7 +412,7 @@ export const content = brandTranslations({
       joinPlay: '在 Google Play 加入測試版',
       joinTestFlight: '在 TestFlight 加入測試版',
       getFlatpak: '下載測試版 Flatpak',
-      getWindows: '下載 Windows 測試版',
+      getWindows: '下載 Windows {architecture} 測試版',
       getMac: '下載 Mac 測試版',
       notes: {
         android: '加入後，在 Google Play 安裝或更新{appName}。測試版會取代正式版。',
@@ -507,7 +507,7 @@ export const content = brandTranslations({
       title: '다운로드', heading: '모든 플랫폼에서 무료', intro: "개선할 점이 있으면 {feedback}.", feedback: "GitHub에서 알려 주세요",
       platforms: ["iPhone 및 iPad", 'Android', 'Linux', 'Windows', 'macOS'], otherPlatforms: '다른 플랫폼', web: '웹', downloadFor: '{version} 다운로드 · {platform}', openWebApp: '웹 앱 열기',
       variants: { apk: 'APK', flatpak: 'Flatpak', x64: 'x64', arm64: 'ARM64', x64Zip: 'x64 ZIP', arm64Zip: 'ARM64 ZIP', appleSilicon: 'Apple 실리콘' },
-      installer: '설치 프로그램', zip: 'ZIP', dmg: 'DMG', installers: { x64: 'x64 설치 프로그램', arm64: 'ARM64 설치 프로그램' },
+      installer: '{architecture} 설치 프로그램', dmg: 'DMG', installers: { x64: 'x64 설치 프로그램', arm64: 'ARM64 설치 프로그램' },
       otherArm: 'Snapdragon 같은 ARM 프로세서를 쓰는 PC라면 대신 {installer}이나 {zip}을 내려받으세요.',
       otherIntel: 'Intel 또는 AMD 프로세서를 쓰는 PC라면 대신 {installer}이나 {zip}을 내려받으세요.',
       copy: '복사', copied: '복사됨',
@@ -522,7 +522,7 @@ export const content = brandTranslations({
       meta: '지금까지 출시된 {appName}의 모든 버전과 릴리스 노트, 다운로드 링크.'
     },
     beta: {
-      title: '베타 프로그램',
+      title: '베타 버전',
       heading: '베타 사용해 보기',
       meta: '웹, Android, iPhone, iPad, Mac, Windows, Linux에서 {appName} 베타를 사용해 보세요.',
       intro: '베타는 불안정할 수 있으니 먼저 {backup}. {report}.',
@@ -532,7 +532,7 @@ export const content = brandTranslations({
       joinPlay: 'Google Play에서 베타 참여하기',
       joinTestFlight: 'TestFlight에서 베타 참여하기',
       getFlatpak: '베타 Flatpak 다운로드',
-      getWindows: 'Windows용 베타 다운로드',
+      getWindows: 'Windows {architecture}용 베타 다운로드',
       getMac: 'Mac용 베타 다운로드',
       notes: {
         android: '참여한 다음 Google Play에서 {appName}를 설치하거나 업데이트하세요. 베타가 정식 버전을 대신합니다.',

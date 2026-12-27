@@ -117,8 +117,8 @@ for (const locale of Object.keys(languages)) {
     const pickFiles = [...page.matchAll(/<div class="pick-files"(?: data-architecture="(\w+)")?( hidden)?[^>]*>([\s\S]*?)<\/div>/g)].map(([, architecture = '', hidden, body]) => [architecture, !!hidden, [...body.matchAll(/<a class="button" href="([^"]+)"[^>]*>(?:<svg[\s\S]*?<\/svg>)?([^<]+)<\/a>/g)].map(([, url, label]) => [url, label])]);
     assert.deepEqual(pickFiles, [
       ['', false, [[`${download}/v1.0.2/capycanvas-1.0.2-android.apk`, variants.apk]]],
-      ['x64', false, [[windowsFile('x64-setup.exe'), escapeText(t.download.installer)], [windowsFile('x64.zip'), t.download.zip]]],
-      ['arm', true, [[windowsFile('arm64-setup.exe'), escapeText(t.download.installer)], [windowsFile('arm64.zip'), t.download.zip]]],
+      ['x64', false, [[windowsFile('x64-setup.exe'), escapeText(t.download.installer.replace('{architecture}', variants.x64))], [windowsFile('x64.zip'), escapeText(variants.x64Zip)]]],
+      ['arm', true, [[windowsFile('arm64-setup.exe'), escapeText(t.download.installer.replace('{architecture}', variants.arm64))], [windowsFile('arm64.zip'), escapeText(variants.arm64Zip)]]],
       ['', false, [[`${download}/v1.0.2/capycanvas-1.0.2-macos-arm64.dmg`, t.download.dmg]]],
     ], 'Under each store badge, the platform\'s own files; Windows shows those for an Intel or AMD PC until the page finds an ARM processor');
     const lines = [...page.matchAll(/<p class="pick-note" data-architecture="(\w+)"( hidden)?[^>]*>([\s\S]*?)<\/p>/g)].map(([, architecture, hidden, body]) => [architecture, !!hidden, [...body.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(([, url, label]) => [url, label])]);
@@ -136,13 +136,13 @@ for (const locale of Object.keys(languages)) {
       ['other', 'https://editor.capycanvas.art/'],
     ]);
     assert.match(page, /<div data-platform="linux" hidden[^>]*><a [^>]+>[\s\S]*?<\/a><div class="command"/);
-    assert.deepEqual([...page.matchAll(/<code[^>]*>([\s\S]*?)<\/code>/g)].map(([, command]) => command.replace(/<[^>]+>/g, '')), [`flatpak install --from ${flatpakRef}`]);
+    assert.deepEqual([...page.matchAll(/<code[^>]*>([\s\S]*?)<\/code>/g)].map(([, command]) => command.replace(/<[^>]+>/g, '')), [`flatpak install ${flatpakRef}`]);
     assert.ok(page.includes(`data-copy="${escape(t.download.copy)}" data-copied="${escape(t.download.copied)}" title="${escape(t.download.copy)}" aria-label="${escape(t.download.copy)}"`));
     assert.ok(page.includes(`>${escapeText(t.download.downloadFor.replace('{version}', '1.0.2').replace('{platform}', 'Linux Flatpak'))}</a>`));
     assert.ok(!page.includes(escapeText(t.versions.released.replace('{date}', new Intl.DateTimeFormat(t.lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date('2026-10-02T12:00:00Z'))))), 'The release date is left to Past versions');
     assert.ok(!page.includes('SHA256SUMS'));
     assert.ok(page.includes(`href="/${prefix(locale)}download/past-versions/"`));
-    assert.ok(page.includes(`href="${releasesUrl}"`));
+    assert.ok(!page.includes(`href="${releasesUrl}"`));
     assert.doesNotMatch(page, /whats-new|release-notes/);
     assert.doesNotMatch(page, /onclick|javascript:|alert\(/);
     assert.doesNotMatch(page, neverOffered);
@@ -213,7 +213,7 @@ for (const locale of Object.keys(languages)) {
     assert.ok(downloadHtml.includes(`<meta name="description" content="${escape(t.download.meta)}">`));
     assert.match(page, new RegExp(`<p class="lead"[^>]*>${lead(t.download)}</p>`));
     for (const url of ['https://apps.apple.com/app/id6819141246','https://play.google.com/store/apps/details?id=art.capycanvas.editor','https://apps.microsoft.com/detail/9N1DDPKRFXHK','https://apps.apple.com/app/id6819141246?platform=mac']) assert.ok(page.includes(`href="${url}"`));
-    assert.ok(page.includes(`href="${releasesUrl}"`));
+    assert.ok(!page.includes(`href="${releasesUrl}"`));
     assert.ok(page.includes(`href="/${prefix(locale)}download/past-versions/"`));
     assert.doesNotMatch(page, /releases\/download\/|class="whats-new"|class="pwa"/);
     assert.deepEqual([...page.matchAll(/<div data-platform="(\w+)" hidden[^>]*><a [^>]*href="([^"]+)"/g)].map(([, platform, url]) => [platform, url]), [
