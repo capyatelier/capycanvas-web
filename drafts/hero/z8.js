@@ -1,0 +1,2 @@
+for (let i = 0; i < 16; i++) { await d.key('z', ['control']); await wait(.15); } await wait(.3); hairs.splice(8, 1);
+await dot.place([1200, 700]); await fly(await faceOf(/^button: Pointy/)); await dot.tap(.06); await wait(.4); await px(18); await rgb('20130d'); await dot.place([1130, 600]); await gone(); await wait(2); await shot('k-1'); return [hairs.length, await rows(/layer row|button: Undo/)];

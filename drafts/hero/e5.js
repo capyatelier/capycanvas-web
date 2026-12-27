@@ -1,0 +1,3 @@
+await click({ pattern: /^Palette$/, role: 'menuitemcheckbox' }); await wait(.4); if ((await rows(/menuitemcheckbox/)).length) await d.key('Escape'); await wait(.4); await shot('k-1');
+const back = await putBack(); await rgb('ffffff'); await px(128); await dot.place([1330, 250]); await gone(); await wait(4); await shot('v3-dstart');
+const f = await film('dahlia3', async () => { await slowly(2.2, async k => { ctx.K = k; await fly([1567, 34], { seconds: .4 }); await dot.drag([300, 560], { seconds: .85 * K, press: .05, ease: 'early' }); await wait(.15 * K); await bloomAll(); await fly([1440, 690], { seconds: .6 }); ctx.K = 1; }); }, { lead: .3, tail: 1.8, quicken: 1.4 }); await shot('v3-d6'); return [back, f];

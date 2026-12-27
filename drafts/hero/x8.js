@@ -1,0 +1,2 @@
+await d.key('z', ['control']); await wait(.5); await mouseDrag([141, 692], [1370, 610]); await wait(.7); const out = [];
+await secondary([260, 379]); out.push(await rows(/menuitem/)); await click({ pattern: /^Large$/ }).catch(() => out.push('no large')); await wait(.7); if ((await rows(/menuitem/)).length) { await d.key('Escape'); await wait(.3); } await shot('k-1'); out.push(await rows(/^button: Brush color/)); return out;

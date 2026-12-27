@@ -1,0 +1,3 @@
+const h = await rows(/textbox/); const t = h.find(l => /ex/.test(l)); let how = 'none';
+if (t) { const m = t.match(/\[(\d+),(\d+),(\d+),(\d+)\]/).slice(1).map(Number); await d.mouse('mousePressed', [m[0] + m[2] / 2, m[1] + m[3] / 2], 1); await d.mouse('mouseReleased', [m[0] + m[2] / 2, m[1] + m[3] / 2], 0); await wait(.3); await d.key('a', ['control']); await d.type('B2583A'); await d.key('Enter'); await wait(.4); how = t; }
+await click({ pattern: /^Use Color$/, role: 'button' }); await wait(.6); await click({ pattern: /^Create$/, role: 'button' }); await d.until(d.has(/^Drawing canvas$/), 15000); await wait(2); await space('Sketch').catch(() => 0); await invoke('fill_view'); await wait(.5); await gone(); await shot('k-1'); return [how];

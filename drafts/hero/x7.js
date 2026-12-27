@@ -1,0 +1,1 @@
+const t = Date.now(); await dot.place([1567, 34]); await dot.drag([260, 480], { seconds: .8, press: .05, ease: 'early' }); await wait(.8); const a = await rows(/^button: Brush color/); await mouseDrag([821, 288], [1370, 610]); await wait(.6); await shot('k-1'); return [Date.now() - t, a, await rows(/^button: Watercolor/)];

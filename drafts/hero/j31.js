@@ -1,0 +1,5 @@
+await layer('Domain Warp').catch(() => 0); await wait(.3); await tapAt(/^button: New layer/); await wait(.5); const l = await rows(/layer row/); await space('Sketch'); await wait(.5); await invoke('fill_view'); await wait(.4); await pick('Double-Loaded Acrylic Flat'); await px(15); await wait(.4);
+ctx.thinning = s => Math.min(1, .82 + s * 1.4) * (1 - .34 * s) * (s > .84 ? Math.max(.05, 1 - ((s - .84) / .16) ** 1.4) : 1);
+ctx.tA = () => replay(167, [757, 196], [452, 186], { part: [.41, .905], anchor: .42, seconds: 1.9, force: 1, shape: thinning }); ctx.tB = () => replay(166, [776, 262], [505, 620], { part: [.775, .955], seconds: 1.75, force: 1, shape: thinning });
+await dot.place([640, 130]); await gone(); await wait(3); const f = await film('jelly', async () => { await slowly(2.2, async k => { ctx.K = k; await wait(.35 * k); await go(tA(), { fly: { seconds: .45 }, hover: .06 }); await go(tB(), { fly: { seconds: .6, arc: -.1 }, hover: .05 }); await fly([690, 860], { seconds: .55 }); await wait(2.1 * k); ctx.K = 1; }); }, { lead: .05, tail: .05 });
+await shot('k-1'); return [l, f];

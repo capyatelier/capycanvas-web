@@ -1,0 +1,1 @@
+await tapAt(/^button: Filters panel/); await wait(.4); const h = [await rows(/^listitem: Halftone/)]; await shot('k-1'); await tapAt(/^button: Filters panel/); await wait(.4); h.push(typeof peckUp, typeof peck, await rows(/toolbar: Tool/)); return h;

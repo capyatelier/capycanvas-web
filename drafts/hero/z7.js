@@ -1,0 +1,3 @@
+await fly(await faceOf(/^button: Pointy/)); await dot.tap(.06); await wait(.6); const m = (await boxes(/^button: More/)).find(q => q.y > 1000); if (m) { await dot.place([m.x + m.w / 2, m.y + m.h / 2]); await dot.tap(.06); await wait(.6); await tapAt(/^menuitemcheckbox: Show tool settings bar/); await wait(.6); if ((await rows(/menuitem/)).length) await d.key('Escape'); await wait(.3); }
+await px(18); await rgb('20150f'); ctx.K = 1; for (const h of hairs) await whisk(h); await shot('v3-w2');
+await fly(await faceOf(/^button: Spott/)); await dot.tap(.06); await wait(.4); await px(64); await rgb('20130d'); await tache(); await fly([1190, 760]); await shot('v3-w3'); return [!!m, await rows(/button: (Spott|Pointy|More)/)];

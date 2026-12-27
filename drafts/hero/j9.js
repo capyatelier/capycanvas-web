@@ -1,0 +1,6 @@
+await d.key('Escape'); await wait(.4);
+ctx.editor = async name => { await pick(name); await wait(.4); await dot.place([1318, 32]); await dot.tap(); await wait(.8); if (!(await rows(/Edit Brush/)).length) { await dot.tap(); await wait(.8); } await click({ pattern: /^Edit Brush/, role: 'button' }); await wait(1); };
+ctx.setAt = async (label, share) => { const s = (await boxes(new RegExp('^slider: ' + label + '$'))).filter(b => b.x > 1000)[0]; if (!s) return label + ' missing'; const at = [s.x + 2 + (s.w - 4) * share, s.y + s.h / 2]; await d.mouse('mouseMoved', at, 0); await d.mouse('mousePressed', at, 1); await wait(.1); await d.mouse('mouseReleased', at, 0); await wait(.4); return label; };
+await editor('G-Pen'); await click({ pattern: /^Engine$/, role: 'combobox' }); await wait(.5); await click({ pattern: /^Stamp$/, role: 'menuitemradio' }); await wait(.8); await click({ pattern: /^Blending$/, role: 'tab' }); await wait(.6);
+const r = [await setAt('Burnt edge', 1), await setAt('Wet edge', .8)]; await click({ pattern: /^More settings/, role: 'button' }).catch(() => 0); await wait(.5); await gone(); await shot('v3-j2');
+return [r, (await labels()).filter(l => /slider|combobox/.test(l) && /\[1[1-9]\d\d,/.test(l))];

@@ -1,0 +1,11 @@
+await undo(2); await wait(.3);
+ctx.curl = (pts, turns, r0, dir) => { const [a, b] = pts.slice(-2), h = Math.atan2(b[1] - a[1], b[0] - a[0]), out = [...pts]; let p = b, ang = h; const n = Math.round(turns * 18); for (let i = 0; i < n; i++) { const r = r0 * Math.pow(1 - i / n, .8) + 7; ang += dir * 6.283 / 18; p = [p[0] + Math.cos(ang) * r * .349, p[1] + Math.sin(ang) * r * .349]; out.push(p); } return out; };
+ctx.upper = curl(flow([956, 218], [250, 400], { waves: 1.75, high: 96, phase: .5, sag: -30, quicken: .85 }), 1.15, 62, 1);
+ctx.lower = curl(flow([1016, 300], [330, 740], { waves: 1.6, high: 104, phase: .1, sag: 40, quicken: .85 }), 1.25, 66, 1);
+ctx.thin = (w, s) => Math.pow(1 - s, .55) * (.8 + .24 * Math.sin(w + s * 17)) + .015;
+ctx.tent = (pts, seed, seconds, w, force) => natural(pts, { seed, seconds, force, shape: s => thin(w, s), taper: [.02, .05], floor: .01, wobble: 3.5, start: .3, finish: .8, turn: .6 });
+const still = async (brush, c1, c2, w) => { await pick(brush); await px(w); await rgb(c1); const a = tent(upper, 11, 1.8, 1, [.7, .95]); await dot.glide(a.path[0], .2); await dot.stroke(a.path, a.o); await rgb(c2); const b = tent(lower, 23, 2, 3, [.75, 1]); await dot.glide(b.path[0], .2); await dot.stroke(b.path, b.o); await wait(.3); };
+await still('G-Pen', 'f6cf5e', 'f08d72', 26); await shot('j5'); await undo(2);
+await still('Wet Ink', 'f6cf5e', 'f08d72', 30); await shot('j6'); await undo(2);
+await still('Thick Oil Paint', 'f6cf5e', 'f08d72', 34); await shot('j7'); await undo(2);
+return await rows(/Undo|Redo/);

@@ -1,0 +1,4 @@
+const { readFile } = await import('node:fs/promises'); const get = async (f, a, z) => { const s = await readFile('/mnt/localssd/hero-redo/' + f, 'utf8'); const i = s.indexOf(a), j = z ? s.indexOf(z, i) : s.length; if (i < 0 || j < 0) throw new Error(f + a); return s.slice(i, j); };
+const run = async code => new ((async () => {}).constructor)('ctx', `with (ctx) {${code}\n}`)(ctx);
+await run(await get('d1.js', 'ctx.flicks', 'ctx.petals')); await run(await get('d1.js', 'ctx.petal1', '\n')); await run(await get('d7.js', 'ctx.syn', 'ctx.flower')); await run(await get('d5.js', 'ctx.wipe', 'const w =')); await run(await get('s0.js', 'ctx.slide', '\n'));
+await openDoc('Mandala'); await wait(.5); await space('Paint'); await pick('Kaleidoscope'); await wait(.6); const v = await rows(/^slider|^checkbox|^switch|combobox/); const c = [await value('Segments', 14), await value('Center X', 62)]; const l = await rows(/layer row/); await shot('k-1'); return [v, c, l];

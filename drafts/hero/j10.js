@@ -1,0 +1,6 @@
+await d.key('Escape'); await wait(.4); await editor('Flooded Reed Pen'); await click({ pattern: /^Engine$/, role: 'combobox' }); await wait(.5); await click({ pattern: /^Stamp$/, role: 'menuitemradio' }); await wait(.8); await click({ pattern: /^Blending$/, role: 'tab' }); await wait(.6);
+await click({ pattern: /^Blend mode$/, role: 'combobox' }); await wait(.4); await click({ pattern: /^Normal$/, role: 'menuitemradio' }); await wait(.5);
+const r = [await setAt('Burnt edge', 1), await setAt('Wet edge', .3), await setAt('Threshold', .3)]; await click({ pattern: /^More settings/, role: 'button' }).catch(() => 0); await wait(.5);
+const l = (await labels()).filter(l => /slider|combobox|switch/.test(l) && /\[1[1-9]\d\d,/.test(l)).map(l => l.split(' [')[0]); await gone(); await shot('v3-j2');
+const tabs = {}; for (const t of ['Tip', 'Texture', 'Mixing', 'Dynamics']) { await click({ pattern: new RegExp('^' + t + '$'), role: 'tab' }); await wait(.4); tabs[t] = (await labels()).filter(l => /slider|combobox|switch/.test(l) && /\[1[1-9]\d\d,/.test(l)).map(l => l.split(' [')[0]); if (t === 'Tip') await shot('v3-j3'); }
+await d.key('Escape'); await wait(.3); await px(15); await rgb('f3b93c'); await go(replay(167, [880, 300], [330, 240], { part: [.41, .9], anchor: .42, seconds: 1.2, force: .95 })); await gone(); await wait(.6); await shot('v3-j1'); return [r, l, tabs];

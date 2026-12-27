@@ -1,0 +1,7 @@
+const x = await mid(/^button: Cancel/); if (x) { await dot.place(x); await dot.tap(.06); await wait(.5); }
+await seed([["/mnt/localssd/hero-redo/art/Riparium Photo.png", "", "Riparium.png"]]); await click({ pattern: /^Close Riparium$/, role: 'button' }).catch(() => 0); await wait(.8);
+await click({ pattern: /^Gallery/, role: 'button' }); await d.until(d.has(/^New drawing$/, 'button'), 8000); await wait(.6);
+const gone1 = await d.evaluate(`(async () => { const g = await (await navigator.storage.getDirectory()).getDirectoryHandle('capy-gallery'); const o = []; for (const n of ['Riparium.capy']) try { await g.removeEntry(n); o.push(n); } catch (e) { o.push(e.name); } return o; })()`);
+await importArt('Riparium.png'); await wait(1); await space('Photo'); await wait(.6); const t1 = await d.evaluate('document.title'); await closeOthers(t1.replace('• ', '').split(' — ')[0]).catch(e => e.message); await wait(.5);
+await pick('Curves').catch(() => choose('Curves')); await wait(.8); await click({ pattern: /^All filters/ }).catch(() => 0); await wait(.5); const b1 = await mid(/^menuitemradio: Blur/); if (b1) { await dot.place(b1); await dot.tap(.06); await wait(.6); } await d.key('h'); await wait(.3); await invoke('fill_view'); await wait(1); await dot.place([1130, 560]); await wait(1); await shot('v3-c1');
+return [gone1, t1, await d.evaluate('document.title'), await rows(/tab:|: Bloom/)];

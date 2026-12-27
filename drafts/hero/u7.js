@@ -1,0 +1,5 @@
+await putBack().catch(() => 0); for (let i = 0; i < 2; i++) { await d.key('Escape'); await wait(.2); } await click({ pattern: /^Gallery/, role: 'button' }); await d.until(d.has(/^New drawing$/, 'button'), 8000); await wait(.8); await click({ pattern: /^New drawing$/, role: 'button' }); await wait(1);
+const field = async (re, v) => { await click({ pattern: re, role: 'textbox' }); await wait(.2); await d.key('a', ['control']); await d.type(String(v)); await d.key('Tab'); await wait(.3); };
+await field(/^Name$/, 'Paint'); await click({ pattern: /^Unit$/, role: 'combobox' }); await wait(.4); await click({ pattern: /^(px|Pixels|pixels)$/i }); await wait(.4); await field(/^Width$/, 2880); await field(/^Height$/, 2160);
+await click({ pattern: /^(Cold press|Canvas|Smooth|Rough|Drawing)$/, role: 'button' }); await wait(.5); await click({ pattern: /^Canvas$/, role: 'radio' }); await wait(.3); await click({ pattern: /^Use Texture$/, role: 'button' }); await wait(.6);
+await shot('k-1'); await click({ pattern: /^(Natural white|White)$/, role: 'button' }); await wait(.6); await shot('k-2'); return [await rows(/textbox|Use Color/)];

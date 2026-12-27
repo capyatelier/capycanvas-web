@@ -1,0 +1,3 @@
+const V = async () => (await d.evaluate(`[...document.querySelectorAll('.ctk-a11y [role=slider]')].filter(e=>/Radius|Strength|Levels/.test(e.getAttribute('aria-label'))).map(e=>e.getAttribute('aria-label')+' '+(e.getAttribute('aria-valuetext')||e.getAttribute('aria-valuenow'))).join('; ')`)), out = [];
+await dot.place([618, 94]); await grab([650, 94], .7); await wait(.5); out.push(await V()); await shot('k-1'); await tapAt(/^button: Apply /); await wait(.4);
+await tapAt(/^button: Filters panel/); await tapAt(/^listitem: Posterize/); await wait(.4); await tapAt(/^button: Filters panel/); await wait(.4); out.push(await V(), (await d.labels()).filter(l => { const m = l.match(/\[(\d+),(\d+),/); return m && +m[2] > 70 && +m[2] < 110; })); await shot('k-2'); return out;

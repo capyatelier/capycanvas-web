@@ -1,0 +1,1 @@
+const out = []; await click({ pattern: /^Texture$/, role: 'button' }); await wait(.6); await click({ pattern: /^Cold press$/ }); await wait(.6); out.push(await value('Texture visibility', 60)); await shot('k-1'); return out;

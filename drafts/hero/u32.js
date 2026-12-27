@@ -1,0 +1,2 @@
+await space('Sketch'); await wait(.5); const h = await hideFullScreen(d, ['Sketch']).catch(e => String(e).slice(0, 80)); await invoke('fill_view'); await wait(.4); await dot.place([700, 1050]);
+for (const [i, hex] of ['7c4cc4', '0f7f92', '171a55'].entries()) { await rgb(hex); await dot.stroke([[700, 1000 + 10 * i], [740, 1000 + 10 * i]], { seconds: .12, pressure: () => .5 }); await wait(.1); } await wait(.3); await shot('k-1'); return [h, await rows(/^button: /)];

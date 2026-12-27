@@ -1,0 +1,2 @@
+await click({ pattern: /^Brush size$/, role: 'menuitemcheckbox' }); await wait(.5); await d.key('Escape'); await wait(.4); await undo(7); await wait(.5);
+await pick('Clear Water'); await px(255); await pick('Round Watercolor'); await px(190); await rgb('fa7860'); await wait(.3); await dot.place([1370, 610]); await dot.tap(); await wait(.8); await shot('w14'); return [await rows(/slider|Watercolor/), await rows(/olor/)];

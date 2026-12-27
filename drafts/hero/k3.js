@@ -1,0 +1,5 @@
+const x = await mid(/^button: Cancel/); if (x) { await dot.place(x); await dot.tap(.06); await wait(.6); }
+for (let i = 0; i < 14; i++) { const p = await d.evaluate(`[...document.querySelectorAll('.ctk-a11y [aria-label^="Undo"]')].map(e=>!!e.disabled||e.getAttribute('aria-disabled')==='true').join()`); if (p === 'true') break; await undo(1); await wait(.35); }
+await seed([["/mnt/localssd/hero-redo/art/Capybara Warm.png", "", "Capybara.png"]]); await pasteImage('Capybara.png'); await wait(2);
+await dot.place([294, 119]); await dot.drag([806, 455], { seconds: .8 }); await wait(.4); await dot.place([1060, 640]); await dot.drag([1312, 590], { seconds: .7 }); await wait(.4); await dot.place(await mid(/^button: Apply transform/)); await dot.tap(.06); await wait(1); await shot('k-1');
+const out = [await addFilter('Artistic', 'Painterly')]; await setBar('Radius', .7); out.push(await vals()); await shot('k-2'); await okay(); out.push(await addFilter('Artistic', 'Posterize')); const r = await mid(/^radio: Layer/); if (r) { await dot.place(r); await dot.tap(.06); await wait(.5); } await shot('k-3'); return [out, await rows(/radio|slider: L/)];

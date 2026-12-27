@@ -1,0 +1,4 @@
+await undo(2); await click({ pattern: /^Restart canvas$/, role: 'button' }).catch(() => 0); await wait(3); await space('Sketch').catch(() => 0); await wait(.4); const l = await rows(/Restart|error|requires/); await pick('Flooded Reed Pen'); await invoke('fill_view'); await wait(.4);
+await space('Paint'); const lay = await rows(/layer row/); await layer('Layer 3'); await space('Sketch'); await invoke('fill_view'); await wait(.5); await px(16); await rgb('ffcb48'); await dot.place([760, 110]); await gone(); await wait(5); await shot('v3-j5');
+const f = await film('jelly2', async () => { await slowly(2.2, async k => { ctx.K = k; await wait(.35 * k); await go(tA(), { fly: { seconds: .5 }, hover: .06 }); await go(tB(), { fly: { seconds: .72, arc: -.1 }, hover: .05 }); await fly([420, 760], { seconds: .55 }); await wait(2.1 * k); ctx.K = 1; }); }, { lead: .05, tail: .05 });
+await shot('v3-j4'); return [l, lay, f];

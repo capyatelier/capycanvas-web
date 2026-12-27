@@ -1,0 +1,2 @@
+for (let i = 0; i < 6; i++) { await d.key('z', ['control']); await wait(.2); } await d.key('d', ['control']); await wait(.3);
+await tapAt(/^button: Filters panel/); await wait(.4); await tapAt(/^button: Artistic/); await wait(.4); for (let i = 0; i < 8; i++) { await b.call('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 555, y: 400, deltaX: 0, deltaY: -300 }); await wait(.08); } await wait(.4); const h = [await rows(/^listitem: Halftone/)]; await tapAt(/^button: Filters panel/); await wait(.5); await shot('k-1'); return h;

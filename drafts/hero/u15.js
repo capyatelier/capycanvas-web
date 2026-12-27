@@ -1,0 +1,2 @@
+for (let i = 0; i < 9; i++) { await d.key('z', ['control']); await wait(.15); } await dot.place([700, 1010]); await px(260); await gone(); await wait(3); await shot('k-3');
+const f = await film('h-mess', async () => { await slowly(2, async k => { ctx.K = k; await wait(.2 * k); await lastMedium(); await resize(260, 130); await small(); await fly([1420, 860], { seconds: .7 }); await wait(1.7 * k); ctx.K = 1; }); }, { lead: .05, tail: .05 }); await shot('k-1'); return f;

@@ -1,0 +1,1 @@
+const r = await d.evaluate('Object.keys(window.__files || {}).join()').catch(() => ''); return [r, String(ctx.importArt).slice(0, 900), String(ctx.openDoc).slice(0, 500), String(ctx.gallery).slice(0, 300)];

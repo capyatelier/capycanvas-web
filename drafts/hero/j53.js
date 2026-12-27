@@ -1,0 +1,1 @@
+await S([[600, 600], [900, 500], [1100, 600]], { seconds: .5 }); await wait(.6); await d.key('Tab'); await wait(.8); await shot('k-1'); return [await rows(/alert|status|dialog|Restart|toast|Finish|slider|toolbar: Tool/)];

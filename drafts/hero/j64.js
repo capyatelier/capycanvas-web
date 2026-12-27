@@ -1,0 +1,1 @@
+const f = await mid(/^button: Full Screen/); await secondary(f); await wait(.5); await tapAt(/^menuitem: Customize Title Bar/); await wait(.8); await shot('k-1'); return await rows(/dialog|switch|checkbox|listitem|button: (Done|Close|Remove|Hide|Reset)|Full/);

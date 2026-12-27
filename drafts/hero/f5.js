@@ -1,0 +1,2 @@
+const back = await putBack(); await wipe(); await space('Paint'); await pick('Kaleidoscope'); await wait(.5); const c = [await value('Segments', 14), await value('Center X', 62)]; await layer('Mandala'); await space('Sketch'); await invoke('fill_view'); await wait(.4); await pick('Acrylic Round'); await wait(.4); await slide('Color pickup', .4);
+await rgb('ffffff'); await px(150); await dot.place([1330, 250]); await gone(); await wait(4); await shot('v4-fs'); const f = await film('dahlia4', takeFlower, { lead: .4, tail: 2 }); await shot('v4-f1'); return [back, c, f];

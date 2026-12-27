@@ -1,0 +1,1 @@
+const a = await shown(); const z = await rows(/Zen/); await dot.place([32, 32]); await dot.tap(.06); const c = await shown(); await shot('k-1'); await dot.tap(.06); const e = await shown(); await shot('k-2'); return [a, z, c, e];

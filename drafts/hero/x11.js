@@ -1,0 +1,1 @@
+await dot.place([32, 32]); await dot.tap(.06); await wait(.8); await space('Paint'); await wait(.5); await layer('Paper'); await wait(.5); await shot('k-1'); return (await labels()).filter(l => { const m = l.match(/\[(\d+),(\d+),/); return m && +m[1] > 1265 && +m[2] > 290 && +m[2] < 640; });

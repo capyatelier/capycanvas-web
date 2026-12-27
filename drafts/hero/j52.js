@@ -1,0 +1,1 @@
+const log = [await rows(/Layers panel|toolbar/)]; await mouseDrag([1567, 1181], [30, 560]); await wait(.8); log.push(await rows(/slider: Brush/)); await d.key('Tab'); await wait(1); log.push(await rows(/Layers panel|toolbar|slider/)); await shot('k-1'); return log;

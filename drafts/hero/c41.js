@@ -1,0 +1,2 @@
+await seed([["/mnt/localssd/hero-redo/art4/Capybara.png", "", "Capybara.png"]]);
+await click({ pattern: /^Gallery/, role: 'button' }); await d.until(d.has(/^New drawing$/, 'button'), 8000); await wait(.8); await importArt('Bridge.jpg'); await wait(.6); await space('Sketch'); await wait(.4); await invoke('fill_view'); await wait(.5); await pick('Pencil').catch(() => 0); await wait(.4); await pasteImage('Capybara.png'); await wait(2); await shot('k-1'); return [await d.evaluate('document.title'), await rows(/button: (Apply|Cancel|.*handle|.*corner)|slider/)];

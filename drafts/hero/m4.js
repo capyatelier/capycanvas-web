@@ -1,0 +1,1 @@
+await click({ pattern: /^Canvas$/, role: 'radio' }); await wait(.3); await click({ pattern: /^Use Texture$/, role: 'button' }); await wait(.6); await click({ pattern: /^Natural white$/, role: 'button' }); await wait(.6); const c = await rows(/button|radio/); await shot('v3-m0'); return c.slice(-30);

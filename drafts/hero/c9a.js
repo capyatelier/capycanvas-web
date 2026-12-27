@@ -1,0 +1,1 @@
+await hideFullScreen(d, ['workspace.photo']).catch(async () => { await hideFullScreen(d, ['Photo']); }); await wait(.5); await dot.place([1130, 560]); await wait(.5); await shot('v3-c1'); return await rows(/Full Screen|tab:/);

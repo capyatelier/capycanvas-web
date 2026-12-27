@@ -1,0 +1,3 @@
+const out = []; await closeOthers('Riparium').catch(e => out.push(String(e).slice(0, 150))); await wait(.6); const q = await rows(/dialog|button: (Discard|Don|Close without|Close All|Save)/); out.push(q);
+await pick('Curves').catch(e => out.push(String(e).slice(0, 150))); await wait(.8); const f = await mid(/^button: Full Screen/); if (f) { await secondary(f); await wait(.5); out.push(await rows(/menuitem/)); const k = await mid(/^menuitem: (Remove|Hide)/); if (k) { await dot.place(k); await dot.tap(.06); await wait(.6); } else await d.key('Escape'); }
+await invoke('fill_view'); await dot.place([1130, 620]); await wait(.6); await shot('k-1'); out.push(await rows(/tab:|listitem: (Bloom|Tone|Blur)|slider|Curve/)); return out;

@@ -1,0 +1,3 @@
+const x = (await boxes(/^button: Cancel \[/))[0]; if (x) { await dot.place([x.x + 18, x.y + 18]); await dot.tap(); await wait(.8); }
+await space('Paint'); if (!(await rows(/layer row/)).length) { await click({ pattern: /^Layers$/, role: 'button' }); await wait(.6); } let l = await rows(/layer row/); for (let i = 0; i < 6 && l.length > 1; i++) { await undo(1); await wait(.4); l = await rows(/layer row/); }
+await space('Sketch'); await invoke('fill_view'); await wait(.4); await d.key('v', ['control']); await wait(3.5); await dot.place([560, 300]); await wait(.3); await shot('p0'); return [l, await rows(/transform/)];

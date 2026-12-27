@@ -1,0 +1,1 @@
+await secondary([1370, 610]); await wait(.6); for (let i = 0; i < 8; i++) { await b.call('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 1380, y: 500, deltaX: 0, deltaY: 500 }); await wait(.08); } await wait(.3); await tapAt(/^menuitem: Put back/); await wait(.8); return await rows(/^button: Brush \[|layer row/);

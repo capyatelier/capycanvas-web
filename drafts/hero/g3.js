@@ -1,0 +1,2 @@
+const x = await mid(/^button: Cancel selection/); if (x) { await dot.place(x); await dot.tap(.06); await wait(.5); }
+await dot.place([752, 899]); await peck(); await wait(.25); await dot.place([900, 92]); await peckUp([916, 1]); await wait(.3); await shot('k-1'); await dot.place([1590, 80]); await peckUp([1599, 1]); await wait(.3); await dot.place([1599, 899]); await peck(); await wait(.3); await shot('k-2'); return await rows(/lasso|button: (Cancel|Done|Finish|Sketch)/);

@@ -1,0 +1,1 @@
+const out = []; await secondary([1370, 610]); await wait(.4); out.push(await rows(/menuitem/)); await click({ pattern: /^Brush size$/, role: 'menuitemcheckbox' }).catch(e => out.push('x')); await wait(.5); if ((await rows(/menuitem/)).length) { await d.key('Escape'); await wait(.3); } await shot('k-1'); return out;

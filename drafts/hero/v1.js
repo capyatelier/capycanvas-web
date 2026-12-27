@@ -1,0 +1,1 @@
+await importArt('Mandala.png'); await wait(.5); await space('Sketch'); await wait(.4); await hideFullScreen(d, ['Sketch']).catch(e => 0); await invoke('fill_view'); await wait(.5); await shot('k-1'); return [await rows(/Full Screen/), await rows(/layer row/)];

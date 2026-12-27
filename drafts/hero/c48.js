@@ -1,0 +1,3 @@
+const out = []; if ((await rows(/^slider: Levels/)).length) await tapAt(/^button: Cancel /); await wait(.4);
+await tapAt(/^button: Layers panel/); await wait(.4); const m = await mid(/^listitem: Clipboard image.*layer row/); out.push(m); if (m) { await dot.place(m); await dot.tap(.06); await wait(.4); } await shot('k-1'); await tapAt(/^button: Layers panel/); await wait(.3);
+await tapAt(/^button: Filters panel/); await tapAt(/^listitem: Posterize/); await wait(.4); await tapAt(/^button: Filters panel/); await wait(.4); out.push(await rows(/^radio: (Layer|Select|Whole)/)); await shot('k-2'); return out;

@@ -1,0 +1,2 @@
+const out = []; const snap = async n => { await shot('n' + n); out.push([n, await d.evaluate('document.title'), (await labels()).filter(l => /Close |Save|Discard|dialog/i.test(l)).slice(0, 6)]); };
+await space('Paint'); await gallery(); await snap(1); await importArt('Bridge.jpg'); await wait(1); await snap(2); await space('Paint'); await snap(3); await closeOthers('Bridge'); await snap(4); await wait(2); await space('Sketch'); await fill(); await snap(5); await wait(4); await snap(6); return out;

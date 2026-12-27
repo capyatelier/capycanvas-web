@@ -1,0 +1,22 @@
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire('/home/USER/code/velo-drive/web/package.json')('playwright');
+const types = { html: 'text/html', webm: 'video/webm', mp4: 'video/mp4', webp: 'image/webp' };
+const csp = "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'";
+const serve = (root, change) => new Promise(r => { const s = createServer(async (q, a) => { const path = q.url.split('?')[0].slice(1) || 'index.html'; let body = change?.(path); if (body === undefined) body = await readFile(`${root}/${path}`).catch(() => null); if (!body) { a.writeHead(404); return a.end(); } a.writeHead(200, { 'content-type': types[path.split('.').pop()], 'content-security-policy': csp }); a.end(body); }).listen(0, '127.0.0.1', () => r(s)); });
+const shell = await new Promise(r => { const s = createServer((q, a) => { a.writeHead(200, { 'content-type': 'text/html' }); a.end(`<body style="margin:0"><iframe sandbox="allow-scripts allow-same-origin" src="${decodeURIComponent(q.url.slice(2))}" style="border:0;width:100vw;height:100vh"></iframe>`); }).listen(0, '127.0.0.1', () => r(s)); });
+const b = await chromium.launch({ channel: 'chrome' });
+const cases = { 'old page': ['page2'], 'new page': ['page3'], 'webm broken': ['page3', p => p.endsWith('.webm') ? Buffer.from('nope') : undefined], 'both missing': ['page3', p => /clip\//.test(p) ? null : undefined], 'frozen webm': ['page3', undefined, () => { const real = HTMLVideoElement.prototype.getVideoPlaybackQuality, webm = new Set(), make = URL.createObjectURL; URL.createObjectURL = o => { const u = make.call(URL, o); if (o.type === 'video/webm') webm.add(u); return u; }; HTMLVideoElement.prototype.getVideoPlaybackQuality = function () { return webm.has(this.src) ? { totalVideoFrames: 1 } : real.call(this); }; }] };
+await Promise.all(Object.entries(cases).map(async ([name, [root, change, init]]) => {
+  const s = await serve(`/mnt/localssd/hero-redo/${root}`, change), p = await b.newPage({ viewport: { width: 1280, height: 900 } }), bad = [];
+  if (init) await p.addInitScript(init);
+  p.on('pageerror', e => bad.push(e.message)); p.on('console', m => m.type() === 'error' && bad.push(m.text().slice(0, 90)));
+  await p.goto(`http://localhost:${shell.address().port}/?${encodeURIComponent(`http://127.0.0.1:${s.address().port}/index.html`)}`); await p.waitForTimeout(800);
+  const f = p.frames()[1], out = [], count = await f.evaluate(() => document.querySelectorAll('#list video').length), only = name === 'old page' || name === 'new page' ? count : 2;
+  for (let i = 0; i < only; i++) out.push(await f.evaluate(async i => { const v = document.querySelectorAll('#list video')[i]; v.scrollIntoView({ block: 'center' }); const t0 = performance.now(), limit = document.title && 9000; while (performance.now() - t0 < limit) { await new Promise(r => setTimeout(r, 200)); const q = v.getVideoPlaybackQuality(); if (v.currentTime > .6 && q.totalVideoFrames > 12) break; const f = v.parentElement.querySelector('.fail'); if (f && !f.hidden) return f.textContent; } return `${v.currentTime.toFixed(1)}s ${v.getVideoPlaybackQuality().totalVideoFrames}f ${v.parentElement.querySelector('button').textContent} after ${((performance.now() - t0) / 1000).toFixed(1)}s`; }, i));
+  if (name === 'new page') await p.screenshot({ path: '/mnt/localssd/hero-redo/shots/play-new.png' });
+  if (name === 'both missing') await p.screenshot({ path: '/mnt/localssd/hero-redo/shots/play-missing.png' });
+  console.log(name, JSON.stringify(out), [...new Set(bad)].slice(0, 3)); s.close();
+}));
+await b.close(); shell.close(); process.exit(0);

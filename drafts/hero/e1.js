@@ -1,0 +1,5 @@
+const { readFile } = await import('node:fs/promises'); const get = async (f, a, z) => { const s = await readFile('/mnt/localssd/hero-redo/' + f, 'utf8'); const i = s.indexOf(a), j = z ? s.indexOf(z, i) : s.length; if (i < 0 || j < 0) throw new Error(f + a); return s.slice(i, j); };
+const run = async code => new ((async () => {}).constructor)('ctx', `with (ctx) {${code}\n}`)(ctx);
+await run(await get('d1.js', 'ctx.flicks', 'ctx.petals')); await run(await get('d8.js', 'ctx.petals', 'ctx.K = 1;')); await run(await get('d7.js', 'ctx.syn', 'ctx.flower')); await run(await get('d5.js', 'ctx.wipe', 'const w =')); await run(await get('s0.js', 'ctx.slide', '\n'));
+ctx.flower = [['violet', 12, 398, 128, 0], ['purple', 11, 340, 122, 0], ['magenta', 10, 272, 110, 0], ['rose', 8, 204, 98, 0], ['orange', 7, 138, 76, 0], ['amber', 6, 84, 54, 0]];
+await d.key('Escape'); await wait(.3); await openDoc('Mandala'); await wait(.5); await space('Sketch'); await wait(.5); await invoke('fill_view').catch(() => 0); await wait(.5); await shot('k-1'); return [Object.keys(ctx).filter(k => /petal|wipe|slide|usePal|putBack|dip|flicks|^C$/.test(k)), await d.evaluate('document.title')];

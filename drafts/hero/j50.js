@@ -1,0 +1,21 @@
+ctx.S = (pts, o = {}) => go(sweep(pts, { speed: 2600, ...o }), { fly: { seconds: o.hop ?? .3 }, hover: .02 });
+ctx.tint = async (name, o = {}) => { const [x, y] = wood[name]; await fly([x / 1.2 - 26 + (Math.random() - .5) * 6, y / 1.2 + (Math.random() - .5) * 6], { seconds: .34, ...o }); await dot.tap(.045 * K); };
+ctx.canvasMess = async () => {
+  await tint('indigo', { seconds: .3 }); await S([[40, 930], [330, 860], [620, 960], [980, 900], [1330, 990], [1570, 890]], { seconds: .7 });
+  await tint('teal'); await S([[60, 130], [380, 60], [340, 270], [660, 120], [590, 340], [830, 210]], { seconds: .8 });
+  await tint('red'); await S([[1560, 520], [1330, 680], [1520, 760], [1240, 830], [1430, 930]], { seconds: .65 });
+  await tint('sky'); await S([[1570, 80], [1270, 50], [1430, 230], [1050, 120], [1240, 340], [1520, 380]], { seconds: .75 });
+  await tint('ochre'); await S([[330, 700], [540, 520], [790, 690], [1000, 480], [1230, 590]], { seconds: .7 }); await tint('prussian'); await S([[90, 1130], [420, 1080], [760, 1140], [1130, 1090], [1540, 1140]], { seconds: .55 });
+  await resize(560, 260); await pickupTo();
+  await tint('indigo'); await S([[560, 600], [580, 360], [790, 230], [1040, 290], [1120, 500], [990, 700], [740, 720]], { seconds: .85 }); await go(scrub([1010, 330], 40, 300, 150, 5, { pace: 1.1, seed: 5 }));
+  await tint('teal'); await go(scrub([760, 400], -34, 400, 200, 6, { pace: 1.15, seed: 9 })); await tint('buff'); await go(scrub([880, 540], 24, 380, 200, 6, { pace: 1.15, seed: 19 })); await tint('red'); await go(scrub([990, 590], -32, 260, 130, 5, { pace: 1.1, seed: 13 }));
+  await tint('pale'); await go(swirl([790, 390], 270, { seed: 4 }));
+  await resize(260, 120);
+  await tint('paper'); await go(scrub([770, 480], 24, 250, 110, 9, { seed: 51 })); await go(scrub([930, 390], -20, 190, 90, 8, { seed: 52 }));
+  await tint('sky'); await go(scrub([700, 330], -30, 230, 90, 9, { seed: 81 })); await go(scrub([1040, 470], 70, 190, 90, 9, { seed: 42 }));
+  await tint('ochre'); await go(scrub([830, 640], 10, 280, 100, 9, { seed: 61 })); await go(swirl([1000, 540], 170, { seed: 62 }));
+  await tint('indigo'); await go(scrub([620, 580], 62, 210, 80, 8, { seed: 71 })); await go(scrub([1090, 640], -46, 200, 80, 8, { seed: 72 }));
+  await tint('pale'); await go(swirl([880, 470], 200, { seed: 82 })); await tint('red'); await go(scrub([930, 590], 30, 150, 60, 8, { seed: 93 }));
+  await tint('paper'); await go(scrub([720, 420], 48, 130, 60, 8, { seed: 91 })); await go(scrub([970, 360], 24, 120, 50, 8, { seed: 92 }));
+};
+const n = async () => { for (let i = 0; i < 30; i++) await d.key('z', ['control']); }; await n(); await wait(1); await px(560); await wait(.3); await d.key('Escape'); await shot('k-2'); ctx.K = 1; const t = Date.now(); await canvasMess(); const s = (Date.now() - t) / 1000; await shot('k-3'); return s;

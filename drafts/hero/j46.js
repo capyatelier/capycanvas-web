@@ -1,0 +1,1 @@
+await mouseDrag([982, 576], [245, 620]); await wait(.8); await shot('k-1'); const log = [await rows(/button: Spott|Brush size|Color pickup|button: Brush color/)]; await d.key('Tab'); await wait(1); await dot.place([560, 1000]); await wait(.4); await shot('k-2'); log.push(await rows(/button: Spott|Brush size|Color pickup|slider|button/)); return log;

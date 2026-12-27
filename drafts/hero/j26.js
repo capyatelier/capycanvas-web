@@ -1,0 +1,4 @@
+const off0 = await b.evaluate(`(() => { const out = []; const go = w => { try { w.showOpenFilePicker = undefined; out.push(typeof w.showOpenFilePicker); for (const f of w.document.querySelectorAll('iframe')) go(f.contentWindow); } catch (e) { out.push(String(e)); } }; go(window); return out; })()`);
+await b.call('Page.setInterceptFileChooserDialog', { enabled: true }); const seen = []; const off = b.on('Page.fileChooserOpened', e => seen.push(e)); await dot.place([1277, 387]); await dot.tap(.06); for (let i = 0; i < 40 && !seen.length; i++) await wait(.1); let r = JSON.stringify(seen);
+if (seen[0]?.backendNodeId) { await b.call('DOM.setFileInputFiles', { files: ['/mnt/localssd/hero-redo/art4/Tentacle Edge.png'], backendNodeId: seen[0].backendNodeId }); r += ' set'; }
+await b.call('Page.setInterceptFileChooserDialog', { enabled: false }); off?.(); await wait(1.5); await shot('k-2'); return [off0, r, await rows(/Tentacle/)];

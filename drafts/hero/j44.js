@@ -1,0 +1,2 @@
+const big = (await boxes(/^button: Brush color/)).sort((a, c) => c.w - a.w)[0]; await secondary([big.x + big.w / 2, big.y + 6]); await wait(.5); await click({ pattern: /^Palette$/, role: 'menuitemcheckbox' }); await wait(.4); if ((await rows(/menuitemcheckbox/)).length) await d.key('Escape'); await wait(.4);
+const out = [await rows(/Brush size|Brush opacity|Undo|toolbar/)]; await mouseDrag([33, 315], [215, 640]).catch(e => out.push(String(e).slice(0, 200))); await wait(.8); out.push(await rows(/Brush size|Color pickup/)); await shot('k-1'); return out;

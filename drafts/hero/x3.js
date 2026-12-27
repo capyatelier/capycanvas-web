@@ -1,0 +1,5 @@
+const out = []; await dot.place([1413, 808]); await dot.tap(.06); await wait(.8); out.push(await rows(/layer row/)); await layer('Paper'); await wait(.3); await rgb('f7f4ec'); await click({ pattern: /^Use selected color$/, role: 'button' }); await wait(.4); await layer('Watercolor'); await wait(.3);
+await pick('Round Watercolor'); await wait(.4); for (const [k, v] of [['Water load', 100], ['Strength', 30], ['Capacity', 180]]) out.push([k, await value(k, v).catch(e => String(e).slice(0, 80))]);
+await space('Sketch'); await wait(.4); await hideFullScreen(d, ['Sketch']).catch(() => 0); await invoke('fill_view'); await d.key('d', ['control']); await wait(.4); await layer('Watercolor').catch(() => 0);
+for (const [i, hex] of ['7c4cc4', '0f7f92', '171a55', '4a1f78', '1d2f9a', 'f9c24b', 'b8216f', 'e23a7c', 'fa7860'].entries()) { await rgb(hex); await dot.stroke([[700, 850 + 14 * i], [740, 850 + 14 * i]], { seconds: .15, pressure: () => .5 }); await wait(.15); } for (let i = 0; i < 9; i++) { await d.key('z', ['control']); await wait(.1); }
+await shot('k-1'); return out;

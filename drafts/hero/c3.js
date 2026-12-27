@@ -1,0 +1,2 @@
+const inG = () => d.evaluate(d.has(/^New drawing$/, 'button')); if (!await inG()) { await d.key('Escape'); await wait(.4); if (!(await rows(/button: Gallery/)).length) await space('Paint'); await gallery().catch(() => 0); }
+if (!await inG()) { await shot('v3-c1'); return await rows(/button/); } await importArt('Riparium.png'); await wait(1); await space('Photo'); await wait(1.2); await shot('v3-c1'); return [await d.evaluate('document.title'), await rows(/Close|Filters|Curves/)];

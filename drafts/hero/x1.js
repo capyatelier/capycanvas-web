@@ -1,0 +1,1 @@
+await importArt('Watercolor.png'); await wait(.8); await space('Paint'); await wait(.6); await tapAt(/^button: Add paper/); await wait(.8); await shot('k-1'); return [await d.evaluate('document.title'), await rows(/layer row|Use selected|button: (Paper|Texture|Cold)|combobox/)];

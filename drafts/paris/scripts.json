@@ -1,0 +1,183 @@
+[
+ {
+  "id": "paris",
+  "title": "Explore, then paint",
+  "poster": 18.9,
+  "idea": "",
+  "why": "",
+  "risk": "",
+  "beats": [
+   [
+    0.3,
+    "0–1 s",
+    "It opens close on the bell towers of Notre-Dame."
+   ],
+   [
+    3.0,
+    "1–4 s",
+    "Two fingers squeeze out, then spread in on the Bastille."
+   ],
+   [
+    6.1,
+    "4–7 s",
+    "Out and in again, over the courtyard of the Louvre and its boats."
+   ],
+   [
+    9.8,
+    "7–10 s",
+    "One more hop, to the dome of the Invalides. The Navigator’s box jumps across the city each time."
+   ],
+   [
+    12.7,
+    "10–13 s",
+    "Out to all of Paris. A finger taps Brush size and 10000 goes in."
+   ],
+   [
+    18.9,
+    "13–19 s",
+    "Three giant strokes: coral, green, then gold down the Seine and over Notre-Dame."
+   ],
+   [
+    22.2,
+    "19–23 s",
+    "Two fingers dive to Notre-Dame, now gold. It crossfades to the opening view, which lines up exactly."
+   ]
+  ]
+ },
+ {
+  "id": "script-2",
+  "title": "From a rowboat to a city",
+  "pick": true,
+  "poster": 14.1,
+  "idea": "Four brush sizes, each several times bigger than the last. It opens on one rowboat and ends with whole districts in color, then dives back to the same boat.",
+  "why": "The typed number and the Navigator tell the story without a caption: 60, 400, 2600, 10000. Finding the red boat again at the end proves it was one picture all along.",
+  "risk": "It types four sizes, so each one has to be quick. The boat needs to be easy to spot in the last dive.",
+  "beats": [
+   [
+    1.3,
+    "0–1 s",
+    "It opens on one rowboat in the Seine. A 60-pixel brush paints it red."
+   ],
+   [
+    4.2,
+    "1–4 s",
+    "Two fingers squeeze out. The size field takes 400, and one stroke fills the garden behind Notre-Dame."
+   ],
+   [
+    7.7,
+    "4–8 s",
+    "Out again and type 2600. One stroke covers the whole island."
+   ],
+   [
+    9.9,
+    "8–10 s",
+    "Out to all of Paris. The box in the Navigator grows to match, and the size field takes 10000."
+   ],
+   [
+    14.1,
+    "10–14 s",
+    "Two giant strokes, coral and green, color more than half of the map."
+   ],
+   [
+    18.2,
+    "14–19 s",
+    "Two fingers dive from the whole city to the same little red boat."
+   ],
+   [
+    20.5,
+    "19–21 s",
+    "The view drifts out past the garden and the island, then fades to the first frame."
+   ]
+  ]
+ },
+ {
+  "id": "script-1",
+  "title": "Explore, then paint",
+  "poster": 3.3,
+  "idea": "First the detail, then the brush. Two fingers dive to Notre-Dame, hop to the Louvre and the dome of the Invalides, and pull back out. Then a giant brush colors the city in three strokes.",
+  "why": "It shows the most places up close, so you know how big the picture is before any paint goes down. The last dive shows the same dome again, now in color.",
+  "risk": "The painting starts after 13 seconds, so someone who scrolls past early sees only a map.",
+  "beats": [
+   [
+    3.3,
+    "0–4 s",
+    "It opens on all of Paris. Two fingers dive to the bell towers of Notre-Dame."
+   ],
+   [
+    5.7,
+    "4–6 s",
+    "Squeeze out, spread in, and you’re over the courtyard of the Louvre and its boats."
+   ],
+   [
+    9.2,
+    "6–9 s",
+    "One more hop, to the dome of the Invalides. The Navigator’s box jumps across the city each time."
+   ],
+   [
+    11.1,
+    "9–11 s",
+    "Two fingers squeeze back out to the whole map."
+   ],
+   [
+    12.6,
+    "11–13 s",
+    "A tap on Brush size, and 10000 goes in."
+   ],
+   [
+    18.3,
+    "13–18 s",
+    "Three giant strokes, coral, green and gold. The river stays paper."
+   ],
+   [
+    21.6,
+    "18–22 s",
+    "Two fingers dive back to the dome, now green down to the last window. Then it fades to the start."
+   ]
+  ]
+ },
+ {
+  "id": "script-3",
+  "title": "Paint first, then fly",
+  "poster": 16.9,
+  "idea": "The giant brush comes first. Three strokes color the city and a smaller one fills the river. Then a finger drags the box in the Navigator and the streets rush past below.",
+  "why": "The biggest moment comes in the first few seconds. The flight is the best use of the Navigator in any of the three.",
+  "risk": "The flight moves fast, and fine lines can shimmer in a small video. At 23 seconds it’s the longest of the three.",
+  "beats": [
+   [
+    1.3,
+    "0–2 s",
+    "It opens on all of Paris. A finger taps Brush size and 10000 goes in at once."
+   ],
+   [
+    7.2,
+    "2–7 s",
+    "Three giant strokes, coral, green and gold."
+   ],
+   [
+    10.5,
+    "7–11 s",
+    "Type 1000, and one smaller stroke turns the Seine blue."
+   ],
+   [
+    12.7,
+    "11–13 s",
+    "Two fingers dive to the rooftops on the coral side."
+   ],
+   [
+    16.9,
+    "13–18 s",
+    "A finger drags the box in the Navigator. Below it, the streets rush past Notre-Dame, the Pont Neuf and the Louvre."
+   ],
+   [
+    19.9,
+    "18–20 s",
+    "It stops over the Tuileries, and two fingers spread in on the trees."
+   ],
+   [
+    22.3,
+    "20–23 s",
+    "Squeeze out to the whole city in color, then fade to the start."
+   ]
+  ]
+ }
+]

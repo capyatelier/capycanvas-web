@@ -1,0 +1,1 @@
+await dot.place([1324, 89]); await dot.tap(); await wait(.8); const m = await rows(/Multiply|menuitem.*(Darken|Normal)/); await shot('q1'); const t = await mid(/: Multiply/); if (t) { await dot.place(t); await dot.tap(); await wait(1); } await shot('q2'); await dot.place([1518, 32]); await dot.tap(); await wait(.8); await shot('q3'); return [m, t];

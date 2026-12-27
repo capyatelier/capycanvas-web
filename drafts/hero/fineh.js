@@ -1,0 +1,2 @@
+ctx.fine = async (stops, o = {}) => { await dot.place(dot.at, true); await dot.touch('touchStart', [dot.at]); await wait(.08 * K); for (const [to, s] of stops) { const pts = ease2(dot.at, to, Math.round(s * 14)); for (const p of pts.slice(1)) { const t = Date.now(); await dot.place(p, true); await dot.touch('touchMove', [p]); await wait(Math.max(.01, s * K / (pts.length - 1) - (Date.now() - t) / 1000)); } await wait((o.hold ?? .12) * K); } await dot.touch('touchEnd'); await dot.place(dot.at, false); ctx.exit = [0, 0]; };
+return 1;

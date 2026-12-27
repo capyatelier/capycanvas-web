@@ -1,0 +1,1 @@
+const back = await putBack(); await rgb('ffffff'); await px(150); await dot.place([1290, 250]); await dot.place([1290, 250]); await gone(); await wait(3); const f = await film('h-flower', takeFlower, { lead: .3, tail: 2 }); await shot('v4-f1'); return [back, f];

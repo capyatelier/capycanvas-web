@@ -1,0 +1,3 @@
+await secondary([252, 626]); await wait(.5); for (let i = 0; i < 8; i++) { await b.call('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 250, y: 400, deltaX: 0, deltaY: 500 }); await wait(.08); } await wait(.3); await tapAt(/^menuitem: Put back/); await wait(.8);
+ctx.barTop = async () => { const m = (await boxes(/^button: More /)).sort((a, c) => c.y - a.y)[0]; await dot.place([m.x + m.w / 2, m.y + m.h / 2]); await dot.tap(.06); await wait(.6); await tapAt(/^radio: Top center/); await d.key('Escape'); await wait(.4); return (await rows(/^toolbar: Tool/)); };
+const t = await barTop(); await shot('k-1'); return [t, await rows(/button: Spott/)];

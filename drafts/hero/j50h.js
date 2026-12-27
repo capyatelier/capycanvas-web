@@ -1,0 +1,25 @@
+ctx.S = (pts, o = {}) => go(sweep(pts, { speed: 2600, ...o }), { fly: { seconds: o.hop ?? .3 }, hover: .02 });
+ctx.tint = async (name, o = {}) => { const [x, y] = wood[name]; await fly([x / 1.2 - 26 + (Math.random() - .5) * 6, y / 1.2 + (Math.random() - .5) * 6], { seconds: .34, ...o }); await dot.tap(.045 * K); };
+ctx.canvasMess = async () => {
+  await tint('indigo', { seconds: .3 }); await S([[40, 930], [330, 860], [620, 960], [980, 900], [1330, 990], [1570, 890]], { seconds: .7 });
+  await tint('teal'); await S([[60, 130], [380, 60], [340, 270], [660, 120], [590, 340], [830, 210]], { seconds: .8 });
+  await tint('red'); await S([[1560, 520], [1330, 680], [1520, 760], [1240, 830], [1430, 930]], { seconds: .65 });
+  await tint('sky'); await S([[1570, 80], [1270, 50], [1430, 230], [1050, 120], [1240, 340], [1520, 380]], { seconds: .75 });
+  await tint('ochre'); await S([[330, 700], [540, 520], [790, 690], [1000, 480], [1230, 590]], { seconds: .7 }); await tint('prussian'); await S([[90, 1130], [420, 1080], [760, 1140], [1130, 1090], [1540, 1140]], { seconds: .55 });
+  await resize(560, 260); await pickupTo();
+  await tint('indigo'); await S([[600, 770], [540, 590], [600, 400], [760, 270], [980, 220], [1120, 260]], { seconds: .75 });
+  await tint('teal'); await go(scrub([730, 470], -52, 430, 190, 6, { pace: 1.1, seed: 9 })); await tint('buff'); await go(scrub([950, 580], -46, 400, 190, 6, { pace: 1.1, seed: 19 })); await tint('red'); await S([[720, 720], [840, 590], [990, 470], [1130, 390]], { seconds: .45 });
+  await tint('pale'); await go(swirl([890, 390], 260, { seed: 4 }));
+  await resize(260, 130);
+  await tint('sky'); await go(scrub([690, 500], -58, 280, 100, 9, { seed: 81 })); await go(scrub([820, 330], -34, 240, 90, 8, { seed: 42 }));
+  await tint('paper'); await go(scrub([860, 420], -44, 270, 100, 9, { seed: 51 })); await go(scrub([1010, 330], -30, 170, 70, 8, { seed: 52 }));
+  await tint('ochre'); await go(scrub([1010, 600], -50, 270, 110, 9, { seed: 61 })); await go(scrub([820, 700], -38, 210, 90, 8, { seed: 63 }));
+  await tint('indigo'); await go(scrub([640, 640], -66, 210, 70, 8, { seed: 71 })); await tint('red'); await go(scrub([950, 500], -42, 240, 70, 9, { seed: 93 }));
+  await tint('teal'); await go(swirl([770, 560], 200, { seed: 82 })); await tint('pale'); await go(scrub([900, 470], -40, 190, 60, 8, { seed: 92 })); await tint('buff'); await go(scrub([1040, 520], -50, 190, 70, 9, { seed: 95 }));
+};
+ctx.zen = async () => { await dot.place([32, 32]); await dot.tap(.06); };
+ctx.shown = async () => { await wait(1.2); return (await rows(/^slider: Brush (size|opacity)/)).length > 0; };
+ctx.hide = async () => { for (let i = 0; i < 3 && await shown(); i++) await zen(); if (await shown()) throw new Error('interface still visible'); };
+ctx.fresh = async () => { if (!await shown()) { await zen(); if (!await shown()) throw new Error('cannot show'); } for (let i = 0; i < 34; i++) await d.key('z', ['control']); const b0 = (await boxes(/^slider: Brush opacity/))[0]; await dot.place([b0.x + 27, b0.y + b0.h - 7]); await dot.drag([b0.x + 27, b0.y + 2], { seconds: .4, press: .05 }); await wait(.2); ctx.strength = await d.evaluate(`document.querySelector('.ctk-a11y [aria-label^="Brush opacity"]').getAttribute('aria-valuenow')`);
+  await hide(); await dot.place([198.6, 594.5]); await dot.drag([194.2, 636.7], { seconds: .4, press: .04, rest: .03 }); ctx.exit = [0, 0]; await px(560); await rgb('9a4a30'); await dot.place([560, 1000]); await wait(.6); if (await shown()) throw new Error('interface came back'); return strength; };
+return 1;

@@ -1,0 +1,1 @@
+const v = await fresh(); const f = await film('mess', async () => { await slowly(1.8, async k => { ctx.K = k; await canvasMess(); await fly([1250, 860], { seconds: .5 }); ctx.K = 1; }); }, { lead: .4, tail: 1.8 }); await shot('k-3'); return [v, f, await shown()];

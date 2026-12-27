@@ -1,0 +1,11 @@
+await gallery().catch(() => 0); await importArt('Jellyfish.jpg'); await space('Sketch'); await hideFullScreen(d, ['Sketch']); await invoke('fill_view'); await wait(.4);
+ctx.A = [[948, 205], [890, 300], [800, 330], [700, 290], [600, 350], [540, 470], [430, 520], [320, 450], [220, 500], [150, 600]];
+ctx.B = [[985, 262], [935, 380], [850, 450], [760, 520], [735, 640], [640, 720], [520, 690], [420, 740], [330, 830]];
+const taper = s => Math.pow(1 - s, .75) * (.85 + .3 * Math.sin(s * 19));
+await pick('Double-Loaded Acrylic Flat'); await second('8c1f2c'); await rgb('f7b79b'); await px(46);
+await draw(A, { seconds: 2.2, force: [.75, .95], shape: taper, taper: [.02, .1], floor: .03, wobble: 6 });
+await pick('G-Pen'); await rgb('f3c955'); await px(22); await draw(B, { seconds: 2, force: [.75, .95], shape: taper, taper: [.02, .1], floor: .02, wobble: 6 });
+await away(); await shot('j1'); await undo(2);
+await pick('Oil Paint'); await rgb('f08a6c'); await px(44); await draw(A, { seconds: 2.2, force: [.75, .95], shape: taper, taper: [.02, .1], floor: .03, wobble: 6 });
+await pick('Wet Ink'); await rgb('f3c955'); await px(22); await draw(B, { seconds: 2, force: [.75, .95], shape: taper, taper: [.02, .1], floor: .02, wobble: 6 });
+await away(); await shot('j2'); await undo(2); return 1;

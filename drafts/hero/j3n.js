@@ -1,0 +1,1 @@
+await d.key('Escape'); await wait(.3); await d.key('Escape'); await wait(.3); const h = await hideFullScreen(d, ['Sketch']).catch(e => String(e).slice(0, 90)); await wait(.4); return [h, await rows(/Full Screen|button: Brush color/)];

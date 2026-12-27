@@ -1,0 +1,1 @@
+await d.key('Tab'); await wait(.8); await pick('Spott'); await wait(.3); await dot.place([33, 315]); await dot.drag([215, 640], { seconds: .8, press: .08, ease: 'early' }); await wait(.6); const u = await usePalette(125).catch(e => String(e).slice(0, 300)); await wait(.5); await shot('k-1'); return [u, await rows(/Brush color|Brush size/)];

@@ -1,0 +1,5 @@
+await layer('Domain Warp').catch(() => 0); await wait(.3); await tapAt(/^button: New layer/); await wait(.5); const l = await rows(/layer row/); await space('Sketch'); await wait(.5); await hideFullScreen(d, ['Sketch']).catch(() => 0); await invoke('fill_view'); await wait(.4); await pick('Double-Loaded Acrylic Flat'); await px(16); await wait(.4);
+ctx.mir = ([x, y]) => [1744 - x, y];
+ctx.thinning = s => Math.min(1, .82 + s * 1.4) * (1 - .34 * s) * (s > .84 ? Math.max(.05, 1 - ((s - .84) / .16) ** 1.4) : 1);
+ctx.tA = () => replay(167, mir([757, 196]), mir([452, 186]), { part: [.41, .905], anchor: .42, seconds: 1.9, force: 1, shape: thinning, flip: true }); ctx.tB = () => replay(166, mir([776, 262]), mir([505, 620]), { part: [.775, .955], seconds: 1.75, force: 1, shape: thinning, flip: true });
+ctx.K = 1; await go(tA(), { fly: { seconds: .3 } }); await go(tB(), { fly: { seconds: .3 } }); await dot.place([1040, 900]); await wait(1); await shot('k-1'); return [l, await rows(/Texture|Second/), tA().path?.slice?.(0, 2), JSON.stringify(tA()).slice(0, 200)];

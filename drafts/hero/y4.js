@@ -1,0 +1,2 @@
+await space('Paint'); await wait(.5); await layer('Paper'); await wait(.3); await click({ pattern: /^Texture$/, role: 'button' }); await wait(.7); await tapAt(/^radio: Fine tooth/); await wait(.4); await tapAt(/^button: Use Texture/); await wait(.6); await layer('Watercolor'); await space('Sketch'); await wait(.4); await invoke('fill_view'); await wait(.4);
+for (const [i, hex] of ['7c4cc4', '0f7f92', '171a55'].entries()) { await rgb(hex); await dot.stroke([[700, 1000 + 10 * i], [740, 1000 + 10 * i]], { seconds: .12, pressure: () => .5 }); await wait(.1); } return 1;

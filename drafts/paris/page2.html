@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paris speed video scripts</title>
+<meta name="claude:search" content="Moving draft and storyboard of the approved Paris map loop for the Capy Canvas speed section, and progress on painting it live">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { color-scheme: light; --bg: #ededed; --surface: #dedede; --raised: #fafafa; --ink: #2e2e32; --muted: #5c5c63; --accent: #2468bd; --line: #2e2e3224; --r: 20px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --bg: #333333; --surface: #414141; --raised: #4a4a4a; --ink: #fafafb; --muted: #c2c2c8; --accent: #8fbcf5; --line: #fafafb26; } }
+:root[data-theme="dark"] { color-scheme: dark; --bg: #333333; --surface: #414141; --raised: #4a4a4a; --ink: #fafafb; --muted: #c2c2c8; --accent: #8fbcf5; --line: #fafafb26; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 'Adwaita Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', sans-serif; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+h1, h2, h3, p, dl, dd, ul, figure { margin: 0; }
+h1 { font-size: 24px; line-height: 1.25; font-weight: 650; }
+h2 { font-size: clamp(27px, 3.2vw, 38px); line-height: 1.12; letter-spacing: -.015em; text-wrap: balance; }
+h3 { font-size: 24px; line-height: 1.2; }
+p, dd, li { text-wrap: pretty; }
+a { color: var(--accent); }
+.top { padding-block: 24px 18px; }
+.top p { max-width: 68ch; margin-top: 6px; color: var(--muted); }
+.site { background: var(--surface); padding-block: clamp(24px, 4vw, 52px); }
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(22px, 4vw, 60px); align-items: center; }
+.split h2 { font-size: clamp(30px, 4vw, 50px); }
+.lead { margin-top: 16px; font-size: clamp(17px, 1.6vw, 20px); color: var(--muted); }
+.frame { overflow: hidden; border-radius: var(--r); background: #0002; aspect-ratio: 16 / 9; }
+video, .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+figcaption { margin-top: 12px; font-weight: 600; }
+figcaption small { display: block; font-size: 15px; font-weight: 400; color: var(--muted); }
+.validated { margin: 28px 0 12px; font-size: 15px; font-weight: 600; color: var(--muted); }
+.chips { display: flex; gap: 8px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); padding: 0; list-style: none; }
+.chips li { flex: none; padding: 5px 14px; border-radius: 99px; background: var(--raised); font-size: 14px; font-weight: 550; }
+.picks { display: grid; grid-template-columns: repeat(3, minmax(0, 230px)); gap: 10px; align-items: start; padding-block: 18px 0; }
+.picks button { display: block; padding: 0; border: 0; background: none; color: var(--ink); font: 13px/1.3 inherit; font-family: inherit; text-align: left; cursor: pointer; }
+.picks img { display: block; width: 100%; height: auto; border-radius: 9px; outline: 3px solid transparent; outline-offset: 2px; }
+.picks span { display: block; margin-top: 8px; font-size: 15px; }
+.picks button[aria-pressed="true"] img { outline-color: var(--accent); }
+.picks button[aria-pressed="true"] span { font-weight: 650; }
+.picks button:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 9px; }
+.block { padding-block: clamp(44px, 6vw, 76px) 0; }
+.block > .wrap > p, .block > p { max-width: 68ch; margin-top: 12px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
+.points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 40px; margin-top: 20px; padding: 0; list-style: none; }
+.plain { max-width: 70ch; margin-top: 16px; padding-left: 1.2em; }
+.plain li + li { margin-top: 10px; }
+.idea { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(20px, 3.4vw, 48px); padding-block: 34px; border-top: 1px solid var(--line); scroll-margin-top: 12px; }
+.idea:first-of-type { margin-top: 24px; }
+.strip { display: block; width: 100%; height: auto; margin-top: 10px; border-radius: 9px; }
+.from { margin: 4px 0 12px; font-size: 15px; color: var(--muted); }
+dl { margin-top: 14px; }
+dt { margin-top: 12px; font-size: 15px; font-weight: 650; }
+.credits { font-size: 15px; color: var(--muted); }
+footer.wrap { padding-block: 64px 56px; }
+.script { padding-block: 36px; border-top: 1px solid var(--line); scroll-margin-top: 12px; }
+.script:first-of-type { margin-top: 26px; }
+.head { margin-bottom: 18px; }
+.head p { max-width: 68ch; margin-top: 8px; }
+.tag { display: inline-block; margin-left: 8px; padding: 2px 12px; border-radius: 99px; background: var(--accent); color: var(--bg); font-size: 14px; font-weight: 600; vertical-align: 3px; }
+.beats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 16px; margin: 20px 0 0; padding: 0; list-style: none; }
+.beats img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.beats .time { display: block; margin-top: 8px; font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.beats p { font-size: 15px; line-height: 1.45; }
+.script dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; margin-top: 12px; }
+table { width: 100%; max-width: 860px; margin-top: 20px; border-collapse: collapse; font-size: 16px; }
+th, td { padding: 11px 16px 11px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: 400; }
+thead th { font-size: 15px; font-weight: 650; }
+td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.narrow { max-width: 760px; margin-top: 22px; }
+details { margin-top: 12px; }
+summary { cursor: pointer; font-size: 24px; font-weight: 650; }
+.rest { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; margin-top: 22px; padding: 0; list-style: none; }
+.rest strong { display: block; margin-top: 10px; }
+.rest p { font-size: 16px; }
+@media (max-width: 760px) { td { white-space: normal; } .split, .idea, .pair, .points, .rest { grid-template-columns: minmax(0, 1fr); } .picks { grid-template-columns: repeat(3, minmax(0, 1fr)); } .picks span { font-size: 14px; } dl.two, .script dl { grid-template-columns: minmax(0, 1fr); } .beats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.gap { margin-top: 34px; }
+.changes { max-width: 68ch; margin: 10px 0 0; padding-left: 1.2em; }
+.changes li { margin-top: 8px; }
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <h1>Explore, then paint: the new loop</h1>
+  <p>It now starts and ends on Notre-Dame, stops at the Bastille, and never zooms into the same place twice. This is still a draft. It’s the real app and the real map, but it’s joined from several takes and drawn frame by frame. The final will be filmed live.</p>
+</header>
+
+<section class="site" aria-label="The section on the site">
+  <div class="wrap">
+    <div class="split">
+      <div><h2>Accelerated for desktop and mobile GPUs</h2><p class="lead">Capy Canvas runs on the GPU, so even massive brushes draw instantly.</p></div>
+      <figure><div class="frame">{{HERO}}</div><figcaption>A 10,000-pixel brush on a gigapixel image</figcaption></figure>
+    </div>
+    <p class="validated">Validated on</p>
+    <ul class="chips">{{CHIPS}}</ul>
+  </div>
+</section>
+<main>
+<section class="block"><div class="wrap">
+  <h2>The loop, beat by beat</h2>
+  {{LOOP}}
+  <h3 class="gap">What changed</h3>
+  <ul class="changes">
+    <li>The first and last views of Notre-Dame line up exactly, so the crossfade only washes the color away.</li>
+    <li>The Bastille is new. The fortress was still standing in 1739, 50 years before it was stormed.</li>
+    <li>The three strokes moved so that Notre-Dame ends up in color. The last one follows the Seine and goes right over it.</li>
+    <li>The dome of the Invalides is visited once now, not twice.</li>
+  </ul>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <h2>Can it paint live?</h2>
+  <p>Not yet, but the graphics card isn’t what’s holding it back. I measured a 10,000-pixel stroke on the full map with our desktop card. The card still had room to spare while one processor thread was completely busy with the app’s own bookkeeping.</p>
+  <table><thead><tr><th scope="col">What limits the stroke</th><th scope="col">Used</th><th scope="col">Available</th></tr></thead><tbody>
+  <tr><th scope="row">Graphics card activity during the stroke</th><td>23% on average, 75% at its peak</td><td>100%</td></tr>
+  <tr><th scope="row">Memory speed, if the whole brush area were repainted 60 times a second</th><td>about 200 GB/s</td><td>1,792 GB/s</td></tr>
+  <tr><th scope="row">Memory for one full layer of the map, at the highest precision</th><td>16 GB</td><td>96 GB</td></tr>
+  <tr><th scope="row">One processor thread</th><td>99%</td><td>100%</td></tr>
+  </tbody></table>
+  <p>An earlier version of this page said the card was 0–9% busy. That came from a thinned-out sample and was wrong; the table has the full record. The second row is a calculation, and the others are measurements or sizes.</p>
+  <p>That stroke took about twice as long as it should, so painting live would use closer to half of the card on average. The app also sometimes freezes after a giant stroke. Capy2 is now working on both. It, Neon and Astra each design a solution on their own, then agree on one plan and build it.</p>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <h2>The second video: a scroll on a phone</h2>
+  <p>This is Neon’s suggestion, and it plays after Paris. A thumb flicks along a long painted scroll, two fingers open it up to the people on the bridge, and one stroke colors the roofs. Below is the earlier mock-up. I’ll script it properly next, so the two feel like a pair.</p>
+  <figure class="narrow"><div class="frame">{{SCROLL}}</div></figure>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <details><summary>The two scripts that weren’t picked</summary>{{SCRIPTS}}</details>
+  <details><summary>The other eight ideas from the first round</summary><ul class="rest">{{REST}}</ul></details>
+</div></section>
+</main>
+
+<footer class="wrap credits">
+  <p>Pictures: the Turgot map of Paris, 1739 (Norman B. Leventhal Map Center), brightened; Along the River During the Qingming Festival, Qing court version, 1736; Jupiter from the Cassini spacecraft, 2000 (NASA). These are in the public domain, from Wikimedia Commons. The mountain photo is Cape Hill by Greg Zaal, Poly Haven (CC0).</p>
+</footer>
+<script>
+{
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const play = v => { v.play().catch(() => { v.controls = true; }); };
+  const videos = [...document.querySelectorAll('video')];
+  if (still || !('IntersectionObserver' in window)) videos.forEach(v => { v.controls = true; });
+  else {
+    const seen = new IntersectionObserver(list => list.forEach(e => e.isIntersecting ? play(e.target) : e.target.pause()), { threshold: .25 });
+    videos.forEach(v => seen.observe(v));
+  }
+}
+</script>
+</body>
+</html>

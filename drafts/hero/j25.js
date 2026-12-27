@@ -1,0 +1,5 @@
+for (let i = 0; i < 6; i++) { await d.key('z', ['control']); await wait(.15); }
+await editor('Double-Loaded Acrylic Flat'); await tab('Second tip'); for (let i = 0; i < 20; i++) await b.call('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 1420, y: 800, deltaX: 0, deltaY: -400 }); await wait(.5); const add = await rows(/button: (Add|Import|New|Choose).*/); await b.call('Page.setInterceptFileChooserDialog', { enabled: true });
+const chosen = new Promise((ok, no) => { const t = setTimeout(() => no(new Error('no chooser')), 6000); const off = b.on('Page.fileChooserOpened', e => { clearTimeout(t); off?.(); ok(e); }); });
+await dot.place([1278, 392]); await dot.tap(.06); let r; try { const e = await chosen; await b.call('DOM.setFileInputFiles', { files: ['/mnt/localssd/hero-redo/art4/Tentacle Edge.png'], backendNodeId: e.backendNodeId }); r = 'set'; } catch (e) { r = String(e); }
+await b.call('Page.setInterceptFileChooserDialog', { enabled: false }); await wait(1.5); await shot('k-2'); return [add, r, await rows(/Tentacle/)];

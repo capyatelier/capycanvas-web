@@ -1,0 +1,1 @@
+const out = [await value('Capacity', 180).catch(e => 'n')]; await space('Sketch'); await wait(.5); const f = await mid(/^button: Full Screen/); await invoke('fill_view'); await wait(.4); await dot.place([700, 1050]); await wait(.3); await shot('k-1'); return [out, f, await rows(/^button: /)];

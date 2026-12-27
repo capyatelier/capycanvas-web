@@ -1,0 +1,3 @@
+await click({ pattern: /^Close Riparium 2$/, role: 'button' }).catch(() => 0); await wait(.8); const q = await rows(/dialog|button: (Discard|Don|Close without|Save)/);
+const f = await mid(/^button: Full Screen/); if (f) { await secondary(f); await wait(.5); const m = await rows(/menuitem/); const k = await mid(/^menuitem: (Remove|Hide)/); if (k) { await dot.place(k); await dot.tap(.06); await wait(.6); } else { await d.key('Escape'); } await dot.place([1130, 560]); await wait(.4); await shot('v3-c1'); return [q, m, await rows(/tab:|Full Screen/)]; }
+await shot('v3-c1'); return [q, await rows(/tab:|Full Screen/)];

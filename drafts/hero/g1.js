@@ -1,0 +1,1 @@
+await putBack(); await openDoc('Shuttle Launch'); await space('Sketch'); await wait(.5); await invoke('fill_view').catch(() => 0); await wait(.6); await hideFullScreen(d, ['Sketch']).catch(() => 0); await pick('Polygonal lasso').catch(() => 0); await wait(.4); await shot('k-1'); return [await d.evaluate('document.title'), await rows(/lasso|olygon/)];

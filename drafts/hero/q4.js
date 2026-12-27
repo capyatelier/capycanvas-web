@@ -1,0 +1,1 @@
+await dot.place([906, 1164]); await dot.tap(.06); await wait(.6); const a = await rows(/menuitem|combobox|radio/); await shot('k-1'); const p = await mid(/Top center/) || await mid(/^\w+: Position/); const out = [a]; if (p) { await dot.place(p); await dot.tap(.06); await wait(.6); out.push(await rows(/menuitem|combobox|radio|Top/)); } await shot('k-2'); return out;

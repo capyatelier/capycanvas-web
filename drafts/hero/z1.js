@@ -1,0 +1,1 @@
+await importArt('Hare Face.jpg'); await wait(.5); await space('Sketch'); await wait(.4); const f = await mid(/^button: Full Screen/); if (f) { await secondary(f); await wait(.4); await tapAt(/^menuitem: Customize Title Bar/); await wait(.8); await mouseDrag([1572, 24], [420, 74]); await wait(.9); } await shot('k-1'); return [f, await rows(/listitem|Full|Done/)];

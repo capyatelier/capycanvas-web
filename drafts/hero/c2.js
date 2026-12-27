@@ -1,0 +1,3 @@
+await seed([["/mnt/localssd/hero-redo/art/Riparium Photo.png", "", "Riparium Photo.png"]]); await wait(.5);
+await gallery().catch(async () => { await d.key('Escape'); await wait(.5); await gallery(); }); await wait(1); const cells = await rows(/gridcell/); if (!cells.some(c => /Riparium Photo/.test(c))) { await shot('v3-c1'); return cells; }
+await importArt('Riparium Photo.png'); await wait(1); await space('Photo').catch(() => 0); await wait(.6); await invoke('fill_view').catch(() => 0); await wait(.8); await shot('v3-c1'); return [await d.evaluate('document.title'), await rows(/button|slider|image|graph/)];

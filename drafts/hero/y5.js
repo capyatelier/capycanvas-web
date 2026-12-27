@@ -1,0 +1,1 @@
+for (const [i, hex] of ['4a1f78', '1d2f9a', 'f9c24b', 'b8216f', 'e23a7c', 'fa7860'].entries()) { await rgb(hex); await dot.stroke([[700, 1030 + 10 * i], [740, 1030 + 10 * i]], { seconds: .12, pressure: () => .5 }); await wait(.1); } for (let i = 0; i < 9; i++) { await d.key('z', ['control']); await wait(.12); } return await rows(/^button: Undo/);
