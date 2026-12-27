@@ -155,7 +155,11 @@ const panels = [{ id: 'backup' as const, name: s.backup.title }, ...rows];
   .lead { text-wrap: pretty; }
   .pick-note { max-width: 34em; margin: 12px 0 0; color: var(--muted); font-size: 15px; line-height: 22px; text-wrap: pretty; }
   .pick-note:lang(ja) { word-break: auto-phrase; }
-  .platform-list .platform { padding: 0; }
+  .platform-list .platform { position: relative; padding: 1px 0; }
+  .platform-list .platform + .platform { box-shadow: none; }
+  .platform-list .platform + .platform::before { content: ''; position: absolute; inset: 0 var(--row-radius) auto; height: 1px; background: color-mix(in srgb, var(--ink) 9%, transparent); }
+  .platform-list .platform:has(> .platform-row:is(:hover, :active, [aria-current]))::before,
+  .platform-list .platform:has(> .platform-row:is(:hover, :active, [aria-current])) + .platform::before { opacity: 0; }
   .platform-row { flex: 1; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 8px 12px; border-radius: var(--row-radius); color: var(--ink); font-size: 16px; font-weight: 600; line-height: 22px; text-decoration: none; }
   .platform-row:hover { background: var(--hover); }
   .platform-row:active { background: var(--pressed); }

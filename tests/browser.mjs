@@ -155,6 +155,7 @@ try {
   await tap(`document.querySelector('.platform-row[href="#android"]')`);
   let now=await stage();
   check(now.panel==='android'&&!now.home&&now.hash==='#android'&&now.focus==='android-title'&&now.current==='#android'&&!now.sheet&&now.moving&&!now.heading&&now.fits,`Selecting a row slides its steps over the whole left side: ${JSON.stringify(now)}`);
+  check(await b.evaluate("(()=>{const rows=[...document.querySelectorAll('.platform')],line=row=>getComputedStyle(row,'::before'),radius=parseFloat(getComputedStyle(document.querySelector('.platform-row')).borderTopLeftRadius),open=rows.findIndex(row=>row.querySelector('[aria-current]'));return open>0&&rows.slice(1).every((row,i)=>parseFloat(line(row).left)>=radius&&parseFloat(line(row).right)>=radius&&(line(row).opacity==='0')===(i+1===open||i+1===open+1))})()"),'The dividers stop short of the rounded rows and hide next to the open row');
   await still();
   check((await stage()).offset==='0,0','The steps start where the heading was');
   check(await b.evaluate("(()=>{const size=e=>parseFloat(getComputedStyle(e).fontSize),panel=document.getElementById('android');return size(panel.querySelector('h2'))===size(document.querySelector('h1'))&&size(panel.querySelector('h3'))>=size(panel.querySelector('p'))*1.25})()"),'The steps title is as large as the page title and each section heading stands out');
