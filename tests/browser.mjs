@@ -443,14 +443,15 @@ try {
   await b.evaluate(`${rows}[1].click()`);
   await b.until(`${slides}[1].classList.contains('on')&&!${slides}.some(frame=>frame.classList.contains('back'))&&getComputedStyle(${slides}[1]).opacity==='1'`, 10000); checks++;
   const held = [];
-  const stopHolding = b.on('Fetch.requestPaused', ({ requestId }) => held.push(requestId));
+  let stopHolding;
+  const requested = new Promise(done => { stopHolding = b.on('Fetch.requestPaused', ({ requestId }) => done(held.push(requestId))); });
   await b.call('Fetch.enable', { patterns: [{ urlPattern: '*devices.webp?slow*', requestStage: 'Request' }] });
   await b.evaluate(`(async()=>{const img=${slides}[2].querySelector('img');img.removeAttribute('src');await new Promise(done=>setTimeout(done,50));img.src='/assets/landing/devices.webp?slow';})()`);
-  await b.until(`${slides}[2].querySelector('img').getAttribute('src').endsWith('?slow')`, 5000); checks++;
+  check(await Promise.race([requested, new Promise(done => setTimeout(done, 10000, 0))]),'A still tab asks for its picture');
   await b.evaluate(`${rows}[0].click();${rows}[2].click()`);
   check(await b.evaluate(`(()=>{const z=${slides}.map(frame=>getComputedStyle(frame).zIndex);return ${slides}[1].classList.contains('back')&&${slides}[2].classList.contains('on')&&z[1]==='1'&&z[2]==='2'&&z.every((value,n)=>n===1||n===2||value==='auto');})()`),'A third quick tab change keeps the settled picture as the backdrop, above the tab fading out');
   await b.evaluate(`Promise.allSettled(${slides}[2].getAnimations().map(animation=>animation.finished)).then(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))))`);
-  check(held.length > 0 && await b.evaluate(`!${slides}[2].querySelector('img').complete&&${slides}[1].classList.contains('back')&&getComputedStyle(${slides}[1]).opacity==='1'&&getComputedStyle(${slides}[2]).opacity==='1'`),'A still tab whose picture has not loaded keeps the backdrop');
+  check(await b.evaluate(`!${slides}[2].querySelector('img').complete&&${slides}[1].classList.contains('back')&&getComputedStyle(${slides}[1]).opacity==='1'&&getComputedStyle(${slides}[2]).opacity==='1'`),'A still tab whose picture has not loaded keeps the backdrop');
   for (const requestId of held) await b.call('Fetch.continueRequest', { requestId });
   await b.until(`${slides}[2].querySelector('img').complete&&!${slides}.some(frame=>frame.classList.contains('back'))&&getComputedStyle(${slides}[1]).opacity==='0'`, 10000); checks++;
   await b.call('Fetch.disable'); stopHolding();
