@@ -67,7 +67,7 @@
  "landing/paint-scumbling": {"seconds": 7, "fade": 0.35},
  "landing/photo-dehaze": {"seconds": 7, "fade": 0.35},
  "landing/photo-dodge-and-burn": {"seconds": 7.5, "fade": 0.35},
- "landing/photo-frequency-separation": {"seconds": 8, "fade": 0.35},
+ "landing/photo-frequency-separation": {"seconds": 8.5, "fade": 0.35},
  "landing/photo-luminosity-masks": {"seconds": 7, "fade": 0.35},
  "landing/photo-on-image-curves": {"seconds": 7, "fade": 0.35},
  "landing/photo-selective-hue": {"seconds": 7, "fade": 0.35},

@@ -637,6 +637,16 @@ All the brush tabs, December 2026:
 - Frequency separation again: the pimple moved from the brow to the cheek, "more easily
   visible". Put the flaw in the middle of an open area, clear of the panels and of the
   frame's edges, and crop the photo to suit.
+- And again: the pimple looked "too unrealistic", "a bit too large relative to the face
+  and too close to the eye". Now there are two, made by image generation on a close-up of
+  the cheek: one whitehead about a twelfth of the face wide, halfway down the cheek, and a
+  smaller spot below it. Judge a flaw at the size it has on a real face. An even pink disc
+  with a raised point in the middle reads as a nipple, so ask for blotchy redness without
+  an edge and a cream head off centre.
+  Lift the whitehead with a healing dab on High before you paint Low: its fine detail
+  lives in High and stays behind as a white bead. Near the plain backdrop such a dab can
+  borrow a flat patch. Keep the radius small, or some redness stays in High. Start it at
+  0 so the clip opens sharp.
 - The first Ink chip is "Sumi Ink", not "Sumi Brush", and so is the brush in the app.
 - The section first shows one clip from each tab. When it comes around again, it plays
   every clip of every tab in turn.
