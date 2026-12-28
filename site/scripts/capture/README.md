@@ -154,8 +154,10 @@ images rather than expecting identical output.
 
 ## Sketch, Paint and Photo demonstrations
 
-The documentation overview's Sketch, Paint and Photo loops are real 1920 × 1080 editor
-recordings at 24 fps, with a filled circular pointer over trusted browser input.
+Sketch, Paint and Photo are real 1920 × 1080 editor recordings at 24 fps, with a filled
+circular pointer over trusted browser input. No page plays them, so the finished videos
+aren't in `public/assets/`; commit 250b2938 has the last complete set. The recipes stay
+because the app README's animated WebP comes from Photo.
 
 Sketch: `demo/motion.mjs` defines the paths, timing and short reading pauses in
 `capture-demo.mjs`. The color wheel is Medium; the sequence selects leaf green
@@ -191,7 +193,8 @@ starts at 20 px (capycanvas dda0ac1ea or later). `DEMO_THROUGH=color-matched` st
 animated WebP; its results go to `artifacts/photo-demos/<locale>-<theme>-through-color-matched/`.
 
 Install FFmpeg with VP9 support as well as the capture requirements above.
-Capture each site locale and both themes, then review and publish the complete set:
+To put them back on the site, capture each site locale and both themes, then review and
+publish the complete set:
 
 ```sh
 DEMO_LOCALE=ja DEMO_THEME=dark npm run capture:demo
