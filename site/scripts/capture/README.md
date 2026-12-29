@@ -399,6 +399,10 @@ app's default pressure curve is steep: a force of 0.1 already paints at 40% of t
 brush's width and 0.25 at 65%. Zen's ensō picks each force with `inked(width)`, the
 inverse of that curve.
 
+The workspace, Files and Brushes takes are cut to 1280 pixels wide by
+`tools/tour-video/shrink.py`, which finds the smallest file that still looks like the take
+(see "File size" in [its README](../../../tools/tour-video/README.md)).
+
 The workspace, Files and Paint demo encoders write VP9 in 4:2:0 (`-pix_fmt yuv420p`).
 iPads can't play 4:4:4 VP9, and ffmpeg encodes 4:4:4 after an `xfade` unless it's told
 otherwise. The Sketch and Photo demos are still 4:4:4 and no page plays them: add the

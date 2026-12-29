@@ -3,6 +3,7 @@ from kits.bars import bars, dragged, trial
 
 TAB = 'effects'
 CLIP = 'effects-pixel-mosaic'
+MOST = 1_100_000
 CHIP = 'Pixel Mosaic'
 SHOWS = "Cell size is dragged up on the filter's bar, and a sharp old still life breaks into small squares that keep growing."
 WINDOW = {'scale': 2.8, 'side': 200}

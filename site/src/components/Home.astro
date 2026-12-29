@@ -2,6 +2,7 @@
 import recorded from '../data/clips.json';
 import { landingContent } from '../data/landing-content.mjs';
 import { appUrl, repositoryUrl, route, type Locale } from '../lib/site';
+import { asset } from '../lib/assets';
 import Phrase from './Phrase.astro';
 import '../styles/landing.css';
 interface Props { locale: Locale }
@@ -11,13 +12,13 @@ const scenes = [
   ['flower', '50%'], ['hare', '62%'], ['jellyfish', '67%'], ['paint', '57%'], ['watercolor', '62%'], ['capybara', '66%'], ['riparium', '43%'], ['rocket', '71%'],
 ] as const;
 const sizes: Record<string, [number, number]> = {
-  devices: [1800, 600], files: [1920, 1080], brushes: [1920, 1080],
-  'workspace-zen': [1920, 1200], 'workspace-devices': [1920, 1200], 'workspace-toolbars': [1920, 1200], 'workspace-workspaces': [1920, 1200], 'workspace-hotkeys': [1920, 1200], 'workspace-gallery': [1920, 1200],
+  devices: [1800, 600],
+  'workspace-zen': [1280, 800], 'workspace-devices': [1280, 800], 'workspace-toolbars': [1280, 800], 'workspace-workspaces': [1280, 800], 'workspace-hotkeys': [1280, 800], 'workspace-gallery': [1280, 800],
 };
 const footage: Record<string, { seconds: number; fade: number; hdr?: boolean }> = recorded;
-const clip = (path: string) => ({ 'data-src': `/assets/${path}.webm`, 'data-hdr': footage[path].hdr && `/assets/${path}-hdr.webm`, 'data-fade': footage[path].fade || undefined });
-const landing = (name: string) => ({ ...clip(`landing/${name}`), 'data-poster': `/assets/landing/${name}.webp` });
-const picture = (name: string) => { const [width, height] = sizes[name] ?? [1600, 900]; return { src: `/assets/landing/${name}.webp`, width, height }; };
+const clip = (path: string) => ({ 'data-src': asset(`${path}.webm`), 'data-hdr': footage[path].hdr && asset(`${path}-hdr.webm`), 'data-fade': footage[path].fade || undefined });
+const landing = (name: string) => ({ ...clip(`landing/${name}`), 'data-poster': asset(`landing/${name}.webp`) });
+const picture = (name: string, shown = true) => { const [width, height] = sizes[name] ?? [1280, 720]; return { src: shown ? asset(`landing/${name}.webp`) : undefined, width, height }; };
 const brushes = {
   watercolor: ['watercolor', 'watercolor-clear-water', 'watercolor-broad-wash', 'watercolor-glaze', 'watercolor-lifting', 'watercolor-dry-brush', 'watercolor-rigger'],
   paint: ['paint-alla-prima', 'paint-impasto', 'paint-gouache', 'paint-scumbling', 'paint-pigment-mixing', 'paint-double-loading', 'paint-glazing'],
@@ -51,8 +52,8 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
 <main id="main" class="landing">
   <section class="reel" aria-labelledby="landing-title" data-reel>
     <div class="reel-media" aria-hidden="true">
-      {scenes.map(([name, focus]) => <video muted playsinline preload="none" {...clip(`hero/${name}`)} data-still={`/assets/hero/${name}.webp`} style={`--focus: ${focus}`}></video>)}
-      <noscript><img src="/assets/hero/hare.webp" width="1920" height="1440" alt="" style="--focus: 62%" /></noscript>
+      {scenes.map(([name, focus]) => <video muted playsinline preload="none" {...clip(`hero/${name}`)} data-still={asset(`hero/${name}.webp`)} style={`--focus: ${focus}`}></video>)}
+      <noscript><img src={asset('hero/hare.webp')} width="1920" height="1440" alt="" style="--focus: 62%" /></noscript>
     </div>
     <div class="reel-shade"></div>
     <div class="wrap reel-copy">
@@ -76,7 +77,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
         </div>
         <div class="stage">
           <div class="stage-media" aria-hidden="true">
-            {engines.map(([, clips], index) => <figure data-frame class:list={{ on: index === 0, clip: true }}><img {...picture(clips[0])} alt="" loading="lazy" decoding="async" />{clips.map(name => <video muted playsinline preload="none" {...landing(name)}></video>)}</figure>)}
+            {engines.map(([, clips], index) => <figure data-frame class:list={{ on: index === 0, clip: true }}><img {...picture(clips[0], index === 0)} alt="" loading="lazy" decoding="async" />{clips.map(name => <video muted playsinline preload="none" {...landing(name)}></video>)}</figure>)}
           </div>
           {engines.map(([key], index) => <div class="stage-info" role="tabpanel" id={`engine-${key}`} aria-labelledby={`engine-tab-${key}`} tabindex="0" hidden={index !== 0}>
             <h3>{t.engines.items[key].title}</h3>
@@ -114,7 +115,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
       <h2 id="workspace-title">{t.workspace.title}</h2>
       <div class="tabshow" data-tabs>
         <div class="tabshow-media" aria-hidden="true">
-          {workspace.map((key, index) => <figure data-frame class:list={{ on: index === 0 }}><img {...picture(`workspace-${key}`)} alt="" loading="lazy" decoding="async" />{clips[key]?.map(name => <video muted playsinline preload="none" {...landing(name)}></video>)}</figure>)}
+          {workspace.map((key, index) => <figure data-frame class:list={{ on: index === 0 }}><img {...picture(`workspace-${key}`, index === 0)} alt="" loading="lazy" decoding="async" />{clips[key]?.map(name => <video muted playsinline preload="none" {...landing(name)}></video>)}</figure>)}
         </div>
         <div class="tabstrip" role="tablist" aria-label={t.workspace.title}>
           {workspace.map((key, index) => <button type="button" role="tab" id={`workspace-tab-${key}`} aria-controls={`workspace-${key}`} aria-selected={index === 0 ? 'true' : 'false'} tabindex={index === 0 ? 0 : -1}><i></i>{t.workspace.items[key].label}</button>)}
@@ -137,7 +138,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
       </div>
       <div class="compat-body" data-tabs data-seconds={footage['landing/files'].seconds}>
         <div class="proof" aria-hidden="true">
-          {compat.map(({ id, image }, index) => <figure data-frame class:list={{ on: index === 0 }}><img {...picture(image)} alt="" loading="lazy" decoding="async" />{clips[id]?.map(name => <video muted playsinline preload="none" {...landing(name)}></video>)}</figure>)}
+          {compat.map(({ id, image }, index) => <figure data-frame class:list={{ on: index === 0 }}><img {...picture(image, index === 0 || !clips[id])} alt="" loading="lazy" decoding="async" />{clips[id]?.map(name => <video muted playsinline preload="none" {...landing(name)}></video>)}</figure>)}
         </div>
         <div>
           <div class="compat-rows" role="group" aria-label={t.compat.label}>
@@ -176,7 +177,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
 
   const brightScreen = matchMedia('(dynamic-range: high)');
   let playsHdr = false;
-  navigator.mediaCapabilities?.decodingInfo({ type: 'file', video: { contentType: 'video/webm; codecs="vp09.02.41.10.01.09.16.09.00"', width: 1920, height: 1080, bitrate: 1400000, framerate: 30, colorGamut: 'rec2020', transferFunction: 'pq' } })
+  navigator.mediaCapabilities?.decodingInfo({ type: 'file', video: { contentType: 'video/webm; codecs="vp09.02.41.10.01.09.16.09.00"', width: 1280, height: 720, bitrate: 1400000, framerate: 30, colorGamut: 'rec2020', transferFunction: 'pq' } })
     .then(({ supported }) => { playsHdr = supported; }, () => {});
   const source = (clip: HTMLVideoElement) => playsHdr && brightScreen.matches && clip.dataset.hdr || clip.dataset.src!;
   const due = (clip: HTMLVideoElement, early: number) => clip.duration - clip.currentTime <= Number(clip.dataset.fade ?? 0) + early;

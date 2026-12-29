@@ -3,6 +3,7 @@ from kits.bars import bars, dragged, trial
 
 TAB = 'effects'
 CLIP = 'effects-vhs'
+SHOWN = 1920, 1080
 CHIP = 'VHS'
 SHOWS = "A painting of a red tree wears out like an old tape. Tracking, Noise and Scanlines are dragged up on the filter's bar: the edges tear into lines, static crawls over the picture and dark bands cross it."
 WINDOW = {'scale': 2.1, 'side': 200}

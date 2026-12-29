@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir, stat } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { docsUI } from '../site/src/data/docs-ui.mjs';
@@ -22,6 +22,12 @@ const videoSeconds=file=>{
   return (size===8?head.readDoubleBE(at+3):head.readFloatBE(at+3))/1000;
 };
 const read=path=>readFile(join(root,path),'utf8');
+const versions=new Map();
+const unversioned=html=>html.replace(/(\/assets\/(?:landing|hero)\/[\w-]+\.(?:webm|webp))(?:\?v=([0-9a-f]{12}))?(?=")/g,(_,url,version)=>{
+  if(!versions.has(url)) versions.set(url,createHash('sha256').update(readFileSync(new URL(`../site/public${url}`,import.meta.url))).digest('hex').slice(0,12));
+  assert.equal(version,versions.get(url),`${url} identifies its contents so browsers can keep it`);
+  return url;
+});
 const pages=['home','download','versions','beta','documentation','privacy','gaps','credits'];
 const escape=text=>text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const escapeText=text=>escape(text).replaceAll("'",'&#39;');
@@ -42,7 +48,7 @@ for(const locale of Object.keys(languages)) {
     assert.ok(languageSuggestions[locale]);
   });
   for(const page of pages) test(`${locale}/${page}: static content, metadata and navigation`,async()=>{
-    const html=await read(route(locale,page)+'index.html');
+    const html=unversioned(await read(route(locale,page)+'index.html'));
     const bundle=async url=>{
       const code=await read(url.pathname);
       return [code,...await Promise.all([...code.matchAll(/from\s*"(\.\/[^"]+)"/g)].map(([,path])=>bundle(new URL(path,url))))].join('\n');
@@ -104,18 +110,18 @@ for(const locale of Object.keys(languages)) {
       for(const [,clip,,still] of scenes) for(const file of [clip,still]) assert.ok(existsSync(new URL(`../site/public${file}`,import.meta.url)),`${file} exists`);
       assert.match(html,/<noscript><img src="\/assets\/hero\/hare\.webp" width="1920" height="1440" alt=""/,'The hero shows a still without JavaScript');
       assert.doesNotMatch(html,/<video[^>]+\scontrols(?:\s|=|>)/,'Home page videos have no visible controls');
-      const stage=[...html.match(/<div class="stage-media"[\s\S]*?<\/div>/)[0].matchAll(/<figure data-frame class="(on clip|clip)"><img src="\/assets\/landing\/([\w-]+)\.webp" width="1600" height="900" alt="" loading="lazy" decoding="async">([\s\S]*?)<\/figure>/g)].map(([,look,still,videos])=>({look,still,clips:[...videos.matchAll(/<video muted playsinline preload="none" data-src="\/assets\/landing\/([\w-]+)\.webm"(?: data-hdr="\/assets\/landing\/\1-hdr\.webm")? data-fade="([\d.]+)" data-poster="\/assets\/landing\/\1\.webp"><\/video>/g)].map(([,clip])=>clip)}));
+      const stage=[...html.match(/<div class="stage-media"[\s\S]*?<\/div>/)[0].matchAll(/<figure data-frame class="(on clip|clip)"><img(?: src="\/assets\/landing\/([\w-]+)\.webp")? width="1280" height="720" alt="" loading="lazy" decoding="async">([\s\S]*?)<\/figure>/g)].map(([,look,still,videos])=>({look,still,clips:[...videos.matchAll(/<video muted playsinline preload="none" data-src="\/assets\/landing\/([\w-]+)\.webm"(?: data-hdr="\/assets\/landing\/\1-hdr\.webm")? data-fade="([\d.]+)" data-poster="\/assets\/landing\/\1\.webp"><\/video>/g)].map(([,clip])=>clip)}));
       assert.deepEqual(stage.map(({look})=>look),['on clip',...Array(10).fill('clip')],'The stage has one picture for each brush tab and opens on Watercolor');
       Object.entries(t.engines.items).forEach(([key,{chips}],n)=>{
         const {still,clips}=stage[n];
-        assert.ok(clips.every(clip=>clip===key||clip.startsWith(`${key}-`))&&new Set(clips).size===7&&still===clips[0],`The ${key} tab paints seven clips of its own over a still of the first`);
+        assert.ok(clips.every(clip=>clip===key||clip.startsWith(`${key}-`))&&new Set(clips).size===7&&still===(n===0?clips[0]:undefined),`The ${key} tab paints seven clips of its own and only the first tab downloads a still`);
         const pressed=[...html.match(new RegExp(`id="engine-${key}"[\\s\\S]*?</ul>`))[0].matchAll(/<button type="button" data-chip aria-pressed="(true|false)">([^<]*)</g)];
         assert.deepEqual(pressed.map(([,state,text])=>[state,text]),chips.map((chip,index)=>[String(index===0),escapeText(chip)]),`Each ${key} chip picks its clip, starting with the first`);
       });
       assert.ok(html.includes('<div class="compat-body" data-tabs data-seconds="12">'), 'Each compatibility slide stays as long as the Files video');
-      assert.ok(html.includes('<figure data-frame class="on"><img src="/assets/landing/files.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async"><video muted playsinline preload="none" data-src="/assets/landing/files.webm" data-poster="/assets/landing/files.webp"></video></figure>'), 'The Files slide plays its video over its first frame');
-      assert.ok(html.includes('<figure data-frame><img src="/assets/landing/brushes.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async"><video muted playsinline preload="none" data-src="/assets/landing/brushes.webm" data-fade="0.5" data-poster="/assets/landing/brushes.webp"></video></figure>'), 'The Brushes slide plays its video over its first frame');
-      assert.ok(html.includes('<div class="proof" data-loop><img src="/assets/landing/speed-paris.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-over data-src="/assets/landing/speed-paris.webm" data-fade="0.35"></video></div>'), 'The speed section loops the map video over its still');
+      assert.ok(html.includes('<figure data-frame class="on"><img src="/assets/landing/files.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><video muted playsinline preload="none" data-src="/assets/landing/files.webm" data-poster="/assets/landing/files.webp"></video></figure>'), 'The Files slide plays its video over its first frame');
+      assert.ok(html.includes('<figure data-frame><img width="1280" height="720" alt="" loading="lazy" decoding="async"><video muted playsinline preload="none" data-src="/assets/landing/brushes.webm" data-fade="0.5" data-poster="/assets/landing/brushes.webp"></video></figure>'), 'The Brushes slide downloads its first frame only when it is shown');
+      assert.ok(html.includes('<div class="proof" data-loop><img src="/assets/landing/speed-paris.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-over data-src="/assets/landing/speed-paris.webm" data-fade="0.35"></video></div>'), 'The speed section loops the map video over its still');
       for(const clip of [...stage.flatMap(({clips})=>clips),'files','brushes','speed-paris']) for(const type of ['webm','webp']) assert.ok(existsSync(new URL(`../site/public/assets/landing/${clip}.${type}`,import.meta.url)),`${clip}.${type} is published`);
       for(const [,path,hdr,fade] of html.matchAll(/<video [^>]*data-src="\/assets\/([\w/-]+)\.webm"(?: data-hdr="\/assets\/([\w/-]+)-hdr\.webm")?(?: data-fade="([\d.]+)")?/g)) {
         assert.equal(Number(fade??0),footage[path].fade,`${path} hands over before its closing fade`);

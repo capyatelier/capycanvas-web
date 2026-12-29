@@ -708,3 +708,12 @@ Brushes video, December 2026 (a recording of the app and the desktop's file mana
   The first two brushes now paint about twice as wide, and the bands reach the top left
   and bottom right corners.
 - Files closes right after the drop so that it never covers the result.
+
+Video sizes, December 2026:
+
+- "Try to minimize total video size at the limit of quality", and "ideally we can just have
+  one set of files". So there are no separate phone copies.
+- A first round kept the brush tabs 1920 wide for the sharpest screens. "Did you account
+  for the resolution? The stuff in the brushes section, Paris video, and further down get
+  shown at smaller size on the screen." Size a video for the screens people really use.
+- 1280 wide was approved for the brush tabs and everything below them.

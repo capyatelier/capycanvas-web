@@ -38,7 +38,7 @@ try {
     await b.theme(theme);
     const path=`${locale==='en'?'':'/'+locale}/${page==='home'?'':(segments[page]??page)+'/'}`;
     await b.navigate(site.url+path);
-    const pictures=`[...document.images].filter(image=>${postersSeen}?!image.closest('.stage-media'):true)`;
+    const pictures=`[...document.images].filter(image=>image.hasAttribute('src')&&(${postersSeen}?!image.closest('.stage-media'):true))`;
     await b.evaluate(`${pictures}.forEach(image=>{image.loading='eager'}); Promise.all(${pictures}.map(i=>i.decode())).then(()=>null)`);
     await b.settle();
     const metrics=await b.evaluate(`(() => {
@@ -292,7 +292,7 @@ try {
   check(await b.evaluate(`${picks}.every(chip=>{const button=chip.getBoundingClientRect(),pill=chip.parentElement.getBoundingClientRect();return Math.abs(button.width-pill.width)<1&&Math.abs(button.height-pill.height)<1;})`),'Each watercolor chip button fills its chip');
   check(await b.evaluate(`(()=>{const plain=getComputedStyle(document.querySelector('.device-groups .chips li'));return ${picks}.every(chip=>{const look=getComputedStyle(chip),behind=getComputedStyle(chip.parentElement);return look.getPropertyValue('corner-shape')===plain.getPropertyValue('corner-shape')&&look.borderRadius===plain.borderRadius&&behind.backgroundColor==='rgba(0, 0, 0, 0)'&&/background-color/.test(look.transitionProperty);});})()`),'Each watercolor chip has the same corners as the other chips, nothing behind it, and eases its colour');
   await b.evaluate("document.getElementById('brushes').scrollIntoView()");
-  await b.until(`${parts}[0].hasAttribute('data-shown')&&${parts}[0].currentSrc.endsWith('/assets/landing/watercolor.webm')&&${parts}[0].currentTime>.05`, 20000); checks++;
+  await b.until(`${parts}[0].hasAttribute('data-shown')&&${parts}[0].currentSrc.includes('/assets/landing/watercolor.webm?v=')&&${parts}[0].currentTime>.05`, 20000); checks++;
   check(await b.evaluate(`Math.abs(parseFloat(getComputedStyle(${tabs}[0].querySelector('i')).animationDuration)-(${parts}[0].duration-Number(${parts}[0].dataset.fade)))<.01`),'The watercolor tab fills its bar until the clip hands over');
   const figures = "[...document.querySelectorAll('.stage-media figure')]";
   await b.until(`${parts}[0].duration>0&&${paint}.readyState>=2&&!${paint}.hasAttribute('data-shown')&&${figures}[1].classList.contains('live')`, 20000); checks++;
@@ -327,7 +327,7 @@ try {
   check(await b.evaluate('window.rigger[0]<.1&&window.rigger[1]>=2'),'A chip that follows another opens its clip at its first frame, already loaded');
   await finish(6);
   await b.until(`${tabs}[1].getAttribute('aria-selected')==='true'&&${parts}.every(clip=>clip.paused)&&!document.querySelector('.studio-grid').classList.contains('held')`, 5000); checks++;
-  await b.until(`${paint}.hasAttribute('data-shown')&&${paint}.currentSrc.endsWith('/assets/landing/paint-alla-prima.webm')&&${paint}.currentTime>.05`, 20000); checks++;
+  await b.until(`${paint}.hasAttribute('data-shown')&&${paint}.currentSrc.includes('/assets/landing/paint-alla-prima.webm?v=')&&${paint}.currentTime>.05`, 20000); checks++;
   await b.evaluate(`${tabs}[0].click()`);
   await b.evaluate(`${picks}[3].click()`);
   await b.until(`${parts}[3].hasAttribute('data-shown')&&!${parts}[3].paused&&${parts}[3].currentTime<1&&${picks}[3].getAttribute('aria-pressed')==='true'&&document.querySelector('.studio-grid').classList.contains('held')`, 10000); checks++;
@@ -363,7 +363,7 @@ try {
   await b.evaluate('HTMLVideoElement.prototype.requestVideoFrameCallback=window.realFrame');
   await b.evaluate(`(()=>{window.realDecode=HTMLImageElement.prototype.decode;HTMLImageElement.prototype.decode=()=>Promise.reject(new DOMException('broken','EncodingError'));})()`);
   await b.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
-  await b.until(`${figures}[0].querySelector('img').complete&&${figures}[0].querySelector('img').currentSrc.endsWith('/assets/landing/watercolor-dry-brush.webp')`, 10000); checks++;
+  await b.until(`${figures}[0].querySelector('img').complete&&${figures}[0].querySelector('img').currentSrc.includes('/assets/landing/watercolor-dry-brush.webp?v=')`, 10000); checks++;
   await b.evaluate('new Promise(done=>setTimeout(done,300))');
   check(await b.evaluate(`${shownParts}==='5,6'&&${figures}[0].classList.contains('live')`),'A still that fails to decode never replaces the clip on screen');
   await b.evaluate('HTMLImageElement.prototype.decode=window.realDecode');
@@ -408,16 +408,16 @@ try {
   await b.evaluate('scrollTo(0, 0)');
   await b.evaluate('new Promise(done=>setTimeout(done,300))');
   await b.evaluate(`${tabs}[1].click()`);
-  await b.until(`!${figures}[1].classList.contains('live')&&${figures}[1].querySelector('img').currentSrc.endsWith('/assets/landing/paint-alla-prima.webp')&&!${figures}.some(frame=>frame.classList.contains('back'))&&!${paint}.getAttribute('src')`, 10000); checks++;
+  await b.until(`!${figures}[1].classList.contains('live')&&${figures}[1].querySelector('img').currentSrc.includes('/assets/landing/paint-alla-prima.webp?v=')&&!${figures}.some(frame=>frame.classList.contains('back'))&&!${paint}.getAttribute('src')`, 10000); checks++;
   const files = "document.querySelector('#compatibility video')";
   check(await b.evaluate(`!${files}.getAttribute('src')`),'The Files video waits until its section is on screen');
   await b.evaluate("document.getElementById('compatibility').scrollIntoView()");
-  await b.until(`${files}.hasAttribute('data-shown')&&${files}.currentSrc.endsWith('/assets/landing/files.webm')&&${files}.currentTime>.05`, 20000); checks++;
+  await b.until(`${files}.hasAttribute('data-shown')&&${files}.currentSrc.includes('/assets/landing/files.webm?v=')&&${files}.currentTime>.05`, 20000); checks++;
   check(await b.evaluate(`Math.abs(parseFloat(getComputedStyle(document.querySelector('.compat-rows [aria-pressed=true] i')).animationDuration)-${files}.duration)<.01`),'The Files row fills its bar over the length of the video');
   await b.evaluate(`${files}.currentTime=${files}.duration-.2`);
   await b.until(`document.querySelectorAll('.compat-rows button')[1].getAttribute('aria-pressed')==='true'&&${files}.paused`, 5000); checks++;
   const imported = "document.querySelectorAll('#compatibility video')[1]";
-  await b.until(`${imported}.hasAttribute('data-shown')&&${imported}.currentSrc.endsWith('/assets/landing/brushes.webm')&&${imported}.currentTime>.05&&Math.abs(parseFloat(getComputedStyle(document.querySelector('.compat-rows [aria-pressed=true] i')).animationDuration)-${imported}.duration+Number(${imported}.dataset.fade))<.01`, 20000); checks++;
+  await b.until(`${imported}.hasAttribute('data-shown')&&${imported}.currentSrc.includes('/assets/landing/brushes.webm?v=')&&${imported}.currentTime>.05&&Math.abs(parseFloat(getComputedStyle(document.querySelector('.compat-rows [aria-pressed=true] i')).animationDuration)-${imported}.duration+Number(${imported}.dataset.fade))<.01`, 20000); checks++;
   await b.evaluate(`${imported}.currentTime=${imported}.duration-.7`);
   await b.until(`document.querySelectorAll('.compat-rows button')[2].getAttribute('aria-pressed')==='true'&&${imported}.paused&&getComputedStyle(document.querySelectorAll('.compat-rows button i')[2]).animationDuration==='12s'`, 5000); checks++;
   await b.evaluate("document.querySelectorAll('.compat-rows button')[2].click()");
@@ -582,7 +582,7 @@ try {
   check(await b.evaluate(`document.querySelectorAll('.policy-prose h2').length===5&&!!document.querySelector('a[href="mailto:zackdrach@gmail.com"]')&&document.querySelectorAll('[data-language]').length===${locales.length}`),'The full privacy policy and language links work without JavaScript');
   await b.call('Emulation.setScriptExecutionDisabled',{value:false});
   const hdrTab = "document.querySelector('.stage-tabs [role=tab][aria-controls=\"engine-hdr\"]')";
-  const hdrClip = "document.querySelector('.stage-media video[data-src$=\"/hdr-paint.webm\"]')";
+  const hdrClip = "document.querySelector('.stage-media video[data-src*=\"/hdr-paint.webm?v=\"]')";
   const openHdr = async screen => {
     const {identifier} = await b.call('Page.addScriptToEvaluateOnNewDocument',{source:`(()=>{const match=window.matchMedia.bind(window);window.matchMedia=query=>query==='(dynamic-range: high)'?{matches:${screen}}:match(query);})()`});
     await b.navigate(host.url+'/?lang=en'); await b.settle();
@@ -590,7 +590,7 @@ try {
     await b.evaluate("document.getElementById('brushes').scrollIntoView()");
     await b.evaluate(`${hdrTab}.click()`);
   };
-  const hdrPlays = file => b.until(`${hdrClip}.hasAttribute('data-shown')&&${hdrClip}.currentSrc.endsWith('/assets/landing/${file}')&&${hdrClip}.currentTime>.05`, 20000);
+  const hdrPlays = file => b.until(`${hdrClip}.hasAttribute('data-shown')&&${hdrClip}.currentSrc.includes('/assets/landing/${file}?v=')&&${hdrClip}.currentTime>.05`, 20000);
   await openHdr(false);
   await hdrPlays('hdr-paint.webm'); checks++;
   await openHdr(true);

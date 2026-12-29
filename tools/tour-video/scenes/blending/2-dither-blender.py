@@ -7,6 +7,7 @@ from motion import Scene, catmull
 
 TAB = 'blending'
 CLIP = 'blending-dither-blender'
+SHOWN = 1920, 1080
 CHIP = 'Dither Blender'
 SHOWS = 'Hard-edged bands of colour stacked into a lopsided block, like a game backdrop, worked with the Dither Blender in a quick up-and-down scrub, a long diagonal sweep, a small circling scrub, a few short dabs and a wavy pass along one border, until those hard steps turn into crisp pixel dithers while the right end stays solid.'
 PLAN = {'band': 62, 'top': 262, 'slope': -0.07, 'pen': 24, 'row': 15, 'size': 150, 'speed': 820, 'pressure': 0.9, 'cell': 14.0, 'reach': 0.25,

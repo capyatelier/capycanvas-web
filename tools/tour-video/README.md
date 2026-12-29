@@ -83,13 +83,43 @@ up. The owner chose that in December 2026 and kept the text beside it.
 - `'refresh': 240` in `WINDOW` runs the app at 240 steps a second and films at 30. At 120
   the fastest zooms showed blurry patches.
 - `settle_s` lets the app finish each stroke off camera before the next one starts.
-- `SHOWN = (1440, 810)` cuts the clip to that size, for a place on the page smaller than
-  the stage. `app.still` picks the frame used as the still picture.
-- `RATE = '3000k'` encodes in two passes at that rate. Fine lines that move all over the
-  frame smear and change color at the usual 1400k in one pass.
+- `app.still` picks the frame used as the still picture.
+- `MOST = 2_000_000` limits it to that many bits a second (see "File size").
 
 A take passes when `check.txt` has no `CHECK` line, all three strokes reach the ends of
 their paths, no blurry patches show at the edges and the loop closes on Notre-Dame.
+
+## File size
+
+`shrink.py` writes every home page video, so a new clip or a new language comes out as
+small as the rest. `make.py`, the workspace takes, the Files demo and the Brushes video
+all hand it a lossless take. It tries VP9 in one pass and in two, because simple clips
+come out far smaller in one pass and busy paintings in two. For each it keeps the highest
+`-crf` from 28 to 42 with a mean VMAF of 91.5 and 88 for the worst tenth of the frames
+that also keeps 80% of the faint texture, then writes the smaller one. VMAF alone let paper
+grain, canvas weave and small stars disappear. Clips that still need more than 800 kbit/s may go to 48.
+Past that, stripes get ghost edges and flat colors shift, even when the score stays high.
+
+```sh
+python3 -P tools/tour-video/shrink.py take.mkv clip.webm --size 1280x720
+```
+
+- Always start from a lossless take. Encoding a published clip again costs 2 to 3 points.
+- There is one file for each clip, 1280 pixels wide. The brush tabs are drawn about 900
+  screen pixels wide on a monitor, up to 1,440 on Windows laptops and phones, and 1,900 on
+  a MacBook, where 1280 is slightly soft. The owner chose that in December 2026. The workspace tabs,
+  Files, Brushes and Paris are drawn about two thirds as wide. At 960, Paris loses its
+  fine hatching on a MacBook.
+- `SHOWN = 1920, 1080` in a scene keeps a clip at full size. VHS and Dither Blender have
+  it, because their pixel-sized texture is the point. The top-of-page clips are drawn larger and
+  stay at 1920x1440.
+- A clip can miss the marks at any size. Pass lower ones with `--quality`, `--worst` and
+  `--grain`, and compare the result with the take by eye.
+- `--most 2000000`, or `MOST = 2_000_000` in a scene, limits a clip whose whole frame keeps
+  moving to that many bits a second. Live halftone, Pencil, Pixel Mosaic and Paris need it.
+- VHS and Dither Blender keep the files they had before `shrink.py`.
+- VMAF only looks at brightness. Compare colors by eye too, on flat areas and labels.
+- Stills stay at quality 84. Paper grain is gone from the watercolor stills at 78.
 
 ## HDR takes
 

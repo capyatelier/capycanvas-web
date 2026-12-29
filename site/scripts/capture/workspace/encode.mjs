@@ -1,5 +1,8 @@
 import { spawn } from 'node:child_process';
 import { mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { lossless, shrink } from '../shrink.mjs';
+
+const SHOWN = [1280, 800];
 
 export const run = args => new Promise((done, fail) => {
   const child = spawn('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...args], { stdio: ['ignore', 'ignore', 'inherit'] });
@@ -17,11 +20,13 @@ export async function finish(output, draft = false) {
     `[b]trim=end=${fade},setpts=PTS-STARTPTS[head]`,
     `[body][head]xfade=transition=fade:duration=${fade}:offset=${(length - fade).toFixed(3)}[v]`,
   ].join(';');
-  const speed = draft ? ['-deadline', 'realtime', '-cpu-used', '8'] : ['-deadline', 'good', '-cpu-used', '2'];
+  const film = draft ? video : `${output}/take.mkv`;
+  const coding = draft ? ['-c:v', 'libvpx-vp9', '-crf', '30', '-b:v', '1400k', '-deadline', 'realtime', '-cpu-used', '8', '-row-mt', '1', '-threads', '8', '-g', '9999'] : lossless;
   await run(['-f', 'concat', '-safe', '0', '-i', `${output}/frames.ffconcat`, '-filter_complex', filters, '-map', '[v]', '-r', String(fps), '-t', String(length), '-an',
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
-    '-pix_fmt', 'yuv420p', '-c:v', 'libvpx-vp9', '-crf', '30', '-b:v', '1400k', ...speed, '-row-mt', '1', '-threads', '8', '-g', '9999', video]);
-  await run(['-i', `${output}/${opening}`, '-vf', `scale=${width}:${height}:flags=lanczos`, '-c:v', 'libwebp', '-quality', '88', poster]);
+    '-pix_fmt', 'yuv420p', ...coding, film]);
+  if (!draft) await shrink(film, video, SHOWN.join('x'));
+  await run(['-i', `${output}/${opening}`, '-vf', `scale=${SHOWN.join(':')}:flags=lanczos`, '-c:v', 'libwebp', '-quality', '84', '-compression_level', '6', poster]);
   for (const file of [video, poster]) console.log(`${file}: ${(await stat(file)).size} bytes`);
   await writeFile(`${output}/capture.json`, JSON.stringify({ ...take, draft }, null, 2) + '\n');
   if (!draft && process.env.DEMO_KEEP_FRAMES !== '1') await rm(`${output}/frames`, { recursive: true, force: true });

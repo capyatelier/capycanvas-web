@@ -8,6 +8,7 @@ import { serve } from './serve.mjs';
 import { control, displayName, library, seedGallery } from './capture/files/gallery.mjs';
 import { clock } from './capture/demo/motion.mjs';
 import { installPointer, pointerEvents } from './capture/demo/pointer.mjs';
+import { lossless, shrink } from './capture/shrink.mjs';
 
 assert.ok(process.env.CAPTURE_WEB_APP, 'Set CAPTURE_WEB_APP to a built web app directory');
 const app = resolve(process.env.CAPTURE_WEB_APP);
@@ -168,12 +169,13 @@ try {
     child.on('error', fail);
     child.on('exit', code => code === 0 ? done() : fail(new Error(`ffmpeg exited ${code}`)));
   });
-  const opening = `${output}/${frames[0].file}`, video = `${output}/files-${theme}.webm`, poster = `${output}/files-${theme}.webp`;
+  const opening = `${output}/${frames[0].file}`, take = `${output}/take.mkv`, video = `${output}/files-${theme}.webm`, poster = `${output}/files-${theme}.webp`;
   const filters = `fps=${fps},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1`;
   await run(['-f', 'concat', '-safe', '0', '-i', `${output}/frames.ffconcat`, '-vf', filters, '-r', String(fps), '-t', String(length), '-an',
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
-    '-c:v', 'libvpx-vp9', '-crf', '30', '-b:v', '1400k', '-deadline', 'good', '-cpu-used', '2', '-row-mt', '1', '-threads', '8', '-g', '9999', video]);
-  await run(['-i', opening, '-c:v', 'libwebp', '-quality', '88', poster]);
+    ...lossless, take]);
+  await shrink(take, video, '1280x720');
+  await run(['-i', opening, '-vf', 'scale=1280:720:flags=lanczos', '-c:v', 'libwebp', '-quality', '84', '-compression_level', '6', poster]);
   for (const file of [video, poster]) console.log(`${file}: ${(await stat(file)).size} bytes`);
   if (process.env.DEMO_KEEP_FRAMES !== '1') await rm(`${output}/frames`, { recursive: true });
 } catch (error) {

@@ -9,10 +9,10 @@ from pens import trace
 
 TAB = 'speed'
 CLIP = 'speed-paris'
+MOST = 2_000_000
 CHIP = 'A gigapixel map'
 LIVE = False
 SHOWS = 'Two fingers fly around a map of Paris with a billion pixels, from Notre-Dame to the Bastille, the Louvre and the Invalides. Zoomed out, the brush size goes to 10,000 pixels and three strokes color the whole city.'
-SHOWN, RATE = (1440, 810), '3000k'
 WINDOW = {'scale': 2.5, 'side': 106, 'above': 20, 'loop_s': 23.0, 'refresh': 240}
 MAP = WORK / 'art' / 'paris-1739.jpg'
 RECIPE = Path(__file__).resolve().parents[2] / 'assets/speed/paris.py'

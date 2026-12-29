@@ -4,6 +4,7 @@ from kits.effects import coil, cropped, load, rub
 
 TAB = 'effects'
 CLIP = 'effects-live-halftone'
+MOST = 1_300_000
 CHIP = 'Live halftone'
 SHOWS = "Dot spacing is dragged up on the filter's bar and a photo breaks into print dots. Then a ball is painted beside the rocket, and every stroke turns into dots as it lands."
 WINDOW = {'scale': 2.8, 'side': 200}

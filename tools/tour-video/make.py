@@ -23,17 +23,19 @@ APPROVED = KIT / 'approved.json'
 FOOTAGE = SITE / 'site/src/data/clips.json'
 QUICK_BUILD = {'CARGO_PROFILE_RELEASE_LTO': 'off', 'CARGO_PROFILE_RELEASE_CODEGEN_UNITS': '64', 'CARGO_PROFILE_RELEASE_INCREMENTAL': 'true', 'CARGO_PROFILE_RELEASE_DEBUG': '0'}
 FPS = 30
+SHOWN = 1280, 720
 HOLD_S = 0.15
 PHONE_X = (240, 1680)
 CAPTION_Y = 648
 sys.path.insert(0, str(KIT))
 from film import WORK, Film, Refused, pixels, shots, stamp_dots  # noqa: E402
 from motion import LEAD_S, Recording, check, late  # noqa: E402
+from shrink import shrink  # noqa: E402
 FADE_S = LEAD_S - HOLD_S
 WHITE_NITS, SCREEN_NITS, PEAK_NITS = 203, 1000, 10000
 SRGB_TO_WIDE = np.array([[0.627403896, 0.329283038, 0.043313066], [0.069097289, 0.919540395, 0.011362316], [0.016391439, 0.088013308, 0.895595253]], dtype=np.float32).T
-SDR_SOURCE, SDR_CODING = 'rgb24', ['-crf', '30', '-pix_fmt', 'yuv420p']
-HDR_SOURCE, HDR_CODING = 'rgb48le', ['-crf', '20', '-profile:v', '2', '-vf', 'scale=in_range=pc:out_range=tv:out_color_matrix=bt2020,format=yuv420p10le,'
+SDR_SOURCE, SDR_CODING = 'rgb24', ['-vf', 'scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p,setparams=range=tv:colorspace=bt709']
+HDR_SOURCE, HDR_CODING = 'rgb48le', ['-vf', 'scale=in_range=pc:out_range=tv:out_color_matrix=bt2020,format=yuv420p10le,'
                                      'setparams=range=tv:colorspace=bt2020nc:color_primaries=bt2020:color_trc=smpte2084']
 
 
@@ -150,28 +152,24 @@ def bright(image):
     return (np.clip((0.8359375 + 18.8515625 * power) / (1 + 18.6875 * power), 0, 1) ** 78.84375 * 65535).round().astype('<u2')
 
 
-def cut(files, loop_s, webm, shown=None, rate=None):
-    if rate is None:
-        return encode(files, loop_s, webm, shown, '1400k', [])
-    stats = ['-auto-alt-ref', '1', '-lag-in-frames', '25', '-passlogfile', f'{webm}.stats']
-    for number in ('1', '2'):
-        encode(files, loop_s, webm, shown, rate, [*stats, '-pass', number])
-    Path(f'{webm}.stats-0.log').unlink()
+def cut(files, loop_s, webm, module):
+    take = f'{webm}.mkv'
+    record(files, loop_s, take)
+    shrink(take, webm, getattr(module, 'SHOWN', SHOWN), most=getattr(module, 'MOST', 0))
+    os.unlink(take)
 
 
-def encode(files, loop_s, webm, shown, rate, options):
+def record(files, loop_s, take):
     painting = files[:round((loop_s - LEAD_S) * FPS)]
-    read = lambda file: pixels(file, shown)
-    finished, blank = read(files[len(painting)]), read(files[0])
+    finished, blank = pixels(files[len(painting)]), pixels(files[0])
     height, width = finished.shape[:2]
     source, coding, encoded = (HDR_SOURCE, HDR_CODING, bright) if files[0].endswith('.npy') else (SDR_SOURCE, SDR_CODING, plain)
     ff = subprocess.Popen(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', source, '-s', f'{width}x{height}', '-r', str(FPS), '-i', '-',
-                           '-c:v', 'libvpx-vp9', '-b:v', rate, '-deadline', 'good', '-cpu-used', '2', '-row-mt', '1', '-tile-columns', '2', '-threads', '16', '-g', '9999',
-                           *coding, *options, '-an', webm], stdin=subprocess.PIPE)
+                           '-c:v', 'ffv1', '-level', '3', '-slices', '16', '-g', '1', *coding, '-an', take], stdin=subprocess.PIPE)
     put = lambda image: ff.stdin.write(encoded(image))
     fade = round(FADE_S * FPS)
     with ThreadPoolExecutor(8) as reading:
-        for image in reading.map(lambda file: encoded(read(file)), painting, buffersize=24):
+        for image in reading.map(lambda file: encoded(pixels(file)), painting, buffersize=24):
             ff.stdin.write(image)
     for _ in range(round(loop_s * FPS) - fade - len(painting)):
         put(finished)
@@ -185,7 +183,7 @@ def encode(files, loop_s, webm, shown, rate, options):
 
 
 def still(file, poster):
-    Image.open(file).convert('RGB').resize((1600, 900), Image.Resampling.LANCZOS).save(poster, quality=84, method=6)
+    Image.open(file).convert('RGB').resize(SHOWN, Image.Resampling.LANCZOS).save(poster, quality=84, method=6)
 
 
 def sheet(files, path):
@@ -248,10 +246,10 @@ def render_one(path, args, tool):
             'set': dict(item.split('=', 1) for item in args.set), 'note': args.note, 'app': tool.revision, 'build': clip.build,
             'scene_sha256': clip.sha256, 'painting_ends_s': round(clip.ends_s, 2), 'seconds': clip.loop_s}
     (dest / 'meta.json').write_text(json.dumps(meta, indent=1))
-    cut(clip.files, clip.loop_s, str(dest / f'{name}.webm'), getattr(module, 'SHOWN', None), getattr(module, 'RATE', None))
+    cut(clip.files, clip.loop_s, str(dest / f'{name}.webm'), module)
     still(clip.files[clip.still], dest / 'poster.webp')
     if getattr(module, 'HDR', False):
-        cut(filmed(module, plan, tool, dest, hdr=True).files, clip.loop_s, str(dest / f'{name}-hdr.webm'))
+        cut(filmed(module, plan, tool, dest, hdr=True).files, clip.loop_s, str(dest / f'{name}-hdr.webm'), module)
     sheet(clip.files, dest / 'sheet.png')
     row(clip.files, clip.ends_s, dest / 'row.png')
     Image.open(clip.files[-1]).convert('RGB').save(dest / 'end.png')

@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import { landingContent } from '../data/landing-content.mjs';
 import { docsUI } from '../data/docs-ui.mjs';
 import { docGroups } from '../data/docs-nav.mjs';
+import { controllerCard, engineCards, workspaceCards } from '../data/docs-tour.mjs';
 import { appName } from '../data/branding.mjs';
 import { getGuides } from '../lib/guides';
 import { route, type Locale } from '../lib/site';
@@ -19,18 +20,9 @@ const page = (slug: string) => {
   return { href: route(locale, 'documentation', slug), title: guide.entry.data.navTitle ?? guide.entry.data.title, heading: guide.entry.data.title };
 };
 const tour = [
-  { id: 'engines', cards: ([
-    ['watercolor', 'watercolor', 'brushes/wet-media'], ['paint', 'paint-gouache', 'brushes/wet-media'], ['ink', 'ink-sumi-brush', 'illustration/ink'],
-    ['graphite', 'graphite-tissue', 'brushes/dry-media'], ['blending', 'blending-marbling', 'drawing/blend-liquify'], ['comic', 'comic-layer-mask', 'layers/masks'],
-    ['vector', 'vector-flood-fill', 'layers/vector'], ['liquify', 'liquify-push', 'drawing/blend-liquify'], ['effects', 'effects-live-halftone', 'filters/artistic-texture'],
-    ['photo', 'photo-dodge-and-burn', 'retouch/dodge-burn'], ['hdr', 'hdr-paint', 'color-management/hdr'],
-  ] as const).map(([key, image, slug]) => ({ label: copy.engines.items[key].label, image, ...page(slug) })) },
-  { id: 'compat', cards: [{ label: copy.compat.controllers, image: 'devices', ...page('input/pen') }] },
-  { id: 'workspace', cards: ([
-    ['zen', 'tool-bubbles', 'customize/zen'], ['devices', 'devices', 'start/device-support'], ['toolbars', 'paint-dark', 'customize/toolbars'],
-    ['workspaces', 'photo-dark', 'customize/workspaces'],
-    ['hotkeys', 'paint-light', 'input/keyboard'], ['gallery', 'speed', 'files/open-save'],
-  ] as const).map(([key, image, slug]) => ({ label: copy.workspace.items[key].label, image, ...page(slug) })) },
+  { id: 'engines', cards: engineCards.map(([key, image, slug]) => ({ label: copy.engines.items[key as keyof typeof copy.engines.items].label, image, ...page(slug) })) },
+  { id: 'compat', cards: [{ label: copy.compat.controllers, image: controllerCard[0], ...page(controllerCard[1]) }] },
+  { id: 'workspace', cards: workspaceCards.map(([key, image, slug]) => ({ label: copy.workspace.items[key as keyof typeof copy.workspace.items].label, image, ...page(slug) })) },
 ] as const;
 const starts = ['quickstart', 'illustration', 'photo'].map(slug => page(slug));
 const manual = docGroups.map(group => ({ title: ui.groups[group as keyof typeof ui.groups], pages: guides.filter(guide => guide.group === group).map(guide => page(guide.slug)) }));
@@ -59,7 +51,7 @@ const index = await Promise.all(guides.map(async guide => {
     <h2 class="docs-tour-title" id={`tour-${group.id}`}>{t.groups[group.id]}</h2>
     <ul class="docs-tour">
       {group.cards.map(card => <li><a href={card.href}>
-        <span class="docs-tour-image"><img src={`/assets/landing/${card.image}.webp`} alt="" loading="lazy" decoding="async" /></span>
+        <span class="docs-tour-image"><img src={`/assets/cards/${card.image}.webp`} alt="" loading="lazy" decoding="async" /></span>
         <b>{card.label}</b>
         <span class="docs-tour-page">{card.title}</span>
       </a></li>)}

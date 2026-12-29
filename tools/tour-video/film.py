@@ -41,11 +41,10 @@ def shots(folder):
     return sorted(str(file) for file in Path(folder).iterdir())
 
 
-def pixels(file, size=None):
+def pixels(file):
     if str(file).endswith('.npy'):
         return np.load(file).astype(np.float32) * 255
-    image = Image.open(file).convert('RGB')
-    return np.asarray(image.resize(size, Image.Resampling.LANCZOS) if size else image, dtype=np.float32)
+    return np.asarray(Image.open(file).convert('RGB'), dtype=np.float32)
 
 
 def keep(file, image):

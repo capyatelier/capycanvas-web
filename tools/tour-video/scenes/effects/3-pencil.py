@@ -3,6 +3,7 @@ from kits.bars import bars, dragged, tapped, trial
 
 TAB = 'effects'
 CLIP = 'effects-pencil'
+MOST = 1_200_000
 CHIP = 'Pencil'
 SHOWS = "A photo of a marble head turns into a pencil drawing. Radius and Contrast are dragged up on the filter's bar, and the lines grow soft, then dark."
 WINDOW = {'scale': 2.4, 'side': 200}
