@@ -34,6 +34,8 @@ def film(app, plan):
     dragged(app, 'Radius', (0, 1), plan['radius'])
     chosen(app, 'Apply', 'Button', glide_s=0.3)
     app.wait(0.2)
+    app.film()
+    app.settled(lambda state: len(state['layers']) > 1)
     app.later('invoke', command='spot_heal')
     app.later('set_brush_size', value=plan['heal'])
     app.wait(0.05)
@@ -43,7 +45,7 @@ def film(app, plan):
     app.wait(0.1)
     app.film()
     repair = next(row['id'] for row in app.layers() if row['selected'])
-    app.later('layer', action={'op': 'rename', 'id': repair, 'name': 'Repair'})
+    app.later('layer', action={'op': 'rename', 'id': repair, 'name': app.words.called('Repair')})
     app.later('select_brush', id=AIRBRUSH)
     for colour, width, seconds, path in STROKES:
         app.later('set_brush_size', value=width)

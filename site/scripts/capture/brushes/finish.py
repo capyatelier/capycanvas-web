@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -8,7 +9,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[4] / 'tools/tour-video'))
 from film import dotted  # noqa: E402
-from shrink import shrink  # noqa: E402
+from shrink import alike, shrink  # noqa: E402
 
 OUT = Path(sys.argv[1])
 WIDTH, HEIGHT, FPS, FADE_S = 1920, 1080, 30, .5
@@ -46,7 +47,13 @@ for k in range(count):
 film.stdin.close()
 if film.wait():
     raise SystemExit('ffmpeg failed')
-shrink(OUT / 'take.mkv', OUT / 'brushes.webm', SHOWN)
+qualities = Path(__file__).resolve().parents[1] / 'quality.json'
+known = json.loads(qualities.read_text())
+if os.environ.get('DEMO_LOCALE', 'en') == 'en':
+    known['brushes'], _ = shrink(OUT / 'take.mkv', OUT / 'brushes.webm', SHOWN)
+    qualities.write_text(json.dumps(dict(sorted(known.items())), indent=1) + '\n')
+else:
+    alike(OUT / 'take.mkv', OUT / 'brushes.webm', known['brushes'], SHOWN)
 (OUT / 'take.mkv').unlink()
 Image.fromarray(opening.astype(np.uint8)).resize(SHOWN, Image.Resampling.LANCZOS).save(OUT / 'brushes.webp', quality=84, method=6)
 clips = Path(__file__).resolve().parents[3] / 'src/data/clips.json'

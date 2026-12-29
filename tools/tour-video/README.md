@@ -132,6 +132,39 @@ the app fits it. `install` copies it and marks the clip in `clips.json`. The pag
 then plays it on a screen with extra brightness in a browser that can show it, and
 the normal video everywhere else.
 
+## Languages
+
+The home page plays each clip in the language of the page. A clip with words in it has
+its own file for each language in `site/public/assets/landing/<language>/`. The rest have
+one file for everyone. Film an app clip in every language, or only in some:
+
+```sh
+python3 tools/tour-video/make.py translate comic photo-dehaze --look --languages de ja
+python3 tools/tour-video/make.py translate comic photo-dehaze
+node site/scripts/capture/publish-languages.mjs /mnt/localssd/tour-video/languages/photo-dehaze/*
+```
+
+`translate` films the approved clip again with the app set to each language, at the
+quality in `approved.json`, into `$TOUR_VIDEO_WORK/languages/<CLIP>/<language>/`.
+`--look` stops at the contact sheet. `publish-languages.mjs` copies the files into the
+site and records a clip's length where it differs from the English one. After you change
+a clip with words in it, film it in every language too, or those pages keep the old one.
+
+- Write scenes with the app's English labels. `words.py` finds each label in the app's own
+  text files and gives the scene the translated one, so `CAPY_APP` has to be the source of
+  the build in `TOUR_VIDEO_BIN`. `app.words.shown(label)` lists what a label can read, and
+  `app.words.begins(label, start)` tests the start of one.
+- `names.json` has the names an artist would make up: layers, swatches, folders and the
+  titles of the drawings. Pass each through `app.words.called(name)`. Its `search:` entries
+  are what a scene types into the tool search, chosen so the same tools come up first.
+- Look at the longest languages first, German, French, Russian and Vietnamese. Bars grow
+  with their labels and have to stay between x 240 and 1680. Where one doesn't fit, give
+  that language a smaller scale in `WINDOWS`, as in `effects/6-vhs.py`. End a list there
+  too, as in `hdr/7-hdr-file-formats.py`. A panel can gain or lose a row, so line it up by the
+  control the clip shows, as in `hdr/5-hdr-curves.py`.
+- `CAPTURE_LOCK` names a lock file to take for each clip, to share the graphics card with
+  other jobs.
+
 ## Scenes
 
 - `Scene(paper, tint, relief, paper_seed, loop_s=7.0)`: a 1920 × 1080 sheet.

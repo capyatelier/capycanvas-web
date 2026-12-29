@@ -241,10 +241,14 @@ or a later one: earlier revisions flash a dark line across the picture as it ope
 To change the video, edit the steps between `stage('gallery')` and `finished`. Each
 `hold` is a pause in seconds and each `move` gives the circle's target and travel
 time. `load` waits for a folder's thumbnails and cuts that wait out of the video.
-The script also cuts the wait between the opened picture landing and growing to its
-full size. `length` is the video's length in seconds, and the recording must last at
+When a build shows the opened picture small before it grows to its full size, the script
+cuts that wait too. `length` is the video's length in seconds, and the recording must last at
 least that long. `data-seconds` on the compatibility tabs in `Home.astro` follows it
 and times the slides without a video.
+
+`DEMO_LOCALE=ja` records it in Japanese, with the folders and drawings named in Japanese
+too, into `artifacts/files-demos/ja/`. Set `CAPY_APP` to the source of the web app, for its
+text. See "Other languages" below.
 
 ## Brushes demonstration
 
@@ -280,6 +284,9 @@ Then put the length it prints into `site/src/data/clips.json`.
 - `packs/` holds the three brush files. They are our own: `packs/make.py` builds them from
   generated textures and the app's brush tips.
 - `CAPTURE_LOCK` names a lock file to share the graphics card with other jobs.
+- `DEMO_LOCALE=ja` runs the whole desktop in Japanese, so Files and the app both follow it.
+  `speak.py` renames the folder, the drawing and the palette. The brush files keep their
+  names. The positions in `take.py` hold in every language.
 
 The published video shows the app at commit 31a3d6efb7. Record with that commit or a later
 one: some earlier versions open an "Importing" window for a moment after the drop, which
@@ -321,6 +328,22 @@ frames instead of recording it again:
 
 ```sh
 node site/scripts/capture/workspace/finish.mjs artifacts/workspace-demos/devices
+```
+
+`DEMO_LOCALE=ja` records the scenes in Japanese into `artifacts/workspace-demos/ja/`. Set
+`CAPY_APP` to the source of the web app, for its text. The first run of a new build has to
+be in English, because it converts the imported drawings (below).
+
+### Other languages
+
+`words.mjs` turns the English labels in the scenes into the ones the app shows, using the
+app's text files and the names in `tools/tour-video/names.json`. An English recording
+looks for the smallest file that still looks right and saves the quality it chose in
+`quality.json`. The other languages use that quality. When the takes look right, copy them into the
+site:
+
+```sh
+node site/scripts/capture/publish-languages.mjs artifacts/files-demos/{ja,de} artifacts/workspace-demos/{ja,de}/{zen,devices,toolbars,workspaces,hotkeys,gallery}
 ```
 
 ### Working on a scene

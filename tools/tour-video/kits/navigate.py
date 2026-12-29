@@ -20,7 +20,7 @@ def centred(app):
 class Hand:
     def __init__(self, app):
         self.app, self.view = app, centred(app)
-        self.panels = [node['rect'] for node in app.controls() if node['role'] == 'Group' and node['label'] in TITLES.values()]
+        self.panels = [node['rect'] for title in TITLES.values() for node in app.labelled(title, 'Group')]
 
     def settle(self):
         self.app.run()

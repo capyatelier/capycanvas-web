@@ -44,6 +44,11 @@ def press(app, label, role=None):
     app.dots.clear()
 
 
+def tile(app, label):
+    starts = tuple(app.words.shown(label))
+    return next(n['rect'] for n in app.controls() if n['label'].startswith(starts) and n['role'] == 'Button')
+
+
 def tapped(app, label, role=None, **finger):
     app.tap(middle(app.find(label, role)), **finger)
 
@@ -69,17 +74,18 @@ def typed(app, text, step=0.1):
         app.wait(step)
 
 
-def searched(app, text, command):
+def searched(app, text, command, seconds=0.4):
     app.later('invoke', command='search_commands')
     app.wait(0.35)
-    typed(app, text)
+    asked = app.words.typed(text)
+    typed(app, asked, seconds / len(asked))
     app.wait(0.2)
     chosen(app, command, 'Button')
 
 
-def tool_drawer(app, tile, choice, at=(245, 60)):
+def tool_drawer(app, tool, choice, at=(245, 60)):
     app.show(('toolbar', at))
-    tapped(app, next(n['label'] for n in app.controls() if n['label'].startswith(tile) and n['role'] == 'Button'))
+    app.tap(middle(tile(app, tool)))
     app.wait(0.25)
     chosen(app, choice, glide_s=0.3)
     app.later('customize', action={'type': 'set_panel_visible', 'panel': 'toolbar', 'visible': False})
@@ -87,9 +93,9 @@ def tool_drawer(app, tile, choice, at=(245, 60)):
 
 def named(app, *names):
     for layer, name in zip(app.layers(), names):
-        app.layer('rename', id=layer['id'], name=name)
+        app.layer('rename', id=layer['id'], name=app.words.called(name))
 
 
 def palette(app, name, colours):
-    swatches = [[label, {'space': 'Srgb', 'rgba': [*srgb(code), 1.0]}] for label, code in colours.items()]
-    app.act('color', action={'op': 'library', 'action': {'op': 'import', 'name': name, 'swatches': swatches}})
+    swatches = [[app.words.called(label), {'space': 'Srgb', 'rgba': [*srgb(code), 1.0]}] for label, code in colours.items()]
+    app.act('color', action={'op': 'library', 'action': {'op': 'import', 'name': app.words.called(name), 'swatches': swatches}})

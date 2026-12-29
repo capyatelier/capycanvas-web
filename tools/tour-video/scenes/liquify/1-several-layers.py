@@ -37,7 +37,7 @@ def film(app, plan):
         app.invoke('apply_transform')
         layer = next(row['id'] for row in app.layers() if row['editing'])
         app.invoke('rasterize_layer')
-        app.layer('rename', id=layer, name=name)
+        app.layer('rename', id=layer, name=app.words.called(name))
     app.layer('delete', id=blank)
     app.layer('select', id=app.named('Bar'), mask=False)
     liquify(app, plan['twirl'], plan['twirl_size'], strength=plan['strength'], timed_emission=plan['rate'])

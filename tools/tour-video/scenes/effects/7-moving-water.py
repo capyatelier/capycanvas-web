@@ -7,6 +7,7 @@ CLIP = 'effects-moving-water'
 CHIP = 'Moving water'
 SHOWS = "Rings spread over a lake under one dark tree. Amplitude, then Wavelength is dragged on the filter's bar, the reflection breaks up and the tree stands still."
 WINDOW = {'scale': 2.4, 'side': 200}
+WINDOWS = {'es': {'scale': 2.3}, 'pt-BR': {'scale': 2.15}, 'id': {'scale': 2.2}, 'fr': {'scale': 2.25}, 'ru': {'scale': 2.3}, 'it': {'scale': 2.25}}
 PLAN = {'speed': 1.0, 'wavelength': 60, 'centre': [47.7, 57.4], 'shore': 646, 'height': [[0, 0], [0.2, 0], [1.6, 0.62], [2.0, 0.5]], 'width': [[0, 0.23], [0.15, 0.23], [1.5, 0.52], [1.8, 0.42]]}
 
 

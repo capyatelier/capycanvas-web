@@ -26,7 +26,7 @@ def film(app, plan):
     desk.ready()
     app.layer('tool', tool={'region': {'fill': True, 'source': 'editing'}})
     app.wait(0.1)
-    tool_drawer(app, 'Fill', 'Lasso fill')
+    tool_drawer(app, 'Fill · Fill tools', 'Lasso fill')
     app.wait(0.25)
     for turn, seconds in zip(plan['order'], plan['seconds']):
         fold = ribbon['folds'][turn]

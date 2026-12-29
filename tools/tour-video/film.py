@@ -2,6 +2,7 @@ import json
 import math
 import os
 import subprocess
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -55,10 +56,11 @@ def keep(file, image):
 
 
 class Film:
-    def __init__(self, binary, picker, scale=2, theme='light', loop_s=7.0, side=0, above=0, below=0, hdr=False, live=False, refresh=CLOCK):
-        self.scale, self.loop_s, self.hdr, self.live = scale, loop_s, hdr, live
+    def __init__(self, binary, picker, words, scale=2, theme='light', loop_s=7.0, side=0, above=0, below=0, hdr=False, live=False, refresh=CLOCK):
+        self.scale, self.loop_s, self.hdr, self.live, self.words = scale, loop_s, hdr, live, words
         self.window = [round(WIDTH / scale) + 2 * (EDGE + side), round(HEIGHT / scale) + 2 * (HEADER + above) + below]
-        self.crop = [round((EDGE + side) * scale), round((HEADER + above) * scale), WIDTH, HEIGHT]
+        self.home = [round((EDGE + side) * scale), round((HEADER + above) * scale), WIDTH, HEIGHT]
+        self.crop = list(self.home)
         self.log, self.cues, self.t, self.frames, self.dots, self.camera = [], [], 0.0, None, [], None
         self.shown, self.start_s, self.still, self.checks = 0, 0.0, -1, []
         self.app = subprocess.Popen([picker, 'run', 'test', '--', binary, *map(str, self.window), str(scale), str(refresh), *['--hdr'] * hdr, *['--live'] * live], stdin=subprocess.PIPE,
@@ -68,6 +70,18 @@ class Film:
         self.act('customize', action={'type': 'header', 'action': {'type': 'canvas_info', 'visible': False}})
         for bar in ('show_canvas_action_bar', 'show_tool_settings_bar'):
             self.act('invoke', command=bar)
+        if words.locale != 'en':
+            self.speak()
+
+    def speak(self):
+        self.act('preferences', action={'type': 'edit', 'id': 'language', 'value': self.words.choice})
+        for _ in range(100):
+            self.wait(0.05)
+            self.run()
+            if self.labelled('Application header'):
+                return
+            time.sleep(0.05)
+        raise Refused(f'the app never changed to {self.words.locale}')
 
     def answer(self):
         line = self.app.stdout.readline()
@@ -81,6 +95,9 @@ class Film:
     def ask(self, do, **fields):
         if do not in ('state', 'tree', 'shot', 'settle'):
             self.log.append({'do': do, **{k: v for k, v in fields.items() if k != 'frames'}})
+        return self.send(do, **fields)
+
+    def send(self, do, **fields):
         self.app.stdin.write(json.dumps({'do': do, **fields}) + '\n')
         self.app.stdin.flush()
         try:
@@ -116,28 +133,54 @@ class Film:
     def layers(self):
         return self.state()['layers']
 
+    def settled(self, ready=lambda state: True):
+        last, calm = None, 0
+        for _ in range(1000):
+            state = self.state()
+            shown = [state['camera'], state['canvas'], state['work_area'], [layer['id'] for layer in state['layers']]]
+            calm = calm + 1 if shown == last else 0
+            if calm >= 3 and ready(state):
+                return state
+            last = shown
+            self.send('play', cues=[], until_s=1 / CLOCK, fps=FPS, hold=False, first=self.shown)
+            time.sleep(0.02)
+        raise TimeoutError('the app is still busy')
+
     def named(self, label):
-        return next(layer['id'] for layer in self.layers() if layer['label'] == label)
+        return next(layer['id'] for layer in self.layers() if layer['label'] in self.words.shown(label))
 
     def controls(self):
         return self.ask('tree')
 
+    def labelled(self, label, role=None):
+        names = self.words.shown(label)
+        return [n for n in self.controls() if n['label'] in names and role in (None, n['role'])]
+
     def find(self, label, role=None):
-        found = [n['rect'] for n in self.controls() if n['label'] == label and role in (None, n['role']) and n['rect'][2] > 0]
+        found = [n['rect'] for n in self.labelled(label, role) if n['rect'][2] > 0]
         if not found:
-            raise Refused(f'nothing on screen is labelled {label!r}: {sorted({n["label"] for n in self.controls() if n["label"]})}')
+            raise Refused(f'nothing on screen is labelled {set(self.words.shown(label))}: {sorted({n["label"] for n in self.controls() if n["label"]})}')
         x, y, w, h = found[0]
         return [x, y, w, h]
+
+    def ends(self, text, role='Button'):
+        return next(n['rect'] for n in self.controls() if n['label'].endswith(text) and n['role'] == role)
 
     def open(self, *files):
         return self.ask('open', files=[str(Path(f).resolve()) for f in files])
 
     def canvas(self, width=WIDTH, height=HEIGHT):
-        return self.ask('canvas', width=width, height=height)
+        made = self.ask('canvas', width=width, height=height)
+        for layer in self.settled(lambda state: state['canvas'] == [width, height])['layers']:
+            if (name := self.words.first_name(layer['label'])) != layer['label']:
+                self.layer('rename', id=layer['id'], name=name)
+        return made
 
     def place(self, file):
+        before = {layer['id'] for layer in self.layers()}
         self.ask('choose', files=[str(Path(file).resolve())])
-        return self.invoke('import_image')
+        self.invoke('import_image')
+        self.settled(lambda state: any(layer['editing'] and layer['id'] not in before for layer in state['layers']))
 
     def show(self, *panels):
         kept = {panel for panel, *_ in panels}
@@ -171,10 +214,11 @@ class Film:
         return [g for g in found if 'panels' in g]
 
     def fit(self, zoom=None):
+        self.settled()
         self.invoke('fit_canvas')
         width, height = self.state()['canvas']
         self.act('set_zoom', zoom=zoom or (1.0 if width >= WIDTH and height >= HEIGHT else max(WIDTH / width, HEIGHT / height)))
-        self.camera = self.state()['camera']
+        self.camera, self.crop = self.settled()['camera'], list(self.home)
         for axis, (picture, frame) in enumerate(((width, WIDTH), (height, HEIGHT))):
             first = self.camera['translation'][axis]
             last = first + picture * self.camera['zoom'] - frame

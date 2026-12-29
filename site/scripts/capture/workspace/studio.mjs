@@ -132,8 +132,8 @@ const keyCodes = { Enter: [13, 'Enter', '\r'], Escape: [27, 'Escape'], Tab: [9, 
 const modifierBits = { alt: 1, control: 2, meta: 4, shift: 8 };
 
 export class Studio {
-  constructor(b, app, hosts, launch) {
-    this.b = b; this.app = app; this.hosts = hosts; this.launch = launch; this.devices = {}; this.mirrors = [];
+  constructor(b, app, hosts, launch, words) {
+    this.b = b; this.app = app; this.hosts = hosts; this.launch = launch; this.words = words; this.devices = {}; this.mirrors = [];
     this.contexts = new Map(); this.sessions = new Map(); this.scripts = [];
     b.on('Target.attachedToTarget', ({ sessionId, targetInfo }) => {
       if (targetInfo.type !== 'iframe') return;
@@ -344,6 +344,10 @@ export class Device {
 
   until(expression, timeout = 30000) { return this.ready(`!!document.documentElement && (${expression})`, timeout); }
 
+  path(path) {
+    return path.split('/').map(part => part.replace(/^(.+?)(\.\w+)?$/, (_, title, type = '') => this.studio.words.name(title) + type)).join('/');
+  }
+
   async seed(files, base = 'capy-gallery') {
     if (!this.live) return;
     for (const [path, folder, name] of files) {
@@ -351,8 +355,8 @@ export class Device {
       await this.evaluate(`(async () => {
         const bytes = Uint8Array.from(atob(${JSON.stringify(data)}), c => c.charCodeAt(0));
         let dir = await navigator.storage.getDirectory();
-        for (const part of ${JSON.stringify(`${base}/${folder}`)}.split('/').filter(Boolean)) dir = await dir.getDirectoryHandle(part, { create: true });
-        const file = await dir.getFileHandle(${JSON.stringify(name)}, { create: true });
+        for (const part of ${JSON.stringify(this.path(`${base}/${folder}`))}.split('/').filter(Boolean)) dir = await dir.getDirectoryHandle(part, { create: true });
+        const file = await dir.getFileHandle(${JSON.stringify(this.path(name))}, { create: true });
         const stream = await file.createWritable(); await stream.write(bytes); await stream.close();
         await new Promise(r => setTimeout(r, 25));
         return true;
@@ -382,7 +386,7 @@ export class Device {
 
   async read(path) {
     return Buffer.from(await this.evaluate(`(async () => {
-      const parts = ${JSON.stringify(path)}.split('/');
+      const parts = ${JSON.stringify(this.path(path))}.split('/');
       let dir = await navigator.storage.getDirectory();
       for (const part of parts.slice(0, -1)) dir = await dir.getDirectoryHandle(part);
       const bytes = new Uint8Array(await (await (await dir.getFileHandle(parts.at(-1))).getFile()).arrayBuffer());
@@ -431,13 +435,14 @@ export class Device {
     await this.launch();
   }
 
-  has(pattern, role) { return `!!${query(pattern, role)}`; }
+  has(pattern, role) { return `!!${query(this.studio.words.pattern(pattern), role)}`; }
 
   async find(pattern, { role, choose, timeout = 30000 } = {}) {
     if (this.mode === 'replay' && this.tracing) return this.trace.shift();
     if (!this.live) return { x: 0, y: 0, width: 1, height: 1, label: '' };
-    await this.until(`!!${query(pattern, role, choose)}`, timeout);
-    const found = await this.evaluate(query(pattern, role, choose));
+    const named = query(this.studio.words.pattern(pattern), role, choose);
+    await this.until(`!!${named}`, timeout);
+    const found = await this.evaluate(named);
     if (this.tracing) this.trace.push(found);
     return found;
   }
@@ -507,7 +512,7 @@ export class Device {
   async type(text, seconds = 0) {
     if (!this.live) return;
     await this.focus();
-    return write(this.own || this.b, text, seconds);
+    return write(this.own || this.b, this.studio.words.typed(text), seconds);
   }
 
   point(target) {
@@ -672,11 +677,11 @@ export class Finger {
     if (!vanish) await this.place(at(1), false);
   }
 
-  async drag(to, { seconds = .8, press = .15, amount = 0, rest = .2, ease = 'balanced' } = {}) {
+  async drag(to, { seconds = .8, press = .15, lifted, amount = 0, rest = .2, ease = 'balanced' } = {}) {
     const path = bow(this.at, to, amount);
     await this.place(this.at, true);
     await this.touch('touchStart', [this.at]);
-    await wait(press);
+    await (lifted ? lifted() : wait(press));
     const begin = Date.now();
     for (;;) {
       const t = Math.min(1, (Date.now() - begin) / (seconds * 1000)), u = clock(t, ease);

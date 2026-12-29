@@ -717,3 +717,5 @@ Video sizes, December 2026:
   for the resolution? The stuff in the brushes section, Paris video, and further down get
   shown at smaller size on the screen." Size a video for the screens people really use.
 - 1280 wide was approved for the brush tabs and everything below them.
+- After seeing the site with the smaller files, the owner asked for every clip with words
+  in it in all 15 languages. Clips without words stay one file.

@@ -1,6 +1,7 @@
 import argparse
 import json
 import os
+import re
 import subprocess
 import tempfile
 from functools import cache
@@ -109,6 +110,12 @@ def shrink(source, webm, size=None, quality=QUALITY, worst=WORST_TENTH, least=GR
     return f"{crf}{'x2' if stats else ''}", (*score(source, webm, size, threads), grain(source, webm, size))
 
 
+def alike(source, webm, quality, size=None, threads=4, most=0):
+    crf, passes = re.fullmatch(r'(\d+)(x2)?', quality).groups()
+    with tempfile.TemporaryDirectory(dir=Path(webm).parent) as folder:
+        encode(source, webm, crf, size, threads, FINISH, most, f'{folder}/stats' if passes else None)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Encode a lossless take as the smallest WebM that still looks like it.')
     parser.add_argument('source')
@@ -119,6 +126,11 @@ if __name__ == '__main__':
     parser.add_argument('--grain', type=float, default=GRAIN, help='smallest share of the faint texture to keep')
     parser.add_argument('--most', type=int, default=0, help='highest bits per second, for clips that move all over the frame')
     parser.add_argument('--threads', type=int, default=4)
+    parser.add_argument('--like', help='the crf another take of this video ended up with, such as 38 or 38x2, instead of a search')
     args = parser.parse_args()
-    crf, (mean, tenth, kept) = shrink(args.source, args.webm, tuple(map(int, args.size.split('x'))) if args.size else None, args.quality, args.worst, args.grain, args.threads, args.most)
+    size = tuple(map(int, args.size.split('x'))) if args.size else None
+    if args.like:
+        alike(args.source, args.webm, args.like, size, args.threads, args.most)
+        raise SystemExit
+    crf, (mean, tenth, kept) = shrink(args.source, args.webm, size, args.quality, args.worst, args.grain, args.threads, args.most)
     print(f'{args.webm}: {os.path.getsize(args.webm) / 1000:.0f} KB, crf {crf}, VMAF {mean:.1f}, worst tenth {tenth:.1f}, grain {kept:.0%}')

@@ -2,6 +2,7 @@ import math
 
 from kits.bars import bars, chosen, tapped
 from kits.comic import Desk, srgb
+from kits.photo import middle
 from pens import trace
 
 TAB = 'comic'
@@ -32,7 +33,7 @@ def film(app, plan):
     app.wait(0.3)
     app.run()
     app.wait(0.2)
-    tapped(app, 'Mirror ×2')
+    app.tap(middle(app.ends('×2')))
     app.wait(0.2)
     chosen(app, f"×{plan['sections']}", 'MenuItemRadio', glide_s=0.3)
     app.wait(0.2)

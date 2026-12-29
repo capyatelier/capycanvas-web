@@ -275,8 +275,10 @@ for recording and publishing the videos. Store heroes stay static.
 
 The top of the homepage plays eight recordings of the web app, in
 `site/public/assets/hero/`. Every language shows the English app there. Each visit
-starts on a random scene and cross-fades through the rest, and only the next scene is
-fetched ahead. Each `.webp` is the last frame of its `.webm`, shown with reduced
+starts on a random scene and cross-fades through the rest. The two largest files never
+come first (`neverFirst` in `Home.astro`), and the next scene is fetched a few seconds
+before it plays. Pictures further down wait until the first scene plays and their
+section is less than a screen away. Each `.webp` is the last frame of its `.webm`, shown with reduced
 motion, data saver, or when the video can't play. Clips are 1920×1440 VP9 profile 0
 at 30 fps, without sound. The wide layout crops the bottom and the phone layout crops
 the sides, so keep the action in the middle; `--focus` in `Home.astro` sets which part

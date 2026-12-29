@@ -18,7 +18,7 @@ def proofed(app):
         app.wait(0.2)
         app.run()
         time.sleep(0.1)
-    settled(app, lambda: not any(n['label'].startswith('Preparing') for n in app.controls()))
+    settled(app, lambda: not any(app.words.begins(n['label'], 'Preparing') for n in app.controls()))
 
 
 def film(app, plan):
@@ -29,9 +29,9 @@ def film(app, plan):
     press(app, 'Print')
     first, *others = plan['spaces']
     press(app, 'Proof profile')
-    settled(app, lambda: any(n['label'] == first for n in app.controls()))
+    settled(app, lambda: app.labelled(first))
     press(app, first, 'MenuItemRadio')
-    settled(app, lambda: any((n['label'], n['role']) == (first, 'Button') for n in app.controls()))
+    settled(app, lambda: app.labelled(first, 'Button'))
     proofed(app)
     press(app, 'Gamut warning')
     proofed(app)

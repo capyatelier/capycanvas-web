@@ -11,6 +11,8 @@ from gi.repository import Gio, GLib, Gst, GstApp  # noqa: E402,F401
 CAST, DESK = 'org.gnome.Mutter.ScreenCast', 'org.gnome.Mutter.RemoteDesktop'
 SCALE = float(os.environ['LAYER_MOTION_SCALE'])
 LEFT_BUTTON, LEFT_SHIFT = 272, 0xffe1
+WIDTH = 1920
+ROW = WIDTH * 3
 STEPS_PER_S = 120
 CAPTURE = ('pipewiresrc path={} do-timestamp=true ! queue max-size-buffers=30 max-size-bytes=0 max-size-time=0 ! videoconvert n-threads=4 ! video/x-raw,format=RGB '
            '! appsink name=frames max-buffers=60 drop=false sync=false emit-signals=true')
@@ -43,6 +45,7 @@ class Stage:
         cast = call(CAST, '/org/gnome/Mutter/ScreenCast', CAST, 'CreateSession', '(a{sv})', ({'remote-desktop-session-id': GLib.Variant('s', session)},))[0]
         self.stream = call(CAST, cast, f'{CAST}.Session', 'RecordMonitor', '(sa{sv})', ('', {'cursor-mode': GLib.Variant('u', 0)}))[0]
         self.film, self.frames, self.dots, self.marks, self.pens = None, [], [], [], 0
+        self.watching, self.screen = False, None
         BUS.signal_subscribe(CAST, f'{CAST}.Stream', 'PipeWireStreamAdded', self.stream, None, 0, self.connect)
         self.send('Start')
         self.wait(1)
@@ -56,13 +59,22 @@ class Stage:
 
     def taken(self, sink):
         sample, now = sink.emit('pull-sample'), time.monotonic()
-        if self.film is not None:
+        if self.film is not None or self.watching:
             data = sample.get_buffer()
             _, seen = data.map(Gst.MapFlags.READ)
-            self.film.write(seen.data)
-            self.frames.append(now)
+            if self.film is not None:
+                self.film.write(seen.data)
+                self.frames.append(now)
+            else:
+                self.screen = bytes(seen.data)
             data.unmap(seen)
         return Gst.FlowReturn.OK
+
+    def edge(self, x, y):
+        row = round(y * SCALE) * ROW
+        colors = [self.screen[row + 3 * i:row + 3 * i + 3] for i in range(WIDTH)]
+        start = round(x * SCALE)
+        return next(i for i in range(start, WIDTH) if max(abs(a - b) for a, b in zip(colors[i], colors[start])) > 5) / SCALE
 
     def send(self, method, kind=None, values=()):
         return call(DESK, self.desk, f'{DESK}.Session', method, kind, values)

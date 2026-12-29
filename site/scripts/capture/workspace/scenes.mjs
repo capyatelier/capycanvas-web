@@ -59,8 +59,8 @@ async function color(device, hex) {
 
 const middle = ({ x, y, width, height }) => [x + width / 2, y + height / 2];
 
-const titleBar = `(() => {
-  const bar = [...document.querySelectorAll('.ctk-a11y [role=toolbar]')].find(n => n.getAttribute('aria-label') === 'Application header').getBoundingClientRect();
+const titleBar = words => `(() => {
+  const bar = [...document.querySelectorAll('.ctk-a11y [role=toolbar]')].find(n => ${words.pattern(/^Application header$/)}.test(n.getAttribute('aria-label'))).getBoundingClientRect();
   const tiles = [...document.querySelectorAll('.ctk-a11y [role=button]')].map(n => [n.getAttribute('aria-label'), n.getBoundingClientRect()])
     .filter(([, r]) => r.width > 0 && r.y >= bar.y && r.bottom <= bar.bottom)
     .map(([label, r]) => [label, [r.x + r.width / 2, r.y + r.height / 2]]).sort((a, b) => b[1][0] - a[1][0]);
@@ -68,11 +68,12 @@ const titleBar = `(() => {
 })()`;
 
 async function hideFullScreen(device, workspaces) {
+  const { words } = device.studio, fullScreen = words.pattern(/^Full Screen$/);
   for (const workspace of workspaces) {
     await device.command(workspace);
     if (!device.live || !await device.evaluate(device.has(/^Full Screen$/, 'button'))) continue;
-    const { tiles, end } = await device.evaluate(titleBar);
-    const right = tiles.slice(0, tiles.findIndex(([label]) => label === 'Full Screen') + 1), last = tiles[0][1];
+    const { tiles, end } = await device.evaluate(titleBar(words));
+    const right = tiles.slice(0, tiles.findIndex(([label]) => fullScreen.test(label)) + 1), last = tiles[0][1];
     const listed = label => device.has(new RegExp(`^${escape(label)}$`), 'listitem');
     await device.press(right.at(-1)[1]);
     await device.tap(/^Customize Title Bar/, device.has(/^Done$/));
@@ -147,7 +148,7 @@ export const scenes = {
       await hold(.5);
       mark('color');
       await hand.glide(await app.center(/^Brush color$/), .6);
-      await hand.drag(wheel, { seconds: .85, press: .15 });
+      await hand.drag(wheel, { seconds: .85, press: .05 });
       await hold(.2);
       mark('tool');
       await hand.glide(await app.center(/^Pencil · Brush$/), .6);
@@ -165,7 +166,7 @@ export const scenes = {
       await hand.glide([bubble[0] + 80, bubble[1] - 26], .4);
       await hand.tap();
       await hold(.35);
-      await hand.glide([bubble[0] + 222, bubble[1] - 76], .45);
+      await hand.glide([bubble[0] + 250, bubble[1] - 104], .45);
       await hand.tap();
       mark('picked');
       await hold(.15);
@@ -299,7 +300,7 @@ export const scenes = {
       const tool = await app.rect(/^Eyedropper/, { role: 'button' });
       const flip = await app.rect(/^Flip view horizontally/, { role: 'button', choose: 'top' });
       await hand.glide(tool.center, .7);
-      await hand.drag([flip.x + flip.width + 26, flip.center[1]], { seconds: 1, press: 1 });
+      await hand.drag([flip.x + flip.width + 26, flip.center[1]], { seconds: 1, lifted: () => app.until(app.has(/^Remove Tool$/, 'menuitem'), 5000) });
       mark('placed');
       await hold(.8);
       await hand.glide([700, 610], .6);
@@ -341,7 +342,7 @@ export const scenes = {
       const swipe = to => right.drag(to, { seconds: .35, press: .03, rest: .05 });
       const beats = [['Paint', 1.4, [[low, high]]], ['Photo', 4.6, [[low, high]]], ['Sketch', 7.8, [[high, low], [high, low]]]];
       for (const [name, time, swipes] of beats) {
-        const button = await tablet.center(new RegExp(`^${name}$`), { role: 'button' });
+        const button = await tablet.center(new RegExp(`^${name}$`), { role: 'button', choose: 'last' });
         await at(time - .4);
         mark(name);
         await Promise.all([
@@ -354,6 +355,7 @@ export const scenes = {
           })(),
         ]);
       }
+      await tablet.until(`!${tablet.has(/^File$/)}`, 5000);
       await at(10.6);
       await Promise.all([left.glide([600, 112], .6), right.glide([92, 505], .6)]);
       await at(12.3);

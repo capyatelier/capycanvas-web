@@ -7,6 +7,7 @@ import { serve } from './serve.mjs';
 import { Studio, wait } from './capture/workspace/studio.mjs';
 import { fixtureFolder, resolve as resolveFiles, store } from './capture/workspace/fixtures.mjs';
 import { finish } from './capture/workspace/encode.mjs';
+import { words } from './capture/words.mjs';
 
 const scenesUrl = new URL('./capture/workspace/scenes.mjs', import.meta.url).href;
 const load = async (fresh = false) => (await import(fresh ? `${scenesUrl}?${Date.now()}` : scenesUrl)).scenes;
@@ -17,7 +18,10 @@ const app = resolve(process.env.CAPTURE_WEB_APP);
 const exploring = process.env.DEMO_EXPLORE;
 const chosen = exploring ? [exploring] : (process.env.DEMO_SCENES || Object.keys(scenes).join(',')).split(',').filter(Boolean);
 for (const name of chosen) assert.ok(scenes[name], `Unknown scene ${name}; choose from ${Object.keys(scenes).join(', ')}`);
-const root = resolve(process.env.DEMO_OUTPUT || 'artifacts/workspace-demos');
+const locale = process.env.DEMO_LOCALE || 'en';
+assert.ok(locale === 'en' || process.env.CAPY_APP, 'Set CAPY_APP to the source of the web app, for its text in other languages');
+const spoken = words(process.env.CAPY_APP, locale);
+const root = resolve(process.env.DEMO_OUTPUT || 'artifacts/workspace-demos', locale === 'en' ? '' : locale);
 const fixtures = await fixtureFolder(app, resolve(process.env.DEMO_FIXTURES || 'artifacts/workspace-fixtures'));
 const draft = process.env.DEMO_DRAFT === '1';
 const fps = 30, width = 1920, height = 1200;
@@ -35,7 +39,7 @@ const hold = seconds => wait(Math.max(0, seconds));
 async function session(scene, work, report) {
   const [stageWidth, stageHeight] = scene.stage, scale = width / stageWidth;
   const b = await launch({ width: stageWidth, height: stageHeight, scale });
-  const studio = new Studio(b, app, hosts, launch);
+  const studio = new Studio(b, app, hosts, launch, spoken);
   try {
     await studio.open({ width: stageWidth, height: stageHeight, scale, background: scene.background || '#000', theme: scene.theme });
     const result = await work(studio);
@@ -52,8 +56,10 @@ async function setup(studio, name, scene, takes = {}, extra = {}, prepare = true
   for (const [id, spec] of Object.entries(scene.devices)) devices[id] = await studio.add(id, takes[id] ? spec : { ...spec, mirror: spec.mirror || spec.replay }, takes[id]);
   for (const [id, files] of Object.entries(scene.files)) {
     const { seeds, pending: waiting } = await resolveFiles(fixtures, scene.before ? files : [...files, ...(extra[id] || [])]);
-    await devices[id].seed(seeds);
+    await devices[id].seed(seeds.map(([path, ...rest]) => [spoken.drawing(path, fixtures), ...rest]));
+    assert.ok(locale === 'en' || !waiting.length, `Record ${name} in English once: it converts ${waiting.map(file => file.imported).join(', ')} for this app build`);
     if (devices[id].live && waiting.length) pending[id] = waiting;
+    if (spoken.launch) await devices[id].inject(spoken.launch);
   }
   if (scene.before) await scene.before({ studio, ...devices }, extra);
   for (const device of Object.values(devices)) await device.launch();
@@ -167,7 +173,7 @@ async function film(studio, name, scene, output, devices, fingers, takes, plan) 
     const opening = (timeline.findLast(({ start }) => start <= fade + .001) || timeline[0]).file;
     const first = frames[0].at - started;
     const marks = stages.map(({ name: stage, at }) => ({ name: stage, at: Number(at.toFixed(3)), video: Number((at - first - cutSeconds(first, at) - fade).toFixed(3)) }));
-    await writeFile(`${output}/capture.json`, JSON.stringify({ scene: name, theme: scene.theme, width, height, fps, draft, recorded: Number(duration.toFixed(3)), duration: length, dissolve: fade, poster: opening, cuts, stages: marks }, null, 2) + '\n');
+    await writeFile(`${output}/capture.json`, JSON.stringify({ scene: name, locale, theme: scene.theme, width, height, fps, draft, recorded: Number(duration.toFixed(3)), duration: length, dissolve: fade, poster: opening, cuts, stages: marks }, null, 2) + '\n');
     console.log(`${name}: recorded ${duration.toFixed(2)} s in ${frames.length} frames, cuts ${JSON.stringify(cuts.map(c => c.map(v => Number(v.toFixed(2)))))}`);
 
     return finish(output, draft);

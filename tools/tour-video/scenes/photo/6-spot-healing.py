@@ -22,7 +22,7 @@ def film(app, plan):
     app.show()
     app.fit()
     app.wait(plan['opening'])
-    tool_drawer(app, 'Clone Stamp', 'Spot Healing Brush', at=plan['tools'])
+    tool_drawer(app, 'Clone Stamp · Retouch', 'Spot Healing Brush', at=plan['tools'])
     app.wait(0.2)
     left, right = plan['ends']
     for k, (y, seconds) in enumerate(zip(plan['rungs'], plan['rung_s'])):

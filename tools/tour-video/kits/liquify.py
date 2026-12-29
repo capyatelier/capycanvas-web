@@ -59,6 +59,6 @@ def floated(app, *panels):
 
 def tick_box(app, layer):
     _, top, _, height = app.find(f'{layer} layer row', 'ListItem')
-    boxes = [n['rect'] for n in app.controls() if n['label'] == 'Select layer without changing drawing target']
+    boxes = [n['rect'] for n in app.labelled('Select layer without changing drawing target')]
     x, y, w, h = next(r for r in boxes if top <= r[1] + r[3] / 2 <= top + height)
     return [x + w / 2, y + h / 2]

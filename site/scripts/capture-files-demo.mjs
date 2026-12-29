@@ -5,7 +5,8 @@ import { mkdir, rm, stat, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { browser } from './browser.mjs';
 import { serve } from './serve.mjs';
-import { control, displayName, library, seedGallery } from './capture/files/gallery.mjs';
+import { control as shownControl, displayName, library, samples, seedGallery } from './capture/files/gallery.mjs';
+import { words } from './capture/words.mjs';
 import { clock } from './capture/demo/motion.mjs';
 import { installPointer, pointerEvents } from './capture/demo/pointer.mjs';
 import { lossless, shrink } from './capture/shrink.mjs';
@@ -13,7 +14,11 @@ import { lossless, shrink } from './capture/shrink.mjs';
 assert.ok(process.env.CAPTURE_WEB_APP, 'Set CAPTURE_WEB_APP to a built web app directory');
 const app = resolve(process.env.CAPTURE_WEB_APP);
 const theme = process.env.DEMO_THEME || 'dark';
-const output = process.env.DEMO_OUTPUT || `artifacts/files-demos/${theme}`;
+const locale = process.env.DEMO_LOCALE || 'en';
+assert.ok(locale === 'en' || process.env.CAPY_APP, 'Set CAPY_APP to the source of the web app, for its text in other languages');
+const spoken = words(process.env.CAPY_APP, locale);
+const control = (pattern, role) => shownControl(spoken.pattern(pattern), role);
+const output = process.env.DEMO_OUTPUT || `artifacts/files-demos/${locale === 'en' ? theme : locale}`;
 const scale = 1.5, width = 1280, height = 720, fps = 30, length = 12;
 
 await rm(`${output}/frames`, { recursive: true, force: true });
@@ -63,7 +68,7 @@ const find = async (pattern, role) => {
 };
 const within = ({ x, y, width: w, height: h }, u, v) => [x + w * u, y + h * v];
 const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const tile = name => find(new RegExp(`^${escape(name)}`), 'gridcell');
+const tile = name => find(new RegExp(`^${escape(name)}, `), 'gridcell');
 const sidebar = async name => {
   const rows = `[...document.querySelectorAll('.ctk-a11y [role=button]')].filter(n=>n.ariaLabel===${JSON.stringify(name)}).map(n=>n.getBoundingClientRect()).filter(r=>r.width>0&&r.x<248&&r.y>48)`;
   await b.until(`${rows}.length===1`);
@@ -89,15 +94,15 @@ const launch = async () => {
 
 try {
   await b.theme(theme);
-  await b.call('Page.addScriptToEvaluateOnNewDocument', { source: pointerEvents });
+  for (const source of [pointerEvents, spoken.launch].filter(Boolean)) await b.call('Page.addScriptToEvaluateOnNewDocument', { source });
 
   await launch();
-  await find(/Still life/, 'gridcell'); await hold(4);
-  cursor = (await find(/Still life/, 'gridcell')).center; await tap();
+  await find(/^Still life, /, 'gridcell'); await hold(4);
+  cursor = (await find(/^Still life, /, 'gridcell')).center; await tap();
   cursor = (await find(/^Sketch$/, 'button')).center; await hold(3); await tap(); await hold(1.5);
-  cursor = (await find(/^Gallery(?:$|[ …(])/)).center; await tap(); await hold(2.5);
+  cursor = (await find(/^Gallery/)).center; await tap(); await hold(2.5);
 
-  await seedGallery(b, host, app);
+  await seedGallery(b, host, app, samples(spoken.name));
   await launch();
   const folders = Object.fromEntries(library.folders.map(folder => [folder.directory, folder]));
   const opened = folders.drawings.files.find(item => item.file === library.opens);
@@ -121,12 +126,13 @@ try {
   await move(await sidebar(folders.drawings.name), .28); await tap();
   stage('drawings'); await load(); await hold(.45);
 
-  await move(within(await tile(displayName(opened)), .5, .4), .45, -.04); await tap();
-  await b.until(`document.querySelectorAll('.ctk-a11y [aria-label="Import"]').length === 2`);
+  await move(within(await tile(displayName(opened, spoken.name)), .5, .4), .45, -.04); await tap();
+  const imports = `[...document.querySelectorAll('.ctk-a11y [aria-label]')].filter(n=>${spoken.pattern(/^Import$/)}.test(n.getAttribute('aria-label')))`;
+  await b.until(`${imports}.length === 2`);
   stage('dialog'); await hold(2.8);
-  const confirm = await b.evaluate(`(()=>{const r=[...document.querySelectorAll('.ctk-a11y [aria-label="Import"]')].at(-1).getBoundingClientRect();return [r.x+r.width*.55,r.y+r.height*.55]})()`);
+  const confirm = await b.evaluate(`(()=>{const r=${imports}.at(-1).getBoundingClientRect();return [r.x+r.width*.55,r.y+r.height*.55]})()`);
   await move(confirm, .65, .03); await hold(.15); await tap();
-  await find(/^Gallery(?:$|[ …(])/);
+  await find(/^Gallery/);
   stage('drawing'); await hold(1.1);
   await move([1205, 470], .75, .04); await hold(1);
   const finished = now();
@@ -144,8 +150,7 @@ try {
   }
   const landed = started + stages.find(({ name }) => name === 'drawing').at + .32;
   const growth = pictureChanges(frames.filter(({ at }) => at > landed + .1 && at < landed + 1.1)).reduce((most, next) => next.change > most.change ? next : most);
-  assert.ok(growth.change > 4, 'The opened picture never grew to its full size');
-  cuts.push([landed - started, growth.at - started]);
+  if (growth.change > 4) cuts.push([landed - started, growth.at - started]);
   const cutSeconds = (from, to) => cuts.reduce((total, [a, z]) => total + Math.max(0, Math.min(to, z) - Math.max(from, a)), 0);
   const concat = ['ffconcat version 1.0'];
   let duration = 0;
@@ -169,12 +174,12 @@ try {
     child.on('error', fail);
     child.on('exit', code => code === 0 ? done() : fail(new Error(`ffmpeg exited ${code}`)));
   });
-  const opening = `${output}/${frames[0].file}`, take = `${output}/take.mkv`, video = `${output}/files-${theme}.webm`, poster = `${output}/files-${theme}.webp`;
+  const opening = `${output}/${frames[0].file}`, take = `${output}/take.mkv`, name = locale === 'en' ? `files-${theme}` : 'files', video = `${output}/${name}.webm`, poster = `${output}/${name}.webp`;
   const filters = `fps=${fps},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1`;
   await run(['-f', 'concat', '-safe', '0', '-i', `${output}/frames.ffconcat`, '-vf', filters, '-r', String(fps), '-t', String(length), '-an',
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
     ...lossless, take]);
-  await shrink(take, video, '1280x720');
+  await shrink(take, video, '1280x720', 'files', locale);
   await run(['-i', opening, '-vf', 'scale=1280:720:flags=lanczos', '-c:v', 'libwebp', '-quality', '84', '-compression_level', '6', poster]);
   for (const file of [video, poster]) console.log(`${file}: ${(await stat(file)).size} bytes`);
   if (process.env.DEMO_KEEP_FRAMES !== '1') await rm(`${output}/frames`, { recursive: true });

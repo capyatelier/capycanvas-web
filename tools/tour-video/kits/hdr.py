@@ -129,7 +129,7 @@ def export(app, output, name):
 
 
 def seen(app, label, role):
-    return any((n['label'], n['role']) == (label, role) for n in app.controls())
+    return bool(app.labelled(label, role))
 
 
 def export_list(app):
@@ -148,7 +148,7 @@ def exported(app, file):
 
 def another(app, **window):
     picker, _, _, _, binary = app.app.args[:5]
-    return type(app)(binary, picker, hdr=app.hdr, **window)
+    return type(app)(binary, picker, app.words, hdr=app.hdr, **window)
 
 
 def card(height, width, radius):

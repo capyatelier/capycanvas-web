@@ -2,7 +2,7 @@
 import recorded from '../data/clips.json';
 import { landingContent } from '../data/landing-content.mjs';
 import { appUrl, repositoryUrl, route, type Locale } from '../lib/site';
-import { asset } from '../lib/assets';
+import { asset, spoken } from '../lib/assets';
 import Phrase from './Phrase.astro';
 import '../styles/landing.css';
 interface Props { locale: Locale }
@@ -11,14 +11,16 @@ const t = landingContent[locale];
 const scenes = [
   ['flower', '50%'], ['hare', '62%'], ['jellyfish', '67%'], ['paint', '57%'], ['watercolor', '62%'], ['capybara', '66%'], ['riparium', '43%'], ['rocket', '71%'],
 ] as const;
+const neverFirst: string[] = ['jellyfish', 'rocket'];
 const sizes: Record<string, [number, number]> = {
   devices: [1800, 600],
   'workspace-zen': [1280, 800], 'workspace-devices': [1280, 800], 'workspace-toolbars': [1280, 800], 'workspace-workspaces': [1280, 800], 'workspace-hotkeys': [1280, 800], 'workspace-gallery': [1280, 800],
 };
 const footage: Record<string, { seconds: number; fade: number; hdr?: boolean }> = recorded;
-const clip = (path: string) => ({ 'data-src': asset(`${path}.webm`), 'data-hdr': footage[path].hdr && asset(`${path}-hdr.webm`), 'data-fade': footage[path].fade || undefined });
-const landing = (name: string) => ({ ...clip(`landing/${name}`), 'data-poster': asset(`landing/${name}.webp`) });
-const picture = (name: string, shown = true) => { const [width, height] = sizes[name] ?? [1280, 720]; return { src: shown ? asset(`landing/${name}.webp`) : undefined, width, height }; };
+const facts = (path: string) => footage[path] ?? footage[path.replace(`/${locale}/`, '/')];
+const clip = (path: string) => ({ 'data-src': asset(`${path}.webm`), 'data-hdr': facts(path).hdr && asset(`${path}-hdr.webm`), 'data-fade': facts(path).fade || undefined });
+const landing = (name: string) => { const path = spoken('landing', name, locale); return { ...clip(path), 'data-poster': asset(`${path}.webp`) }; };
+const picture = (name: string, shown = true) => { const [width, height] = sizes[name] ?? [1280, 720]; return { src: shown ? asset(`${spoken('landing', name, locale)}.webp`) : undefined, width, height }; };
 const brushes = {
   watercolor: ['watercolor', 'watercolor-clear-water', 'watercolor-broad-wash', 'watercolor-glaze', 'watercolor-lifting', 'watercolor-dry-brush', 'watercolor-rigger'],
   paint: ['paint-alla-prima', 'paint-impasto', 'paint-gouache', 'paint-scumbling', 'paint-pigment-mixing', 'paint-double-loading', 'paint-glazing'],
@@ -52,7 +54,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
 <main id="main" class="landing">
   <section class="reel" aria-labelledby="landing-title" data-reel>
     <div class="reel-media" aria-hidden="true">
-      {scenes.map(([name, focus]) => <video muted playsinline preload="none" {...clip(`hero/${name}`)} data-still={asset(`hero/${name}.webp`)} style={`--focus: ${focus}`}></video>)}
+      {scenes.map(([name, focus]) => <video muted playsinline preload="none" {...clip(`hero/${name}`)} data-never-first={neverFirst.includes(name) || undefined} data-still={asset(`hero/${name}.webp`)} style={`--focus: ${focus}`}></video>)}
       <noscript><img src={asset('hero/hare.webp')} width="1920" height="1440" alt="" style="--focus: 62%" /></noscript>
     </div>
     <div class="reel-shade"></div>
@@ -136,7 +138,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
         <h2 id="compat-title">{t.compat.title}</h2>
         <p class="landing-lead">{t.compat.text}</p>
       </div>
-      <div class="compat-body" data-tabs data-seconds={footage['landing/files'].seconds}>
+      <div class="compat-body" data-tabs data-seconds={facts(spoken('landing', 'files', locale)).seconds}>
         <div class="proof" aria-hidden="true">
           {compat.map(({ id, image }, index) => <figure data-frame class:list={{ on: index === 0 }}><img {...picture(image, index === 0 || !clips[id])} alt="" loading="lazy" decoding="async" />{clips[id]?.map(name => <video muted playsinline preload="none" {...landing(name)}></video>)}</figure>)}
         </div>
@@ -182,12 +184,24 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
   const source = (clip: HTMLVideoElement) => playsHdr && brightScreen.matches && clip.dataset.hdr || clip.dataset.src!;
   const due = (clip: HTMLVideoElement, early: number) => clip.duration - clip.currentTime <= Number(clip.dataset.fade ?? 0) + early;
 
+  let open!: () => void;
+  const opened = new Promise<void>(resolve => { open = resolve; });
+  addEventListener('scroll', () => open(), { once: true, passive: true });
+  const nearby = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    target.setAttribute('data-near', '');
+    nearby.unobserve(target);
+  }), { rootMargin: '75% 0px' });
+  opened.then(() => document.querySelectorAll('[data-tabs], [data-loop]').forEach(root => nearby.observe(root)));
+
   const reel = document.querySelector<HTMLElement>('[data-reel]');
   const overReel = document.querySelector<HTMLElement>('.over-reel');
   if (reel && overReel) new ResizeObserver(([entry]) => reel.style.setProperty('--header-height', `${Math.ceil(entry.borderBoxSize[0].blockSize)}px`)).observe(overReel);
   if (reel) {
     const media = reel.querySelector<HTMLElement>('.reel-media')!;
     const fade = 1.2;
+    const lead = 6;
+    for (const type of ['playing', 'load', 'error']) media.addEventListener(type, () => open(), { once: true, capture: true });
     const shuffle = (items: HTMLVideoElement[]) => {
       for (let i = items.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -208,6 +222,8 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
       if (!queue.length) {
         queue = shuffle([...scenes]);
         if (queue[0] === current) queue.push(queue.shift()!);
+        const first = queue.findIndex(scene => !('neverFirst' in scene.dataset));
+        if (!current && first > 0) [queue[0], queue[first]] = [queue[first], queue[0]];
       }
       return queue.shift()!;
     };
@@ -266,13 +282,13 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
     media.addEventListener('transitionend', event => {
       if (event.target !== current) return;
       scenes.forEach(scene => { if ('under' in scene.dataset) release(scene); });
-      if (current!.readyState >= HTMLMediaElement.HAVE_ENOUGH_DATA) warm();
     });
     all.forEach(scene => {
       scene.addEventListener('playing', () => { if (scene === next) reveal(scene); });
-      scene.addEventListener('canplaythrough', () => { if (scene === current && !('under' in scene.dataset)) warm(); });
       scene.addEventListener('timeupdate', () => {
-        if (scene === current && due(scene, fade + .3)) advance();
+        if (scene !== current) return;
+        if (due(scene, fade + .3)) advance();
+        else if (due(scene, fade + lead) && !scenes.some(other => 'under' in other.dataset)) warm();
       });
       scene.addEventListener('ended', () => { if (scene === current) advance(); });
       scene.addEventListener('error', () => {
@@ -285,7 +301,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
         sync();
       });
     });
-    new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; sync(); }).observe(reel);
+    new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; if (!inView) open(); sync(); }).observe(reel);
     document.addEventListener('visibilitychange', sync);
     reduced.addEventListener('change', sync);
   }
@@ -601,7 +617,8 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
         else advance();
       });
     }));
-    new IntersectionObserver(entries => { const entry = entries[entries.length - 1]; near = entry.isIntersecting; visible = entry.intersectionRatio >= .35; run(); }, { threshold: [0, .35] }).observe(root);
+    const sight = new IntersectionObserver(entries => { const entry = entries[entries.length - 1]; near = entry.isIntersecting; visible = entry.intersectionRatio >= .35; run(); }, { threshold: [0, .35] });
+    opened.then(() => sight.observe(root));
     document.addEventListener('visibilitychange', run);
     reduced.addEventListener('change', run);
     root.classList.toggle('held', reduced.matches);

@@ -11,7 +11,7 @@ HDR = True
 SHOWS = 'A burning sky saved as an HDR PNG and opened again. Its exposure drops and the brightest clouds are full of detail, then it comes back up and the Export list opens over it.'
 SAVED = 'HDR native · PNG'
 PLAN = {'gain': 2.2, 'contrast': -30, 'exposure': [(0, 0), (0.15, 0), (1.35, -3.6), (1.75, -3.6), (2.85, 0)], 'dialog': [2.9, 0.22], 'tap': 0.45,
-        'lift': [4.75, 0.7], 'list_at': [905, 28], 'close_scale': 3, 'wide_scale': 1.75, 'corner': 17, 'ends_s': 5.5}
+        'lift': [4.75, 0.7], 'list_at': [905, 28], 'list_ends': 1680, 'close_scale': 3, 'wide_scale': 1.75, 'corner': 17, 'ends_s': 5.5}
 WINDOW = {'side': 330}
 
 
@@ -74,7 +74,7 @@ def film(app, plan):
     dialog, (x, y, right, bottom) = dialog_shot(app, file, plan)
     enlarged, outline = close_up(app, file, plan)
     height, width = enlarged.shape[:2]
-    at_x, at_y = plan['list_at']
+    at_x, at_y = min(plan['list_at'][0], plan['list_ends'] - width), plan['list_at'][1]
 
     def lifted(image, u):
         across = (right - x) + (width - (right - x)) * u

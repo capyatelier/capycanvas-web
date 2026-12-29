@@ -1,4 +1,5 @@
 import argparse
+import fcntl
 import glob
 import hashlib
 import html
@@ -9,7 +10,10 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
+import time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from contextlib import contextmanager
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -30,7 +34,8 @@ CAPTION_Y = 648
 sys.path.insert(0, str(KIT))
 from film import WORK, Film, Refused, pixels, shots, stamp_dots  # noqa: E402
 from motion import LEAD_S, Recording, check, late  # noqa: E402
-from shrink import shrink  # noqa: E402
+from shrink import alike, shrink  # noqa: E402
+from words import Words, languages  # noqa: E402
 FADE_S = LEAD_S - HOLD_S
 WHITE_NITS, SCREEN_NITS, PEAK_NITS = 203, 1000, 10000
 SRGB_TO_WIDE = np.array([[0.627403896, 0.329283038, 0.043313066], [0.069097289, 0.919540395, 0.011362316], [0.016391439, 0.088013308, 0.895595253]], dtype=np.float32).T
@@ -155,7 +160,13 @@ def bright(image):
 def cut(files, loop_s, webm, module):
     take = f'{webm}.mkv'
     record(files, loop_s, take)
-    shrink(take, webm, getattr(module, 'SHOWN', SHOWN), most=getattr(module, 'MOST', 0))
+    quality, _ = shrink(take, webm, getattr(module, 'SHOWN', SHOWN), most=getattr(module, 'MOST', 0))
+    os.unlink(take)
+    return quality
+
+
+def cut_alike(take, webm, module, quality):
+    alike(take, webm, quality, getattr(module, 'SHOWN', SHOWN), most=getattr(module, 'MOST', 0))
     os.unlink(take)
 
 
@@ -245,11 +256,11 @@ def render_one(path, args, tool):
     meta = {'tab': module.TAB, 'clip': module.CLIP, 'chip': module.CHIP, 'shows': module.SHOWS, 'scene': str(path.resolve().relative_to(SITE)),
             'set': dict(item.split('=', 1) for item in args.set), 'note': args.note, 'app': tool.revision, 'build': clip.build,
             'scene_sha256': clip.sha256, 'painting_ends_s': round(clip.ends_s, 2), 'seconds': clip.loop_s}
-    (dest / 'meta.json').write_text(json.dumps(meta, indent=1))
-    cut(clip.files, clip.loop_s, str(dest / f'{name}.webm'), module)
+    meta['quality'] = {'webm': cut(clip.files, clip.loop_s, str(dest / f'{name}.webm'), module)}
     still(clip.files[clip.still], dest / 'poster.webp')
     if getattr(module, 'HDR', False):
-        cut(filmed(module, plan, tool, dest, hdr=True).files, clip.loop_s, str(dest / f'{name}-hdr.webm'), module)
+        meta['quality']['hdr'] = cut(filmed(module, plan, tool, dest, hdr=True).files, clip.loop_s, str(dest / f'{name}-hdr.webm'), module)
+    (dest / 'meta.json').write_text(json.dumps(meta, indent=1))
     sheet(clip.files, dest / 'sheet.png')
     row(clip.files, clip.ends_s, dest / 'row.png')
     Image.open(clip.files[-1]).convert('RGB').save(dest / 'end.png')
@@ -281,10 +292,11 @@ def painted_by_engine(module, plan, tool, dest):
                            sha256=hashlib.sha256(text.encode()).hexdigest(), build=tool.engine_build)
 
 
-def filmed(module, plan, tool, dest, hdr=False):
+def filmed(module, plan, tool, dest, hdr=False, locale='en'):
     folder = dest / ('frames-hdr' if hdr else 'frames')
     shutil.rmtree(folder, ignore_errors=True)
-    film = Film(tool.app, tool.picker, hdr=hdr, live=getattr(module, 'LIVE', False), **getattr(module, 'WINDOW', {}))
+    window = {**getattr(module, 'WINDOW', {}), **getattr(module, 'WINDOWS', {}).get(locale, {})}
+    film = Film(tool.app, tool.picker, Words(APP, locale), hdr=hdr, live=getattr(module, 'LIVE', False), **window)
     film.frames = folder
     try:
         module.film(film, plan)
@@ -301,6 +313,56 @@ def filmed(module, plan, tool, dest, hdr=False):
         text = text.replace(json.dumps(file), json.dumps(digest))
     return SimpleNamespace(problem=None, files=files, still=film.still, loop_s=film.loop_s, report=f'{film.shown} frames of the app' + ''.join(f'\nCHECK: {check}' for check in film.checks), ends_s=ends_s,
                            sha256=hashlib.sha256(text.encode()).hexdigest(), build=tool.app_build)
+
+
+def translate(args):
+    tool, approved = programs(), json.loads(APPROVED.read_text())
+    paths = [path for path in chosen(args.scenes) if hasattr(load(path, [])[0], 'film')]
+    refused, encoded = [], []
+    with ThreadPoolExecutor(args.jobs) as encoding:
+        for path in paths:
+            for locale in args.languages or languages(APP):
+                try:
+                    encoded += translated(path, locale, tool, approved, encoding, args.look)
+                except (Refused, StopIteration, TimeoutError) as problem:
+                    refused.append(f'{path.stem} {locale}: {type(problem).__name__} {problem}')
+                    print(refused[-1], flush=True)
+    refused += [str(problem) for video in encoded if (problem := video.exception())]
+    if refused:
+        raise SystemExit('\n'.join(refused))
+
+
+def translated(path, locale, tool, approved, encoding, look):
+    module, _ = load(path, [])
+    before = approved[module.CLIP]
+    module, plan = load(path, [f'{key}={value}' for key, value in before['set'].items()])
+    dest = WORK / 'languages' / module.CLIP / locale
+    dest.mkdir(parents=True, exist_ok=True)
+    takes = {'webm': f'{module.CLIP}.webm', **({'hdr': f'{module.CLIP}-hdr.webm'} if getattr(module, 'HDR', False) and not look else {})}
+    encoded = []
+    for kind, name in takes.items():
+        with turn():
+            started = time.monotonic()
+            clip = filmed(module, plan, tool, dest, hdr=kind == 'hdr', locale=locale)
+        if clip.problem:
+            raise Refused(clip.problem)
+        if kind == 'webm':
+            still(clip.files[clip.still], dest / f'{module.CLIP}.webp')
+            sheet(clip.files, dest / 'sheet.png')
+        if not look:
+            record(clip.files, clip.loop_s, str(dest / f'{name}.mkv'))
+            encoded.append(encoding.submit(cut_alike, str(dest / f'{name}.mkv'), str(dest / name), module, before['quality'][kind]))
+        shutil.rmtree(Path(clip.files[0]).parent)
+        shutil.rmtree(dest / 'takes', ignore_errors=True)
+        print(f'{name} {locale}: {time.monotonic() - started:.0f} s, {clip.report}', flush=True)
+    return encoded
+
+
+@contextmanager
+def turn():
+    with open(os.environ.get('CAPTURE_LOCK', WORK / 'lock'), 'a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
 
 
 def peek(args):
@@ -439,7 +501,7 @@ def install(args):
         if bright_take.exists():
             shutil.copy(bright_take, SITE / f"site/public/assets/landing/{meta['clip']}-hdr.webm")
         approved = json.loads(APPROVED.read_text()) if APPROVED.exists() else {}
-        approved[meta['clip']] = {k: meta[k] for k in ('scene', 'set', 'app', 'build', 'scene_sha256')}
+        approved[meta['clip']] = {k: meta[k] for k in ('scene', 'set', 'app', 'build', 'scene_sha256', 'quality')}
         APPROVED.write_text(json.dumps(approved, indent=1, sort_keys=True) + '\n')
         footage = json.loads(FOOTAGE.read_text())
         footage[f"landing/{meta['clip']}"] = {'seconds': int(meta['seconds']) if meta['seconds'] % 1 == 0 else meta['seconds'], 'fade': FADE_S, **({'hdr': True} if bright_take.exists() else {})}
@@ -457,6 +519,12 @@ def main():
     p.add_argument('--note', default='', help='what changed, shown on the review page')
     p.add_argument('--jobs', type=int, default=6, help='clips to render at once')
     p.set_defaults(run=render)
+    p = commands.add_parser('translate', help='film approved app clips again with the app in other languages, at the quality of the approved video')
+    p.add_argument('scenes', nargs='+', help='tabs, clips or scene files')
+    p.add_argument('--languages', nargs='+', help='site languages; every one but English by default')
+    p.add_argument('--look', action='store_true', help='only the poster and the contact sheet, without a video')
+    p.add_argument('--jobs', type=int, default=2, help='videos to encode at once while the next one is filmed')
+    p.set_defaults(run=translate)
     p = commands.add_parser('peek', help='render only the first and finished frames of scenes, side by side, for a quick look')
     p.add_argument('scenes', nargs='+', help='tabs, clips or scene files')
     p.add_argument('--set', action='append', default=[], metavar='KEY=JSON', help='override a PLAN value')

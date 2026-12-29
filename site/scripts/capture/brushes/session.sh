@@ -19,6 +19,9 @@ cp /usr/share/glib-2.0/schemas/*.xml "$run/schemas/"
 cp "$here/files.gschema.override" "$run/schemas/zz-files.gschema.override"
 glib-compile-schemas "$run/schemas" 2>/dev/null
 export GVFS_MONITOR_DIR=$run/no-drives GSETTINGS_SCHEMA_DIR=$run/schemas GSETTINGS_BACKEND=memory GDK_BACKEND=wayland ADW_DISABLE_PORTAL=1 GTK_USE_PORTAL=0
+declare -A system=([en]=en_US [ja]=ja_JP [zh]=zh_CN [zh-Hant]=zh_TW [ko]=ko_KR [es]=es_ES [pt-BR]=pt_BR [id]=id_ID [fr]=fr_FR [de]=de_DE [ru]=ru_RU [th]=th_TH [vi]=vi_VN [tr]=tr_TR [it]=it_IT)
+export LANG=${system[${DEMO_LOCALE:-en}]}.UTF-8
+unset LC_ALL LANGUAGE
 export WAYLAND_DISPLAY=layer-bench-take LAYER_MOTION_SCALE=1.5 LAYER_NATIVE_INPUT_DIR=$run/input
 unset DISPLAY XAUTHORITY WAYLAND_SOCKET
 dbus-update-activation-environment --all >/dev/null

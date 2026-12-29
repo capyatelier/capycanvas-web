@@ -12,7 +12,7 @@ export const run = args => new Promise((done, fail) => {
 
 export async function finish(output, draft = false) {
   const take = JSON.parse(await readFile(`${output}/capture.json`, 'utf8'));
-  const { scene: name, width, height, fps, duration: length, dissolve: fade, stages: marks, poster: opening } = take;
+  const { scene: name, locale, width, height, fps, duration: length, dissolve: fade, stages: marks, poster: opening } = take;
   const video = `${output}/workspace-${name}.webm`, poster = `${output}/workspace-${name}.webp`;
   const filters = [
     `[0:v]fps=${fps},scale=${width}:${height}:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1,split[a][b]`,
@@ -25,7 +25,7 @@ export async function finish(output, draft = false) {
   await run(['-f', 'concat', '-safe', '0', '-i', `${output}/frames.ffconcat`, '-filter_complex', filters, '-map', '[v]', '-r', String(fps), '-t', String(length), '-an',
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
     '-pix_fmt', 'yuv420p', ...coding, film]);
-  if (!draft) await shrink(film, video, SHOWN.join('x'));
+  if (!draft) await shrink(film, video, SHOWN.join('x'), `workspace-${name}`, locale);
   await run(['-i', `${output}/${opening}`, '-vf', `scale=${SHOWN.join(':')}:flags=lanczos`, '-c:v', 'libwebp', '-quality', '84', '-compression_level', '6', poster]);
   for (const file of [video, poster]) console.log(`${file}: ${(await stat(file)).size} bytes`);
   await writeFile(`${output}/capture.json`, JSON.stringify({ ...take, draft }, null, 2) + '\n');

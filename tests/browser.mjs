@@ -39,7 +39,7 @@ try {
     const path=`${locale==='en'?'':'/'+locale}/${page==='home'?'':(segments[page]??page)+'/'}`;
     await b.navigate(site.url+path);
     const pictures=`[...document.images].filter(image=>image.hasAttribute('src')&&(${postersSeen}?!image.closest('.stage-media'):true))`;
-    await b.evaluate(`${pictures}.forEach(image=>{image.loading='eager'}); Promise.all(${pictures}.map(i=>i.decode())).then(()=>null)`);
+    await b.evaluate(`document.querySelectorAll('[data-tabs],[data-loop]').forEach(root=>root.setAttribute('data-near','')); ${pictures}.forEach(image=>{image.loading='eager'}); Promise.all(${pictures}.map(i=>i.decode())).then(()=>null)`);
     await b.settle();
     const metrics=await b.evaluate(`(() => {
       const visible=e=>e.getClientRects().length>0;
@@ -276,12 +276,18 @@ try {
     await b.call('Page.removeScriptToEvaluateOnNewDocument',{identifier});
     return b.evaluate(`${shown}.dataset.src`);
   };
+  check(!/\/(jellyfish|rocket)\.webm/.test(await opener(.13)),'The hero never opens on its two largest scenes');
   check(await opener(0)!==await opener(.99),'The hero opens on a random scene');
+  await b.until("document.querySelector('.stage-media figure.on img').complete&&document.querySelector('.stage-media figure.on img').naturalWidth>0", 20000); checks++;
+  const fetched = folder => b.evaluate(`[...new Set(performance.getEntriesByType('resource').map(r=>new URL(r.name).pathname).filter(path=>path.startsWith('/assets/${folder}/')))].join()`);
+  check(await fetched('landing')==='/assets/landing/watercolor.webp','Only the picture of the next section loads before the visitor scrolls');
+  check((await fetched('hero')).split(',').length===1,'The hero loads one scene to begin with');
+  await b.evaluate(`(()=>{const clip=${shown};clip.currentTime=clip.duration-5})()`);
   await b.until(`${scenes}.filter(clip=>clip.getAttribute('src')).length===2`, 20000); checks++;
-  check(await b.evaluate("new Set(performance.getEntriesByType('resource').filter(r=>r.name.includes('/assets/hero/')).map(r=>r.name)).size===2"),'The hero prefetches only the next scene');
+  check((await fetched('hero')).split(',').length===2,'The hero fetches only the next scene, shortly before it plays');
   await b.evaluate(`(()=>{const clip=${shown};window.firstScene=clip;window.nextScene=${scenes}.find(other=>other!==clip&&other.getAttribute('src'));clip.currentTime=clip.duration-1})()`);
   await b.until(`${shown}===nextScene&&'under' in firstScene.dataset&&getComputedStyle(firstScene).opacity==='1'&&Number(getComputedStyle(nextScene).opacity)<1`, 20000); checks++;
-  await b.until(`!firstScene.getAttribute('src')&&getComputedStyle(nextScene).opacity==='1'&&${scenes}.filter(clip=>clip.getAttribute('src')).length===2`, 20000); checks++;
+  await b.until(`!firstScene.getAttribute('src')&&getComputedStyle(nextScene).opacity==='1'&&${scenes}.filter(clip=>clip.getAttribute('src')).length===1`, 20000); checks++;
   const tabs = "[...document.querySelectorAll('.stage-tabs [role=tab]')]";
   const clips = "[...document.querySelectorAll('.stage-media .clip video')]";
   const parts = "[...document.querySelectorAll('.stage-media figure')[0].querySelectorAll('video')]";

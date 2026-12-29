@@ -5,15 +5,15 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('.', import.meta.url));
 export const library = JSON.parse(await readFile(`${root}files.json`, 'utf8'));
 const extension = file => file.slice(file.lastIndexOf('.'));
-export const displayName = item => `${item.title}${extension(item.file)}`;
+export const displayName = (item, title = text => text) => `${title(item.title)}${extension(item.file)}`;
 
 const blank = '<!doctype html><meta charset="utf-8"><title>Seed</title>';
 
-const samples = library.folders.map(({ name, directory, files }) => ({
-  name, files: files.map(item => ({ name: displayName(item), path: `${directory}/${item.file}` })),
+export const samples = (title = text => text) => library.folders.map(({ name, directory, files }) => ({
+  name, files: files.map(item => ({ name: displayName(item, title), path: `${directory}/${item.file}` })),
 }));
 
-export async function seedGallery(browser, host, site, folders = samples) {
+export async function seedGallery(browser, host, site, folders = samples()) {
   await writeFile(`${site}/seed.html`, blank);
   await browser.navigate(`${host.url}/seed.html`);
   await browser.evaluate(`navigator.storage.getDirectory().then(root=>root.removeEntry('capy-gallery',{recursive:true})).catch(error=>{if(error.name!=='NotFoundError')throw error;})`);

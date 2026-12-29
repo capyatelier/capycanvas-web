@@ -44,7 +44,7 @@ def film(app, plan):
     size = plan['pens'][0]
     app.layer('tool', tool={'ruler': {'kind': 'straight'}})
     app.wait(0.1)
-    tool_drawer(app, 'Straight', 'Radial')
+    tool_drawer(app, 'Straight · Ruler', 'Radial')
     app.wait(0.25)
     tap(app, view([plan['center']])[0])
     app.wait(0.2)
