@@ -14,6 +14,7 @@ CHIP = 'A gigapixel map'
 LIVE = False
 SHOWS = 'Two fingers fly around a map of Paris with a billion pixels, from Notre-Dame to the Bastille, the Louvre and the Invalides. Zoomed out, the brush size goes to 10,000 pixels and three strokes color the whole city.'
 WINDOW = {'scale': 2.5, 'side': 106, 'above': 20, 'loop_s': 23.0, 'refresh': 240}
+WINDOWS = {'pt-BR': {'scale': 2.4}}
 MAP = WORK / 'art' / 'paris-1739.jpg'
 RECIPE = Path(__file__).resolve().parents[2] / 'assets/speed/paris.py'
 WIDE = 35690

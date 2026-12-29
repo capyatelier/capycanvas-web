@@ -634,6 +634,9 @@
  "speed-paris": {
   "app": "v1.2.0-beta.8-6-ge4e26f57c0",
   "build": "4f4f86980c35fd2d",
+  "quality": {
+   "webm": "42x2"
+  },
   "scene": "tools/tour-video/scenes/speed/1-paris.py",
   "scene_sha256": "9f4340eaaf2c0d98f8dd57b671fca595ee4d6b821c4eab5882c5497c6b52c009",
   "set": {}

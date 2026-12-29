@@ -98,7 +98,7 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
           <p class="landing-lead">{t.speed.text}</p>
         </div>
         <figure class="proof-figure">
-          <div class="proof" data-loop><img {...picture('speed-paris')} alt="" loading="lazy" decoding="async" /><video muted loop playsinline preload="none" data-over {...clip('landing/speed-paris')}></video></div>
+          <div class="proof" data-loop><img {...picture('speed-paris')} alt="" loading="lazy" decoding="async" /><video muted loop playsinline preload="none" data-over {...clip(spoken('landing', 'speed-paris', locale))}></video></div>
           <figcaption>{t.speed.caption}</figcaption>
         </figure>
       </div>
