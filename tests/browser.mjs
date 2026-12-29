@@ -284,6 +284,7 @@ try {
   check((await fetched('hero')).split(',').length===1,'The hero loads one scene to begin with');
   await b.evaluate(`(()=>{const clip=${shown};clip.currentTime=clip.duration-5})()`);
   await b.until(`${scenes}.filter(clip=>clip.getAttribute('src')).length===2`, 20000); checks++;
+  await b.until(`${scenes}.filter(clip=>clip.getAttribute('src')).every(clip=>performance.getEntriesByName(clip.src).length>0)`, 20000); checks++;
   check((await fetched('hero')).split(',').length===2,'The hero fetches only the next scene, shortly before it plays');
   await b.evaluate(`(()=>{const clip=${shown};window.firstScene=clip;window.nextScene=${scenes}.find(other=>other!==clip&&other.getAttribute('src'));clip.currentTime=clip.duration-1})()`);
   await b.until(`${shown}===nextScene&&'under' in firstScene.dataset&&getComputedStyle(firstScene).opacity==='1'&&Number(getComputedStyle(nextScene).opacity)<1`, 20000); checks++;
@@ -447,6 +448,7 @@ try {
   await b.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
   await b.call('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
   await b.until(`!('moving' in ${belt}.dataset)`, 5000); checks++;
+  await b.evaluate("document.getElementById('compatibility').scrollIntoView()");
   await b.evaluate(`${rows}[1].click()`);
   await b.until(`${slides}[1].classList.contains('on')&&!${slides}.some(frame=>frame.classList.contains('back'))&&getComputedStyle(${slides}[1]).opacity==='1'`, 10000); checks++;
   const held = [];
