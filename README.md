@@ -254,7 +254,7 @@ editor's language in place for each shot, cropped to the panel, bar, menu or
 dialog each section describes, at twice the pixel density. The illustration
 tutorial is drawn through editor actions and browser pen input and saved as the
 downloadable `.capy` examples. Pin
-`APP_REVISION` to the app revision the manual describes. The homepage slides can
+`APP_REVISION` to the app revision the manual describes. The link preview can
 come from a newer revision with `CAPTURE_ONLY=showcase`; `capture.json` records
 the revision of every image.
 

@@ -6,7 +6,7 @@ import { annotate, clearAnnotations } from './annotations.mjs';
 import { locales } from './languages.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
-export const themes = ['light', 'dark'];
+export const bothThemes = ['light', 'dark'];
 
 export const pageHelpers = `window.__capture=(()=>{
   const memory=new Map();
@@ -99,7 +99,7 @@ export function shooter({ b, lang, names, output, captures, previous = new Map()
     return bytes && hash(bytes) === old.sha256 && await unchanged(bytes, image.bytes) ? bytes : image.bytes;
   }
 
-  async function capture(shot, { target, pad = 8, callouts = [], setup, teardown, maxWidth = 1100, check, variant, release, ready, full = false, verify = false } = {}) {
+  async function capture(shot, { target, pad = 8, callouts = [], setup, teardown, maxWidth = 1100, check, variant, release, ready, full = false, verify = false, themes = bothThemes } = {}) {
     console.log(`Capturing ${shot}`);
     const quality = shot.startsWith('docs/') ? 70 : 90;
     if (callouts.length) pad = Math.max(pad, 24);
@@ -154,10 +154,10 @@ export function shooter({ b, lang, names, output, captures, previous = new Map()
       }
       if (teardown) await teardown(theme);
     }
-    await store(shot, images, quality);
+    await store(shot, images, quality, themes);
   }
 
-  async function store(shot, images, quality) {
+  async function store(shot, images, quality, themes) {
     const [area, ...rest] = shot.split('/');
     const shared = themes.every(theme => new Set(images[theme].map(image => hash(image.bytes))).size === 1);
     const path = (folder, theme) => `${area}/${folder}/${rest.join('/')}-${theme}.webp`;

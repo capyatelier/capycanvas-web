@@ -311,11 +311,6 @@
   ],
   "files": [
     {
-      "file": "dry-media.png",
-      "bytes": 4341826,
-      "sha256": "c7db1198d8c1d8940a76212f7788177c279a32051f5dfc314e5f7b8543742e09"
-    },
-    {
       "file": "dry-media.webp",
       "bytes": 602180,
       "sha256": "bba31482c8211c4f84f67a399a13d5c82d6a2c06bef5aa43ec8ede81ffe71239"

@@ -24,6 +24,7 @@ const shots = markdown => [...markdown.matchAll(/!\[([^\]]*)\]\(shot:([^ )]+)(?:
 
 const locales = Object.keys(languages);
 const themes = ['light', 'dark'];
+const linkPreview = 'showcase/paint';
 async function files(dir) {
   const entries = await readdir(dir, { withFileTypes: true }).catch(() => []);
   return (await Promise.all(entries.map(entry => entry.isDirectory() ? files(join(dir, entry.name)) : [join(dir, entry.name)]))).flat();
@@ -54,7 +55,7 @@ test('every capture is a verified light/dark image from the real editor in every
   const shotNames = [...new Set(manifest.captures.map(capture => capture.shot))];
   for (const shot of shotNames) {
     const numbers = variants.get(`${shot}|en|light`)?.annotations.map(item => item.number);
-    for (const locale of locales) for (const theme of themes) {
+    for (const locale of locales) for (const theme of shot === linkPreview ? ['light'] : themes) {
       const capture = variants.get(`${shot}|${locale}|${theme}`);
       assert.ok(capture, `Capture recorded: ${shot} ${locale} ${theme}`);
       assert.deepEqual(capture.annotations.map(item => item.number), numbers, `Same callouts in every language and theme: ${shot} ${locale} ${theme}`);
@@ -73,7 +74,7 @@ test('every capture is a verified light/dark image from the real editor in every
     }
   }
   const recorded = new Set(manifest.captures.map(capture => capture.file));
-  for (const area of ['docs', 'guides', 'showcase']) for (const path of await files(join(root, 'assets', area))) {
+  for (const area of ['docs', 'showcase']) for (const path of await files(join(root, 'assets', area))) {
     assert.ok(recorded.has(path.slice(join(root, 'assets').length + 1)), `Published image has provenance: ${path}`);
   }
   const referenced = new Set();
@@ -96,9 +97,9 @@ test('every capture is a verified light/dark image from the real editor in every
     for (const shot of english) referenced.add(`docs/${shot.name}`);
   }
   for (const shot of shotNames.filter(shot => shot.startsWith('docs/'))) assert.ok(referenced.has(shot), `Every manual capture is used by a page: ${shot}`);
-  for (const shot of ['guides/illustration', 'showcase/sketch', 'showcase/paint', 'showcase/photo']) for (const locale of locales) for (const theme of themes) {
-    const capture = variants.get(`${shot}|${locale}|${theme}`);
-    assert.ok(capture, `Full-window capture recorded: ${shot} ${locale} ${theme}`);
+  for (const locale of locales) {
+    const capture = variants.get(`${linkPreview}|${locale}|light`);
+    assert.ok(capture, `Link preview recorded: ${locale}`);
     assert.deepEqual(capture.size, [1920, 1080], `Full-window capture: ${capture.file}`);
   }
   assert.ok(Object.keys(manifest.recipeHashes).length >= 10, 'Capture recipe is identified');

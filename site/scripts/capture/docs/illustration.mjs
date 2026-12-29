@@ -176,5 +176,4 @@ export default async function illustration({ e, b, shoot, record, examples }) {
   await e.visible('Ribbon shading', false);
   await e.visible('Ribbon shading', true);
   await record('docs/illustration/overview');
-  await record('guides/illustration');
 }

@@ -328,7 +328,7 @@ test('sitemap, error page and distributable notices',async()=>{
   for(const name of ['LICENSE','LICENSE-MIT','LICENSE-APACHE','BRANDING.md','THIRD_PARTY_NOTICES.md']) assert.equal(await read(name),await readFile(name,'utf8'));
 });
 test('real screenshots are distinct, compressed WebP images with provenance',async()=>{
-  const images=await Promise.all(['light','dark'].map(t=>readFile(join(root,'assets',capture('guides/illustration','en',t).file))));
+  const images=await Promise.all(['light','dark'].map(t=>readFile(join(root,'assets',capture('docs/illustration/overview','en',t).file))));
   for(const data of images) { assert.equal(data.subarray(0,4).toString(),'RIFF'); assert.equal(data.subarray(8,12).toString(),'WEBP'); assert.ok(data.length>10000&&data.length<900000); }
   assert.notDeepEqual(images[0],images[1]);
   const manifest=JSON.parse(await read('assets/capture.json')); assert.ok(manifest.captures.every(entry=>/^[a-f0-9]{40}$/.test(entry.revision)&&manifest.sources[entry.revision])); assert.match(manifest.artwork,/abstract study/);

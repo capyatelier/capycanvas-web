@@ -41,18 +41,16 @@ other chapters get them with `example(name)`, which waits for that chapter.
 The `toolExamples` chapter draws colored bands and applies Bristle Blender,
 Dither Blender, Marbling, Liquify Edge, and Liquify Reconstruct. These images
 show the original paint at the left and the result at the right.
-`showcase.mjs` stages the homepage slides from the scenes in
-`showcase-scenes.mjs`, which the [software center screenshots](../store/README.md)
-share. The website's Photo slide instead runs the Photo demo's own setup, so the
-still matches the first frame of its video.
+`showcase.mjs` takes the picture that link previews show, from the Paint scene in
+`showcase-scenes.mjs`. The [software center screenshots](../store/README.md) share
+those scenes.
 
 - `editor.mjs` drives the editor through its own actions, commands, clicks and
   pen events. The browser file picker is replaced with an in-memory store so
   saving and opening never block on an OS dialog; the app still writes and reads
   its real `.capy` and image bytes.
 - `shoot.mjs` captures each shot once per theme and language as WebP, at quality
-  70 for manual images and 90 for the homepage slides and documentation
-  overview, cropped to the
+  70 for manual images and 90 for the link preview, cropped to the
   union of CSS selectors, document rectangles or window rectangles. A recipe opens
   menus and dialogs in `setup` and closes them in `teardown`, because the
   appearance switch can close them; both run once per theme with the editor in
@@ -82,7 +80,7 @@ still matches the first frame of its video.
   tutorial and photo features, resized with its metadata removed.
 - `showcase/spring.png` (an ink drawing), `showcase/house.png` (an oil painting)
   and `showcase/NDF_4717.jpg` (the terrarium photograph at full size) are supplied
-  by Capy Atelier for the Sketch, Paint and Photo slides on the homepage.
+  by Capy Atelier for the Sketch, Paint and Photo scenes.
 - `files/` holds the sample files for the home page's Files video: drawings,
   paintings and photographs saved in other apps' layered formats. `files.json` sets
   each gallery folder's name, its files' titles and their order. The first file is
@@ -123,8 +121,8 @@ Commit the recipes and these public assets:
 
 - `public/assets/docs/<locale>/<chapter>/<name>-{light,dark}.webp`: every manual
   image, per site language (`en`, `ja`, `zh`, … `it`).
-- `public/assets/guides/<locale>/illustration-{light,dark}.webp`: the documentation overview.
-- `public/assets/showcase/<locale>/`: the homepage slides.
+- `public/assets/showcase/<locale>/paint-light.webp`: the link preview. The app's web
+  page uses the English one too.
 - `<area>/shared/…`: an image that came out identical in every language, such as
   a crop of the canvas alone, stored once.
 
@@ -138,15 +136,13 @@ rewritten, so a recapture doesn't add every image to the repository again.
   hashes, image sizes and hashes, callout bounds, and example hashes. The site
   looks up each page's images here (`src/lib/captures.mjs`).
 
-The manual's images all come from one app revision. The homepage slides can
+The manual's images all come from one app revision. The link preview can
 come from a newer one: prepare that revision and run
-`CAPTURE_ONLY=showcase npm run capture`. `CAPTURE_SCENES=paint` (a comma
-list of `sketch`, `paint`, `photo`) captures only those slides, so each slide's
-still can match the app revision of its demo video. The other images are kept as long as
+`CAPTURE_ONLY=showcase npm run capture`. The other images are kept as long as
 their files are unchanged; otherwise the run is marked `partial`. After each language
-switch the Paint slide leaves Paint and comes back, which lays the panels out as a fresh
-start in that language does, so the still matches the first frame of its demo video.
-Panel heights can otherwise depend on the languages shown before.
+switch the capture leaves Paint and comes back, which lays the panels out as a fresh
+start in that language does. Panel heights can otherwise depend on the languages shown
+before.
 
 Reproduction means the same source, actions, artwork and composition. GPU, fonts,
 Chrome versions and input timing can change individual bytes, so review new
@@ -419,7 +415,7 @@ texture or marks after export.
 
 `release-visual.mjs` defines the composition; `dry-media.mjs` defines the strokes
 and materials. Working PNGs and editable projects go to
-`artifacts/release/visual/`. The final PNG, WebP, and source manifest go to
+`artifacts/release/visual/`. The final WebP and source manifest go to
 `site/public/assets/releases/<version>/`; `RELEASE_VISUAL_OUTPUT` selects another
 destination. Inspect the composite at release-note width before publishing.
 

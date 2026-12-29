@@ -2,7 +2,7 @@
 import { content } from '../data/content.mjs';
 import { appName, globalBrandAliases } from '../data/branding.mjs';
 import { origin, locales, route, type Locale, type SitePage } from '../lib/site';
-import { capturePair } from '../lib/captures.mjs';
+import { capture } from '../lib/captures.mjs';
 import { homeContent } from '../data/home-content.mjs';
 import { knownGaps } from '../data/known-gaps.mjs';
 import { credits } from '../data/credits.mjs';
@@ -40,7 +40,7 @@ const faviconVersion = import.meta.env.FAVICON_VERSION;
     <meta property="og:description" content={description} />
     <meta property="og:locale" content={t.locale} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={origin + capturePair('showcase/paint', locale).light} />
+    <meta property="og:image" content={`${origin}/assets/${capture('showcase/paint', locale, 'light').file}`} />
     <meta property="og:image:width" content="1920" />
     <meta property="og:image:height" content="1080" />
     <meta property="og:image:alt" content={t.home.slides.paint} />

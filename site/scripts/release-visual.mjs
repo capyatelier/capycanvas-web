@@ -66,11 +66,11 @@ const page = await browser({ width: 2400, height: 1668 });
 try {
   await page.call('Page.setDocumentContent', { frameId: (await page.call('Page.getFrameTree')).frameTree.frame.id, html });
   await page.evaluate('Promise.all([...document.images].map(i=>i.decode())).then(()=>document.fonts.ready).then(()=>null)');
-  await page.screenshot(`${directory}/dry-media.png`);
   const result = await page.call('Page.captureScreenshot', { format: 'webp', quality: 92 });
   await writeFile(`${directory}/dry-media.webp`, Buffer.from(result.data, 'base64'));
 } finally { await page.close(); }
 const { directory: appDirectory, ...provenance } = prepared;
-const files = await Promise.all(['dry-media.png', 'dry-media.webp'].map(async file => { const bytes = await readFile(`${directory}/${file}`); return { file, bytes: bytes.length, sha256: hash(bytes) }; }));
+const visual = await readFile(`${directory}/dry-media.webp`);
+const files = [{ file: 'dry-media.webp', bytes: visual.length, sha256: hash(visual) }];
 await writeFile(`${directory}/manifest.json`, JSON.stringify({ version, width: 2400, height: 1668, source: provenance, ...(nativeSource ? { nativeSource } : {}), captures: captures.map(({ image, ...capture }) => capture), files }, null, 2) + '\n');
 console.log(`Release key visual written to ${directory}`);
