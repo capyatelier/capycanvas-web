@@ -79,9 +79,54 @@ function spline(points, count = 30) {
   return out.map((point, i) => between(between([xs[i], ys[i]], point, Math.max(0, 1 - i / reach)), point, Math.max(0, 1 - (out.length - 1 - i) / reach)));
 }
 
+function evenly(points, count) {
+  const raw = spline(points), sums = lengths(raw), at = table(sums, raw.map((_, i) => i));
+  return Array.from({ length: count + 1 }, (_, i) => { const x = at(sums.at(-1) * i / count), j = Math.min(raw.length - 2, Math.floor(x)); return between(raw[j], raw[j + 1], x - j); });
+}
+
+function reversals(path, [x, y], least) {
+  const values = path.map(point => point[0] * x + point[1] * y), found = [0];
+  let high = 0, low = 0, way = 0;
+  values.forEach((value, i) => {
+    if (value > values[high]) high = i;
+    if (value < values[low]) low = i;
+    if (way >= 0 && values[high] - value > least) { if (high) found.push(high); way = -1; low = high = i; }
+    else if (way <= 0 && value - values[low] > least) { if (low) found.push(low); way = 1; low = high = i; }
+  });
+  return [...found, path.length - 1];
+}
+
+function smoothly(xs, ys) {
+  const steps = xs.slice(1).map((x, i) => (ys[i + 1] - ys[i]) / (x - xs[i])), slopes = xs.map((_, i) => i && i < steps.length ? 2 / (1 / steps[i - 1] + 1 / steps[i]) : steps[Math.min(i, steps.length - 1)]);
+  return x => {
+    const i = Math.max(0, Math.min(steps.length - 1, xs.findLastIndex(value => value <= x))), h = xs[i + 1] - xs[i], u = clamp((x - xs[i]) / h);
+    return mix(ys[i], ys[i + 1], u * u * (3 - 2 * u)) + h * u * (1 - u) * ((1 - u) * slopes[i] - u * slopes[i + 1]);
+  };
+}
+
+const landing = (seconds, settle) => {
+  const whole = seconds + settle / 2;
+  return { seconds: whole, at: t => { const x = t * whole; return (x < settle ? x * x / 2 / settle : x - settle / 2) / seconds; } };
+};
+
+export function paced(points, { like: name, axis, least, stretch = 1, settle = .14, thin = 0, lift = .06, ...options }) {
+  const count = 520, path = evenly(points, count), length = lengths(path).at(-1), turns = reversals(path, axis[0], least[0]).map(i => i / count * length);
+  const hand = recorded[name], xs = soften(hand.map(({ x }) => x), 2), ys = soften(hand.map(({ y }) => y), 2), track = xs.map((x, i) => [x, ys[i]]), sums = soften(lengths(track), 4), time = hand.map(point => point.time);
+  const beats = reversals(track, axis[1], least[1]).slice(1, turns.length + 1);
+  if (beats.length < turns.length) throw new Error(`Stroke ${name} turns ${beats.length} times, not ${turns.length}`);
+  const travelled = table(time, sums), start = time[beats[0]], last = mix(time[beats.at(-2)], time[beats.at(-1)], .68), { seconds, at } = landing((last - start) * stretch, settle);
+  const reach = smoothly([...beats.slice(0, -1).map(i => sums[i]), travelled(last)], turns);
+  const moment = t => mix(start, last, at(t));
+  const ease = t => clamp(reach(travelled(moment(t))) / length), used = hand.filter(point => point.time >= start && point.time <= last), hardest = Math.max(...used.map(({ pressure }) => pressure));
+  const pace = Array.from({ length: 101 }, (_, i) => ease(Math.min(1, i / 100 + .02)) - ease(Math.max(0, i / 100 - .02))), quickest = Math.max(...pace), quick = table(pace.map((_, i) => i / 100), soften(pace.map(v => v / quickest), 3));
+  const weight = table(time, soften(hand.map(({ pressure }) => pressure / hardest), 3)), leaning = key => table(time, soften(hand.map(point => point[key]), 3));
+  const tilt = leaning('tilt'), roll = leaning('roll');
+  const press = t => { const s = ease(t); return weight(moment(t)) * Math.min(1, .45 + .55 * clamp(s / .05)) * Math.min(1, clamp((1 - s) / lift) ** .6 + .02) * (1 - thin * quick(t)); };
+  return pen(path, { seconds, ease, press, tilt: t => tilt(moment(t)), roll: t => roll(moment(t)) }, { stretch: 1, ...options });
+}
+
 export function trace(points, options = {}) {
-  const raw = spline(points), count = 260, rawLengths = lengths(raw), at = table(rawLengths, raw.map((_, i) => i));
-  const path = Array.from({ length: count + 1 }, (_, i) => { const x = at(rawLengths.at(-1) * i / count), j = Math.min(raw.length - 2, Math.floor(x)); return between(raw[j], raw[j + 1], x - j); });
+  const count = 260, path = evenly(points, count);
   const length = lengths(path).at(-1), reach = 6, steps = path.map((_, i) => i / count);
   const turn = path.map((point, i) => {
     if (i < reach || i > count - reach) return 0;
@@ -93,9 +138,9 @@ export function trace(points, options = {}) {
   const pace = s => { const t = inverse(s), a = clamp(t - .03), z = clamp(t + .03); return (feel.ease(z) - feel.ease(a)) / (z - a); };
   const speed = path.map((_, i) => (1 / (1 + (options.radius ?? 110) * bend[i])) ** .75 * Math.max(.12, pace(i / count)) ** .55), time = [0];
   for (let i = 1; i <= count; i++) time.push(time[i - 1] + 2 / (speed[i] + speed[i - 1]));
-  const ease = table(time.map(v => v / time.at(-1)), steps), fastest = Math.max(...speed), quick = table(steps, speed.map(v => v / fastest)), lift = options.lift ?? .06;
+  const { seconds, at } = landing(length / (options.speed ?? 1100), options.settle ?? 0), run = table(time.map(v => v / time.at(-1)), steps), ease = t => run(at(t)), fastest = Math.max(...speed), quick = table(steps, speed.map(v => v / fastest)), lift = options.lift ?? .06;
   const press = t => { const s = ease(t); return Math.min(1, .45 + .55 * clamp(s / .05)) * Math.min(1, clamp((1 - s) / lift) ** .6 + .02) * (1 - (options.thin ?? .3) * quick(s)); };
-  return pen(path, { seconds: length / (options.speed ?? 1100), ease, press, tilt: feel.tilt, roll: feel.roll }, { stretch: 1, ...options });
+  return pen(path, { seconds, ease, press, tilt: feel.tilt, roll: feel.roll }, { stretch: 1, ...options });
 }
 
 export class Hand {
@@ -103,16 +148,28 @@ export class Hand {
 
   rest(seconds) { return wait(seconds * this.slow); }
 
-  fly(to, { seconds, arc } = {}) {
+  fly(to, { seconds, arc, bias = 1 } = {}) {
     const from = this.dot.at, far = distance(from, to), T = seconds ?? Math.min(.62, .15 + far / 2300), speed = Math.hypot(...this.leaving), capped = Math.min(speed, far * 1.1 / T + 260);
     const start = speed ? this.leaving.map(v => v / speed * capped) : [0, 0], count = 40;
     const points = Array.from({ length: count + 1 }, (_, i) => {
-      const u = i / count, cube = u ** 3, near = u - 6 * cube + 8 * cube * u - 3 * cube * u * u, side = arc ? Math.sin(Math.PI * u) * arc : 0;
-      const point = between(from, to, 10 * cube - 15 * cube * u + 6 * cube * u * u).map((v, k) => v + T * start[k] * near);
+      const u = i / count, cube = u ** 3, near = u - 6 * cube + 8 * cube * u - 3 * cube * u * u, along = u ** bias, side = arc ? Math.sin(Math.PI * along) * arc : 0;
+      const point = between(from, to, along ** 3 * (10 - 15 * along + 6 * along * along)).map((v, k) => v + T * start[k] * near);
       return [point[0] - (to[1] - from[1]) * side, point[1] + (to[0] - from[0]) * side].map(v => Number(v.toFixed(2)));
     });
     this.leaving = [0, 0];
     return this.dot.follow(points, T * this.slow);
+  }
+
+  reach(to, { width = 44, arc = .05 } = {}) {
+    return this.fly(to, { seconds: .26 + .13 * Math.log2(distance(this.dot.at, to) / width + 1), arc, bias: .86 });
+  }
+
+  async coast(seconds = .42) {
+    const speed = Math.hypot(...this.leaving), start = this.leaving.map(v => v / (speed || 1) * Math.min(speed, 900)), from = this.dot.at;
+    const points = Array.from({ length: 31 }, (_, i) => from.map((v, k) => v + start[k] * seconds / 3 * (1 - (1 - i / 30) ** 3)));
+    this.leaving = [0, 0];
+    await Promise.all([this.dot.follow(points, seconds * this.slow), this.dot.fade(seconds * this.slow)]);
+    await this.dot.hide();
   }
 
   async draw(stroke, { fly, hover } = {}) {

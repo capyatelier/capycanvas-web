@@ -6,6 +6,16 @@ import { wait } from '../workspace/studio.mjs';
 
 export const SIZE = [1920, 1440];
 
+const wholeFrameChanges = `(() => {
+  const sheet = document.createElement('div');
+  sheet.id = 'whole-frame-changes';
+  Object.assign(sheet.style, { position: 'fixed', inset: 0, background: '#000', pointerEvents: 'none', willChange: 'opacity', zIndex: 2147483647 });
+  document.body.append(sheet);
+  const step = now => { sheet.style.opacity = .0005 + (now / 16 % 2 < 1 ? 0 : .0005); if (sheet.isConnected) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+  return true;
+})()`;
+
 export async function film(b, folder, { lead, tail, skip = 0, hold = 0, quicken = 1 }, record) {
   await rm(folder, { recursive: true, force: true });
   await mkdir(`${folder}/frames`, { recursive: true });
@@ -19,7 +29,8 @@ export async function film(b, folder, { lead, tail, skip = 0, hold = 0, quicken 
     }
     b.call('Page.screencastFrameAck', { sessionId }).catch(() => {});
   });
-  await b.call('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: SIZE[0], maxHeight: SIZE[1], everyNthFrame: 1 });
+  await b.evaluate(wholeFrameChanges);
+  await b.call('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: SIZE[0], maxHeight: SIZE[1], everyNthFrame: 2 });
   try {
     await wait(lead);
     await record(async (slow, work) => { paces.push([Date.now() / 1000, slow]); await work(slow); paces.push([Date.now() / 1000, 1]); });
@@ -27,6 +38,7 @@ export async function film(b, folder, { lead, tail, skip = 0, hold = 0, quicken 
   } finally {
     recording = false;
     await b.call('Page.stopScreencast').catch(() => {});
+    await b.evaluate(`document.getElementById('whole-frame-changes').remove(); true`).catch(() => {});
     off?.();
   }
   const end = Math.max(Date.now() / 1000, frames.at(-1)[1] + .03);
@@ -49,12 +61,13 @@ export async function film(b, folder, { lead, tail, skip = 0, hold = 0, quicken 
   return { frames: kept.length, seconds: Number(seconds.toFixed(2)), longest: Number(Math.max(...kept.slice(1, -1).map(frame => frame.seconds)).toFixed(3)) };
 }
 
-export async function encode(folder, name, locale) {
+export async function encode(folder, name, locale, { stage, opening }) {
+  const size = stage || SIZE, clip = stage ? name : `hero-${name}`;
   const take = `${folder}/take.mkv`, video = `${folder}/${name}.webm`, still = `${folder}/${name}.webp`;
-  await run(['-f', 'concat', '-safe', '0', '-i', `${folder}/frames.ffconcat`, '-vf', `fps=30,fillborders=right=1:mode=smear,scale=${SIZE.join(':')}:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p`,
+  await run(['-f', 'concat', '-safe', '0', '-i', `${folder}/frames.ffconcat`, '-vf', `fps=30,fillborders=right=1:mode=smear,scale=${size.join(':')}:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p`,
     '-an', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', ...lossless, take]);
-  await run(['-sseof', '-0.2', '-i', take, '-frames:v', '1', '-c:v', 'libwebp', '-quality', '80', '-compression_level', '6', still]);
-  await shrink(take, video, SIZE.join('x'), `hero-${name}`, locale);
+  await run([...opening ? [] : ['-sseof', '-0.2'], '-i', take, '-frames:v', '1', '-c:v', 'libwebp', '-quality', '80', '-compression_level', '6', still]);
+  await shrink(take, video, size.join('x'), clip, locale);
   const seconds = Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', video], { encoding: 'utf8' }));
   await run(['-i', video, '-vf', `fps=16/${seconds},scale=640:-1,tile=4x4:padding=4`, '-frames:v', '1', `${folder}/sheet.png`]);
   if (process.env.DEMO_KEEP_FRAMES !== '1') await rm(`${folder}/frames`, { recursive: true, force: true });

@@ -5,10 +5,10 @@ from pathlib import Path
 
 import numpy as np
 
-APPROVED = Path(__file__).parents[3] / 'public/assets/hero'
+ASSETS = Path(__file__).parents[3] / 'public/assets'
 PICTURE = {'riparium': (20, 115, 8, 120), 'rocket': (22, 100, 80, 158), 'capybara': (40, 86, 60, 132)}
 EVERYTHING = (12, 100, 12, 124)
-LAG = {'capybara': 1, 'flower': 1, 'jellyfish': 2}
+LAG = {'capybara': 1, 'flower': 1, 'jellyfish': 2, 'quick-menus': 1.5}
 BRIGHTER = {'jellyfish': .05}
 
 
@@ -34,7 +34,7 @@ def brighter(approved, take):
 
 
 takes, scene = Path(sys.argv[1]), sys.argv[2]
-approved = APPROVED / f'{scene}.webm'
+approved = next(ASSETS.glob(f'*/{scene}.webm'))
 approved_changes, approved_end = changes(approved, scene), decode(approved, (800, 600), '-sseof', '-0.4')[-1]
 for video in sorted(takes.glob(f'*/{scene}/{scene}.webm')):
     take = json.loads(video.with_name('take.json').read_text())

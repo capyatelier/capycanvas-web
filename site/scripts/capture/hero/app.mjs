@@ -69,11 +69,11 @@ export class App {
     await wait(.5);
   }
 
-  async carry(from, to) {
+  async carry(from, to, hold = .15) {
     await this.device.mouse('mouseMoved', from, 0);
     await wait(.1);
     await this.device.mouse('mousePressed', from, 1);
-    await wait(.15);
+    await wait(hold);
     for (let i = 1; i <= 30; i++) { await this.device.mouse('mouseMoved', from.map((v, k) => v + (to[k] - v) * i / 30), 1); await wait(.02); }
     await wait(.3);
     await this.device.mouse('mouseReleased', to, 0);
@@ -88,6 +88,7 @@ export class App {
   async clearPointer() {
     await this.b.call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: this.studio.size[0] - 1, y: this.studio.size[1] - 1, buttons: 0, pointerType: 'mouse' });
     await this.device.evaluate(`for (const canvas of document.querySelectorAll('canvas')) for (const type of ['pointerout', 'pointerleave']) canvas.dispatchEvent(new PointerEvent(type, { bubbles: type === 'pointerout', pointerId: 1, pointerType: 'mouse', isPrimary: true })); 1`);
+    for (const at of [this.studio.size.map(edge => edge - 2), [-40, -40]]) await this.device.pen('mouseMoved', at, { pressure: 0 });
     await wait(.2);
   }
 

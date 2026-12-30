@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { wait } from '../workspace/studio.mjs';
 import { like, pen, replay, trace } from './hand.mjs';
+import { quickMenus } from './quick-menus.mjs';
 
 const art = name => fileURLToPath(new URL(`./art/${name}`, import.meta.url));
 const drawing = name => fileURLToPath(new URL(`../../store/screens/drawings/${name}`, import.meta.url));
@@ -382,4 +383,4 @@ const rocket = {
   async reset({ app }) { await app.undo(2); },
 };
 
-export const scenes = { flower, hare, jellyfish, capybara, riparium, rocket };
+export const scenes = { flower, hare, jellyfish, capybara, riparium, rocket, 'quick-menus': quickMenus };

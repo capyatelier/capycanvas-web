@@ -432,7 +432,8 @@ flag to their recipes and recapture them before a page does.
 `capture-hero-demo.mjs` records the six top scenes that have words in them: Flower,
 Hare, Jellyfish, Capybara, Riparium and Rocket. `hero/scenes.mjs` holds each scene's
 setup and recorded steps, `hero/hand.mjs` moves the touch circle, and
-`hero/strokes.json` holds the real pen strokes that Flower, Hare and Jellyfish replay.
+`hero/strokes.json` holds the real pen strokes that Flower, Hare, Jellyfish and the
+Controllers demonstration follow.
 Watercolor and Paint have no words, so every language plays the same file.
 
 ```sh
@@ -463,6 +464,53 @@ This version of the app sometimes waits for a key or a touch after it opens a pi
 `opened()` presses Escape until the app is idle. It can also leave a placed picture half
 drawn until the picture moves, so Capybara nudges it before recording. Both are fixed in
 the app since 28 December 2026.
+
+## Controllers demonstration
+
+`hero/quick-menus.mjs` is the home page's Controllers video, recorded by the same script as
+the top scenes, in one shot: the settings give the pencil a double-tap and show that a
+squeeze opens Essentials, then the double-tap opens the color wheel and the squeeze opens
+Essentials. It needs a web app built with `hero/capture-bridge.patch`, which lets the script
+send the two pencil gestures and shows the Apple Pencil settings that an iPad has:
+
+```sh
+git -C ../capycanvas worktree add --detach /tmp/pen-video-app 55954b5f91
+git -C /tmp/pen-video-app apply "$PWD/site/scripts/capture/hero/capture-bridge.patch"
+(cd /tmp/pen-video-app && CAPY_WEB_FEATURES=capture bash apps/layer-web-gpu/build.sh "$PWD/../pen-video-web")
+export CAPTURE_WEB_APP=/tmp/pen-video-web CAPY_APP=/tmp/pen-video-app
+DEMO_LOCALE=all DEMO_SCENES=quick-menus npm run capture:demo:hero
+```
+
+- Setup drags Sumi Ink into Essentials as its first button, sets Flint's spacing to 22% and
+  takes away the pencil's double-tap, so one tap in the settings gives it back.
+- The video has no cuts and no hidden changes. Every change of tool, color or menu has a tap
+  in the picture, settings open through Main Menu and close again, and the dot goes to a
+  place before anything happens there. The orange and violet strokes are painted before it
+  starts. Flint's marks depend on how many strokes came before, so an extra stroke in the
+  setup changes how the picture looks, and each language starts the app again (`alone`).
+  It starts in that language, because the app names Essentials once, when it first starts.
+- The video is 26 s, and every settings page is on screen long enough to read. That time is
+  the dot waiting before it moves (`look` in `press()`), never a slower hand.
+- `pencil.mjs` draws the pencil. A gesture happens on the pencil itself, so the screen can't
+  show it. The shape copies the picture in the app's settings (`paint_pencil_double_tap` and
+  `paint_pencil_squeeze` in `panel_drawings.rs`).
+- `paced()` in `hand.mjs` keeps a drawn path and gives it the timing and pressure of a
+  recorded stroke, turn by turn. The violet hatching (painted before the video starts)
+  follows recorded hatching (137) and the loops follow recorded loops (108). Match tight
+  turns with tight turns, or the pen slows in the wrong place.
+- A real hand takes about 0.15 s for one hatching line, 0.6 s for an ink loop, and 0.5 to
+  0.7 s to reach a button (`hand.reach()`). When a scene runs long, take a step out of it.
+  Don't make the hand faster.
+- The violet's place on the color disc also gives a clear blue, so `turn()` picks it with
+  one drag around the ring. `hues` holds the angles.
+- It is filmed at normal speed, so it needs a computer with nothing else to do. The take
+  comes from a quiet Mac: copy `site/scripts`, `site/src`, `package.json`, the web app and,
+  for the other languages, `tools/tour-video/{words.py,names.json}` and the app's
+  `assets/locales` and `crates/layer-ui/src/localization_languages.rs` there and run the
+  command above with `CAPTURE_BROWSER_MODE=headless DEMO_STEPS=film` and `CHROME` set to
+  Chrome's path. Then copy the take back and encode it here. Chrome's recorder also drops up
+  to a quarter of a second when the movement jumps from one part of the screen to another,
+  so `film()` lays an invisible sheet over the page that changes in every frame.
 
 ## Release visual
 

@@ -1,0 +1,293 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 321e337914..ad5278bc1b 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -2350,6 +2350,8 @@ dependencies = [
+  "layer-ui",
+  "layer-ui-owner",
+  "layer-workspace",
++ "serde",
++ "serde_json",
+  "wasm-bindgen",
+  "wasm-bindgen-futures",
+  "web-sys",
+diff --git a/apps/layer-web-gpu/Cargo.toml b/apps/layer-web-gpu/Cargo.toml
+index a9f36a773b..40a0dc7326 100644
+--- a/apps/layer-web-gpu/Cargo.toml
++++ b/apps/layer-web-gpu/Cargo.toml
+@@ -10,6 +10,7 @@ crate-type = ["cdylib", "rlib"]
+ 
+ [features]
+ bench = ["layer-ui-owner/bench", "web-sys/Blob", "web-sys/File", "web-sys/Response"]
++capture = ["dep:serde", "dep:serde_json"]
+ 
+ [target.'cfg(target_arch = "wasm32")'.dependencies]
+ ctk-loop = { path = "../../crates/ctk-loop" }
+@@ -24,6 +25,8 @@ layer-render-wgpu = { path = "../../crates/layer-render-wgpu" }
+ layer-ui = { path = "../../crates/layer-ui" }
+ layer-ui-owner = { path = "../../crates/layer-ui-owner" }
+ layer-workspace = { path = "../../crates/layer-workspace" }
++serde = { version = "1", optional = true }
++serde_json = { version = "1", optional = true }
+ wasm-bindgen = "0.2.128"
+ wasm-bindgen-futures = "0.4.78"
+ wgpu.workspace = true
+diff --git a/apps/layer-web-gpu/smoke/capture-bridge-smoke.mjs b/apps/layer-web-gpu/smoke/capture-bridge-smoke.mjs
+new file mode 100644
+index 0000000000..29a5b07c66
+--- /dev/null
++++ b/apps/layer-web-gpu/smoke/capture-bridge-smoke.mjs
+@@ -0,0 +1,99 @@
++import assert from 'node:assert/strict';
++import {execFileSync} from 'node:child_process';
++import {once} from 'node:events';
++import {readFile} from 'node:fs/promises';
++import {createServer} from 'node:http';
++import {extname, join, resolve} from 'node:path';
++import {fileURLToPath} from 'node:url';
++import {launchChrome} from '../../../tools/cdp.mjs';
++
++const root = fileURLToPath(new URL('../../..', import.meta.url));
++const site = process.argv.find(arg => arg.startsWith('--site='))?.slice(7);
++const out = site ? resolve(site) : join(process.env.CARGO_TARGET_DIR || join(root, 'target'), 'capture-bridge-smoke');
++if (!site) execFileSync('bash', ['apps/layer-web-gpu/build.sh', out, 'dev-perf'], {cwd: root, stdio: 'inherit', env: {...process.env, CAPY_WEB_FEATURES: 'capture'}});
++
++const types = {'.html': 'text/html', '.js': 'text/javascript', '.wasm': 'application/wasm', '.json': 'application/json', '.webmanifest': 'application/manifest+json'};
++const server = createServer(async (request, response) => {
++  const path = join(out, new URL(request.url, 'http://localhost').pathname.replace(/^\/$/, '/index.html'));
++  try {
++    const body = await readFile(path);
++    response.writeHead(200, {'content-type': types[extname(path)] || 'application/octet-stream'}).end(body);
++  } catch { response.writeHead(404).end(); }
++}).listen(0, '127.0.0.1');
++await once(server, 'listening');
++
++const sleep = ms => new Promise(done => setTimeout(done, ms));
++const cdp = await launchChrome([
++  ...(process.argv.includes('--headless') ? ['--headless=new', '--ozone-platform=headless'] : ['--ozone-platform=wayland']),
++  '--enable-gpu', '--enable-unsafe-webgpu', '--window-size=1400,900',
++  ...(process.platform === 'linux' ? ['--use-angle=vulkan', '--enable-features=Vulkan', '--disable-vulkan-surface'] : []),
++], {timeout: 120000, onEvent: event => {
++  if (event.method === 'Runtime.consoleAPICalled' && event.params.type === 'error')
++    cdp.report(event.params.args.map(arg => arg.value || arg.description).join(' '));
++}});
++const until = async (expression, step, timeout = 90000) => {
++  for (let waited = 0; waited < timeout; waited += 100) {
++    const value = await cdp.evaluate(expression);
++    if (value) return value;
++    await sleep(100);
++  }
++  assert.fail(`${step}: ${expression} never held`);
++};
++const state = () => cdp.evaluate('capyCapture.state()');
++const dispatch = action => cdp.evaluate(`capyCapture.dispatch(${JSON.stringify(JSON.stringify(action))}).then(() => 'done', error => 'refused: ' + error)`);
++const idle = async step => {
++  for (let still = 0, waited = 0; still < 3; waited += 50) {
++    const now = await state();
++    if (waited > 20000) assert.fail(`${step}: the app never went idle: ${JSON.stringify(now)}`);
++    still = now.idle ? still + 1 : 0;
++    await sleep(50);
++  }
++};
++const mouse = params => cdp.call('Input.dispatchMouseEvent', params);
++const tap = async ([x, y]) => {
++  await mouse({type: 'mouseMoved', x, y});
++  await sleep(100);
++  await mouse({type: 'mousePressed', x, y, button: 'left', buttons: 1, clickCount: 1});
++  await sleep(80);
++  await mouse({type: 'mouseReleased', x, y, button: 'left', clickCount: 1});
++};
++const control = pattern => `(() => {
++  const found = [...document.querySelectorAll('.ctk-a11y [role=button][aria-label]')].find(element => ${pattern}.test(element.getAttribute('aria-label')) && element.getBoundingClientRect().width > 0);
++  if (!found) return null;
++  const box = found.getBoundingClientRect();
++  return [box.x + box.width / 2, box.y + box.height / 2];
++})()`;
++const labelled = (pattern, role) => `[...document.querySelectorAll('.ctk-a11y [aria-label]')].some(element => ${pattern}.test(element.getAttribute('aria-label')) && element.getBoundingClientRect().width > 0 && (${!role} || element.getAttribute('role') === ${JSON.stringify(role)}))`;
++
++try {
++  await cdp.attachPage();
++  await cdp.call('Runtime.enable');
++  await cdp.call('Page.enable');
++  const loaded = cdp.once('Page.loadEventFired', 60000);
++  await cdp.call('Page.navigate', {url: `http://127.0.0.1:${server.address().port}/`});
++  await loaded;
++  await until('typeof window.capyCapture?.state === "function"', 'the capture build installs its bridge');
++  await cdp.evaluate(`document.querySelector('.ctk-a11y [role=button]')?.focus(); document.activeElement?.blur()`);
++  await tap(await until(control(/^New(?: drawing)?$/), 'the gallery offers New'));
++  await tap(await until(control(/^Create$/), 'New opens the New drawing dialog'));
++  await until(labelled(/^Drawing canvas$/), 'New opens a canvas');
++  await idle('opening a canvas');
++
++  assert.match(await dispatch({type: 'no_such_action'}), /^refused: .*Not an app action/, 'an unknown action is refused with its reason');
++
++  const before = await state();
++  assert.equal(await dispatch({type: 'invoke', command: 'eraser'}), 'done');
++  await idle('choosing the eraser');
++  assert.equal((await state()).brushTool, 'eraser', `the eraser is chosen after ${before.brushTool}`);
++
++  assert.equal(await dispatch({type: 'preferences', action: {type: 'edit', id: 'finger_drawing', value: 1}}), 'done');
++  assert.equal(await dispatch({type: 'open_settings', page: 'touch'}), 'done');
++  await until(labelled(/^One-finger drag$/, 'combobox'), 'Preferences opens on Touch');
++  assert.ok(await cdp.evaluate(`[...document.querySelectorAll('.ctk-a11y [role=combobox]')].some(element => element.getAttribute('aria-label') === 'One-finger drag' && /Draw/.test(element.getAttribute('aria-valuetext') || element.textContent))`), 'One-finger drag reads Draw');
++  await idle('opening Preferences');
++  assert.deepEqual(cdp.errors, []);
++  console.log('Capture bridge smoke: actions are dispatched or refused with a reason, and the app reports when it is idle');
++} finally {
++  await cdp.close();
++  server.close();
++}
+diff --git a/apps/layer-web-gpu/src/capture.rs b/apps/layer-web-gpu/src/capture.rs
+new file mode 100644
+index 0000000000..88306ace51
+--- /dev/null
++++ b/apps/layer-web-gpu/src/capture.rs
+@@ -0,0 +1,88 @@
++use std::sync::mpsc;
++
++use js_sys::{Object, Reflect};
++use layer_ui_owner::OwnerSender;
++use layer_ui_owner::owner_state::{OwnerMsg, OwnerQuery};
++use wasm_bindgen::prelude::*;
++
++pub(crate) fn install(owner: OwnerSender) -> Result<(), JsValue> {
++    let window = web_sys::window().ok_or("The page has no window")?;
++    let capture = Object::new();
++    let dispatcher = owner.clone();
++    let dispatch = Closure::<dyn Fn(String) -> js_sys::Promise>::new(move |action: String| {
++        let owner = dispatcher.clone();
++        wasm_bindgen_futures::future_to_promise(async move {
++            let action = serde_json::from_str(&action).map_err(|error| JsValue::from_str(&format!("Not an app action: {error}")))?;
++            let (tx, rx) = mpsc::channel();
++            owner.send(OwnerMsg::Dispatch(action, tx));
++            reply(rx).await?.map_err(|error| JsValue::from_str(&error))?;
++            Ok(JsValue::UNDEFINED)
++        })
++    });
++    let reporter = owner.clone();
++    let pencil_settings = Closure::<dyn Fn(String) -> Result<(), JsValue>>::new(move |settings: String| {
++        reporter.send(OwnerMsg::PencilSettings(pencil_value(&settings)?));
++        Ok(())
++    });
++    let pencil = owner.clone();
++    let pencil_gesture = Closure::<dyn Fn(String, f32, f32) -> Result<(), JsValue>>::new(move |gesture: String, x: f32, y: f32| {
++        let gesture = pencil_value(&format!("\"{gesture}\""))?;
++        pencil.send(OwnerMsg::PencilGesture { gesture, position_logical: Some([x, y]) });
++        Ok(())
++    });
++    let state = Closure::<dyn Fn() -> js_sys::Promise>::new(move || {
++        let owner = owner.clone();
++        wasm_bindgen_futures::future_to_promise(async move {
++            let (tx, rx) = mpsc::channel();
++            owner.send(OwnerMsg::Query(tx));
++            describe(&reply(rx).await?)
++        })
++    });
++    Reflect::set(&capture, &"dispatch".into(), dispatch.as_ref())?;
++    Reflect::set(&capture, &"state".into(), state.as_ref())?;
++    Reflect::set(&capture, &"pencilSettings".into(), pencil_settings.as_ref())?;
++    Reflect::set(&capture, &"pencilGesture".into(), pencil_gesture.as_ref())?;
++    Reflect::set(&window, &"capyCapture".into(), &capture)?;
++    dispatch.forget();
++    state.forget();
++    pencil_settings.forget();
++    pencil_gesture.forget();
++    Ok(())
++}
++
++fn pencil_value<T: serde::de::DeserializeOwned>(json: &str) -> Result<T, JsValue> {
++    serde_json::from_str(json).map_err(|error| JsValue::from_str(&format!("Not an Apple Pencil value: {error}")))
++}
++
++async fn reply<T>(rx: mpsc::Receiver<T>) -> Result<T, JsValue> {
++    loop {
++        match rx.try_recv() {
++            Ok(value) => return Ok(value),
++            Err(mpsc::TryRecvError::Disconnected) => return Err(JsValue::from_str("The app stopped before it answered")),
++            Err(mpsc::TryRecvError::Empty) => crate::host::next_task().await?,
++        }
++    }
++}
++
++fn describe(query: &OwnerQuery) -> Result<JsValue, JsValue> {
++    let waiting = query.thumbnails_pending || query.workspace_save_pending || query.pending_document_edits || query.compiling_shaders
++        || query.navigator_resize_pending || query.ui_snapshot_deferred || query.workspace_busy;
++    let state = serde_json::json!({
++        "idle": query.startup_complete && query.workspace_ready && query.frames_idle && !waiting,
++        "startupComplete": query.startup_complete,
++        "workspaceReady": query.workspace_ready,
++        "framesIdle": query.frames_idle,
++        "framesRendered": query.frames_rendered,
++        "thumbnailsPending": query.thumbnails_pending,
++        "savePending": query.workspace_save_pending,
++        "editsPending": query.pending_document_edits,
++        "compilingShaders": query.compiling_shaders,
++        "documentRevision": query.document_revision,
++        "cameraRevision": query.camera_revision,
++        "canvas": query.active_canvas,
++        "zoom": query.camera_zoom,
++        "brushTool": query.brush_tool,
++        "hostError": query.host_error,
++    });
++    js_sys::JSON::parse(&state.to_string())
++}
+diff --git a/apps/layer-web-gpu/src/host.rs b/apps/layer-web-gpu/src/host.rs
+index cacf7f6396..b117eb7ecb 100644
+--- a/apps/layer-web-gpu/src/host.rs
++++ b/apps/layer-web-gpu/src/host.rs
+@@ -249,6 +249,8 @@ pub async fn start(glue: String, workspaces: JsValue, packaged_files: JsValue) -
+     })?;
+     #[cfg(feature = "bench")]
+     let bench_owner = app.owner.clone();
++    #[cfg(feature = "capture")]
++    crate::capture::install(app.owner.clone())?;
+     let owner = app.owner.clone();
+     ctk_web::on_launch_files(move |files| owner.send(OwnerMsg::OpenFiles(files)));
+     let mut unreadable = 0;
+@@ -266,7 +268,7 @@ pub async fn start(glue: String, workspaces: JsValue, packaged_files: JsValue) -
+     Ok(())
+ }
+ 
+-async fn next_task() -> Result<(), JsValue> {
++pub(crate) async fn next_task() -> Result<(), JsValue> {
+     let window = web_sys::window().ok_or("The page has no window")?;
+     let timer = js_sys::Promise::new(&mut |resolve, _| {
+         let _ = window.set_timeout_with_callback_and_timeout_and_arguments_0(&resolve, 4);
+diff --git a/apps/layer-web-gpu/src/lib.rs b/apps/layer-web-gpu/src/lib.rs
+index f37f0c4128..9b9852638e 100644
+--- a/apps/layer-web-gpu/src/lib.rs
++++ b/apps/layer-web-gpu/src/lib.rs
+@@ -2,6 +2,8 @@
+ 
+ #[cfg(feature = "bench")]
+ mod bench;
++#[cfg(feature = "capture")]
++mod capture;
+ pub mod canvas;
+ mod host;
+ 
+diff --git a/crates/layer-ui/src/settings.rs b/crates/layer-ui/src/settings.rs
+index f9d3a76e35..25fa5d797d 100644
+--- a/crates/layer-ui/src/settings.rs
++++ b/crates/layer-ui/src/settings.rs
+@@ -40,7 +40,7 @@ impl Platform {
+         matches!(self, Self::Gtk | Self::Windows | Self::Android | Self::Mac) || self.web()
+     }
+     pub fn apple_pencil(self) -> bool {
+-        matches!(self, Self::Ios)
++        matches!(self, Self::Ios | Self::Web)
+     }
+     pub fn touch_primary(self) -> bool {
+         matches!(self, Self::Ios | Self::Android)
+diff --git a/docs/development/web.md b/docs/development/web.md
+index 6878a56e61..de66524bb8 100644
+--- a/docs/development/web.md
++++ b/docs/development/web.md
+@@ -66,6 +66,7 @@ at 50% zoom, opens on it and applies a flip, and that dropped textures are destr
+ closes it with Escape, a press on its owner and a press outside, and checks that
+ the UI presents each change;
+ `node apps/layer-web-gpu/smoke/svg-export-smoke.mjs` (`--site=DIR` reuses a built site) draws a stroke, exports SVG through File → Export… and checks the saved SVG markup, embedded PNG and `capy-export` worker;
++`node apps/layer-web-gpu/smoke/capture-bridge-smoke.mjs` (`--site=DIR` reuses a site built with `CAPY_WEB_FEATURES=capture`) checks that a capture build's `window.capyCapture` dispatches app actions, refuses unknown ones with the reason and reports when the app is idle;
+ `node apps/layer-web-gpu/smoke/pen-cursor-smoke.mjs` checks that a pen shows the same arrow over the header that the mouse does;
+ `node apps/layer-web-gpu/smoke/modifier-hold-smoke.mjs` checks with other and Apple keyboards that holding Alt samples colour and Alt+Space zooms out until released;
+ `node apps/layer-web-gpu/smoke/language-smoke.mjs` (`--site=DIR` reuses a built site) checks that the Language menu draws each endonym from the bundled fonts and that choosing Japanese, Thai and English relabels the UI without a reload;

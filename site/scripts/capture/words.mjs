@@ -37,6 +37,8 @@ export function words(app, locale = 'en') {
         found.add(template.replace(/\{\s*(\$[\w-]+)\s*\}/g, (place, name) => chosen[places.indexOf(name)] ?? place));
       }
     }
+    const sentences = !found.size && label.match(/^(.+?)\. (.+)$/);
+    if (sentences) return shown(sentences[1]).flatMap(first => shown(sentences[2]).map(second => `${first}. ${second}`));
     return found.size ? [...found] : [label];
   }
 

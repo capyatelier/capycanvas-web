@@ -13,7 +13,6 @@ const scenes = [
 ] as const;
 const neverFirst: string[] = ['jellyfish', 'rocket'];
 const sizes: Record<string, [number, number]> = {
-  devices: [1800, 600],
   'workspace-zen': [1280, 800], 'workspace-devices': [1280, 800], 'workspace-toolbars': [1280, 800], 'workspace-workspaces': [1280, 800], 'workspace-hotkeys': [1280, 800], 'workspace-gallery': [1280, 800],
 };
 const footage: Record<string, { seconds: number; fade: number; hdr?: boolean }> = recorded;
@@ -36,7 +35,7 @@ const brushes = {
 };
 const engines = Object.entries(brushes) as [keyof typeof brushes, string[]][];
 const clips: Partial<Record<string, string[]>> = {
-  files: ['files'], brushes: ['brushes'],
+  files: ['files'], brushes: ['brushes'], controllers: ['quick-menus'],
   zen: ['workspace-zen'], devices: ['workspace-devices'], toolbars: ['workspace-toolbars'], workspaces: ['workspace-workspaces'], hotkeys: ['workspace-hotkeys'], gallery: ['workspace-gallery'],
 };
 const devices = {
@@ -46,7 +45,7 @@ const devices = {
 const compat = [
   { id: 'files', image: 'files', chips: ['.psd', '.psb', '.clip', '.procreate'], code: true, soon: [] },
   { id: 'brushes', image: 'brushes', chips: ['.abr', '.sut', '.sutg', '.brush', '.brushset'], code: true, soon: [] },
-  { id: 'controllers', image: 'devices', chips: t.compat.controllerChips, code: false, soon: ['Clip Studio TABMATE', 'TourBox Elite'] },
+  { id: 'controllers', image: 'quick-menus', chips: t.compat.controllerChips, code: false, soon: ['Clip Studio TABMATE', 'TourBox Elite'] },
 ] as const;
 const workspace = ['zen', 'devices', 'toolbars', 'workspaces', 'hotkeys', 'gallery'] as const;
 const [codeBefore, codeAfter] = t.free.code.split('{github}');

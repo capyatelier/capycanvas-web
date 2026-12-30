@@ -109,6 +109,10 @@ const stageScript = `window.__stage = {
     if (pressed !== undefined) f.element.dataset.pressed = String(pressed);
   },
   hide(name) { this.fingers[name].element.style.visibility = 'hidden'; },
+  fade(name, seconds, to) {
+    const { element } = this.fingers[name];
+    return element.animate({ opacity: to ? [0, 1] : [1, 0] }, { duration: seconds * 1000, easing: to ? 'ease-out' : 'ease-in' }).finished.then(() => { if (!to) this.hide(name); });
+  },
   glide(name, path, seconds) {
     const clock = ${clock.toString()};
     const [a, c, d, z] = path;
@@ -629,6 +633,8 @@ export class Finger {
 
   hide() { return this.b.evaluate(`__stage.hide(${JSON.stringify(this.name)})`); }
 
+  fade(seconds, to = 0) { return this.b.evaluate(`__stage.fade(${JSON.stringify(this.name)}, ${seconds}, ${to})`); }
+
   async glide(to, seconds, amount = .03) {
     const path = bow(this.at, to, amount);
     await this.b.evaluate(`__stage.glide(${JSON.stringify(this.name)}, ${JSON.stringify(path)}, ${seconds})`);
@@ -648,14 +654,14 @@ export class Finger {
     await this.place(this.at, false);
   }
 
-  async trace(points, { seconds = .4, press = .03, rest = .03 } = {}) {
+  async trace(points, { seconds = .4, press = .03, rest = .03, ease = t => clock(t, 'balanced') } = {}) {
     const along = walk(points);
     await this.place(points[0], true);
     await this.touch('touchStart', [points[0]]);
     await wait(press);
     const begin = Date.now();
     for (;;) {
-      const t = Math.min(1, (Date.now() - begin) / (seconds * 1000)), at = along(clock(t, 'balanced'));
+      const t = Math.min(1, (Date.now() - begin) / (seconds * 1000)), at = along(ease(t));
       await Promise.all([this.place(at), this.touch('touchMove', [at])]);
       if (t >= 1) break;
       await wait(1 / 90);

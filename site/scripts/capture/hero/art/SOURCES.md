@@ -11,7 +11,7 @@ Every photo and artwork here is also on the site's credits page,
 | `Jellyfish.jpg` | [Discomedusae, from Kunstformen der Natur](https://commons.wikimedia.org/wiki/File:Haeckel_Discomedusae_8.jpg) | Ernst Haeckel, 1904 | Public domain | One jellyfish cut out and turned, set on dark blue |
 | `Riparium.png` | Driftwood Riparium | Zack Drach | CC BY 4.0 | Cropped and darkened |
 
-`Mandala.png` is a plain dark canvas and `Tentacle Line.png` a brush tip, both made for
-these videos. Rocket opens Shuttle Launch from the app's own gallery.
+`Mandala.png` and `Plum.png` are plain dark canvases and `Tentacle Line.png` is a brush tip,
+all made for these videos. Rocket opens Shuttle Launch from the app's own gallery.
 
 The Capybara clips are CC BY-SA 4.0 like `Bridge.jpg`, and so are the Rocket clips.
