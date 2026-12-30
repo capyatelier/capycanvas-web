@@ -1,8 +1,8 @@
 diff --git a/Cargo.lock b/Cargo.lock
-index 321e337914..ad5278bc1b 100644
+index 2375b8c99a..52166e076f 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
-@@ -2350,6 +2350,8 @@ dependencies = [
+@@ -2352,6 +2352,8 @@ dependencies = [
   "layer-ui",
   "layer-ui-owner",
   "layer-workspace",
@@ -267,7 +267,7 @@ index f37f0c4128..9b9852638e 100644
  mod host;
  
 diff --git a/crates/layer-ui/src/settings.rs b/crates/layer-ui/src/settings.rs
-index f9d3a76e35..25fa5d797d 100644
+index cab4a466bf..d0ef82f9fe 100644
 --- a/crates/layer-ui/src/settings.rs
 +++ b/crates/layer-ui/src/settings.rs
 @@ -40,7 +40,7 @@ impl Platform {

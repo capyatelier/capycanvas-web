@@ -474,15 +474,15 @@ Essentials. It needs a web app built with `hero/capture-bridge.patch`, which let
 send the two pencil gestures and shows the Apple Pencil settings that an iPad has:
 
 ```sh
-git -C ../capycanvas worktree add --detach /tmp/pen-video-app 55954b5f91
+git -C ../capycanvas worktree add --detach /tmp/pen-video-app ffce2b638b
 git -C /tmp/pen-video-app apply "$PWD/site/scripts/capture/hero/capture-bridge.patch"
 (cd /tmp/pen-video-app && CAPY_WEB_FEATURES=capture bash apps/layer-web-gpu/build.sh "$PWD/../pen-video-web")
 export CAPTURE_WEB_APP=/tmp/pen-video-web CAPY_APP=/tmp/pen-video-app
 DEMO_LOCALE=all DEMO_SCENES=quick-menus npm run capture:demo:hero
 ```
 
-- Setup drags Sumi Ink into Essentials as its first button, sets Flint's spacing to 22% and
-  takes away the pencil's double-tap, so one tap in the settings gives it back.
+- Setup drags Sumi Ink into Essentials as its first button, sets Flint's spacing to 22% in
+  Edit Brush and takes away the pencil's double-tap, so one tap in the settings gives it back.
 - The video has no cuts and no hidden changes. Every change of tool, color or menu has a tap
   in the picture, settings open through Main Menu and close again, and the dot goes to a
   place before anything happens there. The orange and violet strokes are painted before it

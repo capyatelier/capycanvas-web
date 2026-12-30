@@ -79,7 +79,9 @@ export const quickMenus = {
     }
     await device.key('Escape');
     await brush(device, brushes.chips);
+    await app.click(/^Edit Brush…$/, { role: 'button' });
     await app.set('Spacing', 22);
+    await app.click(/^Close$/, { role: 'button' });
     await device.evaluate(`capyCapture.pencilSettings(JSON.stringify({ double_tap: 'switch_eraser', squeeze: 'show_tool_palette' })); 1`);
     await app.start('Sketch');
   },
