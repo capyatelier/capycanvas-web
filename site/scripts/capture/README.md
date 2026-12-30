@@ -474,7 +474,7 @@ Essentials. It needs a web app built with `hero/capture-bridge.patch`, which let
 send the two pencil gestures and shows the Apple Pencil settings that an iPad has:
 
 ```sh
-git -C ../capycanvas worktree add --detach /tmp/pen-video-app ffce2b638b
+git -C ../capycanvas worktree add --detach /tmp/pen-video-app d117de0c68
 git -C /tmp/pen-video-app apply "$PWD/site/scripts/capture/hero/capture-bridge.patch"
 (cd /tmp/pen-video-app && CAPY_WEB_FEATURES=capture bash apps/layer-web-gpu/build.sh "$PWD/../pen-video-web")
 export CAPTURE_WEB_APP=/tmp/pen-video-web CAPY_APP=/tmp/pen-video-app
