@@ -13,7 +13,7 @@ export WAYLAND_DISPLAY=capy-private-capture
 export CAPTURE_BROWSER_MODE=wayland
 unset DISPLAY
 mkdir -p artifacts/release
-mutter --headless --wayland --no-x11 --virtual-monitor=1920x1080@60 \
+mutter --headless --wayland --no-x11 --virtual-monitor="${CAPTURE_MONITOR:-1920x1080}@60" \
   --wayland-display="$WAYLAND_DISPLAY" > artifacts/release/private-display.log 2>&1 &
 capture_compositor=$!
 trap 'kill "$capture_compositor" 2>/dev/null || true; wait "$capture_compositor" 2>/dev/null || true; rm -rf "$capture_runtime"' EXIT

@@ -28,9 +28,9 @@ const unversioned=html=>html.replace(/(\/assets\/(?:landing|hero)\/(?:[\w-]+\/)?
   assert.equal(version,versions.get(url),`${url} identifies its contents so browsers can keep it`);
   return url;
 });
-const landing=new URL('../site/public/assets/landing/',import.meta.url);
-const videos=folder=>readdirSync(new URL(folder,landing)).filter(file=>/(?<!-hdr)\.webm$/.test(file)).map(file=>file.slice(0,-5)).sort();
-const withWords=videos('ja/');
+const assets=new URL('../site/public/assets/',import.meta.url);
+const videos=folder=>readdirSync(new URL(folder,assets)).filter(file=>/(?<!-hdr)\.webm$/.test(file)).map(file=>file.slice(0,-5)).sort();
+const withWords={landing:videos('landing/ja/'),hero:videos('hero/ja/')};
 const pages=['home','download','versions','beta','documentation','privacy','gaps','credits'];
 const escape=text=>text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const escapeText=text=>escape(text).replaceAll("'",'&#39;');
@@ -108,16 +108,18 @@ for(const locale of Object.keys(languages)) {
       assert.equal(website.url, 'https://capycanvas.art/');
       assert.ok(html.includes(`<a class="button primary" href="/${route(locale,'download')}">${escapeText(t.hero.download)}</a>`), 'Download is the primary home action');
       assert.ok(html.includes(`<a class="button glass" href="https://editor.capycanvas.art/">${escapeText(t.hero.browser)}</a>`), 'The browser version is the second home action');
-      const scenes=[...html.match(/<div class="reel-media"[\s\S]*?<\/div>/)[0].matchAll(/<video muted playsinline preload="none" data-src="(\/assets\/hero\/([\w-]+)\.webm)"( data-never-first="true")? data-still="(\/assets\/hero\/\2\.webp)" style="--focus: \d+%"><\/video>/g)];
+      const played=html.replace(new RegExp(`/assets/(landing|hero)/${locale}/`,'g'),'/assets/$1/');
+      const scenes=[...played.match(/<div class="reel-media"[\s\S]*?<\/div>/)[0].matchAll(/<video muted playsinline preload="none" data-src="(\/assets\/hero\/([\w-]+)\.webm)"( data-never-first="true")? data-still="(\/assets\/hero\/\2\.webp)" style="--focus: \d+%"><\/video>/g)];
       assert.deepEqual(scenes.map(([,,name])=>name),['flower','hare','jellyfish','paint','watercolor','capybara','riparium','rocket'],'The hero has eight silent scenes that load nothing by themselves');
       assert.deepEqual(scenes.filter(([,,,last])=>last).map(([,,name])=>name),['jellyfish','rocket'],'The hero never opens on its two largest scenes');
       for(const [,clip,,,still] of scenes) for(const file of [clip,still]) assert.ok(existsSync(new URL(`../site/public${file}`,import.meta.url)),`${file} exists`);
-      assert.match(html,/<noscript><img src="\/assets\/hero\/hare\.webp" width="1920" height="1440" alt=""/,'The hero shows a still without JavaScript');
+      assert.match(played,/<noscript><img src="\/assets\/hero\/hare\.webp" width="1920" height="1440" alt=""/,'The hero shows a still without JavaScript');
       assert.doesNotMatch(html,/<video[^>]+\scontrols(?:\s|=|>)/,'Home page videos have no visible controls');
-      const spoken=[...html.matchAll(/\/assets\/landing\/(?:([\w-]+)\/)?([\w-]+?)(?:-hdr)?\.web[mp]/g)];
-      assert.deepEqual([...new Set(spoken.filter(([,folder])=>folder).map(([,,name])=>name))].sort(),locale==='en'?[]:withWords,'Every video with words in it speaks the language of the page');
-      assert.ok(spoken.every(([,folder,name])=>folder===(locale!=='en'&&withWords.includes(name)?locale:undefined)),'A video comes in the language of the page or has no words');
-      const played=html.replaceAll(`/assets/landing/${locale}/`,'/assets/landing/');
+      for(const [shelf,spoken] of Object.entries(withWords)) {
+        const shown=[...html.matchAll(new RegExp(`/assets/${shelf}/(?:([\\w-]+)/)?([\\w-]+?)(?:-hdr)?\\.web[mp]`,'g'))];
+        assert.deepEqual([...new Set(shown.filter(([,folder])=>folder).map(([,,name])=>name))].sort(),locale==='en'?[]:spoken,`Every ${shelf} video with words in it speaks the language of the page`);
+        assert.ok(shown.every(([,folder,name])=>folder===(locale!=='en'&&spoken.includes(name)?locale:undefined)),`A ${shelf} video comes in the language of the page or has no words`);
+      }
       const stage=[...played.match(/<div class="stage-media"[\s\S]*?<\/div>/)[0].matchAll(/<figure data-frame class="(on clip|clip)"><img(?: src="\/assets\/landing\/([\w-]+)\.webp")? width="1280" height="720" alt="" loading="lazy" decoding="async">([\s\S]*?)<\/figure>/g)].map(([,look,still,videos])=>({look,still,clips:[...videos.matchAll(/<video muted playsinline preload="none" data-src="\/assets\/landing\/([\w-]+)\.webm"(?: data-hdr="\/assets\/landing\/\1-hdr\.webm")? data-fade="([\d.]+)" data-poster="\/assets\/landing\/\1\.webp"><\/video>/g)].map(([,clip])=>clip)}));
       assert.deepEqual(stage.map(({look})=>look),['on clip',...Array(10).fill('clip')],'The stage has one picture for each brush tab and opens on Watercolor');
       Object.entries(t.engines.items).forEach(([key,{chips}],n)=>{
@@ -352,15 +354,16 @@ test('no external script, style, font, iframe, tracking or runtime dependency',a
 });
 
 test('Every language has the same home page videos',()=>{
-  assert.ok(withWords.length>=41,'Every video with words in it is translated');
-  for(const locale of Object.keys(languages).filter(locale=>locale!=='en')) {
-    assert.deepEqual(videos(`${locale}/`),withWords,`${locale} has every video with words in it`);
-    for(const name of withWords) for(const file of [`${name}.webp`,...footage[`landing/${name}`].hdr?[`${name}-hdr.webm`]:[]]) assert.ok(existsSync(new URL(`${locale}/${file}`,landing)),`${locale}/${file} is published`);
+  assert.ok(withWords.landing.length>=42,'Every video with words in it is translated');
+  assert.deepEqual(withWords.hero,['capybara','flower','hare','jellyfish','riparium','rocket'],'Every scene at the top with words in it is translated');
+  for(const locale of Object.keys(languages).filter(locale=>locale!=='en')) for(const [shelf,spoken] of Object.entries(withWords)) {
+    assert.deepEqual(videos(`${shelf}/${locale}/`),spoken,`${locale} has every ${shelf} video with words in it`);
+    for(const name of spoken) for(const file of [`${name}.webp`,...footage[`${shelf}/${name}`].hdr?[`${name}-hdr.webm`]:[]]) assert.ok(existsSync(new URL(`${shelf}/${locale}/${file}`,assets)),`${shelf}/${locale}/${file} is published`);
   }
 });
 
 test('The clip list gives the length of every home page video',async()=>{
-  const spoken=Object.keys(languages).filter(locale=>locale!=='en').flatMap(locale=>withWords.map(name=>[`landing/${locale}/${name}`,footage[`landing/${locale}/${name}`]??footage[`landing/${name}`]]));
+  const spoken=Object.keys(languages).filter(locale=>locale!=='en').flatMap(locale=>Object.entries(withWords).flatMap(([shelf,names])=>names.map(name=>[`${shelf}/${locale}/${name}`,footage[`${shelf}/${locale}/${name}`]??footage[`${shelf}/${name}`]])));
   for(const [path,{seconds,hdr}] of [...Object.entries(footage),...spoken]) for(const take of hdr?[path,`${path}-hdr`]:[path])
     assert.ok(Math.abs(videoSeconds(await readFile(new URL(`../site/public/assets/${take}.webm`,import.meta.url)))-seconds)<.05,`${take} lasts ${seconds} s`);
 });

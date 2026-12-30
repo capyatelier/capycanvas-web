@@ -67,7 +67,7 @@ const titleBar = words => `(() => {
   return { tiles, end: [bar.right - 4, bar.y + bar.height / 2] };
 })()`;
 
-async function hideFullScreen(device, workspaces) {
+export async function hideFullScreen(device, workspaces) {
   const { words } = device.studio, fullScreen = words.pattern(/^Full Screen$/);
   for (const workspace of workspaces) {
     await device.command(workspace);

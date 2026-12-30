@@ -54,8 +54,8 @@ const [codeBefore, codeAfter] = t.free.code.split('{github}');
 <main id="main" class="landing">
   <section class="reel" aria-labelledby="landing-title" data-reel>
     <div class="reel-media" aria-hidden="true">
-      {scenes.map(([name, focus]) => <video muted playsinline preload="none" {...clip(`hero/${name}`)} data-never-first={neverFirst.includes(name) || undefined} data-still={asset(`hero/${name}.webp`)} style={`--focus: ${focus}`}></video>)}
-      <noscript><img src={asset('hero/hare.webp')} width="1920" height="1440" alt="" style="--focus: 62%" /></noscript>
+      {scenes.map(([name, focus]) => <video muted playsinline preload="none" {...clip(spoken('hero', name, locale))} data-never-first={neverFirst.includes(name) || undefined} data-still={asset(`${spoken('hero', name, locale)}.webp`)} style={`--focus: ${focus}`}></video>)}
+      <noscript><img src={asset(`${spoken('hero', 'hare', locale)}.webp`)} width="1920" height="1440" alt="" style="--focus: 62%" /></noscript>
     </div>
     <div class="reel-shade"></div>
     <div class="wrap reel-copy">

@@ -274,8 +274,10 @@ See [the capture guide](site/scripts/capture/README.md#sketch-paint-and-photo-de
 for recording and publishing the videos. Store heroes stay static.
 
 The top of the homepage plays eight recordings of the web app, in
-`site/public/assets/hero/`. Every language shows the English app there. Each visit
-starts on a random scene and cross-fades through the rest. The two largest files never
+`site/public/assets/hero/`. The six scenes with words in them have a copy in each
+language's folder; see
+[the capture guide](site/scripts/capture/README.md#scenes-at-the-top-of-the-home-page).
+Each visit starts on a random scene and cross-fades through the rest. The two largest files never
 come first (`neverFirst` in `Home.astro`), and the next scene is fetched a few seconds
 before it plays. Pictures further down wait until the first scene plays and their
 section is less than a screen away. Each `.webp` is the last frame of its `.webm`, shown with reduced

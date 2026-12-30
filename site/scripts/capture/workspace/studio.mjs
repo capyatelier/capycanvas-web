@@ -78,6 +78,18 @@ const stageScript = `window.__stage = {
       requestAnimationFrame(step);
     });
   },
+  follow(name, points, seconds) {
+    return new Promise(done => {
+      let begin;
+      const step = now => {
+        begin ??= now;
+        const t = Math.min(1, (now - begin) / (seconds * 1000)), at = t * (points.length - 1), i = Math.min(points.length - 2, Math.floor(at));
+        this.place(name, points[i].map((v, k) => v + (points[i + 1][k] - v) * (at - i)), false);
+        t < 1 ? requestAnimationFrame(step) : done();
+      };
+      requestAnimationFrame(step);
+    });
+  },
   screen(id) {
     const { frame } = this.devices[id], r = frame.getBoundingClientRect();
     return { x: r.x, y: r.y, scale: r.width / frame.offsetWidth };
@@ -621,6 +633,11 @@ export class Finger {
     const path = bow(this.at, to, amount);
     await this.b.evaluate(`__stage.glide(${JSON.stringify(this.name)}, ${JSON.stringify(path)}, ${seconds})`);
     this.at = to;
+  }
+
+  async follow(points, seconds) {
+    await this.b.evaluate(`__stage.follow(${JSON.stringify(this.name)}, ${JSON.stringify(points)}, ${seconds})`);
+    this.at = points.at(-1);
   }
 
   async tap(seconds = .1) {

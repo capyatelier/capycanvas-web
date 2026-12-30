@@ -427,6 +427,43 @@ iPads can't play 4:4:4 VP9, and ffmpeg encodes 4:4:4 after an `xfade` unless it'
 otherwise. The Sketch and Photo demos are still 4:4:4 and no page plays them: add the
 flag to their recipes and recapture them before a page does.
 
+## Scenes at the top of the home page
+
+`capture-hero-demo.mjs` records the six top scenes that have words in them: Flower,
+Hare, Jellyfish, Capybara, Riparium and Rocket. `hero/scenes.mjs` holds each scene's
+setup and recorded steps, `hero/hand.mjs` moves the touch circle, and
+`hero/strokes.json` holds the real pen strokes that Flower, Hare and Jellyfish replay.
+Watercolor and Paint have no words, so every language plays the same file.
+
+```sh
+git -C ../capycanvas worktree add --detach /tmp/hero-video-app ac3687f48e
+(cd /tmp/hero-video-app && CAPY_WEB_FEATURES=capture bash apps/layer-web-gpu/build.sh "$PWD/../hero-video-web" dev-perf)
+export CAPTURE_WEB_APP=/tmp/hero-video-web CAPY_APP=/tmp/hero-video-app
+DEMO_LOCALE=all DEMO_SCENES=capybara npm run capture:demo:hero
+node site/scripts/capture/publish-languages.mjs artifacts/hero-demos/ja/capybara
+```
+
+A scene is set up once in English, then the app changes language before each take, so
+fourteen languages take little longer than the recording itself. Capybara and Riparium
+show their file name, so they start again in each language with a translated one.
+`take.json` lists the slider values each take ended on. They must match the English
+take's, but a take can end on them and still be wrong: on a busy computer a touch can
+arrive late, and the picture can lag behind the finger. After encoding, compare every take
+with the English clip on the site, and film again whatever isn't "fine":
+
+```sh
+python3 site/scripts/capture/hero/check.py artifacts/hero-demos capybara
+```
+
+`DEMO_STEPS=film` or `encode` runs one half, so takes can be encoded while others are
+being filmed. `DEMO_EXPLORE=capybara` opens a scene and runs the JavaScript sent to
+`DEMO_PORT` against it.
+
+This version of the app sometimes waits for a key or a touch after it opens a picture, so
+`opened()` presses Escape until the app is idle. It can also leave a placed picture half
+drawn until the picture moves, so Capybara nudges it before recording. Both are fixed in
+the app since 28 December 2026.
+
 ## Release visual
 
 After preparing the app, run `RELEASE_VERSION=1.0.13 npm run capture:release`.
