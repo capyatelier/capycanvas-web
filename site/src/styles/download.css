@@ -28,7 +28,7 @@
 .platform-name { flex: 1 0 auto; display: flex; align-items: center; gap: 14px; min-height: 40px; }
 .platform-name > svg { flex: none; width: 24px; height: 24px; }
 .platform-name :is(h2, h3) { margin: 0; font-size: 16px; font-weight: 600; line-height: 22px; }
-.platform-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.platform-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; margin-inline-start: auto; }
 .platform-actions .store-badge img { height: 40px; }
 .platform-actions .button { min-height: 40px; white-space: nowrap; }
 :is(.platform-actions, .pick-files) .button { background: color-mix(in srgb, var(--ink) 14%, transparent); }
