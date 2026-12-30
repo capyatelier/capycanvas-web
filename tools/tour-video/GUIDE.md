@@ -631,6 +631,11 @@ All the brush tabs, December 2026:
   filmed twice, and its bright take is checked for what the normal one hides: in
   32-bit float the white line between the halves was exposed with the picture and
   shone through the filter bar.
+- The owner asked for the HDR color wheel again once the app's controls could shine
+  brighter than white. In the first bright take the neon glowed and the wheel stayed at
+  plain white, and nobody had measured it. Measure the light of the control a clip is
+  about, not only of the picture. When the app changes how a control looks, film every
+  clip that shows it again: the round Proof dial meant a new Tone mapping.
 - Several Special effects and Photo clips had "a fine grey line" on the top or left: one
   row of the app's backdrop, because the app had centred the picture a pixel off the
   frame. `fit` now keeps the frame inside the picture. Look at all four edges.

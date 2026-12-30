@@ -298,10 +298,10 @@
   "set": {}
  },
  "hdr-color-wheel": {
-  "app": "v1.2.0-beta.4-6-gd8f87200f9",
-  "build": "b2e4b52125d2ebef",
+  "app": "v1.2.0-beta.9-463-g88af8ca992",
+  "build": "5f6c21c02daf8994",
   "quality": {
-   "hdr": "42",
+   "hdr": "40",
    "webm": "42"
   },
   "scene": "tools/tour-video/scenes/hdr/2-hdr-color-wheel.py",
@@ -342,8 +342,8 @@
   "set": {}
  },
  "hdr-tone-mapping": {
-  "app": "v1.1.0-2623-gb475f61982",
-  "build": "cec5c926f87c3766",
+  "app": "v1.2.0-beta.9-463-g88af8ca992",
+  "build": "5f6c21c02daf8994",
   "quality": {
    "webm": "36"
   },
