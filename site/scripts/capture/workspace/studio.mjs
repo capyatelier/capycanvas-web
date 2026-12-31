@@ -147,6 +147,8 @@ const bow = (from, to, amount) => {
 const keyCodes = { Enter: [13, 'Enter', '\r'], Escape: [27, 'Escape'], Tab: [9, 'Tab'], Backspace: [8, 'Backspace'] };
 const modifierBits = { alt: 1, control: 2, meta: 4, shift: 8 };
 
+export const sameKeys = `for (const [name, value] of Object.entries({ platform: 'Linux x86_64', userAgentData: undefined, userAgent: navigator.userAgent.replace(/\\([^)]*\\)/, '(X11; Linux x86_64)') })) Object.defineProperty(navigator, name, { get: () => value, configurable: true });`;
+
 export class Studio {
   constructor(b, app, hosts, launch, words) {
     this.b = b; this.app = app; this.hosts = hosts; this.launch = launch; this.words = words; this.devices = {}; this.mirrors = [];

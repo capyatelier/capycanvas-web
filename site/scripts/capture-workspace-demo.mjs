@@ -4,7 +4,7 @@ import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { browser } from './browser.mjs';
 import { serve } from './serve.mjs';
-import { Studio, wait } from './capture/workspace/studio.mjs';
+import { Studio, sameKeys, wait } from './capture/workspace/studio.mjs';
 import { fixtureFolder, resolve as resolveFiles, store } from './capture/workspace/fixtures.mjs';
 import { finish } from './capture/workspace/encode.mjs';
 import { words } from './capture/words.mjs';
@@ -31,9 +31,10 @@ const hosts = { a: await serve(0, app), b: { ...second, url: second.url.replace(
 
 const launch = ({ width, height, scale }) => browser({
   gpu: true, headless: process.env.CAPTURE_BROWSER_MODE !== 'wayland', width, height, scale,
-  gpuArgs: ['--use-angle=vulkan', '--enable-features=Vulkan', '--disable-vulkan-surface', `--force-device-scale-factor=${scale}`, '--window-size=1920,1080'],
+  gpuArgs: [...graphics, `--force-device-scale-factor=${scale}`, '--window-size=1920,1080'],
 });
 
+const graphics = process.platform === 'darwin' ? ['--use-angle=metal'] : ['--use-angle=vulkan', '--enable-features=Vulkan', '--disable-vulkan-surface'];
 const hold = seconds => wait(Math.max(0, seconds));
 
 async function session(scene, work, report) {
@@ -59,6 +60,7 @@ async function setup(studio, name, scene, takes = {}, extra = {}, prepare = true
     await devices[id].seed(seeds.map(([path, ...rest]) => [spoken.drawing(path, fixtures), ...rest]));
     assert.ok(locale === 'en' || !waiting.length, `Record ${name} in English once: it converts ${waiting.map(file => file.imported).join(', ')} for this app build`);
     if (devices[id].live && waiting.length) pending[id] = waiting;
+    await devices[id].inject(sameKeys);
     if (spoken.launch) await devices[id].inject(spoken.launch);
   }
   if (scene.before) await scene.before({ studio, ...devices }, extra);
@@ -176,7 +178,7 @@ async function film(studio, name, scene, output, devices, fingers, takes, plan) 
     await writeFile(`${output}/capture.json`, JSON.stringify({ scene: name, locale, theme: scene.theme, width, height, fps, draft, recorded: Number(duration.toFixed(3)), duration: length, dissolve: fade, poster: opening, cuts, stages: marks }, null, 2) + '\n');
     console.log(`${name}: recorded ${duration.toFixed(2)} s in ${frames.length} frames, cuts ${JSON.stringify(cuts.map(c => c.map(v => Number(v.toFixed(2)))))}`);
 
-    return finish(output, draft);
+    return process.env.DEMO_STEPS === 'film' ? output : finish(output, draft);
   } catch (error) {
     recording = false;
     off();

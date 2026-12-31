@@ -155,20 +155,6 @@ export class App {
 
   async slide(label, share, options) { await this.click(await this.along(new RegExp(`^${label}`), share, options), { hold: .1 }); }
 
-  async barOnTop() {
-    await this.reveal([/^Top center/, 'radio'], async () => this.tap(await this.lowest(/^More$/)));
-    await this.tap(/^Top center/, { role: 'radio' });
-    await this.device.key('Escape');
-    await wait(.4);
-  }
-
-  async lowest(pattern) {
-    await this.device.until(this.device.has(pattern, 'button'), 8000);
-    const found = await this.device.evaluate(`[...document.querySelectorAll('.ctk-a11y [role=button]')].filter(n => ${this.studio.words.pattern(pattern)}.test(n.getAttribute('aria-label'))).map(n => n.getBoundingClientRect()).filter(r => r.width > 0).sort((a, z) => z.y - a.y).map(r => [r.x + r.width / 2, r.y + r.height / 2])[0]`);
-    if (!found) throw new Error(`No ${pattern}`);
-    return found;
-  }
-
   async artisticFilters(...tried) {
     await this.tap(/^Filters panel/, { role: 'button' });
     await this.tap(/^Artistic/, { role: 'button' });

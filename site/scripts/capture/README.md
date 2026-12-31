@@ -465,6 +465,33 @@ This version of the app sometimes waits for a key or a touch after it opens a pi
 drawn until the picture moves, so Capybara nudges it before recording. Both are fixed in
 the app since 28 December 2026.
 
+## Videos in the app's README
+
+The README on GitHub shows three animated WebPs, all 16:10. Sketch is the workspace scene
+`together`. Paint is five of the home page's brush tab clips followed by the hero scene
+`mandala`, and Photo is the hero scene `gallery`. They were filmed with app 9be15e06f3.
+Prepare the app and set `CAPTURE_WEB_APP` as for the top scenes, then film each scene and
+turn its frames into one file:
+
+```sh
+DEMO_STEPS=film DEMO_SCENES=together npm run capture:demo:workspace
+DEMO_STEPS=film DEMO_SCENES=mandala,gallery npm run capture:demo:hero
+mkdir -p artifacts/readme-takes
+for take in workspace-demos/together hero-demos/en/mandala hero-demos/en/gallery; do
+  ffmpeg -f concat -safe 0 -i "artifacts/$take/frames.ffconcat" \
+    -vf 'fps=60,scale=1920:1200:flags=lanczos:in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p' \
+    -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv \
+    -c:v libx264 -crf 5 -bf 0 "artifacts/readme-takes/$(basename "$take").mp4"
+done
+python3 site/scripts/capture/readme/encode.py artifacts/readme-takes ../capycanvas/docs/assets
+```
+
+`encode.py` needs numpy and Pillow. It rounds the corners, dissolves the end into the
+start, and saves the still that people who turn off animation see. Add `sketch`, `paint` or
+`photo` to make only that one. It prints how far the result is from the take: `corner`
+should be 0 and the mean error under 2.5. The times of the cuts and stills are at the top
+of the script, so check them after filming again.
+
 ## Controllers demonstration
 
 `hero/quick-menus.mjs` is the home page's Controllers video, recorded by the same script as

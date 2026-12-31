@@ -177,6 +177,83 @@ export const scenes = {
     },
   },
 
+  together: {
+    theme: 'light', stage: [960, 600], background: '#e9e4da', dissolve: .5,
+    devices: {
+      tablet: { width: 1280, height: 800, scale: .5508, x: 190.5, y: 30, layer: 1, body: { pad: 15.5, corner: 15.5, line: 1 } },
+      phone: { host: 'b', replay: true, width: 892, height: 412, scale: .459, x: 30, y: 371, layer: 2, body: { pad: 5.3, corner: 23.2, line: 1 } },
+    },
+    files: { tablet: [drawing('Misty Island')], phone: [drawing('Misty Island')] },
+    fingers: { left: { at: [700, 330], device: 'tablet' }, right: { at: [330, 500], device: 'phone' } },
+    async prepare({ tablet, phone }) {
+      await open(tablet, 'Misty Island');
+      await hideFullScreen(tablet, ['Sketch']);
+      await open(phone, 'Misty Island');
+      for (const device of [tablet, phone].filter(({ live }) => live)) {
+        await device.idle(20, 1);
+        await device.dispatch({ type: 'select_brush', id: 147 });
+        await device.dispatch({ type: 'set_brush_size', value: 54 });
+        await device.dispatch({ type: 'select_brush', id: 2 });
+        await device.dispatch({ type: 'set_color', rgba: [...(device === phone ? [240, 112, 92] : [28, 36, 51]).map(value => value / 255), 1] });
+        await device.dispatch({ type: 'invoke', command: 'fill_view' });
+      }
+      await phone.settle(.8);
+      await phone.pinch([446, 206], 150, 150, [0, 44], .5, 16);
+      await quiet(tablet);
+      await quiet(phone);
+      await phone.settle(1);
+    },
+    async record({ tablet, phone, fingers: { left, right }, at, mark }) {
+      const on = async (finger, point, glide) => { await finger.glide(point, glide); await finger.tap(); };
+      const wheel = await tablet.at([1120, 640]), bubble = [310, 245];
+      const near = (x, y) => tablet.at([bubble[0] + x, bubble[1] + y]);
+      const [first, second] = [traced(ring, await tablet.at([640, 250]), 150 * .5508), traced(ring, await phone.at([446, 146]), 104.5 * .459)];
+      const hues = await Promise.all(Array.from({ length: 41 }, (_, i) => 3.783 - 2.236 * i / 40).map(turn => phone.at([678 + 124 * Math.cos(turn), 232 + 124 * Math.sin(turn)])));
+      const bubbles = async () => {
+        await at(.5);
+        mark('color');
+        await left.glide(await tablet.center(/^Brush color$/), .6);
+        await left.drag(wheel, { seconds: .85, press: .05 });
+        await at(2.3);
+        mark('tool');
+        await left.glide(await tablet.center(/^Pencil · Brush$/), .6);
+        await left.drag(await near(0, 0), { seconds: .95, press: .03, ease: 'early' });
+      };
+      const navy = async () => {
+        await at(.5);
+        await on(right, await phone.center(/^Brush color$/), .55);
+        await at(1.5);
+        await right.glide(hues[0], .35);
+        await right.trace(hues, { seconds: .85 });
+        await right.glide(await phone.at([702, 151]), .28);
+        await right.drag(await phone.at([656, 286]), { seconds: .7, press: .05, rest: .08 });
+      };
+      await Promise.all([bubbles(), navy()]);
+      await at(4.1);
+      mark('zen');
+      await Promise.all([on(left, await tablet.center(/^Zen mode$/), .6), on(right, await phone.center(/^Pencil · Brush$/), .75)]);
+      await at(5.3);
+      mark('brushes');
+      await Promise.all([on(left, await near(0, 0), .5), on(right, await phone.at([550, 318]), .6)]);
+      await at(6.3);
+      await Promise.all([on(left, await near(80, -26), .45), on(right, await phone.at([742, 166]), .6)]);
+      await at(7.2);
+      mark('picked');
+      await Promise.all([on(left, await near(236, -150), .5), on(right, await phone.at([300, 200]), .55)]);
+      await at(8.1);
+      await Promise.all([left.glide(first.points[0], .9), on(right, await phone.center(/^Capy \(Zen Mode\)$/), .6)]);
+      await at(9.1);
+      await right.glide(second.points[0], .55);
+      await at(9.8);
+      mark('enso');
+      await Promise.all([
+        left.stroke(first.points, { seconds: 3.2, rest: 0, vanish: true, ...first.pen }),
+        right.stroke(second.points, { seconds: 3.2, rest: 0, vanish: true, ...second.pen }),
+      ]);
+      await at(14.6);
+    },
+  },
+
   devices: {
     theme: 'light', stage: [960, 600], background: '#2f6a35', dissolve: .6,
     devices: {

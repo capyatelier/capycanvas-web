@@ -9,7 +9,7 @@ import { Hand } from './capture/hero/hand.mjs';
 import { scenes } from './capture/hero/scenes.mjs';
 import { fixedLanguages, locales } from './capture/languages.mjs';
 import { words } from './capture/words.mjs';
-import { Studio, wait } from './capture/workspace/studio.mjs';
+import { Studio, sameKeys, wait } from './capture/workspace/studio.mjs';
 import { serve } from './serve.mjs';
 
 const listed = (value, all) => value === 'all' ? all : value.split(',').filter(Boolean);
@@ -18,7 +18,6 @@ const root = resolve(process.env.DEMO_OUTPUT || 'artifacts/hero-demos'), steps =
 for (const name of chosen) assert.ok(scenes[name], `Unknown scene ${name}; choose from ${Object.keys(scenes).join(', ')}`);
 const folderOf = (name, locale) => `${root}/${locale}/${name}`;
 const graphics = process.platform === 'darwin' ? ['--use-angle=metal'] : ['--use-angle=vulkan', '--enable-features=Vulkan', '--disable-vulkan-surface'];
-const sameKeys = `for (const [name, value] of Object.entries({ platform: 'Linux x86_64', userAgentData: undefined, userAgent: navigator.userAgent.replace(/\\([^)]*\\)/, '(X11; Linux x86_64)') })) Object.defineProperty(navigator, name, { get: () => value, configurable: true });`;
 const AsyncFunction = (async () => {}).constructor;
 
 async function session(name, locale, work) {

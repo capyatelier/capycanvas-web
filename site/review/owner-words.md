@@ -1,8 +1,8 @@
 # The owner's words
 
 Everything the owner said about copy while reviewing the landing page, the docs
-home and the Known gaps page in December 2026, verbatim and in order, typos
-included. Messages about tooling and the review process are in README.md.
+home, the Known gaps page and the app's README in December 2026, verbatim and in
+order, typos included. Messages about tooling and the review process are in README.md.
 Names of other apps they pointed to as references are replaced with […].
 
 This is the standard writers work from. Their own lines are the model. Don't
@@ -311,3 +311,19 @@ The name of feature should be short and undestandable in first col, with deets i
 ---
 
 that's blazing fast on every device
+
+---
+
+this is rejected: It runs on Linux, Android, iOS, Windows, Mac and the web. and this is dup of eng How it works therefor rejected
+
+---
+
+everything below features reads lik pure slop. "We took our cue from game engines. " terrible. explain what is wrong with yoru text proposal. why does it sound like AI wrote this and what does the audience actually want? how can we produce something that is enjoyable to read, and is not just ai slop summary
+
+---
+
+This project started from the simple idea of using GPU shaders to simulate physical media. Equations that model graphite rubbing on paper or ink soaking into the page, wrapped in a customizable UI that can be as simple or complex as you like.
+
+---
+
+The features section is garbage. leave it for now i will write by hand.
