@@ -58,6 +58,10 @@ domain. Releases already listed keep their files and date
 and take their notes and GitHub link from the current release. Drafts are never copied; the site also
 hides pre-releases.
 
+`node site/scripts/release-email.mjs 1.2.0` turns `site/src/content/releases/1.2.0.md` into
+an email in `artifacts/release-email/` and writes PNG copies of its pictures next to the
+WebP ones. Deploy those before sending: the email loads them from capycanvas.art.
+
 ## Abuse and billing protection
 
 Static assets are served without limits or charges. Requests that reach a
