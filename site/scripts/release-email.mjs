@@ -14,7 +14,6 @@ const styles = {
   p: 'margin:0 0 14px',
   ul: 'margin:0 0 16px;padding-left:24px',
   li: 'margin:0 0 5px',
-  img: `display:block;width:100%;max-width:${width}px;height:auto;border:0`,
 };
 const names = new Set();
 
@@ -31,7 +30,7 @@ function dress(node) {
   if (node.tagName === 'img') {
     const name = node.properties.src.slice(base.length).replace(/\.webp$/, '');
     names.add(name);
-    Object.assign(node.properties, { src: `${base}${name}.png`, width });
+    node.properties = { src: `${base}${name}.png`, width, style: 'max-width:100%', alt: '' };
   }
   node.children?.forEach(dress);
 }
