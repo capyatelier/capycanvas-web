@@ -1,0 +1,41 @@
+{
+  "version": "1.2.0",
+  "background": "transparent",
+  "source": {
+    "source": "https://github.com/capyatelier/capycanvas",
+    "revision": "9be15e06f3ccb21e17968685bff14c2027d1763c",
+    "patches": [],
+    "theme": "dark"
+  },
+  "recipe": "site/scripts/capture/release-1.2.0/README.md",
+  "files": [
+    {
+      "file": "gallery.webp",
+      "width": 1600,
+      "height": 806,
+      "bytes": 140628,
+      "sha256": "e3f5a2f0b9572bdbb4af9c19f859891b30fab74ab4132279e9008d89669e88a4"
+    },
+    {
+      "file": "paint.webp",
+      "width": 1600,
+      "height": 670,
+      "bytes": 151714,
+      "sha256": "70367fa2a310f318a3895d1b5026b1211b4f5c054a71c1dbb9f3623ae4063afb"
+    },
+    {
+      "file": "selection.webp",
+      "width": 1600,
+      "height": 554,
+      "bytes": 178672,
+      "sha256": "2b9f087929ff42c9cb122c2274ab5950b0c8eaba9e8ad8e6e30889be6844ab9f"
+    },
+    {
+      "file": "phones.webp",
+      "width": 2000,
+      "height": 466,
+      "bytes": 128494,
+      "sha256": "404f1e425e8618c7e767ccd291f5f17522df313ba27286b24516e6560bee0b58"
+    }
+  ]
+}

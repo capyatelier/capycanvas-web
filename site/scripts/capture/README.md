@@ -554,6 +554,9 @@ and materials. Working PNGs and editable projects go to
 `site/public/assets/releases/<version>/`; `RELEASE_VISUAL_OUTPUT` selects another
 destination. Inspect the composite at release-note width before publishing.
 
+The four pictures in the 1.2 notes have their own steps in
+[release-1.2.0](release-1.2.0/README.md).
+
 The published 1.0.13 visual uses native canvas captures to retain paper lighting.
 Build a clean native app checkout using the
 [native capture guide](../store/README.md), then render the saved projects and

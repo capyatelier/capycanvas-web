@@ -169,7 +169,7 @@ for (const locale of Object.keys(languages)) {
       const more = article.match(/<\/ul>\s*<p class="release-github"[^>]*><a href="([^"]+)"[^>]*>([^<]+)<svg/);
       assert.deepEqual(more?.slice(1), [`https://github.com/capyatelier/capycanvas/releases/tag/v${version}`, escapeText(t.versions.github)]);
     }
-    assert.equal(page.split('class="release-notes" lang="en"').length, 5, 'Two upcoming notes and two published releases have notes');
+    assert.equal(page.split('class="release-notes" lang="en"').length, 6, 'Three upcoming notes and two published releases have notes');
     assert.equal(page.includes(escapeText(t.download.notesLanguage)), locale !== 'en');
     assert.ok(page.includes(`href="${releasesUrl}"`));
     assert.doesNotMatch(page, /onclick|javascript:|alert\(/);
@@ -192,6 +192,10 @@ for (const locale of Object.keys(languages)) {
     assert.match(next, /<picture><source media="\(prefers-color-scheme: dark\)" srcset="\/assets\/releases\/1\.1\.0\/speed-dark\.webp"><img src="\/assets\/releases\/1\.1\.0\/speed\.webp" alt="[^"]+"><\/picture>/);
     assert.doesNotMatch(next, /<time|release-files|release-latest|releases\/(?:download|tag)\//);
     assert.ok(page.indexOf('id="v1.1.0"') < page.indexOf('id="v1.0.2"'));
+    const newest = page.match(/<article class="release release-upcoming" id="v1\.2\.0"[\s\S]*?<\/article>/)?.[0];
+    assert.ok(newest);
+    assert.deepEqual([...newest.matchAll(/<img src="([^"]+)"/g)].map(([, src]) => src), ['gallery', 'paint', 'selection', 'phones'].map(name => `/assets/releases/1.2.0/${name}.webp`));
+    assert.doesNotMatch(newest, /<time|release-files|release-latest|releases\/(?:download|tag)\//);
     assert.equal(article.match(/class="release-status"[^>]*>([^<]+)<\/span>/)?.[1], escapeText(t.versions.upcoming));
     assert.match(article, /class="release-notes" lang="en"/);
     assert.deepEqual([...article.matchAll(/<img src="([^"]+)"/g)].map(([, src]) => src), [
@@ -204,7 +208,7 @@ for (const locale of Object.keys(languages)) {
     const latestPublished = page.match(/<article class="release" id="v1\.0\.2"[\s\S]*?<\/article>/)?.[0];
     assert.equal(latestPublished.match(/class="release-latest"[^>]*>([^<]+)<\/span>/)?.[1], escapeText(t.versions.latest));
     const downloadPage = main(await read(published, `${prefix(locale)}download`));
-    assert.doesNotMatch(downloadPage, /1\.1\.0|devices\.webp|speed(?:-dark)?\.webp|taper\.webp|1\.0\.15|vector-layers\.webp|tool-bubbles\.webp|blenders\.webp/);
+    assert.doesNotMatch(downloadPage, /1\.2\.0|1\.1\.0|devices\.webp|speed(?:-dark)?\.webp|taper\.webp|1\.0\.15|vector-layers\.webp|tool-bubbles\.webp|blenders\.webp/);
   });
 
   test(`${locale}: with no published release, store links work without a published direct download`, async () => {

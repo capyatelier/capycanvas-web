@@ -6,7 +6,7 @@ import { browser } from './browser.mjs';
 import { App } from './capture/hero/app.mjs';
 import { SIZE, encode, film } from './capture/hero/film.mjs';
 import { Hand } from './capture/hero/hand.mjs';
-import { scenes } from './capture/hero/scenes.mjs';
+import { scenes, stills } from './capture/hero/scenes.mjs';
 import { fixedLanguages, locales } from './capture/languages.mjs';
 import { words } from './capture/words.mjs';
 import { Studio, sameKeys, wait } from './capture/workspace/studio.mjs';
@@ -21,7 +21,7 @@ const graphics = process.platform === 'darwin' ? ['--use-angle=metal'] : ['--use
 const AsyncFunction = (async () => {}).constructor;
 
 async function session(name, locale, work) {
-  const { theme, files, named, alone, stage: [width, height] = [1600, 1200] } = scenes[name], scale = SIZE[0] / width, spoken = Object.fromEntries(['en', ...languages].map(language => [language, words(process.env.CAPY_APP, language)])), first = alone ? spoken[locale] : spoken.en;
+  const { theme, files, named, alone, stage: [width, height] = [1600, 1200] } = scenes[name] ?? stills[name], scale = Number(process.env.DEMO_SCALE) || SIZE[0] / width, spoken = Object.fromEntries(['en', ...languages].map(language => [language, words(process.env.CAPY_APP, language)])), first = alone ? spoken[locale] : spoken.en;
   const app = resolve(process.env.CAPTURE_WEB_APP), host = await serve(0, app), title = named && spoken[locale].name(named);
   const b = await browser({ gpu: true, headless: process.env.CAPTURE_BROWSER_MODE !== 'wayland', width, height, scale,
     gpuArgs: [...graphics, `--force-device-scale-factor=${scale}`, `--window-size=${width * scale},${height * scale}`] });
@@ -65,7 +65,7 @@ async function explore(name, locale) {
   await session(name, locale, async context => {
     let done;
     const over = new Promise(finish => { done = finish; });
-    const shared = { ...context, scene: scenes[name], locale, take: () => take(name, locale, context), shot: path => context.b.screenshot(path), quit: () => { done(); return 'bye'; } };
+    const shared = { ...context, scene: scenes[name] ?? stills[name], locale, take: () => take(name, locale, context), shot: path => context.b.screenshot(path), quit: () => { done(); return 'bye'; } };
     const server = createServer(async (request, response) => {
       let body = '';
       for await (const chunk of request) body += chunk;

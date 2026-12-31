@@ -478,3 +478,8 @@ const rocket = {
 };
 
 export const scenes = { flower, hare, jellyfish, capybara, riparium, rocket, gallery, mandala, 'quick-menus': quickMenus };
+
+export const stills = {
+  selection: { theme: 'dark', stage: [1600, 1000], files: ['young-hare.procreate'].map(shelved) },
+  phone: { theme: 'dark', stage: [892, 412], files: ['shower-below-the-summit.procreate', 'scarlet-tree.clip', 'green-valley.clip', 'forest-pond.clip', 'shuttle-launch.clip', 'plovers.procreate'].map(shelved) },
+};
