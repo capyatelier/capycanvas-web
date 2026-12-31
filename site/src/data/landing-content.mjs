@@ -16,7 +16,7 @@ export const landingContent = brandTranslations({
       items: {
         watercolor: { label: 'Watercolor', title: 'Live watercolor brushes', chips: ['Wet-in-wet', 'Clear Water', 'Broad Wash', 'Glaze', 'Lifting Brush', 'Dry Brush', 'Rigger'] },
         paint: { label: 'Paint', title: 'Blue and yellow make green', chips: ['Alla prima', 'Impasto', 'Gouache', 'Scumbling', 'Pigment mixing', 'Double loading', 'Glazing'] },
-        ink: { label: 'Ink', title: 'Ink that acts like ink', chips: ['Sumi Ink', 'Smoothing', 'Antique Pen', 'Blotty Ink', 'Dry Ink', 'Watery Ink', 'Brush Pen'] },
+        ink: { label: 'Ink', title: 'Ink that feels like ink', chips: ['Sumi Ink', 'Smoothing', 'Antique Pen', 'Blotty Ink', 'Dry Ink', 'Watery Ink', 'Brush Pen'] },
         graphite: { label: 'Graphite', title: 'Physical graphite simulation', chips: ['Pencil shading', 'Paper tooth', 'Chalk', 'Colored pencil', 'Tissue', 'Crayon', 'Pastel'] },
         blending: { label: 'Blending', title: 'Algorithmic blending', chips: ['Marbling', 'Smearing', 'Dither Blender', 'Watercolor Blender', 'Painterly Blender', 'Bristle Blender', 'Crystal Blender'] },
         comic: { label: 'Comic', title: 'From line art to illustration', chips: ['Auto-flatting', 'Clipping mask', 'Layer mask', 'Lasso fill', 'Alpha lock', 'Symmetry ruler', 'Focus lines'] },
@@ -86,7 +86,7 @@ export const landingContent = brandTranslations({
       items: {
         watercolor: { label: '水彩', title: 'リアルタイム水彩ブラシ', chips: ['にじみ', 'きれいな水', '幅広ウォッシュ', 'グレーズ', 'リフティング筆', 'ドライブラシ', 'ライナー筆'] },
         paint: { label: 'ペイント', title: '青と黄色を混ぜると緑に', chips: ['アラプリマ', 'インパスト', 'ガッシュ', 'スカンブル', '顔料の混色', 'ダブルローディング', 'グレーズ'] },
-        ink: { label: '墨・インク', title: '墨は墨らしく、インクはインクらしく', chips: ['墨', '手ブレ補正', 'アンティークペン', 'にじみインク', 'かすれ墨', '薄墨', '筆ペン'] },
+        ink: { label: '墨・インク', title: '墨は墨の描き味、インクはインクの描き味', chips: ['墨', '手ブレ補正', 'アンティークペン', 'にじみインク', 'かすれ墨', '薄墨', '筆ペン'] },
         graphite: { label: '鉛筆画', title: '鉛筆画の物理シミュレーション', chips: ['鉛筆の陰影', '紙の目', 'チョーク', '色鉛筆', 'ティッシュ', 'クレヨン', 'パステル'] },
         blending: { label: '混色', title: 'アルゴリズムで混色', chips: ['マーブリング', '色を伸ばす', 'ディザ混色', '水彩混色', '絵画風混色', '筆跡混色', '結晶混色'] },
         comic: { label: '漫画', title: '線画からイラストの完成まで', chips: ['自動下塗り', 'クリッピングマスク', 'レイヤーマスク', '投げなわ塗り', '透明度をロック', '対称ガイド', '集中線'] },
@@ -145,7 +145,7 @@ export const landingContent = brandTranslations({
       items: {
         watercolor: { label: '水彩', title: '实时水彩画笔', chips: ['湿画法', '清水', '大面积平涂笔', '罩染', '洗色笔', '干笔', '勾线笔'] },
         paint: { label: '绘画', title: '蓝色和黄色能调出绿色', chips: ['直接画法', '厚涂', '水粉', '干擦叠色', '颜料混色', '一笔双色', '罩染'] },
-        ink: { label: '墨水', title: '墨水就该有墨水的样子', chips: ['墨', '笔画平滑', '古典蘸水笔', '斑驳墨水', '干墨', '淡墨', '毛笔'] },
+        ink: { label: '墨水', title: '墨水画起来就像真墨水', chips: ['墨', '笔画平滑', '古典蘸水笔', '斑驳墨水', '干墨', '淡墨', '毛笔'] },
         graphite: { label: '石墨', title: '石墨笔触的物理模拟', chips: ['铅笔明暗', '纸纹', '粉笔', '彩铅', '纸巾', '蜡笔', '色粉'] },
         blending: { label: '混色', title: '用算法混色', chips: ['大理石纹', '涂抹', '抖动混色', '水彩混色', '绘画混色', '鬃毛混色', '晶体混色'] },
         comic: { label: '漫画', title: '从线稿到完整插画', chips: ['自动铺底色', '剪贴蒙版', '图层蒙版', '套索填充', '锁定透明度', '对称辅助线', '集中线'] },
@@ -204,7 +204,7 @@ export const landingContent = brandTranslations({
       items: {
         watercolor: { label: '水彩', title: '即時水彩筆刷', chips: ['濕畫法', '清水', '大面積平塗筆', '罩染', '洗色筆', '乾筆', '勾線筆'] },
         paint: { label: '繪畫', title: '藍色和黃色能調出綠色', chips: ['直接畫法', '厚塗', '水粉', '乾擦疊色', '顏料混色', '一筆雙色', '罩染'] },
-        ink: { label: '墨水', title: '墨水就該有墨水的樣子', chips: ['墨', '筆畫平滑', '古典沾水筆', '斑駁墨水', '乾墨', '淡墨', '毛筆'] },
+        ink: { label: '墨水', title: '墨水畫起來就像真墨水', chips: ['墨', '筆畫平滑', '古典沾水筆', '斑駁墨水', '乾墨', '淡墨', '毛筆'] },
         graphite: { label: '石墨', title: '石墨筆觸的物理模擬', chips: ['鉛筆明暗', '紙紋', '粉筆', '色鉛筆', '紙巾', '蠟筆', '粉彩'] },
         blending: { label: '混色', title: '用演算法混色', chips: ['大理石紋', '塗抹', '抖動混色', '水彩混色', '繪畫混色', '鬃毛混色', '晶體混色'] },
         comic: { label: '漫畫', title: '從線稿到完整插畫', chips: ['自動鋪底色', '剪裁遮色片', '圖層遮色片', '套索填色', '鎖定透明度', '對稱輔助線', '集中線'] },
@@ -322,7 +322,7 @@ export const landingContent = brandTranslations({
       items: {
         watercolor: { label: 'Acuarela', title: 'Acuarela en vivo', chips: ['Húmedo sobre húmedo', 'Agua limpia', 'Aguada amplia', 'Veladura', 'Pincel de levantado', 'Pincel seco', 'Delineador largo'] },
         paint: { label: 'Pintura', title: 'El azul y el amarillo dan verde', chips: ['Alla prima', 'Empaste', 'Gouache', 'Restregado', 'Mezcla de pigmentos', 'Doble carga', 'Veladuras'] },
-        ink: { label: 'Tinta', title: 'Tinta que se comporta como tinta', chips: ['Tinta sumi', 'Suavizado', 'Pluma antigua', 'Tinta con manchas', 'Tinta seca', 'Tinta diluida', 'Pluma pincel'] },
+        ink: { label: 'Tinta', title: 'Tinta que se siente como tinta', chips: ['Tinta sumi', 'Suavizado', 'Pluma antigua', 'Tinta con manchas', 'Tinta seca', 'Tinta diluida', 'Pluma pincel'] },
         graphite: { label: 'Grafito', title: 'Simulación física del grafito', chips: ['Sombreado a lápiz', 'Grano del papel', 'Tiza', 'Lápiz de color', 'Pañuelo de papel', 'Crayón', 'Pastel'] },
         blending: { label: 'Mezcla', title: 'Mezcla de colores con algoritmos', chips: ['Marmolado', 'Arrastre', 'Mezclador de tramado', 'Mezclador de acuarela', 'Mezclador pictórico', 'Mezclador de cerdas', 'Mezclador de cristal'] },
         comic: { label: 'Cómic', title: 'Del entintado a la ilustración', chips: ['Colores planos automáticos', 'Máscara de recorte', 'Máscara de capa', 'Relleno con lazo', 'Bloquear alfa', 'Guía de simetría', 'Líneas cinéticas radiales'] },
@@ -440,7 +440,7 @@ export const landingContent = brandTranslations({
       items: {
         watercolor: { label: 'Cat air', title: 'Kuas cat air real-time', chips: ['Basah di atas basah', 'Air Jernih', 'Kuas Sapuan Lebar', 'Sapuan Tipis', 'Kuas Angkat Warna', 'Kuas Kering', 'Kuas Rigger'] },
         paint: { label: 'Lukis', title: 'Biru dicampur kuning jadi hijau', chips: ['Alla prima', 'Impasto', 'Gouache', 'Scumbling', 'Pencampuran pigmen', 'Satu kuas dua warna', 'Sapuan tipis'] },
-        ink: { label: 'Tinta', title: 'Tinta yang mengalir seperti tinta', chips: ['Tinta Sumi', 'Penghalusan', 'Pena Antik', 'Tinta Bercak', 'Tinta Kering', 'Tinta Encer', 'Pena Kuas'] },
+        ink: { label: 'Tinta', title: 'Tinta yang terasa seperti tinta', chips: ['Tinta Sumi', 'Penghalusan', 'Pena Antik', 'Tinta Bercak', 'Tinta Kering', 'Tinta Encer', 'Pena Kuas'] },
         graphite: { label: 'Grafit', title: 'Simulasi grafit berbasis fisika', chips: ['Arsiran pensil', 'Tekstur kertas', 'Kapur', 'Pensil Warna', 'Tisu', 'Krayon', 'Pastel'] },
         blending: { label: 'Pencampuran', title: 'Pencampuran warna dengan algoritma', chips: ['Marmer', 'Seret warna', 'Pembaur Dither', 'Pembaur Cat Air', 'Pembaur Lukis', 'Pembaur Bulu Kuas', 'Pembaur Kristal'] },
         comic: { label: 'Komik', title: 'Dari line art ke ilustrasi', chips: ['Warna dasar otomatis', 'Masker kliping', 'Masker lapisan', 'Isi laso', 'Kunci alpha', 'Garis bantu simetri', 'Garis fokus'] },
@@ -499,7 +499,7 @@ export const landingContent = brandTranslations({
       items: {
         watercolor: { label: 'Aquarelle', title: 'Aquarelle en direct', chips: ['Humide sur humide', 'Eau claire', 'Lavis large', 'Glacis', 'Pinceau à retrait', 'Pinceau sec', 'Traînard'] },
         paint: { label: 'Peinture', title: 'Le bleu et le jaune donnent du vert', chips: ['Alla prima', 'Empâtement', 'Gouache', 'Frottis', 'Mélange de pigments', 'Double charge', 'Glacis'] },
-        ink: { label: 'Encre', title: 'De l’encre qui réagit comme de l’encre', chips: ['Encre sumi', 'Lissage', 'Plume ancienne', 'Encre tachetée', 'Encre sèche', 'Encre diluée', 'Stylo-pinceau'] },
+        ink: { label: 'Encre', title: 'De l’encre, comme quand on dessine à l’encre', chips: ['Encre sumi', 'Lissage', 'Plume ancienne', 'Encre tachetée', 'Encre sèche', 'Encre diluée', 'Stylo-pinceau'] },
         graphite: { label: 'Graphite', title: 'Simulation physique du graphite', chips: ['Ombrage au crayon', 'Grain du papier', 'Craie', 'Crayon de couleur', 'Mouchoir en papier', 'Crayon de cire', 'Pastel'] },
         blending: { label: 'Mélange', title: 'Mélange des couleurs par algorithme', chips: ['Marbrure', 'Étalement', 'Mélangeur tramé', 'Mélangeur aquarelle', 'Mélangeur pictural', 'Mélangeur à soies', 'Mélangeur cristallin'] },
         comic: { label: 'BD', title: 'De l’encrage à l’illustration', chips: ['Aplats automatiques', 'Masque d’écrêtage', 'Masque de calque', 'Remplissage au lasso', 'Verrouillage alpha', 'Repère de symétrie', 'Lignes de concentration'] },
@@ -558,7 +558,7 @@ export const landingContent = brandTranslations({
       items: {
         watercolor: { label: 'Aquarell', title: 'Aquarell in Echtzeit', chips: ['Nass-in-Nass', 'Klares Wasser', 'Breite Lavur', 'Lasur', 'Auswaschpinsel', 'Trockenpinsel', 'Schlepper'] },
         paint: { label: 'Malen', title: 'Blau und Gelb ergeben Grün', chips: ['Alla prima', 'Impasto', 'Gouache', 'Schummern', 'Pigmentmischung', 'Zwei Farben im Pinsel', 'Lasieren'] },
-        ink: { label: 'Tusche', title: 'Tusche, die sich wie Tusche verhält', chips: ['Sumi-Tusche', 'Glättung', 'Antike Feder', 'Klecksige Tinte', 'Trockene Tusche', 'Wässrige Tusche', 'Pinselstift'] },
+        ink: { label: 'Tusche', title: 'Tusche, die sich wie Tusche anfühlt', chips: ['Sumi-Tusche', 'Glättung', 'Antike Feder', 'Klecksige Tinte', 'Trockene Tusche', 'Wässrige Tusche', 'Pinselstift'] },
         graphite: { label: 'Graphit', title: 'Physikbasierte Graphitsimulation', chips: ['Bleistiftschattierung', 'Papierkorn', 'Kreide', 'Buntstift', 'Papiertuch', 'Wachsmalstift', 'Pastell'] },
         blending: { label: 'Mischen', title: 'Farben per Algorithmus mischen', chips: ['Marmorieren', 'Verwischen', 'Dither-Mischpinsel', 'Aquarell-Mischpinsel', 'Malerischer Mischpinsel', 'Borsten-Mischpinsel', 'Kristall-Mischpinsel'] },
         comic: { label: 'Comic', title: 'Von der Strichzeichnung zur Illustration', chips: ['Automatische Grundfarben', 'Schnittmaske', 'Ebenenmaske', 'Lassofüllung', 'Alphaschutz', 'Symmetriehilfslinie', 'Fokuslinien'] },
@@ -617,7 +617,7 @@ export const landingContent = brandTranslations({
       items: {
         watercolor: { label: 'Акварель', title: 'Живые акварельные кисти', chips: ['По сырому', 'Чистая вода', 'Широкая заливка', 'Лессировка', 'Кисть для высветления', 'Сухая кисть', 'Лайнер'] },
         paint: { label: 'Краска', title: 'Синий и жёлтый дают зелёный', chips: ['Алла прима', 'Импасто', 'Гуашь', 'Сухая протирка', 'Смешивание пигментов', 'Два цвета на кисти', 'Лессировка'] },
-        ink: { label: 'Тушь', title: 'Тушь ведёт себя как тушь', chips: ['Тушь суми', 'Сглаживание', 'Старинное перо', 'Пятнистая тушь', 'Сухая тушь', 'Разбавленная тушь', 'Брашпен'] },
+        ink: { label: 'Тушь', title: 'Тушь, которая ощущается как тушь', chips: ['Тушь суми', 'Сглаживание', 'Старинное перо', 'Пятнистая тушь', 'Сухая тушь', 'Разбавленная тушь', 'Брашпен'] },
         graphite: { label: 'Графит', title: 'Физическая симуляция графита', chips: ['Тушёвка карандашом', 'Зерно бумаги', 'Мел', 'Цветной карандаш', 'Салфетка', 'Восковой мелок', 'Пастель'] },
         blending: { label: 'Смешивание', title: 'Смешивание цветов по алгоритмам', chips: ['Мраморирование', 'Размазывание', 'Смешивание растром', 'Акварельное смешивание', 'Живописное смешивание', 'Смешивание щетиной', 'Кристаллическое смешивание'] },
         comic: { label: 'Комикс', title: 'От лайна до иллюстрации', chips: ['Автоматический базовый цвет', 'Обтравочная маска', 'Маска слоя', 'Заливка лассо', 'Блокировка альфы', 'Направляющая симметрии', 'Линии фокуса'] },
@@ -676,7 +676,7 @@ export const landingContent = brandTranslations({
       items: {
         watercolor: { label: 'สีน้ำ', title: 'แปรงสีน้ำแบบเรียลไทม์', chips: ['เปียกบนเปียก', 'น้ำเปล่า', 'พู่กันระบายพื้นกว้าง', 'เคลือบสี', 'พู่กันซับสี', 'พู่กันแห้ง', 'พู่กันตัดเส้นยาว'] },
         paint: { label: 'ระบายสี', title: 'สีน้ำเงินผสมสีเหลืองได้สีเขียว', chips: ['อัลลาพรีมา', 'อิมพาสโต', 'สีกวอช', 'ป้ายสีแห้ง', 'ผสมเม็ดสี', 'พู่กันเดียวสองสี', 'เคลือบสี'] },
-        ink: { label: 'หมึก', title: 'หมึกที่ไหลเหมือนหมึกจริง', chips: ['หมึกซูมิ', 'ปรับเส้นให้เรียบ', 'ปากกาโบราณ', 'หมึกแต้ม', 'หมึกแห้ง', 'หมึกเจือจาง', 'ปากกาพู่กัน'] },
+        ink: { label: 'หมึก', title: 'หมึกที่ให้ความรู้สึกเหมือนหมึกจริง', chips: ['หมึกซูมิ', 'ปรับเส้นให้เรียบ', 'ปากกาโบราณ', 'หมึกแต้ม', 'หมึกแห้ง', 'หมึกเจือจาง', 'ปากกาพู่กัน'] },
         graphite: { label: 'กราไฟต์', title: 'จำลองกราไฟต์ด้วยหลักฟิสิกส์', chips: ['แรเงาดินสอ', 'เนื้อกระดาษ', 'ชอล์ก', 'ดินสอสี', 'กระดาษทิชชู', 'สีเทียน', 'สีพาสเทล'] },
         blending: { label: 'ผสมสี', title: 'ผสมสีด้วยอัลกอริทึม', chips: ['ลายหินอ่อน', 'ป้ายสี', 'เกลี่ยสีแบบดิเทอร์', 'เกลี่ยสีน้ำ', 'เกลี่ยสีแบบภาพวาด', 'เกลี่ยสีขนแปรง', 'เกลี่ยสีผลึก'] },
         comic: { label: 'การ์ตูน', title: 'จากลายเส้นสู่ภาพประกอบ', chips: ['ลงสีพื้นอัตโนมัติ', 'คลิปปิ้งมาสก์', 'มาสก์เลเยอร์', 'เติมสีด้วยบ่วง', 'ล็อกอัลฟา', 'เส้นนำทางสมมาตร', 'เส้นโฟกัส'] },
@@ -735,7 +735,7 @@ export const landingContent = brandTranslations({
       items: {
         watercolor: { label: 'Màu nước', title: 'Cọ màu nước tức thì', chips: ['Ướt trên ướt', 'Nước sạch', 'Cọ loang nền rộng', 'Lớp phủ màu', 'Cọ nhấc màu', 'Cọ khô', 'Cọ tỉa nét dài'] },
         paint: { label: 'Vẽ', title: 'Xanh lam pha với vàng ra xanh lục', chips: ['Alla prima', 'Impasto', 'Màu bột', 'Cọ khô phủ mỏng', 'Pha trộn sắc tố', 'Một cọ hai màu', 'Lớp phủ màu'] },
-        ink: { label: 'Mực', title: 'Mực loang như mực thật', chips: ['Mực sumi', 'Làm mượt', 'Bút cổ điển', 'Mực loang', 'Mực khô', 'Mực loãng', 'Bút lông'] },
+        ink: { label: 'Mực', title: 'Mực cho cảm giác như mực thật', chips: ['Mực sumi', 'Làm mượt', 'Bút cổ điển', 'Mực loang', 'Mực khô', 'Mực loãng', 'Bút lông'] },
         graphite: { label: 'Than chì', title: 'Mô phỏng than chì theo nguyên lý vật lý', chips: ['Đánh bóng bằng bút chì', 'Vân giấy', 'Phấn', 'Chì màu', 'Khăn giấy', 'Bút sáp màu', 'Phấn tiên'] },
         blending: { label: 'Pha màu', title: 'Hòa màu bằng thuật toán', chips: ['Vân cẩm thạch', 'Miết màu', 'Hòa màu điểm ảnh', 'Hòa màu nước', 'Hòa màu kiểu tranh', 'Hòa màu sợi cọ', 'Hòa màu tinh thể'] },
         comic: { label: 'Truyện tranh', title: 'Từ nét vẽ đến tranh minh họa', chips: ['Tô nền tự động', 'Mặt nạ cắt', 'Mặt nạ lớp', 'Tô vùng chọn tự do', 'Khóa alpha', 'Đường hướng dẫn đối xứng', 'Nét tập trung'] },
@@ -794,7 +794,7 @@ export const landingContent = brandTranslations({
       items: {
         watercolor: { label: 'Suluboya', title: 'Canlı sulu boya', chips: ['Islak üstüne ıslak', 'Temiz su', 'Geniş yıkama fırçası', 'Lazür', 'Renk açma fırçası', 'Kuru fırça', 'İnce çizgi fırçası'] },
         paint: { label: 'Boya', title: 'Maviyle sarı karışınca yeşil olur', chips: ['Alla prima', 'Impasto', 'Guaj', 'Kuru sürtme', 'Pigment karışımı', 'Çift yüklü fırça', 'Lazür'] },
-        ink: { label: 'Mürekkep', title: 'Mürekkep gibi akan mürekkep', chips: ['Sumi mürekkebi', 'Yumuşatma', 'Antika kalem', 'Lekeli mürekkep', 'Kuru mürekkep', 'Sulu mürekkep', 'Fırça kalem'] },
+        ink: { label: 'Mürekkep', title: 'Mürekkep hissi veren mürekkep', chips: ['Sumi mürekkebi', 'Yumuşatma', 'Antika kalem', 'Lekeli mürekkep', 'Kuru mürekkep', 'Sulu mürekkep', 'Fırça kalem'] },
         graphite: { label: 'Grafit', title: 'Fizik tabanlı grafit simülasyonu', chips: ['Kurşun kalemle gölgeleme', 'Kâğıt dokusu', 'Tebeşir', 'Kuru boya', 'Kâğıt mendil', 'Mum boya', 'Pastel'] },
         blending: { label: 'Karıştırma', title: 'Algoritmalarla renk karıştırma', chips: ['Ebru', 'Yayma', 'Dither karıştırıcı', 'Suluboya karıştırıcı', 'Ressamca karıştırıcı', 'Kıl karıştırıcı', 'Kristal karıştırıcı'] },
         comic: { label: 'Çizgi roman', title: 'Çizgiden illüstrasyona', chips: ['Otomatik düz renk', 'Kırpma maskesi', 'Katman maskesi', 'Kement dolgusu', 'Alfa kilidi', 'Simetri kılavuzu', 'Odak çizgileri'] },
@@ -853,7 +853,7 @@ export const landingContent = brandTranslations({
       items: {
         watercolor: { label: 'Acquerello', title: 'Acquerelli dal vivo', chips: ['Bagnato su bagnato', 'Acqua pulita', 'Lavatura ampia', 'Velatura', 'Pennello di schiaritura', 'Pennello asciutto', 'Tiralinee'] },
         paint: { label: 'Dipingi', title: 'Blu e giallo danno il verde', chips: ['Alla prima', 'Impasto', 'Gouache', 'Sfregazzo', 'Miscela di pigmenti', 'Doppio carico', 'Velatura'] },
-        ink: { label: 'Inchiostro', title: 'Inchiostro che fa l’inchiostro', chips: ['Inchiostro sumi', 'Levigatura', 'Penna antica', 'Inchiostro a macchie', 'Inchiostro secco', 'Inchiostro diluito', 'Penna a pennello'] },
+        ink: { label: 'Inchiostro', title: 'La sensazione dell’inchiostro vero', chips: ['Inchiostro sumi', 'Levigatura', 'Penna antica', 'Inchiostro a macchie', 'Inchiostro secco', 'Inchiostro diluito', 'Penna a pennello'] },
         graphite: { label: 'Grafite', title: 'Simulazione fisica della grafite', chips: ['Ombreggiatura a matita', 'Grana della carta', 'Gesso', 'Matita colorata', 'Fazzoletto di carta', 'Pastello a cera', 'Pastello'] },
         blending: { label: 'Miscelazione', title: 'Mescolare i colori con gli algoritmi', chips: ['Marmorizzazione', 'Trascinamento', 'Sfumino a retino', 'Sfumino acquerello', 'Sfumino pittorico', 'Sfumino a setole', 'Sfumino cristallino'] },
         comic: { label: 'Fumetto', title: 'Dalle chine all’illustrazione', chips: ['Tinte piatte automatiche', 'Maschera di ritaglio', 'Maschera livello', 'Riempimento con lazo', 'Blocca alfa', 'Guida di simmetria', 'Linee cinetiche radiali'] },

@@ -623,7 +623,7 @@ All the brush tabs, December 2026:
   something an approved clip already does well, play that clip's own pen path
   (`make.py trace`) instead of drawing a new one.
 - Titles: "Algorithmic blending", "From line art to illustration", "Native vector
-  brushes", "Ink that acts like ink", "Physical graphite simulation", and "One layout
+  brushes", "Ink that feels like ink", "Physical graphite simulation", and "One layout
   for sketching, another for finishing". Name what the tab is, in few words. A list of
   effects ("pools, splits and runs dry") was replaced.
 - The first HDR chip is "Paint with HDR pigment", not "Paint directly in HDR".

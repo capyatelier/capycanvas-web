@@ -327,3 +327,7 @@ This project started from the simple idea of using GPU shaders to simulate physi
 ---
 
 The features section is garbage. leave it for now i will write by hand.
+
+---
+
+also on main website, want to change "ink that acts like ink" to "ink that feels like ink"
